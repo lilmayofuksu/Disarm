@@ -16,7 +16,7 @@ internal static class Arm64SveInteger
             0b001 => Bitwise(instruction),
             0b010 when instruction.TestBit(12) => VectorLength(instruction),
             0b010 => Index(instruction),
-            0b011 => Multiply(instruction),
+            0b011 => MultiplyOrAddPairwise(instruction),
             0b100 => Shift(instruction),
             0b101 when instruction.TestBit(12) => FloatingPointHelpersAndMovePrefix(instruction),
             0b101 => VectorAddress(instruction),
@@ -58,10 +58,13 @@ internal static class Arm64SveInteger
 
     private static Arm64Instruction AddSubtract(uint instruction)
     {
+        var size = instruction.GetBits(22, 2);
         var mnemonic = instruction.GetBits(10, 3) switch
         {
             0b000 => Arm64Mnemonic.ADD,
             0b001 => Arm64Mnemonic.SUB,
+            0b010 when size == 3 => Arm64Mnemonic.ADDPT,
+            0b011 when size == 3 => Arm64Mnemonic.SUBPT,
             0b100 => Arm64Mnemonic.SQADD,
             0b101 => Arm64Mnemonic.UQADD,
             0b110 => Arm64Mnemonic.SQSUB,
@@ -69,10 +72,10 @@ internal static class Arm64SveInteger
             _ => Arm64Mnemonic.INVALID,
         };
 
-        return ThreeVectors(instruction, mnemonic, instruction.GetBits(22, 2));
+        return ThreeVectors(instruction, mnemonic, size);
     }
 
-    private static Arm64Instruction Multiply(uint instruction)
+    private static Arm64Instruction MultiplyOrAddPairwise(uint instruction)
     {
         var size = instruction.GetBits(22, 2);
         var mnemonic = instruction.GetBits(10, 3) switch
@@ -83,6 +86,8 @@ internal static class Arm64SveInteger
             0b011 => Arm64Mnemonic.UMULH,
             0b100 => Arm64Mnemonic.SQDMULH,
             0b101 => Arm64Mnemonic.SQRDMULH,
+            0b110 => Arm64Mnemonic.ADDQP,
+            0b111 => Arm64Mnemonic.ADDSUBP,
             _ => Arm64Mnemonic.INVALID,
         };
 

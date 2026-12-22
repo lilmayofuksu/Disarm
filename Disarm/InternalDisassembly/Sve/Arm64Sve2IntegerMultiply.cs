@@ -31,8 +31,10 @@ internal static partial class Arm64Sve2Integer
 
         switch (opcode)
         {
-            case 0b00000 or 0b00001 when size >= 2:
-                return CreateThreeVectors(instruction, opcode == 0 ? Arm64Mnemonic.SDOT : Arm64Mnemonic.UDOT, size, size - 2, size - 2);
+            case 0b00000 or 0b00001 when size != 0:
+                //H elements add up two products of B elements, larger ones four products
+                var sourceSize = size == 1 ? 0 : size - 2;
+                return CreateThreeVectors(instruction, opcode == 0 ? Arm64Mnemonic.SDOT : Arm64Mnemonic.UDOT, size, sourceSize, sourceSize);
             case 0b00010 or 0b00011 when size != 0:
                 return CreateThreeVectors(instruction, opcode == 0b00010 ? Arm64Mnemonic.SQDMLALBT : Arm64Mnemonic.SQDMLSLBT, size, size - 1, size - 1);
             case >= 0b00100 and <= 0b00111 when size >= 2:
@@ -63,15 +65,17 @@ internal static partial class Arm64Sve2Integer
     private static Arm64Instruction DisassemblePredicatedPairwiseAndUnary(uint instruction)
     {
         var size = instruction.GetBits(22, 2);
+        var unaryMode = instruction.TestBit(17) ? Arm64PredicateMode.Zeroing : Arm64PredicateMode.Merging;
 
         return instruction.GetBits(16, 5) switch
         {
-            0b00000 when size == 2 => CreatePredicatedUnary(instruction, Arm64Mnemonic.URECPE, size, size),
-            0b00001 when size == 2 => CreatePredicatedUnary(instruction, Arm64Mnemonic.URSQRTE, size, size),
-            0b00100 when size != 0 => CreatePredicatedUnary(instruction, Arm64Mnemonic.SADALP, size, size - 1),
-            0b00101 when size != 0 => CreatePredicatedUnary(instruction, Arm64Mnemonic.UADALP, size, size - 1),
-            0b01000 => CreatePredicatedUnary(instruction, Arm64Mnemonic.SQABS, size, size),
-            0b01001 => CreatePredicatedUnary(instruction, Arm64Mnemonic.SQNEG, size, size),
+            0b00000 or 0b00010 when size == 2 => CreatePredicatedUnary(instruction, Arm64Mnemonic.URECPE, unaryMode, size, size),
+            0b00001 or 0b00011 when size == 2 => CreatePredicatedUnary(instruction, Arm64Mnemonic.URSQRTE, unaryMode, size, size),
+            0b00100 when size != 0 => CreatePredicatedUnary(instruction, Arm64Mnemonic.SADALP, unaryMode, size, size - 1),
+            0b00101 when size != 0 => CreatePredicatedUnary(instruction, Arm64Mnemonic.UADALP, unaryMode, size, size - 1),
+            0b01000 or 0b01010 => CreatePredicatedUnary(instruction, Arm64Mnemonic.SQABS, unaryMode, size, size),
+            0b01001 or 0b01011 => CreatePredicatedUnary(instruction, Arm64Mnemonic.SQNEG, unaryMode, size, size),
+            0b10000 => CreatePredicatedDestructive(instruction, Arm64Mnemonic.SUBP, size),
             0b10001 => CreatePredicatedDestructive(instruction, Arm64Mnemonic.ADDP, size),
             0b10100 => CreatePredicatedDestructive(instruction, Arm64Mnemonic.SMAXP, size),
             0b10101 => CreatePredicatedDestructive(instruction, Arm64Mnemonic.UMAXP, size),
@@ -81,7 +85,7 @@ internal static partial class Arm64Sve2Integer
         };
     }
 
-    private static Arm64Instruction DisassembleClampTwoWayDotAndQuadwordPermute(uint instruction)
+    private static Arm64Instruction DisassembleClampAccumulateAndQuadwordPermute(uint instruction)
     {
         var size = instruction.GetBits(22, 2);
         var opcode = instruction.GetBits(10, 4);
@@ -101,6 +105,20 @@ internal static partial class Arm64Sve2Integer
                     2 => CreateTwoVectors(instruction, mnemonic, 2, 1) with { Op2 = GetDotProductGroup(instruction, 2, 1) },
                     _ => Arm64Instruction.Undefined,
                 };
+            case 0b0100 when size == 3:
+                return CreateThreeVectors(instruction, Arm64Mnemonic.MLAPT, size);
+            case 0b0101:
+                return CreateLong(instruction, Arm64Mnemonic.SABAL);
+            case 0b0110 when size == 3:
+                //Overwrites the first factor, and the addend is encoded where MLAPT has a factor
+                return Create(Arm64Mnemonic.MADPT) with
+                {
+                    Op0 = Arm64Operand.FromRegister(instruction.GetZ(0), Arm64ArrangementSpecifier.D),
+                    Op1 = Arm64Operand.FromRegister(instruction.GetZ(16), Arm64ArrangementSpecifier.D),
+                    Op2 = Arm64Operand.FromRegister(instruction.GetZ(5), Arm64ArrangementSpecifier.D),
+                };
+            case 0b0111:
+                return CreateLong(instruction, Arm64Mnemonic.UABAL);
             case 0b1000:
                 return CreateThreeVectors(instruction, Arm64Mnemonic.ZIPQ1, size);
             case 0b1001:
@@ -126,6 +144,10 @@ internal static partial class Arm64Sve2Integer
 
         switch (opcode)
         {
+            case 0b000000 when size < 2:
+                return CreateHalfwordDotProductByElement(instruction, Arm64Mnemonic.SDOT);
+            case 0b000001 when size < 2:
+                return CreateHalfwordDotProductByElement(instruction, Arm64Mnemonic.UDOT);
             case 0b000010:
                 return CreateMultiplyBySameSizeElement(instruction, Arm64Mnemonic.MLA);
             case 0b000011:
@@ -189,14 +211,19 @@ internal static partial class Arm64Sve2Integer
 
     private static Arm64Instruction CreateMultiplyBySameSizeElement(uint instruction, Arm64Mnemonic mnemonic)
     {
-        //H elements take the low bit of the size field for their index
         var size = Math.Max(instruction.GetBits(22, 2), 1);
-        var highestIndexBit = instruction.TestBit(23) ? 0 : instruction.GetBits(22, 1) << 2;
+        var index = size == 1 ? GetLongElementIndex(instruction) : GetElementIndex(instruction);
 
         return CreateTwoVectors(instruction, mnemonic, size, size) with
         {
-            Op2 = Arm64Operand.FromElement(GetElementRegister(instruction), Arm64SveUtils.ToArrangement(size), (int)(highestIndexBit | GetElementIndex(instruction))),
+            Op2 = Arm64Operand.FromElement(GetElementRegister(instruction), Arm64SveUtils.ToArrangement(size), (int)index),
         };
+    }
+
+    private static Arm64Instruction CreateHalfwordDotProductByElement(uint instruction, Arm64Mnemonic mnemonic)
+    {
+        var element = Arm64Operand.FromElement(GetElementRegister(instruction), Arm64ArrangementSpecifier.B, (int)GetLongElementIndex(instruction));
+        return CreateTwoVectors(instruction, mnemonic, 1, 0) with { Op2 = Arm64SveUtils.ToDotProductGroup(element, Arm64ArrangementSpecifier.H) };
     }
 
     private static Arm64Instruction CreateDotProductByElement(uint instruction, Arm64Mnemonic mnemonic)
@@ -228,6 +255,9 @@ internal static partial class Arm64Sve2Integer
 
     private static uint GetElementIndex(uint instruction) =>
         instruction.GetBits(22, 2) == 3 ? instruction.GetBits(20, 1) : instruction.GetBits(19, 2);
+
+    //Results of H elements take the low bit of the size field for the index
+    private static uint GetLongElementIndex(uint instruction) => instruction.GetBits(22, 1) << 2 | GetElementIndex(instruction);
 
     private static Arm64Operand GetRotation(uint instruction) => Arm64Operand.FromImmediate(instruction.GetBits(10, 2) * 90);
 }

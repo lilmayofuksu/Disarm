@@ -23,7 +23,7 @@ internal static class Arm64SvePermute
             0b010 => DisassemblePredicatePermute(instruction),
             0b011 => DisassembleInterleave(instruction),
             0b100 => DisassemblePredicatedPermute(instruction),
-            0b101 => DisassemblePredicatedGeneralRegisterPermute(instruction),
+            0b101 => DisassemblePredicatedGeneralRegisterOrZeroingPermute(instruction),
             _ => DisassembleSelect(instruction),
         };
     }
@@ -300,20 +300,14 @@ internal static class Arm64SvePermute
         {
             case 0b00000:
                 return Create(Arm64Mnemonic.CPY, destination, ToMerging(predicate), GetScalar(instruction, 5, size));
-            case 0b00001 when size >= WordSize:
+            case 0b00001:
                 return Create(Arm64Mnemonic.COMPACT, destination, predicate, source);
             case 0b00010:
                 return Create(Arm64Mnemonic.LASTA, scalarDestination, predicate, source);
             case 0b00011:
                 return Create(Arm64Mnemonic.LASTB, scalarDestination, predicate, source);
-            case 0b00100 when size > ByteSize:
-                return Create(Arm64Mnemonic.REVB, destination, ToMerging(predicate), source);
-            case 0b00101 when size > HalfwordSize:
-                return Create(Arm64Mnemonic.REVH, destination, ToMerging(predicate), source);
-            case 0b00110 when size > WordSize:
-                return Create(Arm64Mnemonic.REVW, destination, ToMerging(predicate), source);
-            case 0b00111:
-                return Create(Arm64Mnemonic.RBIT, destination, ToMerging(predicate), source);
+            case >= 0b00100 and <= 0b00111 or 0b01110:
+                return DisassembleReverseWithinElements(instruction, Arm64PredicateMode.Merging);
             case 0b01000:
                 return Create(Arm64Mnemonic.CLASTA, destination, predicate, destination, source);
             case 0b01001:
@@ -326,14 +320,37 @@ internal static class Arm64SvePermute
                 return Create(Arm64Mnemonic.SPLICE, destination, predicate, destination, source);
             case 0b01101:
                 return Create(Arm64Mnemonic.SPLICE, destination, predicate, GetVectorPair(instruction, size));
-            case 0b01110 when size == 0:
-                return Create(Arm64Mnemonic.REVD, GetVector(instruction, 0, QuadwordSize), ToMerging(predicate), GetVector(instruction, 5, QuadwordSize));
+            case 0b10001:
+                return Create(Arm64Mnemonic.EXPAND, destination, predicate, source);
             default:
                 return Arm64Instruction.Undefined;
         }
     }
 
-    private static Arm64Instruction DisassemblePredicatedGeneralRegisterPermute(uint instruction)
+    /// <summary>
+    /// REVB, REVH, REVW, RBIT and REVD. The last one swaps the halves of quadwords, for which the size field is 0.
+    /// </summary>
+    private static Arm64Instruction DisassembleReverseWithinElements(uint instruction, Arm64PredicateMode mode)
+    {
+        var size = instruction.GetBits(22, 2);
+        var mnemonic = instruction.GetBits(16, 4) switch
+        {
+            0b0100 when size > ByteSize => Arm64Mnemonic.REVB,
+            0b0101 when size > HalfwordSize => Arm64Mnemonic.REVH,
+            0b0110 when size > WordSize => Arm64Mnemonic.REVW,
+            0b0111 => Arm64Mnemonic.RBIT,
+            0b1110 when size == ByteSize => Arm64Mnemonic.REVD,
+            _ => Arm64Mnemonic.INVALID,
+        };
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        var elementSize = mnemonic == Arm64Mnemonic.REVD ? QuadwordSize : size;
+        var predicate = Arm64Operand.FromPredicate(instruction.GetPredicate(10, 3), mode);
+        return Create(mnemonic, GetVector(instruction, 0, elementSize), predicate, GetVector(instruction, 5, elementSize));
+    }
+
+    private static Arm64Instruction DisassemblePredicatedGeneralRegisterOrZeroingPermute(uint instruction)
     {
         var size = instruction.GetBits(22, 2);
         var predicate = Arm64Operand.FromPredicate(instruction.GetPredicate(10, 3), Arm64PredicateMode.None);
@@ -344,6 +361,7 @@ internal static class Arm64SvePermute
         {
             0b00000 => Create(Arm64Mnemonic.LASTA, destination, predicate, source),
             0b00001 => Create(Arm64Mnemonic.LASTB, destination, predicate, source),
+            >= 0b00100 and <= 0b00111 or 0b01110 => DisassembleReverseWithinElements(instruction, Arm64PredicateMode.Zeroing),
             0b01000 => Create(Arm64Mnemonic.CPY, GetVector(instruction, 0, size), ToMerging(predicate), GetGeneralRegisterOrStackPointer(instruction, size)),
             0b10000 => Create(Arm64Mnemonic.CLASTA, destination, predicate, destination, source),
             0b10001 => Create(Arm64Mnemonic.CLASTB, destination, predicate, destination, source),

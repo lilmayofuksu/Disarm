@@ -35,6 +35,13 @@ internal static partial class Arm64Sve2Integer
         Arm64Mnemonic.UQSHRNB, Arm64Mnemonic.UQSHRNT, Arm64Mnemonic.UQRSHRNB, Arm64Mnemonic.UQRSHRNT,
     };
 
+    //Bits 13-11
+    private static readonly Arm64Mnemonic[] RegisterPairNarrowingShiftMnemonics =
+    {
+        Arm64Mnemonic.SQSHRN, Arm64Mnemonic.SQRSHRUN, Arm64Mnemonic.UQSHRN, Arm64Mnemonic.INVALID,
+        Arm64Mnemonic.SQSHRUN, Arm64Mnemonic.SQRSHRN, Arm64Mnemonic.INVALID, Arm64Mnemonic.UQRSHRN,
+    };
+
     //Bits 12-10
     private static readonly Arm64Mnemonic[] HighHalfAddSubtractMnemonics =
     {
@@ -152,6 +159,8 @@ internal static partial class Arm64Sve2Integer
                 };
             case 0b101000 when size == 0:
                 return CreateThreeVectors(instruction, Arm64Mnemonic.HISTSEG, 0);
+            case >= 0b101001 and <= 0b101111:
+                return DisassembleTableLookup(instruction);
             case >= 0b110000 and <= 0b110111 when size >= 2:
                 return Create(Arm64Mnemonic.HISTCNT) with
                 {
@@ -162,10 +171,17 @@ internal static partial class Arm64Sve2Integer
                 };
             case 0b111000 or 0b111001 when size == 0:
                 return DisassembleDestructiveCryptography(instruction);
+            case 0b111010 or 0b111011 when size == 0:
+                return DisassembleMultiVectorCryptography(instruction);
             case 0b111100 when size == 0:
                 return CreateThreeVectors(instruction, Arm64Mnemonic.SM4EKEY, 2);
             case 0b111101 when size == 0:
                 return CreateThreeVectors(instruction, Arm64Mnemonic.RAX1, 3);
+            case 0b111110 or 0b111111 when size == 0 && !instruction.TestBit(0):
+                return CreateThreeVectors(instruction, opcode == 0b111110 ? Arm64Mnemonic.PMULL : Arm64Mnemonic.PMLAL, 4, 3, 3) with
+                {
+                    Op0 = Arm64Operand.FromRegisterList(instruction.GetZ(0), 2, Arm64ArrangementSpecifier.Q),
+                };
             default:
                 return Arm64Instruction.Undefined;
         }
@@ -173,21 +189,16 @@ internal static partial class Arm64Sve2Integer
 
     private static Arm64Instruction DisassembleRegisterPairNarrowingShift(uint instruction)
     {
-        //Only S to H is allocated
-        if (instruction.GetBits(20, 4) != 0b1011 || instruction.TestBit(5))
+        var mnemonic = RegisterPairNarrowingShiftMnemonics[instruction.GetBits(11, 3)];
+        if (mnemonic == Arm64Mnemonic.INVALID || instruction.TestBit(10) || instruction.TestBit(5))
             return Arm64Instruction.Undefined;
 
-        var mnemonic = instruction.GetBits(10, 4) switch
-        {
-            0b0010 => Arm64Mnemonic.SQRSHRUN,
-            0b1010 => Arm64Mnemonic.SQRSHRN,
-            0b1110 => Arm64Mnemonic.UQRSHRN,
-            _ => Arm64Mnemonic.INVALID,
-        };
+        //There is no form that narrows D elements to S
+        var tsz = GetNarrowingTsz(instruction);
+        if (!Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size) || size > 1)
+            return Arm64Instruction.Undefined;
 
-        return mnemonic == Arm64Mnemonic.INVALID
-            ? Arm64Instruction.Undefined
-            : CreateRegisterPairNarrowing(instruction, mnemonic) with { Op2 = Arm64Operand.FromImmediate(16 - instruction.GetBits(16, 4)) };
+        return CreateRegisterPairNarrowing(instruction, mnemonic, size) with { Op2 = Arm64SveUtils.GetRightShiftAmount(tsz, instruction.GetBits(16, 3), size) };
     }
 
     private static Arm64Instruction DisassembleSaturatingExtractNarrow(uint instruction)
@@ -202,9 +213,9 @@ internal static partial class Arm64Sve2Integer
 
             return opcode switch
             {
-                0b000 => CreateRegisterPairNarrowing(instruction, Arm64Mnemonic.SQCVTN),
-                0b010 => CreateRegisterPairNarrowing(instruction, Arm64Mnemonic.UQCVTN),
-                0b100 => CreateRegisterPairNarrowing(instruction, Arm64Mnemonic.SQCVTUN),
+                0b000 => CreateRegisterPairNarrowing(instruction, Arm64Mnemonic.SQCVTN, 1),
+                0b010 => CreateRegisterPairNarrowing(instruction, Arm64Mnemonic.UQCVTN, 1),
+                0b100 => CreateRegisterPairNarrowing(instruction, Arm64Mnemonic.SQCVTUN, 1),
                 _ => Arm64Instruction.Undefined,
             };
         }
@@ -234,6 +245,41 @@ internal static partial class Arm64Sve2Integer
         return CreateTwoVectors(instruction, mnemonic, size, size + 1);
     }
 
+    /// <summary>
+    /// LUTI2, LUTI4 and LUTI6. The indices are smaller than the elements they become, so nearly all forms select the part of the last register that has them.
+    /// </summary>
+    private static Arm64Instruction DisassembleTableLookup(uint instruction)
+    {
+        var highBits = instruction.GetBits(22, 2);
+
+        switch (instruction.GetBits(10, 3))
+        {
+            case 0b001 when instruction.TestBit(22):
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI4, 0, 1, highBits >> 1);
+            case 0b010 or 0b110:
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI2, 1, 1, highBits << 1 | instruction.GetBits(12, 1));
+            case 0b011 when instruction.TestBit(22):
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI6, 1, 2, highBits >> 1);
+            case 0b011 when highBits == 0:
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI6, 0, 2, 0) with { Op2 = Arm64Operand.FromRegister(instruction.GetZ(16)) };
+            case 0b100:
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI2, 0, 1, highBits);
+            case 0b101:
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI4, 1, 2, highBits);
+            case 0b111:
+                return CreateTableLookup(instruction, Arm64Mnemonic.LUTI4, 1, 1, highBits);
+            default:
+                return Arm64Instruction.Undefined;
+        }
+    }
+
+    private static Arm64Instruction CreateTableLookup(uint instruction, Arm64Mnemonic mnemonic, uint size, int tableRegisterCount, uint index) => Create(mnemonic) with
+    {
+        Op0 = Arm64Operand.FromRegister(instruction.GetZ(0), Arm64SveUtils.ToArrangement(size)),
+        Op1 = Arm64Operand.FromRegisterList(instruction.GetZ(5), tableRegisterCount, Arm64SveUtils.ToArrangement(size)),
+        Op2 = Arm64Operand.FromElement(instruction.GetZ(16), Arm64ArrangementSpecifier.None, (int)index),
+    };
+
     private static Arm64Instruction DisassembleDestructiveCryptography(uint instruction)
     {
         var isSecond = instruction.TestBit(10);
@@ -250,6 +296,32 @@ internal static partial class Arm64Sve2Integer
             default:
                 return Arm64Instruction.Undefined;
         }
+    }
+
+    /// <summary>
+    /// The AES rounds for 2 or 4 vectors at once, which all use the same round key.
+    /// </summary>
+    private static Arm64Instruction DisassembleMultiVectorCryptography(uint instruction)
+    {
+        var count = instruction.TestBit(18) ? 4 : 2;
+        if (!instruction.TestBit(17) || instruction.GetBits(0, 5) % count != 0)
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = (instruction.TestBit(16), instruction.TestBit(10)) switch
+        {
+            (false, false) => Arm64Mnemonic.AESE,
+            (false, true) => Arm64Mnemonic.AESD,
+            (true, false) => Arm64Mnemonic.AESEMC,
+            (true, true) => Arm64Mnemonic.AESDIMC,
+        };
+        var vectors = Arm64Operand.FromRegisterList(instruction.GetZ(0), count, Arm64ArrangementSpecifier.B);
+
+        return Create(mnemonic) with
+        {
+            Op0 = vectors,
+            Op1 = vectors,
+            Op2 = Arm64Operand.FromElement(instruction.GetZ(5), Arm64ArrangementSpecifier.Q, (int)instruction.GetBits(19, 2)),
+        };
     }
 
     /// <summary>
@@ -292,10 +364,10 @@ internal static partial class Arm64Sve2Integer
         return CreateTwoVectors(instruction, mnemonic, size, size + 1) with { Op2 = Arm64SveUtils.GetRightShiftAmount(tsz, instruction.GetBits(16, 3), size) };
     }
 
-    private static Arm64Instruction CreateRegisterPairNarrowing(uint instruction, Arm64Mnemonic mnemonic) => Create(mnemonic) with
+    private static Arm64Instruction CreateRegisterPairNarrowing(uint instruction, Arm64Mnemonic mnemonic, uint size) => Create(mnemonic) with
     {
-        Op0 = Arm64Operand.FromRegister(instruction.GetZ(0), Arm64ArrangementSpecifier.H),
-        Op1 = Arm64Operand.FromRegisterList(instruction.GetZ(5), 2, Arm64ArrangementSpecifier.S),
+        Op0 = Arm64Operand.FromRegister(instruction.GetZ(0), Arm64SveUtils.ToArrangement(size)),
+        Op1 = Arm64Operand.FromRegisterList(instruction.GetZ(5), 2, Arm64SveUtils.ToArrangement(size + 1)),
     };
 
     //The size of the narrower elements, which can't be D

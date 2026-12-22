@@ -1,7 +1,11 @@
 0416b498 1ad260 abs z24.b, p5/m, z4.b
+0406a4b0 1a92c0 abs z16.b, p1/z, z5.b
 04d6b230 1ac8c0 abs z16.d, p4/m, z17.d
+04c6b5b0 1ad6c0 abs z16.d, p5/z, z13.d
 0456b00a 1ac028 abs z10.h, p4/m, z0.h
+0446be43 1af90c abs z3.h, p7/z, z18.h
 0496a032 1a80c8 abs z18.s, p0/m, z1.s
+0486bd43 1af50c abs z3.s, p7/z, z10.s
 04001fd8 7f60 add z24.b, p7/m, z24.b, z30.b
 042502d9 140b64 add z25.b, z22.b, z5.b
 04c01cb8 72e0 add z24.d, p7/m, z24.d, z5.d
@@ -18,6 +22,12 @@
 047f50cd 3d4334 addpl x13, sp, #0x6
 0462548e 95238 addpl x14, x2, #-0x1c
 046053bc 14ef0 addpl x28, x0, #0x1d
+04c41598 105660 addpt z24.d, p5/m, z24.d, z12.d
+04f70932 1c24c8 addpt z18.d, z9.d, z23.d
+043b786d 2de1b4 addqp z13.b, z3.b, z27.b
+04e67a51 19e944 addqp z17.d, z18.d, z6.d
+047f7bc1 3def04 addqp z1.h, z30.h, z31.h
+04ad789c 35e270 addqp z28.s, z4.s, z13.s
 0405212a 1484a8 addqv v10.16b, p0, z9.b
 04c52fca 14bf28 addqv v10.2d, p3, z30.d
 04852088 148220 addqv v8.4s, p0, z4.s
@@ -30,6 +40,10 @@
 047f5a89 3d6a24 addspl x9, sp, #0x14
 04755e8c 157a30 addspl x12, x21, #-0xc
 046f5827 3d609c addspl x7, x15, #0x1
+042f7d57 3df55c addsubp z23.b, z10.b, z15.b
+04ea7db0 29f6c0 addsubp z16.d, z13.d, z10.d
+04677f44 1dfd10 addsubp z4.h, z26.h, z7.h
+04b87d28 21f4a0 addsubp z8.s, z9.s, z24.s
 043f5edf 3d7b7c addsvl sp, sp, #-0xa
 043f583f 3d60fc addsvl sp, sp, #0x1
 043a5d7f 2975fc addsvl sp, x26, #-0x15
@@ -103,21 +117,37 @@
 04763c81 18f204 bsl1n z1.d, z1.d, z22.d, z4.d
 04a43dcf 10f73c bsl2n z15.d, z15.d, z4.d, z14.d
 0418bd86 22f618 cls z6.b, p7/m, z12.b
+0408adcf 22b73c cls z15.b, p3/z, z14.b
 04d8b52f 22d4bc cls z15.d, p5/m, z9.d
+04c8b827 22e09c cls z7.d, p6/z, z1.d
 0458ac92 22b248 cls z18.h, p3/m, z4.h
+0448a466 229198 cls z6.h, p1/z, z3.h
 0498aff4 22bfd0 cls z20.s, p3/m, z31.s
+0488a4cc 229330 cls z12.s, p1/z, z6.s
 0419a26a 2689a8 clz z10.b, p0/m, z19.b
+0409b057 26c15c clz z23.b, p4/z, z2.b
 04d9b8ee 26e3b8 clz z14.d, p6/m, z7.d
+04c9aa14 26a850 clz z20.d, p2/z, z16.d
 0459b67c 26d9f0 clz z28.h, p5/m, z19.h
+0449a1b3 2686cc clz z19.h, p0/z, z13.h
 0499b2e6 26cb98 clz z6.s, p4/m, z23.s
+0489b7e3 26df8c clz z3.s, p5/z, z31.s
 041ba719 2e9c64 cnot z25.b, p1/m, z24.b
+040bb182 2ec608 cnot z2.b, p4/z, z12.b
 04dbb087 2ec21c cnot z7.d, p4/m, z4.d
+04cbb5c7 2ed71c cnot z7.d, p5/z, z14.d
 045ba23d 2e88f4 cnot z29.h, p0/m, z17.h
+044ba4ba 2e92e8 cnot z26.h, p1/z, z5.h
 049ba09f 2e827c cnot z31.s, p0/m, z4.s
+048bb9c7 2ee71c cnot z7.s, p6/z, z14.s
 041ab890 2ae240 cnt z16.b, p6/m, z4.b
+040aaa0a 2aa828 cnt z10.b, p2/z, z16.b
 04dab553 2ad54c cnt z19.d, p5/m, z10.d
+04caaa69 2aa9a4 cnt z9.d, p2/z, z19.d
 045abcf2 2af3c8 cnt z18.h, p7/m, z7.h
+044aa0d4 2a8350 cnt z20.h, p0/z, z6.h
 049ab38a 2ace28 cnt z10.s, p4/m, z28.s
+048aadeb 2ab7ac cnt z11.s, p3/z, z15.s
 0420e3fb 38fec cntb x27
 0420e2e1 38b84 cntb x1, #0x17
 0427e32a 1f8ca8 cntb x10, #0x19, mul #0x8
@@ -323,14 +353,20 @@
 04592f69 24bda4 eorv h9, p3, z27.h
 04992ebf 24bafc eorv s31, p3, z21.s
 04dcb4e0 32d380 fabs z0.d, p5/m, z7.d
+04ccb088 32c220 fabs z8.d, p4/z, z4.d
 045ca8d5 32a354 fabs z21.h, p2/m, z6.h
+044ca794 329e50 fabs z20.h, p1/z, z28.h
 049ca889 32a224 fabs z9.s, p2/m, z4.s
+048cb0c7 32c31c fabs z7.s, p4/z, z6.s
 04e0b938 2e4e0 fexpa z24.d, z9.d
 0460b968 2e5a0 fexpa z8.h, z11.h
 04a0bbcf 2ef3c fexpa z15.s, z30.s
 04ddb592 36d648 fneg z18.d, p5/m, z12.d
+04cdab18 36ac60 fneg z24.d, p2/z, z24.d
 045da6cb 369b2c fneg z11.h, p1/m, z22.h
+044da3f6 368fd8 fneg z22.h, p0/z, z31.h
 049dae36 36b8d8 fneg z22.s, p3/m, z17.s
+048dab30 36acc0 fneg z16.s, p2/z, z25.s
 04e8b199 22c664 ftssel z25.d, z12.d, z8.d
 046fb029 3ec0a4 ftssel z9.h, z1.h, z15.h
 04bcb1ff 32c7fc ftssel z31.s, z15.s, z28.s
@@ -588,13 +624,21 @@
 04b66345 198d14 mul z5.s, z26.s, z22.s
 04ea3f94 28fe50 nbsl z20.d, z20.d, z10.d, z28.d
 0417b18d 1ec634 neg z13.b, p4/m, z12.b
+0407a28e 1e8a38 neg z14.b, p0/z, z20.b
 04d7bb95 1eee54 neg z21.d, p6/m, z28.d
+04c7a940 1ea500 neg z0.d, p2/z, z10.d
 0457b605 1ed814 neg z5.h, p5/m, z16.h
+0447bdfc 1ef7f0 neg z28.h, p7/z, z15.h
 0497a54e 1e9538 neg z14.s, p1/m, z10.s
+0487a2fd 1e8bf4 neg z29.s, p0/z, z23.s
 041ea130 3a84c0 not z16.b, p0/m, z9.b
+040eabc7 3aaf1c not z7.b, p2/z, z30.b
 04deb058 3ac160 not z24.d, p4/m, z2.d
+04ceb313 3acc4c not z19.d, p4/z, z24.d
 045eb037 3ac0dc not z23.h, p4/m, z1.h
+044eae3a 3ab8e8 not z26.h, p3/z, z17.h
 049eb999 3ae664 not z25.s, p6/m, z12.s
+048ea428 3a90a0 not z8.s, p1/z, z1.s
 041c3ede 30fb78 orqv v30.16b, p7, z22.b
 04dc2867 30a19c orqv v7.2d, p2, z3.d
 049c3668 30d9a0 orqv v8.4s, p5, z19.s
@@ -1076,16 +1120,24 @@
 04790723 241c8c sub z3.h, z25.h, z25.h
 04810255 40954 sub z21.s, p0/m, z21.s, z18.s
 04bc05a3 30168c sub z3.s, z13.s, z28.s
+04c51fc1 147f04 subpt z1.d, p7/m, z1.d, z30.d
+04e50d6f 1435bc subpt z15.d, z11.d, z5.d
 04030c93 c324c subr z19.b, p3/m, z19.b, z4.b
 04c30551 c1544 subr z17.d, p1/m, z17.d, z10.d
 0443177e c5df8 subr z30.h, p5/m, z30.h, z27.h
 04831bb3 c6ecc subr z19.s, p6/m, z19.s, z29.s
 04d0b7ff 2dffc sxtb z31.d, p5/m, z31.d
+04c0a8bf 2a2fc sxtb z31.d, p2/z, z5.d
 0450a573 295cc sxtb z19.h, p1/m, z11.h
+0440b5a4 2d690 sxtb z4.h, p5/z, z13.h
 0490b705 2dc14 sxtb z5.s, p5/m, z24.s
+0480b550 2d540 sxtb z16.s, p5/z, z10.s
 04d2a3d8 a8f60 sxth z24.d, p0/m, z30.d
+04c2b4c0 ad300 sxth z0.d, p5/z, z6.d
 0492bf4b afd2c sxth z11.s, p7/m, z26.s
+0482a1f7 a87dc sxth z23.s, p0/z, z15.s
 04d4b4f6 12d3d8 sxtw z22.d, p5/m, z7.d
+04c4bbde 12ef78 sxtw z30.d, p6/z, z30.d
 040d08d3 34234c uabd z19.b, p2/m, z19.b, z6.b
 04cd12ce 344b38 uabd z14.d, p4/m, z14.d, z22.d
 044d19cf 34673c uabd z15.h, p6/m, z15.h, z14.h
@@ -1527,11 +1579,17 @@
 040d9ad6 366b58 urshr z22.h, p6/m, z22.h, #0xa
 044d9da8 3676a0 urshr z8.s, p7/m, z8.s, #0x13
 04d1a4fa 693e8 uxtb z26.d, p1/m, z7.d
+04c1abe2 6af88 uxtb z2.d, p2/z, z31.d
 0451b8af 6e2bc uxtb z15.h, p6/m, z5.h
+0441a7f3 69fcc uxtb z19.h, p1/z, z31.h
 0491aa2f 6a8bc uxtb z15.s, p2/m, z17.s
+0481a711 69c44 uxtb z17.s, p1/z, z24.s
 04d3bd6c ef5b0 uxth z12.d, p7/m, z11.d
+04c3ad34 eb4d0 uxth z20.d, p3/z, z9.d
 0493ad64 eb590 uxth z4.s, p3/m, z11.s
+0483a891 ea244 uxth z17.s, p2/z, z4.s
 04d5bdf3 16f7cc uxtw z19.d, p7/m, z15.d
+04c5a355 168d54 uxtw z21.d, p0/z, z26.d
 04293678 24d9e0 xar z24.b, z24.b, z19.b, #0x7
 04b93549 24d524 xar z9.d, z9.d, z10.d, #0x27
 0439377b 24ddec xar z27.h, z27.h, z27.h, #0x7
