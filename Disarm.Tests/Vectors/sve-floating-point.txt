@@ -1,8 +1,15 @@
+65083885 20e214 bf1cvt z5.h, z4.b
+650939d0 24e740 bf1cvtlt z16.h, z14.b
+65083e06 20f818 bf2cvt z6.h, z16.b
+65093eaa 24faa8 bf2cvtlt z10.h, z21.b
 65008885 22214 bfadd z5.h, p2/m, z5.h, z4.h
 650d00ee 3403b8 bfadd z14.h, z7.h, z13.h
 642627a4 189e90 bfclamp z4.h, z29.h, z6.h
 658ab91c 2ae470 bfcvt z28.h, p6/m, z8.s
+649ac62b 2b18ac bfcvt z11.h, p1/z, z17.s
+650a3949 28e524 bfcvtn z9.b, { z10.h, z11.h }
 648aaf56 2abd58 bfcvtnt z22.h, p3/m, z26.s
+6482b099 ac264 bfcvtnt z25.h, p4/z, z4.s
 6473836b e0dac bfdot z11.s, z27.h, z19.h
 646c4181 310604 bfdot z1.s, z12.h, z4.h[1]
 65068795 1a1e54 bfmax z21.h, p1/m, z21.h, z28.h
@@ -21,12 +28,18 @@
 64ed68dd 35a374 bfmlslb z29.s, z6.h, z5.h[3]
 64fca462 329188 bfmlslt z2.s, z3.h, z28.h
 64e06647 1991c bfmlslt z7.s, z18.h, z0.h[0]
+64e7e221 1f8884 bfmmla z1.h, z17.h, z7.h
 647de60a 379828 bfmmla z10.s, z16.h, z29.h
 65029700 a5c00 bfmul z0.h, p5/m, z0.h, z24.h
 651a0866 282198 bfmul z6.h, z3.h, z26.h
 64342a38 10a8e0 bfmul z24.h, z17.h, z4.h[2]
+65099c4e 267138 bfscale z14.h, p7/m, z14.h, z2.h
 650194d9 65364 bfsub z25.h, p5/m, z25.h, z6.h
 651f0736 3c1cd8 bfsub z22.h, z25.h, z31.h
+650830c5 20c314 f1cvt z5.h, z6.b
+65093245 24c914 f1cvtlt z5.h, z18.b
+65083624 20d890 f2cvt z4.h, z17.b
+6509356d 24d5b4 f2cvtlt z13.h, z11.b
 65c8816a 2205a8 fabd z10.d, p0/m, z10.d, z11.d
 654880ae 2202b8 fabd z14.h, p0/m, z14.h, z5.h
 65889bca 226f28 fabd z10.s, p6/m, z10.s, z30.s
@@ -57,6 +70,12 @@
 65c037bb deec faddv d27, p5, z29.d
 65402609 9824 faddv h9, p1, z16.h
 6580345f d17c faddv s31, p5, z2.s
+65ce8b09 3a2c24 famax z9.d, p2/m, z9.d, z24.d
+654e9425 3a5094 famax z5.h, p5/m, z5.h, z1.h
+658e94cf 3a533c famax z15.s, p5/m, z15.s, z6.s
+65cf8397 3e0e5c famin z23.d, p0/m, z23.d, z28.d
+654f99a2 3e6688 famin z2.h, p6/m, z2.h, z13.h
+658f9d39 3e74e4 famin z25.s, p7/m, z25.s, z9.s
 64c19aa5 66a94 fcadd z5.d, p6/m, z5.d, z21.d, #270
 644186ef 61bbc fcadd z15.h, p1/m, z15.h, z23.h, #270
 6481830a 60c28 fcadd z10.s, p0/m, z10.s, z24.s, #270
@@ -103,41 +122,83 @@
 6586d16d 1b45b4 fcmuo p13.s, p4/z, z11.s, z6.s
 65c9aca3 26b28c fcvt z3.d, p3/m, z5.h
 65cbb57c 2ed5f0 fcvt z28.d, p5/m, z11.s
+64daa6b9 2a9ae4 fcvt z25.d, p1/z, z21.h
+64daffbf 2bfefc fcvt z31.d, p7/z, z29.s
 65c8a41d 229074 fcvt z29.h, p1/m, z0.d
 6588a39a 228e68 fcvt z26.h, p0/m, z28.s
+64da9b99 2a6e64 fcvt z25.h, p6/z, z28.d
+649a8998 2a2660 fcvt z24.h, p2/z, z12.s
 65cabb19 2aec64 fcvt z25.s, p6/m, z24.d
 6589a129 2684a4 fcvt z9.s, p0/m, z9.h
+64dadf2b 2b7cac fcvt z11.s, p7/z, z25.d
+649abc32 2af0c8 fcvt z18.s, p7/z, z1.h
 64cba6e6 2e9b98 fcvtlt z6.d, p1/m, z23.s
+64c3b549 ed524 fcvtlt z9.d, p5/z, z10.s
 6489bf24 26fc90 fcvtlt z4.s, p7/m, z25.h
+6481ac40 6b100 fcvtlt z0.s, p3/z, z2.h
+650a3319 28cc64 fcvtn z25.b, { z24.h, z25.h }
+650a3415 28d054 fcvtnb z21.b, { z0.s, z1.s }
+650a3c87 28f21c fcvtnt z7.b, { z4.s, z5.s }
 6488a9d0 22a740 fcvtnt z16.h, p2/m, z14.s
+6480afac 2beb0 fcvtnt z12.h, p3/z, z29.s
 64caada7 2ab69c fcvtnt z7.s, p3/m, z13.d
+64c2b8ca ae328 fcvtnt z10.s, p6/z, z6.d
 650abc02 2af008 fcvtx z2.s, p7/m, z0.d
+641ad33d 2b4cf4 fcvtx z29.s, p4/z, z25.d
 640abd4d 2af534 fcvtxnt z13.s, p7/m, z10.d
+6402a7c5 a9f14 fcvtxnt z5.s, p1/z, z30.d
 65debb85 3aee14 fcvtzs z5.d, p6/m, z28.d
 655ebf34 3afcd0 fcvtzs z20.d, p7/m, z25.h
 65dcbd51 32f544 fcvtzs z17.d, p7/m, z10.s
+64dfc708 3f1c20 fcvtzs z8.d, p1/z, z24.d
+645fd435 3f50d4 fcvtzs z21.d, p5/z, z1.h
+64df9c05 3e7014 fcvtzs z5.d, p7/z, z0.s
 655aadea 2ab7a8 fcvtzs z10.h, p3/m, z15.h
+645ec41c 3b1070 fcvtzs z28.h, p1/z, z0.h
 65d8bb59 22ed64 fcvtzs z25.s, p6/m, z26.d
 655ca18e 328638 fcvtzs z14.s, p0/m, z12.h
 659caee1 32bb84 fcvtzs z1.s, p3/m, z23.s
+64de87b8 3a1ee0 fcvtzs z24.s, p1/z, z29.d
+645f8b7f 3e2dfc fcvtzs z31.s, p2/z, z27.h
+649f9dc3 3e770c fcvtzs z3.s, p7/z, z14.s
+654d3257 34c95c fcvtzsn z23.b, { z18.h, z19.h }
+658d3344 34cd10 fcvtzsn z4.h, { z26.s, z27.s }
+65cd3151 34c544 fcvtzsn z17.s, { z10.d, z11.d }
 65dfa50c 3e9430 fcvtzu z12.d, p1/m, z8.d
 655fa9cb 3ea72c fcvtzu z11.d, p2/m, z14.h
 65ddbfd3 36ff4c fcvtzu z19.d, p7/m, z30.s
+64dff4dd 3fd374 fcvtzu z29.d, p5/z, z6.d
+645fe6c6 3f9b18 fcvtzu z6.d, p1/z, z22.h
+64dfbaa9 3eeaa4 fcvtzu z9.d, p6/z, z21.s
 655bb6d2 2edb48 fcvtzu z18.h, p5/m, z22.h
+645ee5c0 3b9700 fcvtzu z0.h, p1/z, z14.h
 65d9a59e 269678 fcvtzu z30.s, p1/m, z12.d
 655dacb4 36b2d0 fcvtzu z20.s, p3/m, z5.h
 659db59d 36d674 fcvtzu z29.s, p5/m, z12.s
+64deb07c 3ac1f0 fcvtzu z28.s, p4/z, z3.d
+645fb270 3ec9c0 fcvtzu z16.s, p4/z, z19.h
+649fbb17 3eec5c fcvtzu z23.s, p6/z, z24.s
+654d35da 34d768 fcvtzun z26.b, { z14.h, z15.h }
+658d375b 34dd6c fcvtzun z27.h, { z26.s, z27.s }
+65cd34cf 34d33c fcvtzun z15.s, { z6.d, z7.d }
 65cd81c9 360724 fdiv z9.d, p0/m, z9.d, z14.d
 654d9387 364e1c fdiv z7.h, p4/m, z7.h, z28.h
 658d828f 360a3c fdiv z15.s, p0/m, z15.s, z20.s
 65cc90b0 3242c0 fdivr z16.d, p4/m, z16.d, z5.d
 654c9d51 327544 fdivr z17.h, p7/m, z17.h, z10.h
 658c925f 32497c fdivr z31.s, p4/m, z31.s, z18.s
+643e8740 3a1d00 fdot z0.h, z26.b, z30.b
+642a4792 291e48 fdot z18.h, z28.b, z2.b[2]
+647786a8 1e1aa0 fdot z8.s, z21.b, z23.b
+64624608 91820 fdot z8.s, z16.b, z2.b[0]
 643781c3 1e070c fdot z3.s, z14.h, z23.h
 643f4309 3d0c24 fdot z9.s, z24.h, z7.h[3]
 651ebcba 3af2e8 flogb z26.d, p7/m, z5.d
+641eea6b 3ba9ac flogb z11.d, p2/z, z19.d
 651aacef 2ab3bc flogb z15.h, p3/m, z7.h
+641eb77a 3adde8 flogb z26.h, p5/z, z27.h
 651ca84b 32a12c flogb z11.s, p2/m, z2.s
+641ec36c 3b0db0 flogb z12.s, p0/z, z27.s
 65e39588 e5620 fmad z8.d, p5/m, z12.d, z3.d
 65649c4e 127138 fmad z14.h, p7/m, z2.h, z4.h
 65a48822 122088 fmad z2.s, p2/m, z1.s, z4.s
@@ -207,8 +268,20 @@
 642801e2 200788 fmla z2.h, z15.h, z0.h[1]
 65ab1665 2c5994 fmla z5.s, p5/m, z19.s, z11.s
 64b200af 802bc fmla z15.s, z5.s, z2.s[2]
+64ba8a6b 2a29ac fmlalb z11.h, z19.b, z26.b
+643b5e40 2d7900 fmlalb z0.h, z18.b, z3.b[15]
 64b683b0 1a0ec0 fmlalb z16.s, z29.h, z22.h
 64b74ad1 1d2b44 fmlalb z17.s, z22.h, z7.h[5]
+64298965 262594 fmlallbb z5.s, z11.b, z9.b
+6437c25e 1f0978 fmlallbb z30.s, z18.b, z7.b[8]
+64229b9a a6e68 fmlallbt z26.s, z28.b, z2.b
+646dcfd1 373f44 fmlallbt z17.s, z30.b, z5.b[7]
+6427aac1 1eab04 fmlalltb z1.s, z22.b, z7.b
+64a0c63f 318fc fmlalltb z31.s, z17.b, z0.b[1]
+643ab8b1 2ae2c4 fmlalltt z17.s, z5.b, z26.b
+64f8cf36 233cd8 fmlalltt z22.s, z25.b, z0.b[15]
+64a998ad 2662b4 fmlalt z13.h, z5.b, z9.b
+64a65b57 196d5c fmlalt z23.h, z26.b, z6.b[2]
 64a48574 1215d0 fmlalt z20.s, z11.h, z4.h
 64b54d93 15364c fmlalt z19.s, z12.h, z5.h[5]
 65fb30da 2cc368 fmls z26.d, p4/m, z6.d, z27.d
@@ -222,6 +295,10 @@
 64b5a5d6 169758 fmlslt z22.s, z14.h, z21.h
 64af6e31 3db8c4 fmlslt z17.s, z17.h, z7.h[3]
 64ece5af 3396bc fmmla z15.d, z13.d, z12.d
+6470e1bd 386f4 fmmla z29.h, z13.b, z16.b
+64ace339 338ce4 fmmla z25.h, z25.h, z12.h
+6435e046 178118 fmmla z6.s, z2.b, z21.b
+642ae48a 2b9228 fmmla z10.s, z4.h, z10.h
 64b6e6ea 1b9ba8 fmmla z10.s, z23.s, z22.s
 65fdb8e5 36e394 fmsb z5.d, p6/m, z7.d, z29.d
 6578a47e 2291f8 fmsb z30.h, p1/m, z3.h, z24.h
@@ -260,29 +337,69 @@
 655d18d8 346360 frecps z24.h, z6.h, z29.h
 65801a70 69c0 frecps z16.s, z19.s, z0.s
 65ccab2c 32acb0 frecpx z12.d, p2/m, z25.d
+64db8032 2e00c8 frecpx z18.d, p0/z, z1.d
 654ca1c5 328714 frecpx z5.h, p0/m, z14.h
+645b99e6 2e6798 frecpx z6.h, p6/z, z15.h
 658cb688 32da20 frecpx z8.s, p5/m, z20.s
+649b811c 2e0470 frecpx z28.s, p0/z, z8.s
+6513b155 ec554 frint32x z21.d, p4/m, z10.d
+641ce581 339604 frint32x z1.d, p1/z, z12.d
+6511bdf9 6f7e4 frint32x z25.s, p7/m, z15.s
+641cb0c6 32c318 frint32x z6.s, p4/z, z6.s
+6512a9e6 aa798 frint32z z6.d, p2/m, z15.d
+641cc5f0 3317c0 frint32z z16.d, p1/z, z15.d
+6510b4ad 2d2b4 frint32z z13.s, p5/m, z5.s
+641c80ca 320328 frint32z z10.s, p0/z, z6.s
+6517a94d 1ea534 frint64x z13.d, p2/m, z10.d
+641df307 37cc1c frint64x z7.d, p4/z, z24.d
+6515ad11 16b444 frint64x z17.s, p3/m, z8.s
+641da8b9 36a2e4 frint64x z25.s, p2/z, z5.s
+6516aa09 1aa824 frint64z z9.d, p2/m, z16.d
+641dc0f1 3703c4 frint64z z17.d, p0/z, z7.d
+6514af47 12bd1c frint64z z7.s, p3/m, z26.s
+641d87e1 361f84 frint64z z1.s, p1/z, z31.s
 65c4a114 128450 frinta z20.d, p0/m, z8.d
+64d98fb1 263ec4 frinta z17.d, p3/z, z29.d
 6544aadc 12ab70 frinta z28.h, p2/m, z22.h
+64599031 2640c4 frinta z17.h, p4/z, z1.h
 6584a991 12a644 frinta z17.s, p2/m, z12.s
+6499865e 261978 frinta z30.s, p1/z, z18.s
 65c7a5c8 1e9720 frinti z8.d, p1/m, z14.d
+64d9e341 278d04 frinti z1.d, p0/z, z26.d
 6547b116 1ec458 frinti z22.h, p4/m, z8.h
+6459fece 27fb38 frinti z14.h, p7/z, z22.h
 6587a612 1e9848 frinti z18.s, p1/m, z16.s
+6499e2a0 278a80 frinti z0.s, p0/z, z21.s
 65c2b830 ae0c0 frintm z16.d, p6/m, z1.d
+64d8c548 231520 frintm z8.d, p1/z, z10.d
 6542a92c aa4b0 frintm z12.h, p2/m, z9.h
+6458df05 237c14 frintm z5.h, p7/z, z24.h
 6582b714 adc50 frintm z20.s, p5/m, z24.s
+6498d44f 23513c frintm z15.s, p5/z, z2.s
 65c0be0b 2f82c frintn z11.d, p7/m, z16.d
+64d88670 2219c0 frintn z16.d, p1/z, z19.d
 6540b377 2cddc frintn z23.h, p4/m, z27.h
+64588adf 222b7c frintn z31.h, p2/z, z22.h
 6580aa53 2a94c frintn z19.s, p2/m, z18.s
+64989b95 226e54 frintn z21.s, p6/z, z28.s
 65c1a070 681c0 frintp z16.d, p0/m, z3.d
+64d8b10c 22c430 frintp z12.d, p4/z, z8.d
 6541bb6e 6edb8 frintp z14.h, p6/m, z27.h
+6458a240 228900 frintp z0.h, p0/z, z18.h
 6581b4ae 6d2b8 frintp z14.s, p5/m, z5.s
+6498a759 229d64 frintp z25.s, p1/z, z26.s
 65c6b4bd 1ad2f4 frintx z29.d, p5/m, z5.d
+64d9c9fd 2727f4 frintx z29.d, p2/z, z15.d
 6546bda1 1af684 frintx z1.h, p7/m, z13.h
+6459c103 27040c frintx z3.h, p0/z, z8.h
 6586b178 1ac5e0 frintx z24.s, p4/m, z11.s
+6499d304 274c10 frintx z4.s, p4/z, z24.s
 65c3a60e e9838 frintz z14.d, p1/m, z16.d
+64d8ea30 23a8c0 frintz z16.d, p2/z, z17.d
 6543be3e ef8f8 frintz z30.h, p7/m, z17.h
+6458ff9e 23fe78 frintz z30.h, p7/z, z28.h
 6583acdb eb36c frintz z27.s, p3/m, z6.s
+6498e09f 23827c frintz z31.s, p0/z, z4.s
 65cf31c4 3cc710 frsqrte z4.d, z14.d
 654f32c5 3ccb14 frsqrte z5.h, z22.h
 658f30f1 3cc3c4 frsqrte z17.s, z7.s
@@ -293,8 +410,11 @@
 65498e02 263808 fscale z2.h, p3/m, z2.h, z16.h
 65899260 264980 fscale z0.s, p4/m, z0.s, z19.s
 65cdac95 36b254 fsqrt z21.d, p3/m, z4.d
+64dbb3ce 2ecf38 fsqrt z14.d, p4/z, z30.d
 654da460 369180 fsqrt z0.h, p1/m, z3.h
+645bb8c5 2ee314 fsqrt z5.h, p6/z, z6.h
 658db2f1 36cbc4 fsqrt z17.s, p4/m, z23.s
+649bb066 2ec198 fsqrt z6.s, p4/z, z3.s
 65d98420 261080 fsub z0.d, p1/m, z0.d, #1.0
 65c193b7 64edc fsub z23.d, p4/m, z23.d, z29.d
 65c606e2 181b88 fsub z2.d, z23.d, z6.d
@@ -318,15 +438,41 @@
 65850c96 143258 ftsmul z22.s, z4.s, z5.s
 65d6bde3 1af78c scvtf z3.d, p7/m, z15.d
 65d0a16f 285bc scvtf z15.d, p0/m, z11.s
+64ddcc02 373008 scvtf z2.d, p3/z, z0.d
+64dc9b0a 326c28 scvtf z10.d, p6/z, z24.s
+65cc301d 30c074 scvtf z29.d, z0.s
 6556a0c5 1a8314 scvtf z5.h, p0/m, z6.d
 6552a06b a81ac scvtf z11.h, p0/m, z3.h
 6554a2b3 128acc scvtf z19.h, p0/m, z21.s
+645dddce 377738 scvtf z14.h, p7/z, z14.d
+645cdde9 3377a4 scvtf z9.h, p7/z, z15.h
+645d9651 365944 scvtf z17.h, p5/z, z18.s
+654c3282 30ca08 scvtf z2.h, z20.b
 65d4aab8 12aae0 scvtf z24.s, p2/m, z21.d
 6594af30 12bcc0 scvtf z16.s, p3/m, z25.s
+64dd9d96 367658 scvtf z22.s, p7/z, z12.d
+649d8c34 3630d0 scvtf z20.s, p3/z, z1.s
+658c31b8 30c6e0 scvtf z24.s, z13.h
+65cc3a6c 30e9b0 scvtflt z12.d, z19.s
+654c3b92 30ee48 scvtflt z18.h, z28.b
+658c3bf7 30efdc scvtflt z23.s, z31.h
 65d7be8a 1efa28 ucvtf z10.d, p7/m, z20.d
 65d1b329 6cca4 ucvtf z9.d, p4/m, z25.s
+64dde16f 3785bc ucvtf z15.d, p0/z, z11.d
+64dcbb8d 32ee34 ucvtf z13.d, p6/z, z28.s
+65cc3444 30d110 ucvtf z4.d, z2.s
 6557a521 1e9484 ucvtf z1.h, p1/m, z9.d
 6553a95e ea578 ucvtf z30.h, p2/m, z10.h
 6555a2f5 168bd4 ucvtf z21.h, p0/m, z23.s
+645de71b 379c6c ucvtf z27.h, p1/z, z24.d
+645cf921 33e484 ucvtf z1.h, p6/z, z9.h
+645da439 3690e4 ucvtf z25.h, p1/z, z1.s
+654c3493 30d24c ucvtf z19.h, z4.b
 65d5a8d4 16a350 ucvtf z20.s, p2/m, z6.d
 6595a9bb 16a6ec ucvtf z27.s, p2/m, z13.s
+64ddbc98 36f260 ucvtf z24.s, p7/z, z4.d
+649dbf3f 36fcfc ucvtf z31.s, p7/z, z25.s
+658c3488 30d220 ucvtf z8.s, z4.h
+65cc3e4d 30f934 ucvtflt z13.d, z18.s
+654c3ce3 30f38c ucvtflt z3.h, z7.b
+658c3cbf 30f2fc ucvtflt z31.s, z5.h

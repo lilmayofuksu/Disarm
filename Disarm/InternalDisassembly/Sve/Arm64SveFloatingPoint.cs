@@ -12,7 +12,7 @@ internal static partial class Arm64SveFloatingPoint
         if (instruction.TestBit(24))
             return hasThirdVector ? PredicatedMultiplyAdd(instruction) : Arithmetic(instruction);
 
-        return hasThirdVector ? UnpredicatedMultiplyAdd(instruction) : ComplexAndPairwise(instruction);
+        return hasThirdVector ? UnpredicatedMultiplyAdd(instruction) : ComplexPairwiseAndConversion(instruction);
     }
 
     /// <summary>
@@ -42,7 +42,7 @@ internal static partial class Arm64SveFloatingPoint
                 return instruction.GetBits(19, 2) switch
                 {
                     0b00 => Reduction(instruction),
-                    0b01 => Estimate(instruction),
+                    0b01 => UnpredicatedUnary(instruction),
                     0b10 => CompareWithZero(instruction),
                     _ => OrderedReduction(instruction),
                 };
@@ -54,7 +54,7 @@ internal static partial class Arm64SveFloatingPoint
                     _ => PredicatedArithmetic(instruction),
                 };
             case 0b101:
-                return RoundingAndConversion(instruction);
+                return MergingUnary(instruction);
             default:
                 return CompareVectors(instruction);
         }
@@ -109,6 +109,7 @@ internal static partial class Arm64SveFloatingPoint
                 0b0101 => Arm64Mnemonic.BFMINNM,
                 0b0110 => Arm64Mnemonic.BFMAX,
                 0b0111 => Arm64Mnemonic.BFMIN,
+                0b1001 => Arm64Mnemonic.BFSCALE,
                 _ => Arm64Mnemonic.INVALID,
             }
             : opcode switch
@@ -126,6 +127,8 @@ internal static partial class Arm64SveFloatingPoint
                 0b1010 => Arm64Mnemonic.FMULX,
                 0b1100 => Arm64Mnemonic.FDIVR,
                 0b1101 => Arm64Mnemonic.FDIV,
+                0b1110 => Arm64Mnemonic.FAMAX,
+                0b1111 => Arm64Mnemonic.FAMIN,
                 _ => Arm64Mnemonic.INVALID,
             };
 
@@ -207,31 +210,6 @@ internal static partial class Arm64SveFloatingPoint
             Op1 = destination,
             Op2 = GetVector(instruction, 5, arrangement),
             Op3 = Arm64Operand.FromImmediate(instruction.GetBits(16, 3)),
-        };
-    }
-
-    private static Arm64Instruction Estimate(uint instruction)
-    {
-        if (IsBrainFloat(instruction) || instruction.GetBits(10, 3) != 0b100)
-            return Arm64Instruction.Undefined;
-
-        var mnemonic = instruction.GetBits(16, 3) switch
-        {
-            0b110 => Arm64Mnemonic.FRECPE,
-            0b111 => Arm64Mnemonic.FRSQRTE,
-            _ => Arm64Mnemonic.INVALID,
-        };
-
-        if (mnemonic == Arm64Mnemonic.INVALID)
-            return Arm64Instruction.Undefined;
-
-        var arrangement = GetArrangement(instruction);
-        return new()
-        {
-            Mnemonic = mnemonic,
-            MnemonicCategory = Arm64MnemonicCategory.ScalableVectorExtension,
-            Op0 = GetVector(instruction, 0, arrangement),
-            Op1 = GetVector(instruction, 5, arrangement),
         };
     }
 
@@ -333,18 +311,19 @@ internal static partial class Arm64SveFloatingPoint
     private static Arm64Operand GetScalarDestination(uint instruction) =>
         Arm64Operand.FromRegister(Arm64SveUtils.ToScalarRegister(instruction.GetBits(0, 5), instruction.GetBits(22, 2)));
 
-    private static Arm64Instruction ComplexAndPairwise(uint instruction)
+    private static Arm64Instruction ComplexPairwiseAndConversion(uint instruction)
     {
         if (!instruction.TestBit(15))
             return ComplexMultiplyAdd(instruction);
 
-        var isPairwiseGroup = instruction.GetBits(19, 2) == 0b10;
-        return instruction.GetBits(13, 2) switch
+        var opcode = instruction.GetBits(13, 2);
+        return instruction.GetBits(19, 2) switch
         {
-            0b00 when isPairwiseGroup => PairwiseArithmetic(instruction),
-            0b00 when instruction.GetBits(17, 4) == 0 => ComplexAdd(instruction),
-            0b01 when isPairwiseGroup => QuadwordReduction(instruction),
-            0b01 when instruction.GetBits(18, 3) == 0b010 => OddElementConversion(instruction),
+            0b00 when opcode == 0b00 && instruction.GetBits(17, 2) == 0 => ComplexAdd(instruction),
+            0b00 or 0b01 when opcode == 0b01 && !instruction.TestBit(18) => OddElementConversion(instruction),
+            0b10 when opcode == 0b00 => PairwiseArithmetic(instruction),
+            0b10 when opcode == 0b01 => QuadwordReduction(instruction),
+            0b11 => ZeroingUnary(instruction),
             _ => Arm64Instruction.Undefined,
         };
     }
