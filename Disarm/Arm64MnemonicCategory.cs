@@ -35,4 +35,5 @@ public enum Arm64MnemonicCategory
     SimdVectorMath,
     System,
     ScalableMatrixExtension, //FEAT_SME - Scalable Matrix Extension, SME instructions
+    AppleMatrixCoprocessor, //Apple's AMX, see Disassembler.Options.DecodeAppleAmx
 }

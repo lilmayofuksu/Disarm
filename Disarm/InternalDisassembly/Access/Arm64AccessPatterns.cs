@@ -96,6 +96,8 @@ internal static class Arm64AccessPatterns
             case Arm64Mnemonic.RET:
             //System instructions that start with their register
             case Arm64Mnemonic.WFET or Arm64Mnemonic.WFIT or Arm64Mnemonic.TRCIT or Arm64Mnemonic.GCSPUSHM or Arm64Mnemonic.GCSSS1:
+            //The register describes the operation: addresses, offsets, modes and masks. The results are in AMX's own registers and memory
+            case >= Arm64Mnemonic.AMXLDX and <= Arm64Mnemonic.AMXGENLUT:
                 return Arm64AccessPattern.ReadsAll;
 
             case Arm64Mnemonic.ADR:

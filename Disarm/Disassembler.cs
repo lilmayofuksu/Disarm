@@ -11,6 +11,13 @@ public static class Disassembler
     /// <param name="ThrowOnUnimplemented">Throw an exception if an unimplemented instruction is encountered (rather than returning an instruction with mnemonic UNIMPLEMENTED and potentially a category). All instructions are implemented at the moment.</param>
     public readonly record struct Options(bool RemapAliases, bool ContinueOnError, bool ThrowOnUnimplemented)
     {
+        /// <summary>
+        /// True to decode the instructions of Apple's matrix coprocessor (AMX), which the CPUs of Macs, iPhones and iPads have.
+        /// <br/>
+        /// Off by default: ARM reserves these encodings and Apple doesn't document them, so on any other CPU they are undefined.
+        /// </summary>
+        public bool DecodeAppleAmx { get; init; } = false;
+
         public static Options Default { get; } = new(true, false, true);
         public static Options IgnoreErrors { get; } = Default with { ContinueOnError = true, ThrowOnUnimplemented = false };
     }
@@ -183,7 +190,9 @@ public static class Disassembler
 
         try
         {
-            instruction = DisassembleSingleInstruction(rawInstruction, options.RemapAliases);
+            instruction = options.DecodeAppleAmx && AppleAmx.IsAmx(rawInstruction)
+                ? AppleAmx.Disassemble(rawInstruction)
+                : DisassembleSingleInstruction(rawInstruction, options.RemapAliases);
             instruction.Address = virtualAddress + (ulong)offset;
 
             if (instruction.Mnemonic == Arm64Mnemonic.INVALID && !options.ContinueOnError)
