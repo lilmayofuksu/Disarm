@@ -1,997 +1,483 @@
 ﻿namespace Disarm.InternalDisassembly;
 
-//Advanced SIMD family where op0 is 01x1
+/// <summary>
+/// Scalar SIMD instructions, and the SHA1 and SHA256 ones that share their encoding space.
+/// </summary>
 internal static class Arm64ScalarAdvancedSimd
 {
+    //The size of an element or a scalar register, as the instructions encode it
+    private const uint ByteSize = 0;
+    private const uint HalfSize = 1;
+    private const uint SingleSize = 2;
+    private const uint DoubleSize = 3;
+
     public static Arm64Instruction Disassemble(uint instruction)
     {
-        var op1 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op2 = (instruction >> 19) & 0b1111; //Bits 19-22
-        var op3 = (instruction >> 10) & 0b1_1111_1111; //Bits 10-18
-
-        if (op1 == 0 && (op2 >> 2) == 0 && op3.TestPattern(0b000100001, 0b1))
-            return Copy(instruction);
-
-        if (op1 is 0b10 or 0b11)
+        if (instruction.TestBit(24))
         {
-            if (op3.TestBit(0))
-            {
-                if (op1.TestBit(0))
-                    //Op1 11 and op3 ends with a 1
-                    throw new Arm64UndefinedInstructionException("Advanced SIMD (scalar): Unallocated");
+            if (!instruction.TestBit(10))
+                return ByElement(instruction);
 
-                return ShiftByImmediate(instruction);
-            }
-
-            //Scalar x indexed element
-            return ScalarXIndexedElement(instruction);
+            return instruction.TestBit(23) ? Arm64Instruction.Undefined : ShiftByImmediate(instruction);
         }
 
-        //This leaves the largest group, op1 == 0b0x
-        //Switch by op2 first, where we can:
-
-        if (op2 == 0b1111)
+        if (instruction.TestBit(21))
         {
-            if (!op3.TestPattern(0b110000011, 0b10))
-                throw new Arm64UndefinedInstructionException("Advanced SIMD (scalar): Unallocated");
-
-            return TwoRegisterMiscFp16(instruction);
-        }
-
-        if (op2.TestBit(2))
-        {
-            //x1xx
-            //Check to exclude x100 and x110 first
-            if (op2.TestPattern(0b0111, 0b0100) && op3.TestPattern(0b110000011, 0b10))
-                return TwoRegisterMisc(instruction);
-
-            if (op2.TestPattern(0b0111, 0b0110) && op3.TestPattern(0b110000011, 0b10))
-                return Pairwise(instruction);
-
-            //Remaining x1xx
-            if (op3.TestPattern(0b11, 0))
-                return ThreeDifferent(instruction);
-
-            if (op3.TestBit(0))
+            if (instruction.TestBit(10))
                 return ThreeSame(instruction);
 
-            throw new Arm64UndefinedInstructionException($"Advanced SIMD (scalar): Unallocated x1xx family: op2 = 0x{op2:X2}, op3 = {op3:X3}");
+            if (!instruction.TestBit(11))
+                return ThreeDifferent(instruction);
+
+            return instruction.GetBits(17, 4) switch
+            {
+                0b0000 => TwoRegisterMiscellaneous(instruction),
+                0b0100 => ShaTwoRegister(instruction),
+                0b1000 => Pairwise(instruction),
+                0b1100 when instruction.TestBit(22) => FloatingPointTwoRegister(instruction, HalfSize),
+                _ => Arm64Instruction.Undefined,
+            };
         }
 
-        if (op2.TestPattern(0b1100, 0b1000) && op3.TestPattern(0b000110001, 1))
-            return ThreeSameFp16(instruction);
+        if (!instruction.TestBit(10))
+            return ShaThreeRegister(instruction);
 
-        if (op2.TestPattern(0b0100, 0) && op3.TestPattern(0b000100001))
+        if (instruction.TestBit(15))
             return ThreeSameExtra(instruction);
 
-        throw new Arm64UndefinedInstructionException($"Advanced SIMD (scalar): Unallocated fall-through, op1 = 0x{op1:X2}, op2 = 0x{op2:X2}, op3 = {op3:X3}");
+        if (instruction.GetBits(22, 2) == 0)
+            return Copy(instruction);
+
+        //Bits 14 and 22 are fixed in the half precision instructions
+        return instruction.TestBit(22) && !instruction.TestBit(14)
+            ? FloatingPointThreeSame(instruction, HalfSize)
+            : Arm64Instruction.Undefined;
     }
 
-    public static Arm64Instruction Copy(uint instruction)
+    private static Arm64Instruction Copy(uint instruction)
     {
+        var imm5 = instruction.GetBits(16, 5);
+        if (instruction.TestBit(29) || instruction.GetBits(11, 4) != 0 || (imm5 & 0b1111) == 0)
+            return Arm64Instruction.Undefined;
+
+        //The lowest set bit gives the size, the bits above it are the index
+        var size = imm5.TestBit(0) ? ByteSize : imm5.TestBit(1) ? HalfSize : imm5.TestBit(2) ? SingleSize : DoubleSize;
+
         return new()
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarRegisterToRegister, 
+            Mnemonic = Arm64Mnemonic.DUP,
+            MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
+            Op0 = Arm64Operand.FromRegister(GetScalar(instruction, 0, size)),
+            Op1 = CreateElement(instruction.GetBits(5, 5), size, imm5 >> (int)(size + 1)),
         };
     }
 
-    public static Arm64Instruction ShiftByImmediate(uint instruction)
+    private static Arm64Instruction ThreeSame(uint instruction)
+    {
+        var size = instruction.GetBits(22, 2);
+        var opcode = instruction.GetBits(11, 5);
+        if (opcode >= 0b11000)
+            return FloatingPointThreeSame(instruction, GetSingleOrDoubleSize(instruction));
+
+        var u = instruction.TestBit(29);
+        var mnemonic = opcode switch
+        {
+            0b00001 => u ? Arm64Mnemonic.UQADD : Arm64Mnemonic.SQADD,
+            0b00101 => u ? Arm64Mnemonic.UQSUB : Arm64Mnemonic.SQSUB,
+            0b01001 => u ? Arm64Mnemonic.UQSHL : Arm64Mnemonic.SQSHL,
+            0b01011 => u ? Arm64Mnemonic.UQRSHL : Arm64Mnemonic.SQRSHL,
+            0b10110 when size is HalfSize or SingleSize => u ? Arm64Mnemonic.SQRDMULH : Arm64Mnemonic.SQDMULH,
+            0b00110 when size == DoubleSize => u ? Arm64Mnemonic.CMHI : Arm64Mnemonic.CMGT,
+            0b00111 when size == DoubleSize => u ? Arm64Mnemonic.CMHS : Arm64Mnemonic.CMGE,
+            0b01000 when size == DoubleSize => u ? Arm64Mnemonic.USHL : Arm64Mnemonic.SSHL,
+            0b01010 when size == DoubleSize => u ? Arm64Mnemonic.URSHL : Arm64Mnemonic.SRSHL,
+            0b10000 when size == DoubleSize => u ? Arm64Mnemonic.SUB : Arm64Mnemonic.ADD,
+            0b10001 when size == DoubleSize => u ? Arm64Mnemonic.CMEQ : Arm64Mnemonic.CMTST,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        var isComparison = opcode is 0b00110 or 0b00111 or 0b10001;
+        var category = isComparison ? Arm64MnemonicCategory.SimdComparison : Arm64MnemonicCategory.SimdScalarMath;
+        return CreateThreeRegister(instruction, mnemonic, category, size, size);
+    }
+
+    /// <summary>
+    /// The instructions of <see cref="ThreeSame"/> on floating point numbers. The half precision ones have their own encodings with the same opcodes.
+    /// </summary>
+    private static Arm64Instruction FloatingPointThreeSame(uint instruction, uint size)
+    {
+        var opcode = instruction.GetBits(11, 3);
+        var mnemonic = (opcode << 2 | instruction.GetBits(29, 1) << 1 | instruction.GetBits(23, 1)) switch
+        {
+            0b010_1_1 => Arm64Mnemonic.FABD,
+            0b011_0_0 => Arm64Mnemonic.FMULX,
+            0b100_0_0 => Arm64Mnemonic.FCMEQ,
+            0b100_1_0 => Arm64Mnemonic.FCMGE,
+            0b100_1_1 => Arm64Mnemonic.FCMGT,
+            0b101_1_0 => Arm64Mnemonic.FACGE,
+            0b101_1_1 => Arm64Mnemonic.FACGT,
+            0b111_0_0 => Arm64Mnemonic.FRECPS,
+            0b111_0_1 => Arm64Mnemonic.FRSQRTS,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        var isComparison = opcode is 0b100 or 0b101;
+        var category = isComparison ? Arm64MnemonicCategory.SimdComparison : Arm64MnemonicCategory.SimdScalarMath;
+        return CreateThreeRegister(instruction, mnemonic, category, size, size);
+    }
+
+    private static Arm64Instruction ThreeSameExtra(uint instruction)
+    {
+        var size = instruction.GetBits(22, 2);
+        if (!instruction.TestBit(29) || size is not (HalfSize or SingleSize))
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = instruction.GetBits(11, 4) switch
+        {
+            0b0000 => Arm64Mnemonic.SQRDMLAH,
+            0b0001 => Arm64Mnemonic.SQRDMLSH,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        return CreateThreeRegister(instruction, mnemonic, Arm64MnemonicCategory.SimdScalarMath, size, size);
+    }
+
+    private static Arm64Instruction ThreeDifferent(uint instruction)
+    {
+        var size = instruction.GetBits(22, 2);
+        if (instruction.TestBit(29) || size is not (HalfSize or SingleSize))
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = instruction.GetBits(12, 4) switch
+        {
+            0b1001 => Arm64Mnemonic.SQDMLAL,
+            0b1011 => Arm64Mnemonic.SQDMLSL,
+            0b1101 => Arm64Mnemonic.SQDMULL,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        return CreateThreeRegister(instruction, mnemonic, Arm64MnemonicCategory.SimdScalarMath, size + 1, size);
+    }
+
+    private static Arm64Instruction TwoRegisterMiscellaneous(uint instruction)
     {
         var u = instruction.TestBit(29);
-        var immh = (instruction >> 19) & 0b1111; // Bits 19-22
-        var imm = (instruction >> 16) & 0b111_1111; // Bits 16-22 : uint
-        var opcode = (instruction >> 11) & 0b1_1111; // Bits 11-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
+        var size = instruction.GetBits(22, 2);
 
-        if (immh == 0)
-            throw new Arm64UndefinedInstructionException("Unallocated");
-
-        var esize = 8 << 3;
-        
-        var result = new Arm64Instruction()
+        switch (instruction.GetBits(12, 5))
         {
-            Mnemonic = u switch
-            {
-                true => opcode switch
-                {
-                    0b00000 => Arm64Mnemonic.USHR,
-                    0b00010 => Arm64Mnemonic.USRA,
-                    0b00100 => Arm64Mnemonic.URSHR,
-                    0b00110 => Arm64Mnemonic.URSRA,
-                    0b01000 => Arm64Mnemonic.SRI,
-                    0b01010 => Arm64Mnemonic.SLI,
-                    0b01100 => Arm64Mnemonic.SQSHLU,
-                    0b01110 => Arm64Mnemonic.UQSHL,
-                    0b10000 => Arm64Mnemonic.SQSHRUN,
-                    0b10001 => Arm64Mnemonic.SQRSHRUN,
-                    0b10010 => Arm64Mnemonic.UQSHRN,
-                    0b10011 => Arm64Mnemonic.UQRSHRN,
-                    0b11100 => Arm64Mnemonic.UCVTF,
-                    0b11111 => Arm64Mnemonic.FCVTZU,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                },
-                false => opcode switch
-                {
-                    0b00000 => Arm64Mnemonic.SSHR,
-                    0b00010 => Arm64Mnemonic.SSRA,
-                    0b00100 => Arm64Mnemonic.SRSHR,
-                    0b00110 => Arm64Mnemonic.SRSRA,
-                    0b01010 => Arm64Mnemonic.SHL,
-                    0b01110 => Arm64Mnemonic.SQSHL,
-                    0b10010 => Arm64Mnemonic.SQSHRN,
-                    0b10011 => Arm64Mnemonic.SQRSHRN,
-                    0b11100 => Arm64Mnemonic.SCVTF,
-                    0b11111 => Arm64Mnemonic.FCVTZS,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                }
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Immediate,
-        };
-        
-        Arm64Register width;
-
-        switch (result.Mnemonic)
-        {
-            case Arm64Mnemonic.SSHR:
-            case Arm64Mnemonic.SSRA:
-            case Arm64Mnemonic.SRSHR:
-            case Arm64Mnemonic.SRSRA:
-            case Arm64Mnemonic.USHR:
-            case Arm64Mnemonic.USRA:
-            case Arm64Mnemonic.URSHR:
-            case Arm64Mnemonic.URSRA:
-            case Arm64Mnemonic.SRI:
-                if ((immh & 0b1000) != 0b1000)
-                    throw new Arm64UndefinedInstructionException("Reserved");
-                width = Arm64Register.D0;
-                result = result with
-                {
-                    Op0Reg = width + rd,
-                    Op1Reg = width + rn,
-                    Op2Imm =  (esize * 2) - imm
-                };
-                break;
-            case Arm64Mnemonic.SHL:
-            case Arm64Mnemonic.SLI:
-                if ((immh & 0b1000) != 0b1000)
-                    throw new Arm64UndefinedInstructionException("Reserved");
-                width = Arm64Register.D0;
-                result = result with
-                {
-                    Op0Reg = width + rd,
-                    Op1Reg = width + rn,
-                    Op2Imm = imm - esize
-                };
-                break;
-            case Arm64Mnemonic.SQSHL:
-            case Arm64Mnemonic.SQSHLU:
-            case Arm64Mnemonic.UQSHL:
-                esize = 8 << Arm64CommonUtils.HighestSetBit(immh, 4);
-                width = immh switch
-                {
-                    0 => throw new Arm64UndefinedInstructionException("Reserved"),
-                    0b0001 => Arm64Register.B0,
-                    0b0010 or 0b0011 => Arm64Register.H0,
-                    >= 0b0100 and <= 0b0111 => Arm64Register.S0,
-                    >= 0b1000 => Arm64Register.D0,
-                };
-                result = result with
-                {
-                    Op0Reg = width + rd,
-                    Op1Reg = width + rn,
-                    Op2Imm = imm - esize
-                };
-                break;
-            case Arm64Mnemonic.SQSHRN:
-            case Arm64Mnemonic.SQRSHRN:
-            case Arm64Mnemonic.SQSHRUN:
-            case Arm64Mnemonic.SQRSHRUN:
-            case Arm64Mnemonic.UQSHRN:
-            case Arm64Mnemonic.UQRSHRN:
-                width = immh switch
-                {
-                    0b0001 => Arm64Register.B0,
-                    0b0010 or 0b0011 => Arm64Register.H0,
-                    >= 0b0100 and <= 0b0111 => Arm64Register.S0,
-                    0 or >= 0b1000 => throw new Arm64UndefinedInstructionException("Reserved"),
-                };
-                var width2 = immh switch
-                {
-                    0b0001 => Arm64Register.H0,
-                    0b0010 or 0b0011 => Arm64Register.S0,
-                    >= 0b0100 and <= 0b0111 => Arm64Register.D0,
-                    0 or >= 0b1000 => throw new Arm64UndefinedInstructionException("Reserved"),
-                };
-                esize = 8 << Arm64CommonUtils.HighestSetBit(immh, 4);
-                result = result with
-                {
-                    Op0Reg = width + rd,
-                    Op1Reg = width2 + rn,
-                    Op2Imm = (esize * 2) - imm
-                };
-                break;
-            case Arm64Mnemonic.SCVTF:
-            case Arm64Mnemonic.FCVTZS:
-            case Arm64Mnemonic.UCVTF:
-            case Arm64Mnemonic.FCVTZU:
-                esize = immh.TestBit(3) ? 64 // if 1xxx then 64
-                    : immh.TestBit(2) ? 32  // else if 01xx then 32
-                    : 16; // else 16
-                width = immh switch
-                {
-                    0b0000 or 0b0001 => throw new Arm64UndefinedInstructionException("Reserved"),
-                    0b0010 or 0b0011 => Arm64Register.H0,
-                    >= 0b0100 and <= 0b0111 => Arm64Register.S0,
-                    >= 0b1000 => Arm64Register.D0,
-                };
-                result = result with
-                {
-                    Op0Reg = width + rd,
-                    Op1Reg = width + rn,
-                    Op2Imm = (esize * 2) - imm // fbits
-                };
-                break;
-        }
-        
-        return result;
-    }
-
-    public static Arm64Instruction ScalarXIndexedElement(uint instruction)
-    {
-        var u = instruction.TestBit(29); // Bit 29
-        var size = (instruction >> 22) & 0b11; // Bits 22-23
-        var l = instruction.TestBit(21) ? 1 : 0 ; // Bit 21
-        var m = instruction.TestBit(20) ? 1 : 0; // Bit 20
-        var rm = (int) (instruction >> 16) & 0b1111; //Bits 16-19
-        var opcode = (instruction >> 12) & 0b1111; // Bits 12-15
-        var h = instruction.TestBit(11) ? 1 : 0; // Bit 11
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
-        
-        // required for FM** instructions
-        var szl = (instruction >> 21) & 0b11; // Bits 21-22
-        var sz = instruction.TestBit(22); // Bit 22
-        
-        var result = new Arm64Instruction()
-        {
-            Mnemonic = u switch
-            {
-                false => opcode switch
-                {
-                    0b0011 => Arm64Mnemonic.SQDMLAL,
-                    0b0111 => Arm64Mnemonic.SQDMLSL,
-                    0b1011 => Arm64Mnemonic.SQDMULL,
-                    0b1100 => Arm64Mnemonic.SQDMULH,
-                    0b1101 => Arm64Mnemonic.SQRDMULH,
-                    // 00 for FP16 and 1X for Single/Double
-                    0b0001 when size != 0b01 => Arm64Mnemonic.FMLA,
-                    0b0101 when size != 0b01 => Arm64Mnemonic.FMLS,
-                    0b1001 when size != 0b01 => Arm64Mnemonic.FMUL,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                },
-                true => opcode switch
-                {
-                    0b1101 => Arm64Mnemonic.SQRDMLAH,
-                    0b1111 => Arm64Mnemonic.SQRDMLSH,
-                    // 00 for FP16 and 1X for Single/Double
-                    0b1001 when size != 0b01 => Arm64Mnemonic.FMULX,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                }
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.VectorRegisterElement,
-        };
-
-        switch (result.Mnemonic)
-        {
-            // <Va><d>, <Vb><n>, <Vm>.<Ts>[<index>]
-            case Arm64Mnemonic.SQDMLAL:
-            case Arm64Mnemonic.SQDMLSL:
-            case Arm64Mnemonic.SQDMULL:
-                result = result with
-                {
-                    Op0Reg = size switch
-                    {
-                        0b01 => Arm64Register.S0,
-                        0b10 => Arm64Register.D0,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    } + rd,
-                    Op1Reg = size switch
-                    {
-                        0b01 => Arm64Register.H0,
-                        0b10 => Arm64Register.S0,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    } + rn,
-                    Op2Reg = size switch
-                    {
-                        0b01 => Arm64Register.V0 + rm,
-                        0b10 => Arm64Register.V0 + (rm | (m << 5)),
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    },
-                    Op2VectorElement = size switch
-                    {
-                        0b01 => new(Arm64VectorElementWidth.H, (h << 2) | (l << 1) | m),
-                        0b10 => new(Arm64VectorElementWidth.S, (h << 1) | l),
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    }
-                };
-                break;
-            // <V><d>, <V><n>, <Vm>.<Ts>[<index>]
-            case Arm64Mnemonic.SQDMULH:
-            case Arm64Mnemonic.SQRDMULH:
-            case Arm64Mnemonic.SQRDMLAH:
-            case Arm64Mnemonic.SQRDMLSH:
-                result = result with
-                {
-                    Op0Reg = size switch
-                    {
-                        0b01 => Arm64Register.H0,
-                        0b10 => Arm64Register.S0,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    } + rd,
-                    Op1Reg = size switch
-                    {
-                        0b01 => Arm64Register.H0,
-                        0b10 => Arm64Register.S0,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    } + rn,
-                    Op2Reg = size switch
-                    {
-                        0b01 => Arm64Register.V0 + rm,
-                        0b10 => Arm64Register.V0 + (rm | (m << 5)),
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    },
-                    Op2VectorElement = size switch
-                    {
-                        0b01 => new(Arm64VectorElementWidth.H, (h << 2) | (l << 1) | m),
-                        0b10 => new(Arm64VectorElementWidth.S, (h << 1) | l),
-                        _ => throw new Arm64UndefinedInstructionException("Reserved")
-                    }
-                };
-                break;
-            //  <Hd>, <Hn>, <Vm>.H[<index>] for FEAT_FP16 && size == 0
-            //  <V><d>, <V><n>, <Vm>.<Ts>[<index>]
-            case Arm64Mnemonic.FMLA:
-            case Arm64Mnemonic.FMLS:
-            case Arm64Mnemonic.FMUL:
-            case Arm64Mnemonic.FMULX:
-                var reg = size switch
-                {
-                    0 => Arm64Register.H0,
-                    0b10 or 0b11 => sz switch
-                    {
-                        false => Arm64Register.S0,
-                        true => Arm64Register.D0,
-                    },
-                    _ => throw new Arm64UndefinedInstructionException("Unexpected")
-                };
-                result = result with
-                {
-                    Op0Reg = reg + rd,
-                    Op1Reg = reg + rn,
-                    Op2Reg = Arm64Register.V0 + size switch
-                    {
-                        0 => rm,
-                        _ => rm | (m << 5)
-                    },
-                    Op2VectorElement = size switch
-                    {
-                        0 => new Arm64VectorElement(Arm64VectorElementWidth.H, (h << 2) | (l << 1) | m), // H:L:M for fp16
-                        _ => new Arm64VectorElement(sz ? Arm64VectorElementWidth.D : Arm64VectorElementWidth.S, 
-                            (sz ? 1 : 0, l) switch
-                            {
-                                (0, _) => (h << 1) | l,
-                                (1, 0) => h,
-                                _ => throw new Arm64UndefinedInstructionException("Reserved")
-                            })
-                    },
-                };
-                break;
-        }
-        
-        return result;
-    }
-
-    public static Arm64Instruction TwoRegisterMiscFp16(uint instruction)
-    {
-        var u = (instruction >> 29) & 1; // Bit 29
-        var a = (instruction >> 23) & 1; // Bit 23
-        var opcode = (instruction >> 12) & 0b1_1111; // Bits 12-16
-        var rd = (int)(instruction >> 5) & 0b1_1111; // Bits 5-9
-        var rn = (int)instruction & 0b1_1111; // Bits 0-4
-        
-        return new ()
-        {
-            Mnemonic = (u, a, opcode) switch
-            {
-                (0, 0, 0b11010) => Arm64Mnemonic.FCVTNS,
-                (0, 0, 0b11011) => Arm64Mnemonic.FCVTMS,
-                (0, 0, 0b11100) => Arm64Mnemonic.FCVTAS,
-                (0, 0, 0b11101) => Arm64Mnemonic.SCVTF,
-                
-                (0, 1, 0b01100) => Arm64Mnemonic.FCMGT,
-                (0, 1, 0b01101) => Arm64Mnemonic.FCMEQ,
-                (0, 1, 0b01110) => Arm64Mnemonic.FCMLT,
-                (0, 1, 0b11010) => Arm64Mnemonic.FCVTPS,
-                (0, 1, 0b11011) => Arm64Mnemonic.FCVTZS,
-                (0, 1, 0b11101) => Arm64Mnemonic.FRECPE,
-                (0, 1, 0b11111) => Arm64Mnemonic.FRECPX,
-                
-                (1, 0, 0b11010) => Arm64Mnemonic.FCVTNU,
-                (1, 0, 0b11011) => Arm64Mnemonic.FCVTMU,
-                (1, 0, 0b11100) => Arm64Mnemonic.FCVTAU,
-                (1, 0, 0b11101) => Arm64Mnemonic.UCVTF,
-                
-                (1, 1, 0b01100) => Arm64Mnemonic.FCMGE,
-                (1, 1, 0b01101) => Arm64Mnemonic.FCMLE,
-                (1, 1, 0b11010) => Arm64Mnemonic.FCVTPU,
-                (1, 1, 0b11011) => Arm64Mnemonic.FCVTZU,
-                (1, 1, 0b11101) => Arm64Mnemonic.FRSQRTE,
-                _ => throw new Arm64UndefinedInstructionException("Unallocated")
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.H0 + rd,
-            Op1Reg = Arm64Register.H0 + rn,
-        };
-    }
-
-    public static Arm64Instruction TwoRegisterMisc(uint instruction)
-    {
-        var uFlag = instruction.TestBit(29);
-        var size = (instruction >> 22) & 0b11; //Bits 22-23
-        var opcode = (instruction >> 12) & 0b1_1111; //Bits 12-16
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
-
-        var sz = instruction.TestBit(22);
-        
-        var result = new Arm64Instruction()
-        {
-            Mnemonic = uFlag switch
-            {
-                false => opcode switch
-                {
-                    0b00011 => Arm64Mnemonic.SUQADD,
-                    0b00111 => Arm64Mnemonic.SQABS,
-                    0b01000 => Arm64Mnemonic.CMGT,
-                    0b01001 => Arm64Mnemonic.CMEQ,
-                    0b01010 => Arm64Mnemonic.CMLT,
-                    0b01011 => Arm64Mnemonic.ABS,
-                    0b10100 => Arm64Mnemonic.SQXTN,
-                    0b11010 when size is 0 or 1 => Arm64Mnemonic.FCVTNS,
-                    0b11011 when size is 0 or 1 => Arm64Mnemonic.FCVTMS,
-                    0b11100 when size is 0 or 1 => Arm64Mnemonic.FCVTAS,
-                    0b11101 when size is 0 or 1 => Arm64Mnemonic.SCVTF,
-                    0b01100 when size is 2 or 3 => Arm64Mnemonic.FCMGT,
-                    0b01101 when size is 2 or 3 => Arm64Mnemonic.FCMEQ,
-                    0b01110 when size is 2 or 3 => Arm64Mnemonic.FCMLT,
-                    0b11010 when size is 2 or 3 => Arm64Mnemonic.FCVTPS,
-                    0b11011 when size is 2 or 3 => Arm64Mnemonic.FCVTZS,
-                    0b11101 when size is 2 or 3 => Arm64Mnemonic.FRECPE,
-                    0b11111 when size is 2 or 3 => Arm64Mnemonic.FRECPX,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                },
-                true => opcode switch
-                {
-                    0b00011 => Arm64Mnemonic.USQADD,
-                    0b00111 => Arm64Mnemonic.SQNEG,
-                    0b01000 => Arm64Mnemonic.CMGE,
-                    0b01001 => Arm64Mnemonic.CMLE,
-                    0b01011 => Arm64Mnemonic.NEG,
-                    0b10010 => Arm64Mnemonic.SQXTUN,
-                    0b10100 => Arm64Mnemonic.UQXTN,
-                    0b10110 when size is 0 or 1 => Arm64Mnemonic.FCVTXN,
-                    0b11010 when size is 0 or 1 =>  Arm64Mnemonic.FCVTNU,
-                    0b11011 when size is 0 or 1 => Arm64Mnemonic.FCVTMU,
-                    0b11100 when size is 0 or 1 =>  Arm64Mnemonic.FCVTAU,
-                    0b11101 when size is 0 or 1 => Arm64Mnemonic.UCVTF,
-                    0b01100 when size is 2 or 3 => Arm64Mnemonic.FCMGE,
-                    0b01101 when size is 2 or 3 => Arm64Mnemonic.FCMLE,
-                    0b11010 when size is 2 or 3 =>  Arm64Mnemonic.FCVTPU,
-                    0b11011 when size is 2 or 3 =>  Arm64Mnemonic.FCVTZU,
-                    0b11101 when size is 2 or 3 => Arm64Mnemonic.FRSQRTE,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                }
-            },
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
-        };
-
-        Arm64Register baseRegister;
-        Arm64Register baseRegister2;
-        
-        switch (result.Mnemonic)
-        {
-            case Arm64Mnemonic.SUQADD:
-            case Arm64Mnemonic.SQABS:
-            case Arm64Mnemonic.USQADD:
-            case Arm64Mnemonic.SQNEG:
-                baseRegister = size switch
-                {
-                    0 => Arm64Register.B0,
-                    1 => Arm64Register.H0,
-                    2 => Arm64Register.S0,
-                    3 => Arm64Register.D0,
-                    _ => throw new IndexOutOfRangeException()
-                };
-                result = result with
-                {
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister + rn
-                };
-                break;
-            case Arm64Mnemonic.CMGT:
-            case Arm64Mnemonic.CMGE:
-            case Arm64Mnemonic.CMEQ:
-            case Arm64Mnemonic.CMLT:
-            case Arm64Mnemonic.CMLE:
-                baseRegister = size switch
-                {
-                    0 => Arm64Register.B0,
-                    1 => Arm64Register.H0,
-                    2 => Arm64Register.S0,
-                    3 => Arm64Register.D0,
-                    _ => throw new IndexOutOfRangeException()
-                };
-                result = result with
-                {
-                    Op3Kind = Arm64OperandKind.Immediate,
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister + rn,
-                    Op2Imm = 0
-                };
-                break;
-            case Arm64Mnemonic.ABS:
-            case Arm64Mnemonic.NEG:
-                baseRegister = size switch
-                {
-                    0b11 => Arm64Register.D0,
-                    _ => throw new Arm64UndefinedInstructionException("Reserved")
-                };
-                result = result with
-                {
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister + rn
-                };
-                break;
-            case Arm64Mnemonic.SQXTN:
-            case Arm64Mnemonic.SQXTUN:
-            case Arm64Mnemonic.UQXTN:
-                
-                baseRegister = size switch
-                {
-                    0 => Arm64Register.B0,
-                    1 => Arm64Register.H0,
-                    2 => Arm64Register.S0,
-                    _ => throw new Arm64UndefinedInstructionException("Reserved")
-                };
-                baseRegister2 = size switch
-                {
-                    0 => Arm64Register.H0,
-                    1 => Arm64Register.S0,
-                    2 => Arm64Register.D0,
-                    _ => throw new Arm64UndefinedInstructionException("Reserved")
-                };
-                result = result with
-                {
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister2 + rn
-                };
-                break;
-            case Arm64Mnemonic.FCVTNS:
-            case Arm64Mnemonic.FCVTMS:
-            case Arm64Mnemonic.FCVTAS:
-            case Arm64Mnemonic.SCVTF:
-            case Arm64Mnemonic.FCVTPS:
-            case Arm64Mnemonic.FCVTZS:
-            case Arm64Mnemonic.FRECPE:
-            case Arm64Mnemonic.FRECPX:
-            case Arm64Mnemonic.FCVTNU:
-            case Arm64Mnemonic.FCVTMU:
-            case Arm64Mnemonic.FCVTAU:
-            case Arm64Mnemonic.UCVTF:
-            case Arm64Mnemonic.FCVTPU:
-            case Arm64Mnemonic.FCVTZU:
-            case Arm64Mnemonic.FRSQRTE:
-                baseRegister = sz switch
-                {
-                    false => Arm64Register.S0,
-                    true => Arm64Register.D0
-                };
-                result = result with
-                {
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister + rn
-                };
-                break;
-            case Arm64Mnemonic.FCVTXN:
-                baseRegister = sz switch
-                {
-                    false => throw new Arm64UndefinedInstructionException("Reserved"),
-                    true => Arm64Register.S0
-                };
-                baseRegister2 = sz switch
-                {
-                    false => throw new Arm64UndefinedInstructionException("Reserved"),
-                    true => Arm64Register.D0
-                };
-                result = result with
-                {
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister2 + rn
-                };
-                break;
-            case Arm64Mnemonic.FCMGT:
-            case Arm64Mnemonic.FCMGE:
-            case Arm64Mnemonic.FCMEQ:
-            case Arm64Mnemonic.FCMLT:
-            case Arm64Mnemonic.FCMLE:
-                baseRegister = sz switch
-                {
-                    false => Arm64Register.S0,
-                    true => Arm64Register.D0
-                };
-                result = result with
-                {
-                    Op2Kind = Arm64OperandKind.FloatingPointImmediate,
-                    Op0Reg = baseRegister + rd,
-                    Op1Reg = baseRegister + rn,
-                    Op2FpImm = 0f
-                };
-                break;
-        }
-        
-        return result;
-    }
-    
-    public static Arm64Instruction Pairwise(uint instruction)
-    {
-        var uFlag = instruction.TestBit(29);
-        var size = (instruction >> 22) & 0b11; //Bits 22-23
-        var opcode = (instruction >> 12) & 0b1_1111; //Bits 12-16
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
-
-        var sz = instruction.TestBit(22);
-        
-        var result = new Arm64Instruction()
-        {
-            Mnemonic = opcode switch
-            {
-                // uFlag for H or S/D
-                0b11011 when !uFlag => Arm64Mnemonic.ADDP,
-                0b01100 when size is 0 or 1 => Arm64Mnemonic.FMAXNMP,
-                0b01101 when size is 0 or 1 => Arm64Mnemonic.FADDP,
-                0b01111 when size is 0 or 1 => Arm64Mnemonic.FMAXP,
-                0b01100 when size is 2 or 3 => Arm64Mnemonic.FMINNMP,
-                0b01111 when size is 2 or 3 => Arm64Mnemonic.FMINP,
-                _ => throw new Arm64UndefinedInstructionException("Unallocated"),
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath, 
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op1Reg = Arm64Register.V0 + rn,
-        };
-
-        switch (result.Mnemonic)
-        {
-            case Arm64Mnemonic.ADDP: // only for addp
-                result = result with
-                {
-                    Op0Reg = size switch
-                    {
-                        0b11 => Arm64Register.D0 + rd,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved"),
-                    },
-                    Op1Arrangement = size switch
-                    {
-                        0b11 => Arm64ArrangementSpecifier.TwoD,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved"),
-                    }
-                };
-                break;
-            default: // any other
-                result = result with
-                {
-                    Op0Reg = sz switch
-                    {
-                        false when !uFlag => Arm64Register.H0,
-                        false => Arm64Register.S0,
-                        true when uFlag => Arm64Register.D0,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved"),
-                    } + rd,
-                    Op1Arrangement = sz switch
-                    {
-                        false when !uFlag => Arm64ArrangementSpecifier.TwoH,
-                        false => Arm64ArrangementSpecifier.TwoS,
-                        true when uFlag => Arm64ArrangementSpecifier.TwoD,
-                        _ => throw new Arm64UndefinedInstructionException("Reserved"),
-                    }
-                };
-                break;
-        }
-        
-        return result;
-    }
-
-    public static Arm64Instruction ThreeDifferent(uint instruction)
-    {
-        var uFlag = instruction.TestBit(29);
-
-        if (uFlag)
-            throw new Arm64UndefinedInstructionException("Unallocated");
-        
-        var size = (instruction >> 22) & 0b11; //Bits 22-23
-        var rm = (int) (instruction >> 5) & 0b1_1111; //Bits 16-20
-        var opcode = (instruction >> 12) & 0b1111; //Bits 12-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
-        
-        return new()
-        {
-            Mnemonic = opcode switch
-            {
-                0b1001 => Arm64Mnemonic.SQDMLAL,
-                0b1011 => Arm64Mnemonic.SQDMLSL,
-                0b1101 => Arm64Mnemonic.SQDMULL,
-                _ => throw new Arm64UndefinedInstructionException("Unallocated")
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath, 
-            // <Va><d>, <Vb><n>, <Vb><m>
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = size switch
-            {
-                0b01 => Arm64Register.S0,
-                0b10 => Arm64Register.D0,
-                _ => throw new Arm64UndefinedInstructionException("Reserved")
-            } + rd,
-            Op1Reg = size switch
-            {
-                0b01 => Arm64Register.H0,
-                0b10 => Arm64Register.S0,
-                _ => throw new Arm64UndefinedInstructionException("Reserved")
-            } + rn,
-            Op2Reg = size switch
-            {
-                0b01 => Arm64Register.H0,
-                0b10 => Arm64Register.S0,
-                _ => throw new Arm64UndefinedInstructionException("Reserved")
-            } + rm,
-        };
-    }
-
-    //"Advanced SIMD Scalar Three Same" derived from C4-587 
-    //Note this is NOT the "Advanced SIMD Three Same" - that's in Adm64NonScalarAdvancedSimd.AdvancedSimdThreeSame
-    public static Arm64Instruction ThreeSame(uint instruction)
-    {
-        var uFlag = instruction.TestBit(29); // Bit 29
-        var size = (instruction >> 22) & 0b11; //Bits 22-23
-        var rm = (int) (instruction >> 5) & 0b1_1111; //Bits 16-20
-        var opcode = (instruction >> 11) & 0b1_1111; //Bits 11-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
-        
-        var sz = instruction.TestBit(22); // Bit 22
-        
-        var result = new Arm64Instruction()
-        {
-            Mnemonic = uFlag switch
-            {
-                false => opcode switch
-                {
-                    0b00001 => Arm64Mnemonic.SQADD,
-                    0b00101 => Arm64Mnemonic.SQSUB,
-                    0b00110 => Arm64Mnemonic.CMGT,
-                    0b00111 => Arm64Mnemonic.CMGE,
-                    0b01000 => Arm64Mnemonic.SSHL,
-                    0b01001 => Arm64Mnemonic.SQSHL,
-                    0b01010 => Arm64Mnemonic.SRSHL,
-                    0b01011 => Arm64Mnemonic.SQRSHL,
-                    0b10000 => Arm64Mnemonic.ADD,
-                    0b10001 => Arm64Mnemonic.CMTST,
-                    0b10110 => Arm64Mnemonic.SQDMULH,
-                    0b11011 when size is 0 or 1 => Arm64Mnemonic.FMULX,
-                    0b11100 when size is 0 or 1 => Arm64Mnemonic.FCMEQ,
-                    0b11111 when size is 0 or 1 => Arm64Mnemonic.FRECPS,
-                    0b11111 when size is 2 or 3 => Arm64Mnemonic.FRSQRTS,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                },
-                true => opcode switch
-                {
-                    0b00001 => Arm64Mnemonic.UQADD,
-                    0b00101 => Arm64Mnemonic.UQSUB,
-                    0b00110 => Arm64Mnemonic.CMHI,
-                    0b00111 => Arm64Mnemonic.CMHS,
-                    0b01000 => Arm64Mnemonic.USHL,
-                    0b01001 => Arm64Mnemonic.UQSHL,
-                    0b01010 => Arm64Mnemonic.URSHL,
-                    0b01011 => Arm64Mnemonic.UQRSHL,
-                    0b10000 => Arm64Mnemonic.SUB,
-                    0b10001 => Arm64Mnemonic.CMEQ,
-                    0b10110 => Arm64Mnemonic.SQRDMULH,
-                    0b11100 when size is 0 or 1 => Arm64Mnemonic.FCMGE,
-                    0b11101 when size is 0 or 1 => Arm64Mnemonic.FACGE,
-                    0b11010 when size is 2 or 3 => Arm64Mnemonic.FABD,
-                    0b11100 when size is 2 or 3 => Arm64Mnemonic.FCMGT,
-                    0b11101 when size is 2 or 3 => Arm64Mnemonic.FACGT,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                }
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath, 
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-        };
-
-        Arm64Register baseRegister;
-        
-        switch (result.Mnemonic)
-        {
-            case Arm64Mnemonic.SQADD:
-            case Arm64Mnemonic.SQSUB:
-            case Arm64Mnemonic.SQSHL:
-            case Arm64Mnemonic.SQRSHL:
-            case Arm64Mnemonic.UQADD:
-            case Arm64Mnemonic.UQSUB:
-            case Arm64Mnemonic.UQSHL:
-            case Arm64Mnemonic.UQRSHL:
-                baseRegister = size switch
-                {
-                    0 => Arm64Register.B0,
-                    1 => Arm64Register.H0,
-                    2 => Arm64Register.S0,
-                    3 => Arm64Register.D0,
-                    _ => throw new IndexOutOfRangeException()
-                };
-                break;
-            
-            case Arm64Mnemonic.CMGT:
-            case Arm64Mnemonic.CMGE:
-            case Arm64Mnemonic.SSHL:
-            case Arm64Mnemonic.SRSHL:
-            case Arm64Mnemonic.ADD:
-            case Arm64Mnemonic.CMTST:
-            case Arm64Mnemonic.CMHI:
-            case Arm64Mnemonic.CMHS:
-            case Arm64Mnemonic.USHL:
-            case Arm64Mnemonic.URSHL:
-            case Arm64Mnemonic.SUB:
-            case Arm64Mnemonic.CMEQ:
-                baseRegister = size switch
-                {
-                    0b11 => Arm64Register.D0,
-                    _ => throw new Arm64UndefinedInstructionException("Reserved")
-                };
-                break;
-            
-            case Arm64Mnemonic.SQDMULH:
-            case Arm64Mnemonic.SQRDMULH:
-                baseRegister = size switch
-                {
-                    0b01 => Arm64Register.H0,
-                    0b10 => Arm64Register.S0,
-                    _ => throw new Arm64UndefinedInstructionException("Reserved")
-                };
-                break;
-            
-            case Arm64Mnemonic.FMULX:
-            case Arm64Mnemonic.FCMEQ:
-            case Arm64Mnemonic.FRECPS:
-            case Arm64Mnemonic.FRSQRTS:
-            case Arm64Mnemonic.FCMGE:
-            case Arm64Mnemonic.FACGE:
-            case Arm64Mnemonic.FABD:
-            case Arm64Mnemonic.FCMGT:
-            case Arm64Mnemonic.FACGT:
-                baseRegister = sz switch
-                {
-                    false => Arm64Register.S0,
-                    true => Arm64Register.D0,
-                };
-                break;
-            
+            case 0b00011:
+                return CreateTwoRegister(instruction, u ? Arm64Mnemonic.USQADD : Arm64Mnemonic.SUQADD, Arm64MnemonicCategory.SimdScalarMath, size, size);
+            case 0b00111:
+                return CreateTwoRegister(instruction, u ? Arm64Mnemonic.SQNEG : Arm64Mnemonic.SQABS, Arm64MnemonicCategory.SimdScalarMath, size, size);
+            case 0b01000 when size == DoubleSize:
+                return CreateComparisonWithZero(instruction, u ? Arm64Mnemonic.CMGE : Arm64Mnemonic.CMGT);
+            case 0b01001 when size == DoubleSize:
+                return CreateComparisonWithZero(instruction, u ? Arm64Mnemonic.CMLE : Arm64Mnemonic.CMEQ);
+            case 0b01010 when size == DoubleSize && !u:
+                return CreateComparisonWithZero(instruction, Arm64Mnemonic.CMLT);
+            case 0b01011 when size == DoubleSize:
+                return CreateTwoRegister(instruction, u ? Arm64Mnemonic.NEG : Arm64Mnemonic.ABS, Arm64MnemonicCategory.SimdScalarMath, size, size);
+            case 0b10010 when size != DoubleSize && u:
+                return CreateTwoRegister(instruction, Arm64Mnemonic.SQXTUN, Arm64MnemonicCategory.SimdScalarMath, size, size + 1);
+            case 0b10100 when size != DoubleSize:
+                return CreateTwoRegister(instruction, u ? Arm64Mnemonic.UQXTN : Arm64Mnemonic.SQXTN, Arm64MnemonicCategory.SimdScalarMath, size, size + 1);
+            case 0b10110 when size == 0b01 && u:
+                return CreateTwoRegister(instruction, Arm64Mnemonic.FCVTXN, Arm64MnemonicCategory.SimdScalarConversion, SingleSize, DoubleSize);
             default:
-                baseRegister = Arm64Register.INVALID;
-                break;
+                return FloatingPointTwoRegister(instruction, GetSingleOrDoubleSize(instruction));
+        }
+    }
+
+    /// <summary>
+    /// The instructions of <see cref="TwoRegisterMiscellaneous"/> on floating point numbers. The half precision ones have their own encodings with the
+    /// same opcodes.
+    /// </summary>
+    private static Arm64Instruction FloatingPointTwoRegister(uint instruction, uint size)
+    {
+        var opcode = instruction.GetBits(12, 5);
+        var mnemonic = (opcode << 2 | instruction.GetBits(29, 1) << 1 | instruction.GetBits(23, 1)) switch
+        {
+            0b01100_0_1 => Arm64Mnemonic.FCMGT,
+            0b01100_1_1 => Arm64Mnemonic.FCMGE,
+            0b01101_0_1 => Arm64Mnemonic.FCMEQ,
+            0b01101_1_1 => Arm64Mnemonic.FCMLE,
+            0b01110_0_1 => Arm64Mnemonic.FCMLT,
+            0b11010_0_0 => Arm64Mnemonic.FCVTNS,
+            0b11010_0_1 => Arm64Mnemonic.FCVTPS,
+            0b11010_1_0 => Arm64Mnemonic.FCVTNU,
+            0b11010_1_1 => Arm64Mnemonic.FCVTPU,
+            0b11011_0_0 => Arm64Mnemonic.FCVTMS,
+            0b11011_0_1 => Arm64Mnemonic.FCVTZS,
+            0b11011_1_0 => Arm64Mnemonic.FCVTMU,
+            0b11011_1_1 => Arm64Mnemonic.FCVTZU,
+            0b11100_0_0 => Arm64Mnemonic.FCVTAS,
+            0b11100_1_0 => Arm64Mnemonic.FCVTAU,
+            0b11101_0_0 => Arm64Mnemonic.SCVTF,
+            0b11101_0_1 => Arm64Mnemonic.FRECPE,
+            0b11101_1_0 => Arm64Mnemonic.UCVTF,
+            0b11101_1_1 => Arm64Mnemonic.FRSQRTE,
+            0b11111_0_1 => Arm64Mnemonic.FRECPX,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        if (opcode <= 0b01110)
+            return CreateTwoRegister(instruction, mnemonic, Arm64MnemonicCategory.SimdComparison, size, size) with { Op2 = Arm64Operand.FromFloatingPointImmediate(0) };
+
+        var isEstimate = mnemonic is Arm64Mnemonic.FRECPE or Arm64Mnemonic.FRSQRTE or Arm64Mnemonic.FRECPX;
+        var category = isEstimate ? Arm64MnemonicCategory.SimdScalarMath : Arm64MnemonicCategory.SimdScalarConversion;
+        return CreateTwoRegister(instruction, mnemonic, category, size, size);
+    }
+
+    private static Arm64Instruction Pairwise(uint instruction)
+    {
+        var u = instruction.TestBit(29);
+        var opcode = instruction.GetBits(12, 5);
+
+        if (opcode == 0b11011)
+        {
+            var isAllocated = !u && instruction.GetBits(22, 2) == DoubleSize;
+            return isAllocated ? CreatePairwise(instruction, Arm64Mnemonic.ADDP, DoubleSize) : Arm64Instruction.Undefined;
         }
 
-        return result with
+        //Half precision when U is clear, and bit 22 with it
+        if (!u && instruction.TestBit(22))
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = (opcode << 1 | instruction.GetBits(23, 1)) switch
         {
-            Op0Reg = baseRegister + rd,
-            Op1Reg = baseRegister + rn,
-            Op2Reg = baseRegister + rm,
+            0b01100_0 => Arm64Mnemonic.FMAXNMP,
+            0b01100_1 => Arm64Mnemonic.FMINNMP,
+            0b01101_0 => Arm64Mnemonic.FADDP,
+            0b01111_0 => Arm64Mnemonic.FMAXP,
+            0b01111_1 => Arm64Mnemonic.FMINP,
+            _ => Arm64Mnemonic.INVALID,
         };
+
+        return mnemonic == Arm64Mnemonic.INVALID
+            ? Arm64Instruction.Undefined
+            : CreatePairwise(instruction, mnemonic, u ? GetSingleOrDoubleSize(instruction) : HalfSize);
     }
 
-    public static Arm64Instruction ThreeSameFp16(uint instruction)
+    private static Arm64Instruction ByElement(uint instruction)
     {
-        var uFlag = instruction.TestBit(29); // Bit 29
-        var rm = (int) (instruction >> 5) & 0b1_1111; //Bits 16-20
-        var opcode = (instruction >> 11) & 0b111; //Bits 11-13
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
-        
-        var aFlag = instruction.TestBit(23); // Bit 23
-        
+        var u = instruction.TestBit(29);
+        var size = instruction.GetBits(22, 2);
+        var opcode = instruction.GetBits(12, 4);
+
+        var mnemonic = opcode switch
+        {
+            0b0001 when !u => Arm64Mnemonic.FMLA,
+            0b0101 when !u => Arm64Mnemonic.FMLS,
+            0b1001 => u ? Arm64Mnemonic.FMULX : Arm64Mnemonic.FMUL,
+            0b0011 when !u => Arm64Mnemonic.SQDMLAL,
+            0b0111 when !u => Arm64Mnemonic.SQDMLSL,
+            0b1011 when !u => Arm64Mnemonic.SQDMULL,
+            0b1100 when !u => Arm64Mnemonic.SQDMULH,
+            0b1101 => u ? Arm64Mnemonic.SQRDMLAH : Arm64Mnemonic.SQRDMULH,
+            0b1111 when u => Arm64Mnemonic.SQRDMLSH,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        var isFloatingPoint = opcode is 0b0001 or 0b0101 or 0b1001;
+        if (isFloatingPoint)
+        {
+            //Half precision is encoded as 00 here, and 01 is reserved
+            if (size == 0b01)
+                return Arm64Instruction.Undefined;
+            if (size == 0b00)
+                size = HalfSize;
+        }
+        else if (size is not (HalfSize or SingleSize))
+            return Arm64Instruction.Undefined;
+
+        //The larger the elements, the fewer of the bits H, L and M the index needs. M is part of the register number when it isn't one of them.
+        var h = instruction.GetBits(11, 1);
+        var l = instruction.GetBits(21, 1);
+        var m = instruction.GetBits(20, 1);
+
+        if (size == DoubleSize && l != 0)
+            return Arm64Instruction.Undefined;
+
+        var elementRegister = instruction.GetBits(16, size == HalfSize ? 4 : 5);
+        var index = size switch
+        {
+            HalfSize => h << 2 | l << 1 | m,
+            SingleSize => h << 1 | l,
+            _ => h,
+        };
+
+        var isWidening = opcode is 0b0011 or 0b0111 or 0b1011;
         return new()
         {
-            Mnemonic = uFlag switch
-            {
-                false => opcode switch
-                {
-                    0b011 when !aFlag => Arm64Mnemonic.FMULX,
-                    0b100 when !aFlag => Arm64Mnemonic.FCMEQ,
-                    0b111 when !aFlag => Arm64Mnemonic.FRECPS,
-                    0b111 when aFlag => Arm64Mnemonic.FRSQRTS,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                },
-                true => opcode switch
-                {
-                    0b100 when !aFlag => Arm64Mnemonic.FCMGE,
-                    0b101 when !aFlag => Arm64Mnemonic.FACGE,
-                    0b010 when aFlag => Arm64Mnemonic.FABD,
-                    0b100 when aFlag => Arm64Mnemonic.FCMGT,
-                    0b101 when aFlag => Arm64Mnemonic.FACGT,
-                    _ => throw new Arm64UndefinedInstructionException("Unallocated")
-                }
-            },
+            Mnemonic = mnemonic,
             MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.H0 + rd,
-            Op1Reg = Arm64Register.H0 + rn,
-            Op2Reg = Arm64Register.H0 + rm,
+            Op0 = Arm64Operand.FromRegister(GetScalar(instruction, 0, isWidening ? size + 1 : size)),
+            Op1 = Arm64Operand.FromRegister(GetScalar(instruction, 5, size)),
+            Op2 = CreateElement(elementRegister, size, index),
         };
     }
 
-    public static Arm64Instruction ThreeSameExtra(uint instruction)
+    private static Arm64Instruction ShiftByImmediate(uint instruction)
     {
-        var uFlag = instruction.TestBit(29); // Bit 29
+        var immh = instruction.GetBits(19, 4);
+        if (immh == 0)
+            return Arm64Instruction.Undefined;
 
-        if (!uFlag)
-            throw new Arm64UndefinedInstructionException("Unallocated");
-        
-        var size = (instruction >> 22) & 0b11; //Bits 22-23
-        var rm = (int) (instruction >> 5) & 0b1_1111; //Bits 16-20
-        var opcode = (instruction >> 11) & 0b1111; //Bits 11-14
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rd = (int) instruction & 0b1_1111; //Bits 0-4
+        //The highest set bit gives the size, the bits below it and immb are the amount
+        var size = immh >= 0b1000 ? DoubleSize : immh >= 0b0100 ? SingleSize : immh >= 0b0010 ? HalfSize : ByteSize;
 
-        Arm64Register baseRegister = size switch
+        var u = instruction.TestBit(29);
+        var opcode = instruction.GetBits(11, 5);
+        var mnemonic = opcode switch
         {
-            0b10 => Arm64Register.H0,
-            0b11 => Arm64Register.S0,
-            _ => throw new Arm64UndefinedInstructionException("Reserved")
+            0b00000 when size == DoubleSize => u ? Arm64Mnemonic.USHR : Arm64Mnemonic.SSHR,
+            0b00010 when size == DoubleSize => u ? Arm64Mnemonic.USRA : Arm64Mnemonic.SSRA,
+            0b00100 when size == DoubleSize => u ? Arm64Mnemonic.URSHR : Arm64Mnemonic.SRSHR,
+            0b00110 when size == DoubleSize => u ? Arm64Mnemonic.URSRA : Arm64Mnemonic.SRSRA,
+            0b01000 when size == DoubleSize && u => Arm64Mnemonic.SRI,
+            0b01010 when size == DoubleSize => u ? Arm64Mnemonic.SLI : Arm64Mnemonic.SHL,
+            0b01100 when u => Arm64Mnemonic.SQSHLU,
+            0b01110 => u ? Arm64Mnemonic.UQSHL : Arm64Mnemonic.SQSHL,
+            0b10000 when size != DoubleSize && u => Arm64Mnemonic.SQSHRUN,
+            0b10001 when size != DoubleSize && u => Arm64Mnemonic.SQRSHRUN,
+            0b10010 when size != DoubleSize => u ? Arm64Mnemonic.UQSHRN : Arm64Mnemonic.SQSHRN,
+            0b10011 when size != DoubleSize => u ? Arm64Mnemonic.UQRSHRN : Arm64Mnemonic.SQRSHRN,
+            0b11100 when size != ByteSize => u ? Arm64Mnemonic.UCVTF : Arm64Mnemonic.SCVTF,
+            0b11111 when size != ByteSize => u ? Arm64Mnemonic.FCVTZU : Arm64Mnemonic.FCVTZS,
+            _ => Arm64Mnemonic.INVALID,
         };
-        
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        var isLeftShift = opcode is 0b01010 or 0b01100 or 0b01110;
+        var isNarrowing = opcode is >= 0b10000 and <= 0b10011;
+        var isConversion = opcode >= 0b11100;
+
+        var elementBits = 8 << (int)size;
+        var encodedAmount = (int)instruction.GetBits(16, 7);
+        var amount = isLeftShift ? encodedAmount - elementBits : 2 * elementBits - encodedAmount;
+
+        var category = isConversion ? Arm64MnemonicCategory.SimdScalarConversion : Arm64MnemonicCategory.SimdScalarMath;
+        return CreateTwoRegister(instruction, mnemonic, category, size, isNarrowing ? size + 1 : size) with { Op2 = Arm64Operand.FromImmediate(amount) };
+    }
+
+    private static Arm64Instruction ShaTwoRegister(uint instruction)
+    {
+        if (instruction.TestBit(29) || instruction.GetBits(22, 2) != 0)
+            return Arm64Instruction.Undefined;
+
+        return instruction.GetBits(12, 5) switch
+        {
+            0b00000 => CreateTwoRegister(instruction, Arm64Mnemonic.SHA1H, Arm64MnemonicCategory.SimdCryptographic, SingleSize, SingleSize),
+            0b00001 => CreateScheduleUpdate(instruction, Arm64Mnemonic.SHA1SU1),
+            0b00010 => CreateScheduleUpdate(instruction, Arm64Mnemonic.SHA256SU0),
+            _ => Arm64Instruction.Undefined,
+        };
+    }
+
+    private static Arm64Instruction ShaThreeRegister(uint instruction)
+    {
+        if (instruction.TestBit(29) || instruction.GetBits(22, 2) != 0 || instruction.TestBit(15) || instruction.TestBit(11))
+            return Arm64Instruction.Undefined;
+
+        var opcode = instruction.GetBits(12, 3);
+        var mnemonic = opcode switch
+        {
+            0b000 => Arm64Mnemonic.SHA1C,
+            0b001 => Arm64Mnemonic.SHA1P,
+            0b010 => Arm64Mnemonic.SHA1M,
+            0b011 => Arm64Mnemonic.SHA1SU0,
+            0b100 => Arm64Mnemonic.SHA256H,
+            0b101 => Arm64Mnemonic.SHA256H2,
+            0b110 => Arm64Mnemonic.SHA256SU1,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        var words = Arm64Operand.FromRegister(GetVector(instruction, 16), Arm64ArrangementSpecifier.FourS);
+
+        if (mnemonic is Arm64Mnemonic.SHA1SU0 or Arm64Mnemonic.SHA256SU1)
+            return CreateScheduleUpdate(instruction, mnemonic) with { Op2 = words };
+
+        //The hash is in whole registers, except for the last part of a SHA1 one
+        var isSha1 = opcode <= 0b010;
         return new()
         {
-            Mnemonic = opcode switch
-            {
-                0b0000 => Arm64Mnemonic.SQRDMLAH,
-                0b0001 => Arm64Mnemonic.SQRDMLSH,
-                _ => throw new Arm64UndefinedInstructionException("Unallocated")
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = baseRegister + rd,
-            Op1Reg = baseRegister + rn,
-            Op2Reg = baseRegister + rm,
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.SimdCryptographic,
+            Op0 = Arm64Operand.FromRegister(GetVector(instruction, 0)),
+            Op1 = Arm64Operand.FromRegister(isSha1 ? GetScalar(instruction, 5, SingleSize) : GetVector(instruction, 5)),
+            Op2 = words,
         };
     }
+
+    private static Arm64Instruction CreateScheduleUpdate(uint instruction, Arm64Mnemonic mnemonic) => new()
+    {
+        Mnemonic = mnemonic,
+        MnemonicCategory = Arm64MnemonicCategory.SimdCryptographic,
+        Op0 = Arm64Operand.FromRegister(GetVector(instruction, 0), Arm64ArrangementSpecifier.FourS),
+        Op1 = Arm64Operand.FromRegister(GetVector(instruction, 5), Arm64ArrangementSpecifier.FourS),
+    };
+
+    private static Arm64Instruction CreateTwoRegister(uint instruction, Arm64Mnemonic mnemonic, Arm64MnemonicCategory category, uint destinationSize, uint sourceSize) => new()
+    {
+        Mnemonic = mnemonic,
+        MnemonicCategory = category,
+        Op0 = Arm64Operand.FromRegister(GetScalar(instruction, 0, destinationSize)),
+        Op1 = Arm64Operand.FromRegister(GetScalar(instruction, 5, sourceSize)),
+    };
+
+    private static Arm64Instruction CreateComparisonWithZero(uint instruction, Arm64Mnemonic mnemonic) =>
+        CreateTwoRegister(instruction, mnemonic, Arm64MnemonicCategory.SimdComparison, DoubleSize, DoubleSize) with { Op2 = Arm64Operand.FromImmediate(0) };
+
+    private static Arm64Instruction CreateThreeRegister(uint instruction, Arm64Mnemonic mnemonic, Arm64MnemonicCategory category, uint destinationSize, uint sourceSize)
+    {
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = category,
+            Op0 = Arm64Operand.FromRegister(GetScalar(instruction, 0, destinationSize)),
+            Op1 = Arm64Operand.FromRegister(GetScalar(instruction, 5, sourceSize)),
+            Op2 = Arm64Operand.FromRegister(GetScalar(instruction, 16, sourceSize)),
+        };
+    }
+
+    private static Arm64Instruction CreatePairwise(uint instruction, Arm64Mnemonic mnemonic, uint size) => new()
+    {
+        Mnemonic = mnemonic,
+        MnemonicCategory = Arm64MnemonicCategory.SimdScalarMath,
+        Op0 = Arm64Operand.FromRegister(GetScalar(instruction, 0, size)),
+        Op1 = Arm64Operand.FromRegister(GetVector(instruction, 5), size switch
+        {
+            HalfSize => Arm64ArrangementSpecifier.TwoH,
+            SingleSize => Arm64ArrangementSpecifier.TwoS,
+            _ => Arm64ArrangementSpecifier.TwoD,
+        }),
+    };
+
+    private static Arm64Operand CreateElement(uint register, uint size, uint index) => new()
+    {
+        Kind = Arm64OperandKind.VectorRegisterElement,
+        Register = Arm64Register.V0 + (int)register,
+        VectorElement = new(Arm64VectorElementWidth.B + (int)size, (int)index),
+    };
+
+    private static uint GetSingleOrDoubleSize(uint instruction) => instruction.TestBit(22) ? DoubleSize : SingleSize;
+
+    private static Arm64Register GetScalar(uint instruction, int lowestBit, uint size) => Arm64SveUtils.ToScalarRegister(instruction.GetBits(lowestBit, 5), size);
+
+    private static Arm64Register GetVector(uint instruction, int lowestBit) => Arm64Register.V0 + (int)instruction.GetBits(lowestBit, 5);
 }
