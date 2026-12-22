@@ -489,7 +489,7 @@ public class SimdTest : BaseDisarmTest
     public void TestScalarAdvancedSimdScalarThreeSameExtra()
     {
         DisassembleAndCheckMnemonic(0x7E808400, Arm64Mnemonic.SQRDMLAH);
-        DisassembleAndCheckMnemonic(0x7EC08C00, Arm64Mnemonic.SQRDMLSH);
+        DisassembleAndCheckMnemonic(0x7E808C00, Arm64Mnemonic.SQRDMLSH);
     }
 
     [Fact]

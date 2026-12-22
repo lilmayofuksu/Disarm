@@ -10,6 +10,7 @@ public struct Arm64Operand
     //The NONE members of these enums aren't zero, so they're stored xored with it. That way a default operand is an empty one.
     private const byte NoShift = (byte)Arm64ShiftType.NONE;
     private const byte NoExtend = (byte)Arm64ExtendType.NONE;
+    private const byte NoElementWidth = (byte)Arm64VectorElementWidth.None;
 
     private long _value;
     private ushort _register;
@@ -44,19 +45,32 @@ public struct Arm64Operand
     public Arm64ArrangementSpecifier Arrangement { readonly get => (Arm64ArrangementSpecifier)_arrangement; internal set => _arrangement = (byte)value; }
 
     /// <summary>
-    /// The element that is accessed, for a <see cref="Arm64OperandKind.VectorRegisterElement"/> or an indexed <see cref="Arm64OperandKind.RegisterList"/>.
+    /// The element that is accessed, for a <see cref="Arm64OperandKind.VectorRegisterElement"/> or an <see cref="Arm64OperandKind.IndexedRegisterList"/>.
     /// </summary>
     public Arm64VectorElement VectorElement
     {
-        readonly get => new((Arm64VectorElementWidth)_elementWidth, _elementIndex);
+        readonly get => new((Arm64VectorElementWidth)(_elementWidth ^ NoElementWidth), _elementIndex);
         internal set
         {
-            _elementWidth = (byte)value.Width;
+            _elementWidth = (byte)((byte)value.Width ^ NoElementWidth);
             _elementIndex = (byte)value.Index;
         }
     }
 
+    /// <summary>
+    /// The value of an immediate, or the offset of a <see cref="Arm64OperandKind.Slice"/>. For a <see cref="Arm64OperandKind.FloatingPointImmediate"/> these are the bits of its value as a double.
+    /// </summary>
     public long Immediate { readonly get => _value; internal set => _value = value; }
+
+    /// <summary>
+    /// <see cref="Immediate"/> with its shift applied, which is the value the instruction works with (e.g. 0x1000 for #1, LSL #12).
+    /// </summary>
+    public readonly long ShiftedImmediate => ShiftType switch
+    {
+        Arm64ShiftType.LSL => _value << _shiftAmount,
+        Arm64ShiftType.MSL => (_value + 1 << _shiftAmount) - 1,
+        _ => _value,
+    };
 
     /// <summary>
     /// The value of a <see cref="Arm64OperandKind.FloatingPointImmediate"/>, NaN for any other kind.
@@ -83,7 +97,7 @@ public struct Arm64Operand
     public int ShiftAmount { readonly get => _shiftAmount; internal set => _shiftAmount = (byte)value; }
 
     /// <summary>
-    /// The number of registers in a <see cref="Arm64OperandKind.RegisterList"/>.
+    /// The number of registers in a <see cref="Arm64OperandKind.RegisterList"/> or <see cref="Arm64OperandKind.IndexedRegisterList"/>, or 1 for a <see cref="Arm64OperandKind.Slice"/> that is written as a list.
     /// </summary>
     public int RegisterCount { readonly get => _registerCount; internal set => _registerCount = (byte)value; }
 
@@ -172,7 +186,6 @@ public struct Arm64Operand
         Kind = Arm64OperandKind.VectorRegisterElement,
         Register = register,
         Arrangement = arrangement,
-        _elementWidth = (byte)Arm64VectorElementWidth.None,
         _elementIndex = (byte)index,
     };
 
@@ -183,7 +196,6 @@ public struct Arm64Operand
         RegisterCount = count,
         RegisterStride = stride,
         Arrangement = arrangement,
-        _elementWidth = (byte)Arm64VectorElementWidth.None,
     };
 
     internal static Arm64Operand FromIndexedRegisterList(Arm64Register firstRegister, int count, Arm64ArrangementSpecifier arrangement, int index) =>

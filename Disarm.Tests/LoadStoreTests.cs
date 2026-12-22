@@ -54,16 +54,16 @@ public class LoadStoreTests : BaseDisarmTest
         Assert.Equal(Arm64OperandKind.Register, insn.Op0Kind);
         Assert.Equal(Arm64OperandKind.Memory, insn.Op1Kind);
         
-        Assert.Equal(Arm64Register.X0, insn.Op0Reg);
-        Assert.Equal(Arm64Register.XZR, insn.MemBase);
+        Assert.Equal(Arm64Register.SP, insn.Op0Reg);
+        Assert.Equal(Arm64Register.X0, insn.MemBase);
         Assert.Equal(0x30, insn.MemOffset);
         
         Assert.Equal(Arm64MemoryIndexMode.PostIndex, insn.MemIndexMode);
         
         Assert.Equal("0x00000000 stg sp, [x0], #0x30", insn.ToString());
         
-        insn = DisassembleAndCheckMnemonic(0xD920041F, Arm64Mnemonic.STZGM);
-        Assert.Equal("0x00000000 stg sp, [x0], #0", insn.ToString());
+        insn = DisassembleAndCheckMnemonic(0xD920001F, Arm64Mnemonic.STZGM);
+        Assert.Equal("0x00000000 stzgm xzr, [x0]", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0xD960341F, Arm64Mnemonic.STZG);
         Assert.Equal("0x00000000 stzg sp, [x0], #0x30", insn.ToString());
@@ -443,41 +443,41 @@ public class LoadStoreTests : BaseDisarmTest
     public void TestLoadStoreMultipleStructures()
     {
         var insn = DisassembleAndCheckMnemonic(0x4CDF7000, Arm64Mnemonic.LD1);
-        Assert.Equal("0x00000000 ld1 v0.16b, [x0], #0x10", insn.ToString());
+        Assert.Equal("0x00000000 ld1 { v0.16b }, [x0], #0x10", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x0C407041, Arm64Mnemonic.LD1);
-        Assert.Equal("0x00000000 ld1 v1.8b, [x2]", insn.ToString());
+        Assert.Equal("0x00000000 ld1 { v1.8b }, [x2]", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x4C86A8A3, Arm64Mnemonic.ST1);
-        Assert.Equal("0x00000000 st1 v3.4s, v4.4s, [x5], x6", insn.ToString());
+        Assert.Equal("0x00000000 st1 { v3.4s, v4.4s }, [x5], x6", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x4C408527, Arm64Mnemonic.LD2);
-        Assert.Equal("0x00000000 ld2 v7.8h, v8.8h, [x9]", insn.ToString());
+        Assert.Equal("0x00000000 ld2 { v7.8h, v8.8h }, [x9]", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x0CDF4881, Arm64Mnemonic.LD3);
-        Assert.Equal("0x00000000 ld3 v1.2s, v2.2s, v3.2s, [x4], #0x18", insn.ToString());
+        Assert.Equal("0x00000000 ld3 { v1.2s, v2.2s, v3.2s }, [x4], #0x18", insn.ToString());
 
         //register lists wrap around v31
         insn = DisassembleAndCheckMnemonic(0x4C00803F, Arm64Mnemonic.ST2);
-        Assert.Equal("0x00000000 st2 v31.16b, v0.16b, [x1]", insn.ToString());
+        Assert.Equal("0x00000000 st2 { v31.16b, v0.16b }, [x1]", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x0C407CC5, Arm64Mnemonic.LD1);
-        Assert.Equal("0x00000000 ld1 v5.1d, [x6]", insn.ToString());
+        Assert.Equal("0x00000000 ld1 { v5.1d }, [x6]", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x4C400800, Arm64Mnemonic.LD4);
-        Assert.Equal("0x00000000 ld4 v0.4s, v1.4s, v2.4s, v3.4s, [x0]", insn.ToString());
+        Assert.Equal("0x00000000 ld4 { v0.4s, v1.4s, v2.4s, v3.4s }, [x0]", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x4C9F0024, Arm64Mnemonic.ST4);
-        Assert.Equal("0x00000000 st4 v4.16b, v5.16b, v6.16b, v7.16b, [x1], #0x40", insn.ToString());
+        Assert.Equal("0x00000000 st4 { v4.16b, v5.16b, v6.16b, v7.16b }, [x1], #0x40", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x4CC30448, Arm64Mnemonic.LD4);
-        Assert.Equal("0x00000000 ld4 v8.8h, v9.8h, v10.8h, v11.8h, [x2], x3", insn.ToString());
+        Assert.Equal("0x00000000 ld4 { v8.8h, v9.8h, v10.8h, v11.8h }, [x2], x3", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x4C402C8C, Arm64Mnemonic.LD1);
-        Assert.Equal("0x00000000 ld1 v12.2d, v13.2d, v14.2d, v15.2d, [x4]", insn.ToString());
+        Assert.Equal("0x00000000 ld1 { v12.2d, v13.2d, v14.2d, v15.2d }, [x4]", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x0C9F20BE, Arm64Mnemonic.ST1);
-        Assert.Equal("0x00000000 st1 v30.8b, v31.8b, v0.8b, v1.8b, [x5], #0x20", insn.ToString());
+        Assert.Equal("0x00000000 st1 { v30.8b, v31.8b, v0.8b, v1.8b }, [x5], #0x20", insn.ToString());
     }
 
     [Fact]
@@ -495,6 +495,6 @@ public class LoadStoreTests : BaseDisarmTest
     public void TestRegOffsetUndefinedOption()
     {
         //option<1> == 0 is unallocated for register offset loads/stores
-        Assert.Throws<Arm64UndefinedInstructionException>(() => Disassembler.DisassembleSingleInstruction(0xB8638841));
+        DisassembleAndCheckMnemonic(0xB8638841, Arm64Mnemonic.INVALID);
     }
 }

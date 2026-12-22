@@ -47,7 +47,7 @@ public class BranchTests : BaseDisarmTest
         
         Assert.Equal("0x00000000 br x0", insn.ToString());
         
-        insn = DisassembleAndCheckMnemonic(0xD71F0001, Arm64Mnemonic.BRAA);
+        insn = DisassembleAndCheckMnemonic(0xD71F0801, Arm64Mnemonic.BRAA);
         
         Assert.Equal(Arm64OperandKind.Register, insn.Op0Kind);
         Assert.Equal(Arm64OperandKind.Register, insn.Op1Kind);
@@ -55,9 +55,9 @@ public class BranchTests : BaseDisarmTest
         Assert.Equal(Arm64Register.X0, insn.Op0Reg);
         Assert.Equal(Arm64Register.X1, insn.Op1Reg);
         
-        Assert.Equal("0x00000000 BRAA X0, X1", insn.ToString());
+        Assert.Equal("0x00000000 braa x0, x1", insn.ToString());
         
-        insn = DisassembleAndCheckMnemonic(0xD71F0401, Arm64Mnemonic.BRAB);
+        insn = DisassembleAndCheckMnemonic(0xD71F0C01, Arm64Mnemonic.BRAB);
         
         Assert.Equal(Arm64OperandKind.Register, insn.Op0Kind);
         Assert.Equal(Arm64OperandKind.Register, insn.Op1Kind);
@@ -65,7 +65,7 @@ public class BranchTests : BaseDisarmTest
         Assert.Equal(Arm64Register.X0, insn.Op0Reg);
         Assert.Equal(Arm64Register.X1, insn.Op1Reg);
         
-        Assert.Equal("0x00000000 BRAB X0, X1", insn.ToString());
+        Assert.Equal("0x00000000 brab x0, x1", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0xD61F081F, Arm64Mnemonic.BRAAZ);
         

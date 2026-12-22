@@ -169,8 +169,8 @@ public class DataProcessingTests : BaseDisarmTest
     public void LogicalShiftedRegisterPreservesShiftType()
     {
         var insn = DisassembleAndCheckMnemonic(0x8A823020, Arm64Mnemonic.AND);
-        Assert.Equal(Arm64ShiftType.ASR, insn.Op3ShiftType);
-        Assert.Equal(12, insn.Op3Imm);
+        Assert.Equal(Arm64ShiftType.ASR, insn.Op2ShiftType);
+        Assert.Equal(12, insn.Op2ShiftAmount);
         Assert.Equal("0x00000000 and x0, x1, x2, asr #12", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x0AA87D08, Arm64Mnemonic.BIC);
@@ -196,12 +196,12 @@ public class DataProcessingTests : BaseDisarmTest
         Assert.Equal(-32, insn.Op1Imm);
 
         insn = DisassembleAndCheckMnemonic(0x12800000, Arm64Mnemonic.MOV);
-        Assert.Equal(0xFFFFFFFFL, insn.Op1Imm);
+        Assert.Equal(-1, insn.Op1Imm);
         Assert.Equal("0x00000000 mov w0, #-1", insn.ToString());
 
-        //movk keeps its identity, with the immediate shifted into place
+        //movk keeps its identity, and the immediate its shift
         insn = DisassembleAndCheckMnemonic(0xF2C24683, Arm64Mnemonic.MOVK);
-        Assert.Equal(0x123400000000L, insn.Op1Imm);
+        Assert.Equal(0x123400000000L, insn.Op1.ShiftedImmediate);
     }
 
     [Fact]
@@ -264,8 +264,8 @@ public class DataProcessingTests : BaseDisarmTest
         insn = DisassembleAndCheckMnemonic(0x33043C83, Arm64Mnemonic.BFXIL);
         Assert.Equal("0x00000000 bfxil w3, w4, #4, #0xc", insn.ToString());
 
-        //rn == zr would be bfc, but llvm prints it as bfi with the zr visible so we do too
-        insn = DisassembleAndCheckMnemonic(0xB3701FE5, Arm64Mnemonic.BFI);
+        //inserting from zr clears the bits
+        insn = DisassembleAndCheckMnemonic(0xB3701FE5, Arm64Mnemonic.BFC);
         Assert.Equal("0x00000000 bfc x5, #0x10, #8", insn.ToString());
     }
 
@@ -279,13 +279,13 @@ public class DataProcessingTests : BaseDisarmTest
         Assert.Equal(Arm64OperandKind.ImmediatePcRelative, insn.Op1Kind);
         Assert.Equal(0x10, insn.Op1Imm);
         Assert.Equal(0x1C73FB0UL, insn.Op1PcRelImm);
-        Assert.Equal("0x01C73FA0 ADR X10, 0x1C73FB0", insn.ToString());
+        Assert.Equal("0x01C73FA0 adr x10, 0x1c73fb0", insn.ToString());
 
         insn = Disassembler.Disassemble(new byte[] { 0xA0, 0xFE, 0xFF, 0x10 }, 0x1C67FA4).Single();
 
         Assert.Equal(Arm64Mnemonic.ADR, insn.Mnemonic);
         Assert.Equal(-0x2C, insn.Op1Imm);
         Assert.Equal(0x1C67F78UL, insn.Op1PcRelImm);
-        Assert.Equal("0x01C67FA4 ADR X0, 0x1C67F78", insn.ToString());
+        Assert.Equal("0x01C67FA4 adr x0, 0x1c67f78", insn.ToString());
     }
 }

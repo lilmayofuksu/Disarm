@@ -214,22 +214,21 @@ public static class Disassembler
 
     internal static Arm64Instruction DisassembleSingleInstruction(uint instruction, bool remapAliases = true)
     {
-        //Top bit splits into reserved/normal instruction
-        var isReserved = instruction >> 31 == 0;
-
         //Bits 25-28 define the kind of instruction
         var type = (instruction >> 25) & 0b1111;
 
-        if (isReserved && type == 0)
+        //Without the top bit, kind 0 is reserved rather than SME, and UDF is the only instruction there
+        if (type == 0 && !instruction.TestBit(31))
         {
-            // Technically, UDF is a real instruction
-            var op0 = (instruction >> 29) & 0b11;
-            var op1 = (instruction >> 16) & 0b1_1111_1111;
+            if (instruction >> 16 != 0)
+                return Arm64Instruction.Undefined;
 
-            if (op0 == 0 && op1 == 0)
-                return new Arm64Instruction() { Mnemonic = Arm64Mnemonic.UDF, Op0Kind = Arm64OperandKind.Immediate, Op0Imm = (instruction & 0xFFFF)};
-            
-            return Arm64Instruction.Undefined;
+            return new()
+            {
+                Mnemonic = Arm64Mnemonic.UDF,
+                MnemonicCategory = Arm64MnemonicCategory.Exception,
+                Op0 = Arm64Operand.FromImmediate(instruction & 0xFFFF),
+            };
         }
 
         if (type is 0b0001 or 0b0011)

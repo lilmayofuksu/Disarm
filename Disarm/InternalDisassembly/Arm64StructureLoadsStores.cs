@@ -5,134 +5,153 @@
 /// </summary>
 internal static class Arm64StructureLoadsStores
 {
-    public static Arm64Instruction Disassemble(uint instruction)
-    {
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op3 = (instruction >> 16) & 0b11_1111; //Bits 16-21
+    //Indexed by the number of elements in a structure, minus one
+    private static readonly Arm64Mnemonic[] LoadMnemonics = { Arm64Mnemonic.LD1, Arm64Mnemonic.LD2, Arm64Mnemonic.LD3, Arm64Mnemonic.LD4 };
+    private static readonly Arm64Mnemonic[] StoreMnemonics = { Arm64Mnemonic.ST1, Arm64Mnemonic.ST2, Arm64Mnemonic.ST3, Arm64Mnemonic.ST4 };
+    private static readonly Arm64Mnemonic[] ReplicatingLoadMnemonics = { Arm64Mnemonic.LD1R, Arm64Mnemonic.LD2R, Arm64Mnemonic.LD3R, Arm64Mnemonic.LD4R };
 
-        return op2 switch
-        {
-            0b00 when op3 == 0 => LoadStoreMultipleStructuresImpl(instruction, false),
-            0b01 when !op3.TestBit(5) => LoadStoreMultipleStructuresImpl(instruction, true),
-            0b10 when (op3 & 0b1_1111) == 0 => LoadStoreSingleStructure(instruction),
-            0b11 => LoadStoreSingleStructurePostIndexed(instruction),
-            _ => Arm64Instruction.Undefined,
-        };
-    }
+    public static Arm64Instruction Disassemble(uint instruction) => instruction.TestBit(24)
+        ? DisassembleSingleStructure(instruction)
+        : DisassembleMultipleStructures(instruction);
 
     public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
     {
+        //None of these instructions have aliases
     }
 
-    public static Arm64Instruction LoadStoreMultipleStructuresImpl(uint instruction, bool postIndexed)
+    private static Arm64Instruction DisassembleMultipleStructures(uint instruction)
     {
-        var q = instruction.TestBit(30);
-        var isLoad = instruction.TestBit(22);
-        var rm = (int)(instruction >> 16) & 0b1_1111; //Bits 16-20
-        var opcode = (instruction >> 12) & 0b1111; //Bits 12-15
-        var size = (instruction >> 10) & 0b11; //Bits 10-11
-        var rn = (int)(instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rt = (int)(instruction & 0b1_1111); //Bits 0-4
+        var hasUnallocatedBits = IsPostIndexed(instruction) ? instruction.TestBit(21) : instruction.GetBits(16, 6) != 0;
+        if (hasUnallocatedBits)
+            return Arm64Instruction.Undefined;
 
-        var (mnemonic, numRegs) = opcode switch
+        var (elementsPerStructure, registerCount) = instruction.GetBits(12, 4) switch
         {
-            0b0000 => (isLoad ? Arm64Mnemonic.LD4 : Arm64Mnemonic.ST4, 4),
-            0b0010 => (isLoad ? Arm64Mnemonic.LD1 : Arm64Mnemonic.ST1, 4),
-            0b0100 => (isLoad ? Arm64Mnemonic.LD3 : Arm64Mnemonic.ST3, 3),
-            0b0110 => (isLoad ? Arm64Mnemonic.LD1 : Arm64Mnemonic.ST1, 3),
-            0b0111 => (isLoad ? Arm64Mnemonic.LD1 : Arm64Mnemonic.ST1, 1),
-            0b1000 => (isLoad ? Arm64Mnemonic.LD2 : Arm64Mnemonic.ST2, 2),
-            0b1010 => (isLoad ? Arm64Mnemonic.LD1 : Arm64Mnemonic.ST1, 2),
-            _ => throw new Arm64UndefinedInstructionException($"Load/store multiple structures: opcode 0x{opcode:X} is unallocated")
+            0b0000 => (4, 4),
+            0b0010 => (1, 4),
+            0b0100 => (3, 3),
+            0b0110 => (1, 3),
+            0b0111 => (1, 1),
+            0b1000 => (2, 2),
+            0b1010 => (1, 2),
+            _ => default,
         };
 
-        if (size == 0b11 && !q && mnemonic is not (Arm64Mnemonic.LD1 or Arm64Mnemonic.ST1))
-            throw new Arm64UndefinedInstructionException("Load/store multiple structures: 1D arrangement is only valid for LD1/ST1");
+        if (registerCount == 0)
+            return Arm64Instruction.Undefined;
 
-        var arrangement = size switch
-        {
-            0b00 => q ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB,
-            0b01 => q ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH,
-            0b10 => q ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS,
-            0b11 => q ? Arm64ArrangementSpecifier.TwoD : Arm64ArrangementSpecifier.OneD,
-            _ => throw new("Impossible size")
-        };
+        var arrangement = GetArrangement(instruction);
+        if (arrangement == Arm64ArrangementSpecifier.OneD && elementsPerStructure != 1)
+            return Arm64Instruction.Undefined;
 
-        var insn = new Arm64Instruction
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.V0 + rt,
-            Op0Arrangement = arrangement,
-            MemBase = Arm64Register.X0 + rn,
-            MemIndexMode = postIndexed ? Arm64MemoryIndexMode.PostIndex : Arm64MemoryIndexMode.Offset,
-            MnemonicCategory = Arm64MnemonicCategory.SimdStructureLoadOrStore,
-        };
+        var mnemonics = IsLoad(instruction) ? LoadMnemonics : StoreMnemonics;
+        var registers = Arm64Operand.FromRegisterList(GetFirstRegister(instruction), registerCount, arrangement);
+        var bytesPerRegister = instruction.TestBit(30) ? 16 : 8;
+        return CreateInstruction(instruction, mnemonics[elementsPerStructure - 1], registers, bytesPerRegister * registerCount);
+    }
 
-        if (numRegs > 1)
+    private static Arm64Instruction DisassembleSingleStructure(uint instruction)
+    {
+        if (!IsPostIndexed(instruction) && instruction.GetBits(16, 5) != 0)
+            return DisassembleOrderedSingleStructure(instruction);
+
+        var registerCount = (int)((instruction.GetBits(13, 1) << 1) | instruction.GetBits(21, 1)) + 1;
+        var size = instruction.GetBits(10, 2);
+        var scale = instruction.GetBits(14, 2);
+
+        if (scale == 0b11)
         {
-            insn.Op1Kind = Arm64OperandKind.Register;
-            insn.Op1Reg = Arm64Register.V0 + (rt + 1) % 32; //register lists wrap
-            insn.Op1Arrangement = arrangement;
+            if (!IsLoad(instruction) || instruction.TestBit(12))
+                return Arm64Instruction.Undefined;
+
+            var replicatedRegisters = Arm64Operand.FromRegisterList(GetFirstRegister(instruction), registerCount, GetArrangement(instruction));
+            return CreateInstruction(instruction, ReplicatingLoadMnemonics[registerCount - 1], replicatedRegisters, registerCount << (int)size);
         }
 
-        if (numRegs > 2)
+        //The index is Q:S:size, without the bits that larger elements have no use for
+        var index = (instruction.GetBits(30, 1) << 3) | instruction.GetBits(10, 3);
+        Arm64ArrangementSpecifier arrangement;
+        switch (scale)
         {
-            insn.Op2Kind = Arm64OperandKind.Register;
-            insn.Op2Reg = Arm64Register.V0 + (rt + 2) % 32;
-            insn.Op2Arrangement = arrangement;
-        }
-
-        if (numRegs > 3)
-        {
-            insn.Op3Kind = Arm64OperandKind.Register;
-            insn.Op3Reg = Arm64Register.V0 + (rt + 3) % 32;
-            insn.Op3Arrangement = arrangement;
-        }
-
-        //memory operand goes in the slot after the last register
-        switch (numRegs)
-        {
-            case 1:
-                insn.Op1Kind = Arm64OperandKind.Memory;
+            case 0b00:
+                arrangement = Arm64ArrangementSpecifier.B;
                 break;
-            case 2:
-                insn.Op2Kind = Arm64OperandKind.Memory;
+            case 0b01 when !size.TestBit(0):
+                arrangement = Arm64ArrangementSpecifier.H;
+                index >>= 1;
                 break;
-            case 3:
-                insn.Op3Kind = Arm64OperandKind.Memory;
+            case 0b10 when size == 0b00:
+                arrangement = Arm64ArrangementSpecifier.S;
+                index >>= 2;
+                break;
+            case 0b10 when size == 0b01 && !instruction.TestBit(12):
+                arrangement = Arm64ArrangementSpecifier.D;
+                index >>= 3;
+                scale = 0b11;
                 break;
             default:
-                insn.Op4Kind = Arm64OperandKind.Memory;
-                break;
+                return Arm64Instruction.Undefined;
         }
 
-        if (postIndexed)
-        {
-            if (rm == 0b1_1111)
-                insn.MemOffset = (q ? 16 : 8) * numRegs; //post-index by immediate
-            else
-                insn.MemAddendReg = Arm64Register.X0 + rm; //post-index by register
-        }
-
-        return insn;
+        var mnemonics = IsLoad(instruction) ? LoadMnemonics : StoreMnemonics;
+        var registers = Arm64Operand.FromIndexedRegisterList(GetFirstRegister(instruction), registerCount, arrangement, (int)index);
+        return CreateInstruction(instruction, mnemonics[registerCount - 1], registers, registerCount << (int)scale);
     }
 
-    internal static Arm64Instruction LoadStoreSingleStructure(uint instruction)
+    /// <summary>
+    /// LDAP1 and STL1, which are LD1 and ST1 of a doubleword with acquire or release semantics.
+    /// </summary>
+    private static Arm64Instruction DisassembleOrderedSingleStructure(uint instruction)
     {
-        return new()
+        if ((instruction & 0x003FFC00) != 0x00018400)
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = IsLoad(instruction) ? Arm64Mnemonic.LDAP1 : Arm64Mnemonic.STL1;
+        var register = Arm64Operand.FromIndexedRegisterList(GetFirstRegister(instruction), 1, Arm64ArrangementSpecifier.D, (int)instruction.GetBits(30, 1));
+        return CreateInstruction(instruction, mnemonic, register, sizeof(ulong));
+    }
+
+    private static Arm64Instruction CreateInstruction(uint instruction, Arm64Mnemonic mnemonic, in Arm64Operand registers, int accessedBytes)
+    {
+        var result = new Arm64Instruction
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.SimdStructureLoadOrStore, 
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.SimdStructureLoadOrStore,
+            Op0 = registers,
+            Op1 = Arm64Operand.FromMemory(),
+            MemBase = instruction.GetXOrSp(5),
         };
+
+        if (!IsPostIndexed(instruction))
+            return result;
+
+        result.MemIndexMode = Arm64MemoryIndexMode.PostIndex;
+
+        //In place of the zero register there is an immediate, which is always the size of the access
+        var addend = instruction.GetX(16);
+        if (addend == Arm64Register.XZR)
+            result.MemOffset = accessedBytes;
+        else
+            result.MemAddendReg = addend;
+
+        return result;
     }
 
-    internal static Arm64Instruction LoadStoreSingleStructurePostIndexed(uint instruction)
+    private static bool IsPostIndexed(uint instruction) => instruction.TestBit(23);
+
+    private static bool IsLoad(uint instruction) => instruction.TestBit(22);
+
+    private static Arm64Register GetFirstRegister(uint instruction) => Arm64Register.V0 + (int)instruction.GetBits(0, 5);
+
+    private static Arm64ArrangementSpecifier GetArrangement(uint instruction)
     {
-        return new()
+        var isFullVector = instruction.TestBit(30);
+        return instruction.GetBits(10, 2) switch
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.SimdStructureLoadOrStore, 
+            0b00 => isFullVector ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB,
+            0b01 => isFullVector ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH,
+            0b10 => isFullVector ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS,
+            _ => isFullVector ? Arm64ArrangementSpecifier.TwoD : Arm64ArrangementSpecifier.OneD,
         };
     }
 }

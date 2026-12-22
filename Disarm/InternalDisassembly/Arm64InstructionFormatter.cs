@@ -8,8 +8,11 @@ namespace Disarm.InternalDisassembly;
 /// </summary>
 internal static class Arm64InstructionFormatter
 {
+    private const string ElementWidthNames = "bhsdq";
+
     private static readonly string[] MnemonicNames = CreateLowerCaseNames<Arm64Mnemonic>();
     private static readonly string[] RegisterNames = CreateLowerCaseNames<Arm64Register>();
+    //CS and CC go by the names that say how they compare
     private static readonly string[] ConditionNames = { "eq", "ne", "hs", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "al", "nv" };
     private static readonly string[] ShiftNames = CreateLowerCaseNames<Arm64ShiftType>();
     private static readonly string[] ExtendNames = CreateLowerCaseNames<Arm64ExtendType>();
@@ -73,7 +76,7 @@ internal static class Arm64InstructionFormatter
             case Arm64OperandKind.VectorRegisterElement:
                 AppendVectorRegister(text, operand.Register, operand.Arrangement);
                 if (operand.VectorElement.Width != Arm64VectorElementWidth.None)
-                    text.Append('.').Append(char.ToLowerInvariant(operand.VectorElement.Width.ToString()[0]));
+                    text.Append('.').Append(ElementWidthNames[(int)operand.VectorElement.Width]);
                 text.Append('[').Append(operand.VectorElement.Index).Append(']');
                 break;
             case Arm64OperandKind.RegisterList:
@@ -136,6 +139,9 @@ internal static class Arm64InstructionFormatter
         AppendArrangement(text, arrangement);
     }
 
+    /// <summary>
+    /// Writes a register that is part of a list or has an element selected, where vector registers keep their V name.
+    /// </summary>
     private static void AppendVectorRegister(StringBuilder text, Arm64Register register, Arm64ArrangementSpecifier arrangement)
     {
         text.Append(RegisterNames[(int)register]);
@@ -274,20 +280,19 @@ internal static class Arm64InstructionFormatter
     private static void AppendImmediate(StringBuilder text, long value)
     {
         text.Append('#');
-        if (value is > -10 and < 10)
-        {
-            text.Append(value);
-            return;
-        }
 
-        //Only small negative numbers are written with a sign, others are bit patterns
+        //Only small negative numbers are written with a sign, others are bit patterns.
+        //The sign is written here because the one numbers format with depends on the culture.
         if (value is < 0 and >= int.MinValue)
         {
             text.Append('-');
             value = -value;
         }
 
-        AppendHexadecimal(text, (ulong)value);
+        if (value is >= 0 and < 10)
+            text.Append(value);
+        else
+            AppendHexadecimal(text, (ulong)value);
     }
 
     private static void AppendHexadecimal(StringBuilder text, ulong value) => text.Append("0x").Append(value.ToString("x", CultureInfo.InvariantCulture));

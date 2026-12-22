@@ -61,8 +61,8 @@ public class HintTests : BaseDisarmTest
     public void TestBarrierAndConsistencyHints()
     {
         DisassembleAndCheckMnemonic(0xD503221F, Arm64Mnemonic.ESB);
-        DisassembleAndCheckMnemonic(0xD503223F, Arm64Mnemonic.PSB_CSYNC);
-        DisassembleAndCheckMnemonic(0xD503225F, Arm64Mnemonic.TSB_CSYNC);
+        Assert.Equal("0x00000000 psb csync", DisassembleAndCheckMnemonic(0xD503223F, Arm64Mnemonic.PSB).ToString());
+        Assert.Equal("0x00000000 tsb csync", DisassembleAndCheckMnemonic(0xD503225F, Arm64Mnemonic.TSB).ToString());
         DisassembleAndCheckMnemonic(0xD503229F, Arm64Mnemonic.CSDB);
     }
 
@@ -70,9 +70,9 @@ public class HintTests : BaseDisarmTest
     public void TestBti()
     {
         DisassembleAndCheckMnemonic(0xD503241F, Arm64Mnemonic.BTI);
-        DisassembleAndCheckMnemonic(0xD503245F, Arm64Mnemonic.BTI_C);
-        DisassembleAndCheckMnemonic(0xD503249F, Arm64Mnemonic.BTI_J);
-        DisassembleAndCheckMnemonic(0xD50324DF, Arm64Mnemonic.BTI_JC);
+        Assert.Equal("0x00000000 bti c", DisassembleAndCheckMnemonic(0xD503245F, Arm64Mnemonic.BTI).ToString());
+        Assert.Equal("0x00000000 bti j", DisassembleAndCheckMnemonic(0xD503249F, Arm64Mnemonic.BTI).ToString());
+        Assert.Equal("0x00000000 bti jc", DisassembleAndCheckMnemonic(0xD50324DF, Arm64Mnemonic.BTI).ToString());
     }
 
     [Fact]
