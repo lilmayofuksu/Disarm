@@ -42,7 +42,7 @@ internal static class EncodingGroups
         Create("sve2-integer", new EncodingPattern(0xFE000000, 0x44000000)),
         Create("sve-floating-point", new EncodingPattern(0xFE000000, 0x64000000)),
         Create("sve-memory", new EncodingPattern(0x9E000000, 0x84000000)),
-        Create("sme", new(0xBE000000, 0x80000000), new(0xFF000000, 0xC0000000), new(0xFE000000, 0xE0000000)),
+        Create("sme", new(0xDE000000, 0x80000000), new(0xFF000000, 0xC0000000), new(0xFE000000, 0xE0000000)),
         Create("sme-multi-vector", new EncodingPattern(0xFF000000, 0xC1000000)),
     };
 
