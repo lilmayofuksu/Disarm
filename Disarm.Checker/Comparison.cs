@@ -17,6 +17,8 @@ internal sealed class Comparison
     private readonly int _exampleLimit;
     private readonly Dictionary<(DifferenceKind Kind, string Mnemonic), (long Count, List<Example> Examples)> _differences = new();
 
+    public static bool RemapsAliases { get; set; } = true;
+
     public Comparison(int exampleLimit) => _exampleLimit = exampleLimit;
 
     public long ComparedCount { get; private set; }
@@ -85,7 +87,7 @@ internal sealed class Comparison
     {
         try
         {
-            var instruction = Disassembler.DisassembleSingleInstruction(word);
+            var instruction = Disassembler.DisassembleSingleInstruction(word, RemapsAliases);
             if (instruction.Mnemonic is Arm64Mnemonic.INVALID or Arm64Mnemonic.UNIMPLEMENTED)
                 return "";
 

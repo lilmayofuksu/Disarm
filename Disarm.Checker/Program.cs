@@ -16,6 +16,7 @@ const string usage = """
       --seed <n>                        the seed of the sample
       --jobs <n>                        how many to run at once (default 6)
       --show <n>                        how many examples to print per mnemonic (default 2)
+      --no-aliases                      compare the architectural forms (SUBS XZR rather than CMP), though LLVM still prints a few aliases
       --names                           only list the mnemonics LLVM knows
       --vectors <file>                  only write test vectors, one for every form of an instruction
       --llvm <path>                     where llvm-objdump is, if not on the PATH
@@ -44,6 +45,7 @@ for (var i = 0; i < args.Length; i++)
         case "--seed": seed = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
         case "--jobs": jobs = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
         case "--show": exampleLimit = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
+        case "--no-aliases": LlvmDisassembler.PrintsAliases = Comparison.RemapsAliases = false; break;
         case "--names": listsNames = true; break;
         case "--vectors": vectorsPath = args[++i]; break;
         case "--llvm": LlvmDisassembler.ExecutablePath = args[++i]; break;

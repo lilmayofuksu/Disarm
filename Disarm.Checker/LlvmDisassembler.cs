@@ -12,6 +12,7 @@ internal static class LlvmDisassembler
     private const int SectionHeaderSize = 64;
 
     public static string ExecutablePath { get; set; } = "llvm-objdump";
+    public static bool PrintsAliases { get; set; } = true;
 
     /// <summary>
     /// Returns the text of each word, at the address of its index times 4.
@@ -26,6 +27,8 @@ internal static class LlvmDisassembler
             var start = new ProcessStartInfo(ExecutablePath) { RedirectStandardOutput = true, UseShellExecute = false };
             foreach (var argument in new[] { "-d", "-z", "--mattr=+all,+v9.4a,+sve2p1,+d128", "--no-show-raw-insn", "--no-leading-addr", path })
                 start.ArgumentList.Add(argument);
+            if (!PrintsAliases)
+                start.ArgumentList.Add("--disassembler-options=no-aliases");
 
             using var process = Process.Start(start)!;
             var texts = ReadInstructions(process.StandardOutput, words.Length);
