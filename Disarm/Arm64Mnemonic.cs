@@ -1396,6 +1396,8 @@ public enum Arm64Mnemonic
     UUNPKHI,
     UUNPKLO,
     UVDOT,
+    UXTL,
+    UXTL2,
     UXTW,
     UZP,
     UZPQ1,

@@ -1,396 +1,315 @@
 ﻿namespace Disarm.InternalDisassembly;
 
+/// <summary>
+/// The vector instructions that don't do arithmetic on three registers, or on two and an element. Those are in <see cref="Arm64VectorArithmetic"/>.
+/// </summary>
 internal static class Arm64NonScalarAdvancedSimd
 {
     public static Arm64Instruction Disassemble(uint instruction)
     {
-        var op0 = (instruction >> 28) & 0b1111;
-        var op1 = (instruction >> 23) & 0b11;
-        var op2 = (instruction >> 19) & 0b1111;
-        var op3 = (instruction >> 10) & 0b1_1111_1111;
-
-        var op1Hi = (op1 >> 1) == 1;
-        var op2UpperHalf = op2 >> 2;
-        var op3Lo = (op3 & 1) == 1;
-
-        if (op1 >> 1 == 1)
+        if (instruction.TestBit(24))
         {
-            if (op1 == 0b11)
+            if (instruction.TestBit(23))
                 return Arm64Instruction.Undefined;
 
-            return op2 == 0 ? AdvancedSimdModifiedImmediate(instruction) : AdvancedSimdShiftByImmediate(instruction);
+            return instruction.GetBits(19, 4) == 0 ? AdvancedSimdModifiedImmediate(instruction) : AdvancedSimdShiftByImmediate(instruction);
         }
 
-        if (op1 == 0 && op2UpperHalf == 0 && (op3 & 0b100001) == 1)
+        if (instruction.TestBit(21))
+        {
+            return instruction.GetBits(17, 4) switch
+            {
+                0b0000 => AdvancedSimdTwoRegisterMisc(instruction),
+                0b0100 => CryptoAes(instruction),
+                0b1000 => AdvancedSimdAcrossLanes(instruction),
+                0b1100 => AdvancedSimdTwoRegisterMiscFp16(instruction),
+                _ => Arm64Instruction.Undefined,
+            };
+        }
+
+        if (instruction.TestBit(10))
             return AdvancedSimdCopy(instruction);
 
-        if ((op0 & 0b1011) == 0 && !op1Hi && (op2UpperHalf & 1) == 0)
-        {
-            var test = op3 & 0b100011;
-            if (test == 0)
-                return AdvancedSimdTableLookup(instruction);
-            if (test == 0b10)
-                return AdvancedSimdPermute(instruction);
-        }
+        if (instruction.TestBit(15))
+            return Arm64Instruction.Undefined;
 
-        if ((op0 & 0b1011) == 0b10 && !op1Hi && (op2UpperHalf & 1) == 0)
-        {
-            if ((op3 & 0b100001) == 0)
-                return AdvancedSimdExtract(instruction);
-        }
+        if (instruction.TestBit(29))
+            return AdvancedSimdExtract(instruction);
 
-        if (op1 == 0 && op2UpperHalf == 0 && (op3 & 0b100001) == 1)
-            return AdvancedSimdCopy(instruction);
-
-        //Ok, now all the remaining define op0 as 0xx0 and op1 as 0x so there is no point checking either
-
-        if (op2 == 0b1111 && (op3 & 0b1_1000_0011) == 0b10)
-            return AdvancedSimdTwoRegisterMiscFp16(instruction);
-
-        if (op2 is 0b0100 or 0b1100 && (op3 & 0b110000011) == 0b10)
-            return AdvancedSimdTwoRegisterMisc(instruction);
-
-        if (op2 is 0b0110 or 0b1110 && (op3 & 0b110000011) == 0b10)
-            return AdvancedSimdAcrossLanes(instruction);
-
-        return Arm64Instruction.Undefined;
+        return instruction.TestBit(11) ? AdvancedSimdPermute(instruction) : AdvancedSimdTableLookup(instruction);
     }
 
     private static Arm64Instruction AdvancedSimdModifiedImmediate(uint instruction)
     {
-        //Let's play the alphabet game I guess
-        var qFlag = instruction.TestBit(30);
+        var q = instruction.TestBit(30);
         var op = instruction.TestBit(29);
-        var abc = (instruction >> 16) & 0b111;
-        var cmode = (instruction >> 12) & 0b1111;
+        var cmode = instruction.GetBits(12, 4);
         var o2 = instruction.TestBit(11);
-        var defgh = (instruction >> 5) & 0b1_1111;
-        var rd = (int)instruction & 0b1_1111;
-
-        var immediate = (long) (abc << 5 | defgh);
-
-        //o2 is basically only valid when paired with !op and cmode == 1111 in which case it indicates a variant of fmov
-        //conversely, if op is set and cmode is 1111 then this is only valid if o2 is set.
-
-        if (op && o2)
-            throw new Arm64UndefinedInstructionException("Advanced SIMD: modified immediate: op == 1 and o2 == 1");
-
-        if (!qFlag && op && cmode == 0b1111 && !o2)
-            throw new Arm64UndefinedInstructionException("Advanced SIMD: modified immediate: q == 0, op == 1, cmode == 1111 and o2 == 0");
-
-        if (!op && o2 && !cmode.TestBit(3))
-            throw new Arm64UndefinedInstructionException("Advanced SIMD: modified immediate: op == 0, o2 == 1 and high bit of cmode not set");
-
-        if (!op && o2 && cmode.TestPattern(0b1100, 0b1000))
-            throw new Arm64UndefinedInstructionException("Advanced SIMD: modified immediate: op == 0, o2 == 1 and cmode matches 10xx");
-
-        if (!op && o2 && cmode.TestPattern(0b1110, 0b1100))
-            throw new Arm64UndefinedInstructionException("Advanced SIMD: modified immediate: op == 0, o2 == 1 and cmode matches 110x");
-
-        //That's all the undefined cases, now for the actual decoding
-        //There's only really 5 different mnemonics (movi, orr, fmov, mvni, bic) but they seem to follow no pattern
-        //for movi, op indicates shifted (0) vs not shifted (1)
-        //when not shifted, q indicates scalar (0) vs vector (1)
-        //mvni is always shifted
-
-        //easiest is just to brute force this to be honest
-
-        Arm64ArrangementSpecifier arrangement;
+        var imm8 = instruction.GetBits(16, 3) << 5 | instruction.GetBits(5, 5);
 
         if (cmode == 0b1111)
+            return FloatingPointModifiedImmediate(instruction, q, op, o2, imm8);
+
+        if (o2)
+            return Arm64Instruction.Undefined;
+
+        if (cmode == 0b1110)
         {
-            //Some variant of FMOV
-            //Either:
-            //  op         => (vector, imm), double precision
-            //  !op && !o2 => (vector, imm), single precision
-            //  !op && o2  => (vector, imm), half precision
-
-            arrangement = op
-                ? Arm64ArrangementSpecifier.TwoD //Double precision
-                : o2
-                    ? qFlag ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH //Half precision
-                    : qFlag
-                        ? Arm64ArrangementSpecifier.FourS
-                        : Arm64ArrangementSpecifier.TwoS; //Single precision
-
-            var convertedImmediate = Arm64CommonUtils.AdvancedSimdExpandImmediate(op, (byte)cmode, (byte) immediate);
-            
             return new()
             {
-                Mnemonic = Arm64Mnemonic.FMOV,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.V0 + rd,
-                Op0Arrangement = arrangement,
-                Op1Kind = Arm64OperandKind.Immediate,
-                Op1Imm = (long)convertedImmediate,
+                Mnemonic = Arm64Mnemonic.MOVI,
                 MnemonicCategory = Arm64MnemonicCategory.SimdConstantToRegister,
+                Op0 = op && !q
+                    ? Arm64Operand.FromRegister(Arm64Register.D0 + (int)instruction.GetBits(0, 5))
+                    : GetVector(instruction, 0, op ? Arm64ArrangementSpecifier.TwoD : GetArrangement(0b00, q)),
+                Op1 = Arm64Operand.FromImmediate(op ? ExpandToByteMask(imm8) : imm8),
             };
         }
 
-        Arm64Mnemonic mnemonic;
+        uint size;
         int shiftAmount;
-        var baseReg = Arm64Register.V0;
+        var shiftType = Arm64ShiftType.LSL;
+        var modifiesRegister = false;
 
-        if (!op)
+        if (cmode >> 1 == 0b110)
         {
-            //movi
-            if (cmode.TestPattern(0b1001, 0))
-                //32-bit shifted imm
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MOVI, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS, 8 * (int) ((cmode >> 1) & 0b11)); //0/8/16/24
-            else if (cmode.TestPattern(0b1101, 0b1000))
-                //16-bit shifted imm
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MOVI, qFlag ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH, cmode.TestBit(1) ? 8 : 0);
-            else if (cmode.TestPattern(0b1110, 0b1100))
-                //32-bit shifting ones
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MOVI, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS, cmode.TestBit(0) ? 16 : 8);
-            else if (cmode == 0b1110)
-                //8-bit
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MOVI, qFlag ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB, 0);
-            //orr
-            else if (cmode.TestPattern(0b1001, 0b0001))
-                //32-bit
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.ORR, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS, 8 * (int) ((cmode >> 1) & 0b11)); //0/8/16/24
-            else if (cmode.TestPattern(0b1101, 0b1001))
-                //16-bit
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.ORR, qFlag ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH, cmode.TestBit(1) ? 8 : 0);
-            else
-                throw new("Impossible cmode");
+            size = 0b10;
+            shiftType = Arm64ShiftType.MSL;
+            shiftAmount = cmode.TestBit(0) ? 16 : 8;
         }
         else
         {
-            //mvni
-            if (cmode.TestPattern(0b1001, 0))
-                //32-bit shifted imm
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MVNI, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS, 8 * (int) ((cmode >> 1) & 0b11)); //0/8/16/24
-            else if (cmode.TestPattern(0b1101, 0b1000))
-                //16-bit shifted imm
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MVNI, qFlag ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH, cmode.TestBit(1) ? 8 : 0);
-            else if (cmode.TestPattern(0b1110, 0b1100))
-                //32-bit shifting ones
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MVNI, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS, cmode.TestBit(0) ? 16 : 8);
-            //bic
-            else if (cmode.TestPattern(0b1001, 0b0001))
-                //32-bit
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.BIC, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS, 8 * (int) ((cmode >> 1) & 0b11)); //0/8/16/24
-            else if (cmode.TestPattern(0b1101, 0b1001))
-                //16-bit
-                (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.BIC, qFlag ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH, cmode.TestBit(1) ? 8 : 0);
-            //movi
-            else if (cmode == 0b1110)
-            {
-                immediate = (long) Arm64CommonUtils.AdvancedSimdExpandImmediate(op, (byte)cmode, (byte) immediate);
-                if (qFlag)
-                    (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MOVI, Arm64ArrangementSpecifier.TwoD, 0);
-                else
-                {
-                    //64-bit scalar
-                    baseReg = Arm64Register.D0;
-                    (mnemonic, arrangement, shiftAmount) = (Arm64Mnemonic.MOVI, Arm64ArrangementSpecifier.None, 0);
-                }
-            }
-            else
-                throw new("Impossible cmode");
+            size = cmode.TestBit(3) ? 0b01u : 0b10u;
+            shiftAmount = 8 * (int)(cmode.TestBit(3) ? cmode.GetBits(1, 1) : cmode.GetBits(1, 2));
+            modifiesRegister = cmode.TestBit(0);
         }
 
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op0Reg = baseReg + rd,
-            Op0Arrangement = arrangement,
-            Op1Kind = Arm64OperandKind.Immediate,
-            Op1Imm = immediate,
-            Op2Kind = shiftAmount > 0 ? Arm64OperandKind.Immediate : Arm64OperandKind.None,
-            Op2Imm = shiftAmount,
-            Op2ShiftType = shiftAmount > 0 ? Arm64ShiftType.LSL : Arm64ShiftType.NONE,
+            Mnemonic = modifiesRegister
+                ? op ? Arm64Mnemonic.BIC : Arm64Mnemonic.ORR
+                : op ? Arm64Mnemonic.MVNI : Arm64Mnemonic.MOVI,
             MnemonicCategory = Arm64MnemonicCategory.SimdConstantToRegister,
+            Op0 = GetVector(instruction, 0, GetArrangement(size, q)),
+            Op1 = shiftAmount == 0 ? Arm64Operand.FromImmediate(imm8) : Arm64Operand.FromShiftedImmediate(imm8, shiftType, shiftAmount),
         };
+    }
+
+    private static Arm64Instruction FloatingPointModifiedImmediate(uint instruction, bool q, bool op, bool o2, uint imm8)
+    {
+        //There is no double precision form with one element, nor one that also sets o2
+        if (op && (o2 || !q))
+            return Arm64Instruction.Undefined;
+
+        var size = op ? 0b11u : o2 ? 0b01u : 0b10u;
+
+        return new()
+        {
+            Mnemonic = Arm64Mnemonic.FMOV,
+            MnemonicCategory = Arm64MnemonicCategory.SimdConstantToRegister,
+            Op0 = GetVector(instruction, 0, GetArrangement(size, q)),
+            Op1 = Arm64Operand.FromFloatingPointImmediate(ExpandToDouble(imm8)),
+        };
+    }
+
+    /// <summary>
+    /// Turns every bit into a byte of zeroes or ones.
+    /// </summary>
+    private static long ExpandToByteMask(uint imm8)
+    {
+        var mask = 0UL;
+        for (var i = 0; i < 8; i++)
+        {
+            if (imm8.TestBit(i))
+                mask |= 0xFFUL << (i * 8);
+        }
+
+        return (long)mask;
+    }
+
+    /// <summary>
+    /// Expands abcdefgh to a double, a:NOT(b):bbbbbbbb:cdefgh followed by zeroes. The value is the same in the other precisions.
+    /// </summary>
+    private static double ExpandToDouble(uint imm8)
+    {
+        var sign = (ulong)(imm8 >> 7) << 63;
+        var upperExponent = imm8.TestBit(6) ? 0x3FC0UL : 0x4000UL;
+        var lowerExponentAndFraction = (ulong)(imm8 & 0b11_1111);
+        return BitConverter.Int64BitsToDouble((long)(sign | (upperExponent | lowerExponentAndFraction) << 48));
     }
 
     private static Arm64Instruction AdvancedSimdShiftByImmediate(uint instruction)
     {
+        var q = instruction.TestBit(30);
+        var u = instruction.TestBit(29);
+        var immh = instruction.GetBits(19, 4);
+        var opcode = instruction.GetBits(11, 5);
+
+        //The highest bit of immh is the element size, everything below it belongs to the amount
+        var size = immh >= 0b1000 ? 0b11u : immh >= 0b0100 ? 0b10u : immh >= 0b0010 ? 0b01u : 0b00u;
+        var encodedAmount = (int)instruction.GetBits(16, 7);
+        var elementBits = 8 << (int)size;
+        var leftAmount = encodedAmount - elementBits;
+        var rightAmount = 2 * elementBits - encodedAmount;
+
+        switch (opcode)
+        {
+            case 0b10000 or 0b10001 or 0b10010 or 0b10011:
+                return ShiftRightNarrow(instruction, q, u, opcode, size, rightAmount);
+            case 0b10100:
+                return ShiftLeftLong(instruction, q, u, size, leftAmount);
+            case 0b11100 or 0b11111 when size == 0b00:
+                return Arm64Instruction.Undefined;
+        }
+
+        var mnemonic = opcode switch
+        {
+            0b00000 => u ? Arm64Mnemonic.USHR : Arm64Mnemonic.SSHR,
+            0b00010 => u ? Arm64Mnemonic.USRA : Arm64Mnemonic.SSRA,
+            0b00100 => u ? Arm64Mnemonic.URSHR : Arm64Mnemonic.SRSHR,
+            0b00110 => u ? Arm64Mnemonic.URSRA : Arm64Mnemonic.SRSRA,
+            0b01000 when u => Arm64Mnemonic.SRI,
+            0b01010 => u ? Arm64Mnemonic.SLI : Arm64Mnemonic.SHL,
+            0b01100 when u => Arm64Mnemonic.SQSHLU,
+            0b01110 => u ? Arm64Mnemonic.UQSHL : Arm64Mnemonic.SQSHL,
+            0b11100 => u ? Arm64Mnemonic.UCVTF : Arm64Mnemonic.SCVTF,
+            0b11111 => u ? Arm64Mnemonic.FCVTZU : Arm64Mnemonic.FCVTZS,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID || IsSingleDoubleword(size, q))
+            return Arm64Instruction.Undefined;
+
+        var isLeftShift = opcode is 0b01010 or 0b01100 or 0b01110;
+        var isConversion = opcode is 0b11100 or 0b11111;
+        var arrangement = GetArrangement(size, q);
+
         return new()
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
+            Mnemonic = mnemonic,
+            MnemonicCategory = isConversion ? Arm64MnemonicCategory.FloatingPointConversion : Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = GetVector(instruction, 5, arrangement),
+            Op2 = Arm64Operand.FromImmediate(isLeftShift ? leftAmount : rightAmount),
+        };
+    }
+
+    private static Arm64Instruction ShiftRightNarrow(uint instruction, bool q, bool u, uint opcode, uint size, int amount)
+    {
+        if (size == 0b11)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = opcode switch
+            {
+                0b10000 when u => q ? Arm64Mnemonic.SQSHRUN2 : Arm64Mnemonic.SQSHRUN,
+                0b10000 => q ? Arm64Mnemonic.SHRN2 : Arm64Mnemonic.SHRN,
+                0b10001 when u => q ? Arm64Mnemonic.SQRSHRUN2 : Arm64Mnemonic.SQRSHRUN,
+                0b10001 => q ? Arm64Mnemonic.RSHRN2 : Arm64Mnemonic.RSHRN,
+                0b10010 when u => q ? Arm64Mnemonic.UQSHRN2 : Arm64Mnemonic.UQSHRN,
+                0b10010 => q ? Arm64Mnemonic.SQSHRN2 : Arm64Mnemonic.SQSHRN,
+                _ when u => q ? Arm64Mnemonic.UQRSHRN2 : Arm64Mnemonic.UQRSHRN,
+                _ => q ? Arm64Mnemonic.SQRSHRN2 : Arm64Mnemonic.SQRSHRN,
+            },
             MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, GetArrangement(size, q)),
+            Op1 = GetVector(instruction, 5, GetArrangement(size + 1, true)),
+            Op2 = Arm64Operand.FromImmediate(amount),
+        };
+    }
+
+    private static Arm64Instruction ShiftLeftLong(uint instruction, bool q, bool u, uint size, int amount)
+    {
+        if (size == 0b11)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = u
+                ? q ? Arm64Mnemonic.USHLL2 : Arm64Mnemonic.USHLL
+                : q ? Arm64Mnemonic.SSHLL2 : Arm64Mnemonic.SSHLL,
+            MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, GetArrangement(size + 1, true)),
+            Op1 = GetVector(instruction, 5, GetArrangement(size, q)),
+            Op2 = Arm64Operand.FromImmediate(amount),
         };
     }
 
     private static Arm64Instruction AdvancedSimdCopy(uint instruction)
     {
-        var qFlag = instruction.TestBit(30);
+        var q = instruction.TestBit(30);
         var op = instruction.TestBit(29);
-        var imm5 = ((instruction >> 16) & 0b1_1111);
-        var imm4 = ((instruction >> 11) & 0b1111);
-        var rn = (byte) ((instruction >> 5) & 0b1_1111);
-        var rd = (byte) (instruction & 0b1_1111);
-        
-        if((imm5 & 0b1111) == 0)
-            throw new Arm64UndefinedInstructionException("AdvancedSimdCopy: bottom 4 bits of imm5 must not be zero");
-        
-        if(op && !qFlag)
-            throw new Arm64UndefinedInstructionException("AdvancedSimdCopy: op must be zero when qFlag is zero");
+        var imm5 = instruction.GetBits(16, 5);
+        var imm4 = instruction.GetBits(11, 4);
 
-        if (op && qFlag)
+        if ((imm5 & 0b1111) == 0)
+            return Arm64Instruction.Undefined;
+
+        //The lowest bit that is set is the element size, everything above it is the index
+        var size = imm5.TestBit(0) ? 0b00u : imm5.TestBit(1) ? 0b01u : imm5.TestBit(2) ? 0b10u : 0b11u;
+        var index = imm5 >> ((int)size + 1);
+
+        if (op)
         {
-            //INS (element).
-            Arm64VectorElementWidth width;
-            uint index1;
-            uint index2;
-            
-            if(imm5.TestBit(0))
-                (width, index1, index2) = (Arm64VectorElementWidth.B, imm5 >> 1, imm4 & 0b1111);
-            else if(imm5.TestBit(1))
-                (width, index1, index2) = (Arm64VectorElementWidth.H, imm5 >> 2, (imm4 >> 1) & 0b111);
-            else if(imm5.TestBit(2))
-                (width, index1, index2) = (Arm64VectorElementWidth.S, imm5 >> 3, (imm4 >> 2) & 0b11);
-            else
-                (width, index1, index2) = (Arm64VectorElementWidth.D, imm5 >> 4, (imm4 >> 3) & 0b1);
+            if (!q)
+                return Arm64Instruction.Undefined;
 
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.INS,
-                Op0Kind = Arm64OperandKind.VectorRegisterElement,
-                Op0Reg = Arm64Register.V0 + rd,
-                Op0VectorElement = new Arm64VectorElement(width, (int)index1),
-                Op1Kind = Arm64OperandKind.VectorRegisterElement,
-                Op1Reg = Arm64Register.V0 + rn,
-                Op1VectorElement = new Arm64VectorElement(width, (int)index2),
-                MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
-            };
+            return CreateCopy(Arm64Mnemonic.INS, GetElement(instruction, 0, size, index), GetElement(instruction, 5, size, imm4 >> (int)size));
         }
 
-        var mnemonic = imm4 switch
+        switch (imm4)
         {
-            0b0000 => Arm64Mnemonic.DUP, //DUP (element)
-            0b0001 => Arm64Mnemonic.DUP, //DUP (general)
-            0b0101 => Arm64Mnemonic.SMOV,
-            0b0111 => Arm64Mnemonic.UMOV,
-            0b0011 when qFlag => Arm64Mnemonic.INS, //INS (general)
-            _ => throw new Arm64UndefinedInstructionException($"AdvancedSimdCopy: imm4 0x{imm4:X} is reserved")
-        };
-
-        if (mnemonic == Arm64Mnemonic.DUP)
-        {
-            Arm64VectorElementWidth elementWidth;
-            uint elementIndex;
-            Arm64ArrangementSpecifier arrangement;
-
-            if (imm5.TestBit(0))
-                (elementWidth, elementIndex, arrangement) = (Arm64VectorElementWidth.B, imm5 >> 1, qFlag ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB);
-            else if (imm5.TestBit(1))
-                (elementWidth, elementIndex, arrangement) = (Arm64VectorElementWidth.H, imm5 >> 2, qFlag ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH);
-            else if (imm5.TestBit(2))
-                (elementWidth, elementIndex, arrangement) = (Arm64VectorElementWidth.S, imm5 >> 3, qFlag ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS);
-            else if (imm5.TestBit(3) && qFlag)
-                (elementWidth, elementIndex, arrangement) = (Arm64VectorElementWidth.D, imm5 >> 4, Arm64ArrangementSpecifier.TwoD);
-            else
-                throw new Arm64UndefinedInstructionException("AdvancedSimdCopy: dup with 1d arrangement is reserved");
-
-            if (imm4 == 0b0000)
-                //DUP (element)
-                return new()
-                {
-                    Mnemonic = Arm64Mnemonic.DUP,
-                    Op0Kind = Arm64OperandKind.Register,
-                    Op0Reg = Arm64Register.V0 + rd,
-                    Op0Arrangement = arrangement,
-                    Op1Kind = Arm64OperandKind.VectorRegisterElement,
-                    Op1Reg = Arm64Register.V0 + rn,
-                    Op1VectorElement = new(elementWidth, (int)elementIndex),
-                    MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
-                };
-
-            //DUP (general)
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.DUP,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.V0 + rd,
-                Op0Arrangement = arrangement,
-                Op1Kind = Arm64OperandKind.Register,
-                Op1Reg = (elementWidth == Arm64VectorElementWidth.D ? Arm64Register.X0 : Arm64Register.W0) + rn,
-                MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
-            };
-        }
-
-        if (mnemonic is Arm64Mnemonic.SMOV or Arm64Mnemonic.UMOV)
-        {
-            var isSigned = mnemonic == Arm64Mnemonic.SMOV;
-            Arm64VectorElementWidth elementWidth;
-            uint elementIndex;
-
-            //smov: b/h to w or x, s to x only. umov: b/h/s to w, d to x only (and the wide b/h forms are reserved)
-            if (imm5.TestBit(0) && (isSigned || !qFlag))
-                (elementWidth, elementIndex) = (Arm64VectorElementWidth.B, imm5 >> 1);
-            else if (imm5.TestBit(1) && (isSigned || !qFlag))
-                (elementWidth, elementIndex) = (Arm64VectorElementWidth.H, imm5 >> 2);
-            else if (imm5.TestBit(2) && (isSigned ? qFlag : !qFlag))
-                (elementWidth, elementIndex) = (Arm64VectorElementWidth.S, imm5 >> 3);
-            else if (imm5.TestBit(3) && !isSigned && qFlag)
-                (elementWidth, elementIndex) = (Arm64VectorElementWidth.D, imm5 >> 4);
-            else
-                throw new Arm64UndefinedInstructionException($"AdvancedSimdCopy: reserved imm5/q combination for {mnemonic}");
-
-            return new()
-            {
-                Mnemonic = mnemonic,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = (qFlag ? Arm64Register.X0 : Arm64Register.W0) + rd,
-                Op1Kind = Arm64OperandKind.VectorRegisterElement,
-                Op1Reg = Arm64Register.V0 + rn,
-                Op1VectorElement = new(elementWidth, (int)elementIndex),
-                MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
-            };
-        }
-
-        //INS (general)
-        {
-            Arm64VectorElementWidth elementWidth;
-            uint elementIndex;
-            Arm64Register srcReg;
-
-            if (imm5.TestBit(0))
-                (elementWidth, elementIndex, srcReg) = (Arm64VectorElementWidth.B, imm5 >> 1, Arm64Register.W0 + rn);
-            else if (imm5.TestBit(1))
-                (elementWidth, elementIndex, srcReg) = (Arm64VectorElementWidth.H, imm5 >> 2, Arm64Register.W0 + rn);
-            else if (imm5.TestBit(2))
-                (elementWidth, elementIndex, srcReg) = (Arm64VectorElementWidth.S, imm5 >> 3, Arm64Register.W0 + rn);
-            else
-                (elementWidth, elementIndex, srcReg) = (Arm64VectorElementWidth.D, imm5 >> 4, Arm64Register.X0 + rn);
-
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.INS,
-                Op0Kind = Arm64OperandKind.VectorRegisterElement,
-                Op0Reg = Arm64Register.V0 + rd,
-                Op0VectorElement = new(elementWidth, (int)elementIndex),
-                Op1Kind = Arm64OperandKind.Register,
-                Op1Reg = srcReg,
-                MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
-            };
+            case 0b0000 when !IsSingleDoubleword(size, q):
+                return CreateCopy(Arm64Mnemonic.DUP, GetVector(instruction, 0, GetArrangement(size, q)), GetElement(instruction, 5, size, index));
+            case 0b0001 when !IsSingleDoubleword(size, q):
+                return CreateCopy(Arm64Mnemonic.DUP, GetVector(instruction, 0, GetArrangement(size, q)), GetGeneral(instruction, 5, size == 0b11));
+            case 0b0011 when q:
+                return CreateCopy(Arm64Mnemonic.INS, GetElement(instruction, 0, size, index), GetGeneral(instruction, 5, size == 0b11));
+            //Sign extension needs a register that is larger than the element
+            case 0b0101 when size < (q ? 0b11 : 0b10):
+                return CreateCopy(Arm64Mnemonic.SMOV, GetGeneral(instruction, 0, q), GetElement(instruction, 5, size, index));
+            //Zero extension to 64 bits is what a write to a W register does, so only doublewords go to X registers
+            case 0b0111 when q == (size == 0b11):
+                return CreateCopy(Arm64Mnemonic.UMOV, GetGeneral(instruction, 0, q), GetElement(instruction, 5, size, index));
+            default:
+                return Arm64Instruction.Undefined;
         }
     }
 
+    private static Arm64Instruction CreateCopy(Arm64Mnemonic mnemonic, in Arm64Operand destination, in Arm64Operand source) => new()
+    {
+        Mnemonic = mnemonic,
+        MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
+        Op0 = destination,
+        Op1 = source,
+    };
+
     private static Arm64Instruction AdvancedSimdTableLookup(uint instruction)
     {
+        if (instruction.GetBits(22, 2) != 0)
+            return Arm64Instruction.Undefined;
+
+        var arrangement = GetArrangement(0b00, instruction.TestBit(30));
+        var firstTableRegister = Arm64Register.V0 + (int)instruction.GetBits(5, 5);
+        var tableRegisterCount = (int)instruction.GetBits(13, 2) + 1;
+
         return new()
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister, 
+            Mnemonic = instruction.TestBit(12) ? Arm64Mnemonic.TBX : Arm64Mnemonic.TBL,
+            MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = Arm64Operand.FromRegisterList(firstTableRegister, tableRegisterCount, Arm64ArrangementSpecifier.SixteenB),
+            Op2 = GetVector(instruction, 16, arrangement),
         };
     }
 
     private static Arm64Instruction AdvancedSimdPermute(uint instruction)
     {
         var q = instruction.TestBit(30);
-        var size = (instruction >> 22) & 0b11;
-        var rm = (int)(instruction >> 16) & 0b1_1111;
-        var opcode = (instruction >> 12) & 0b111;
-        var rn = (int)(instruction >> 5) & 0b1_1111;
-        var rd = (int)instruction & 0b1_1111;
+        var size = instruction.GetBits(22, 2);
 
-        var mnemonic = opcode switch
+        var mnemonic = instruction.GetBits(12, 3) switch
         {
             0b001 => Arm64Mnemonic.UZP1,
             0b010 => Arm64Mnemonic.TRN1,
@@ -398,89 +317,395 @@ internal static class Arm64NonScalarAdvancedSimd
             0b101 => Arm64Mnemonic.UZP2,
             0b110 => Arm64Mnemonic.TRN2,
             0b111 => Arm64Mnemonic.ZIP2,
-            _ => throw new Arm64UndefinedInstructionException($"Advanced SIMD permute: opcode 0x{opcode:X} is unallocated")
+            _ => Arm64Mnemonic.INVALID,
         };
 
-        var arrangement = size switch
-        {
-            0b00 => q ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB,
-            0b01 => q ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH,
-            0b10 => q ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS,
-            0b11 when q => Arm64ArrangementSpecifier.TwoD,
-            _ => throw new Arm64UndefinedInstructionException("Advanced SIMD permute: 1d arrangement is reserved")
-        };
+        if (mnemonic == Arm64Mnemonic.INVALID || IsSingleDoubleword(size, q))
+            return Arm64Instruction.Undefined;
+
+        var arrangement = GetArrangement(size, q);
 
         return new()
         {
             Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.V0 + rd,
-            Op0Arrangement = arrangement,
-            Op1Kind = Arm64OperandKind.Register,
-            Op1Reg = Arm64Register.V0 + rn,
-            Op1Arrangement = arrangement,
-            Op2Kind = Arm64OperandKind.Register,
-            Op2Reg = Arm64Register.V0 + rm,
-            Op2Arrangement = arrangement,
             MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = GetVector(instruction, 5, arrangement),
+            Op2 = GetVector(instruction, 16, arrangement),
         };
     }
 
     private static Arm64Instruction AdvancedSimdExtract(uint instruction)
     {
         var q = instruction.TestBit(30);
-        var rm = (int)(instruction >> 16) & 0b1_1111;
-        var imm4 = (instruction >> 11) & 0b1111;
-        var rn = (int)(instruction >> 5) & 0b1_1111;
-        var rd = (int)instruction & 0b1_1111;
+        var index = instruction.GetBits(11, 4);
 
-        if (!q && imm4.TestBit(3))
-            throw new Arm64UndefinedInstructionException("Advanced SIMD extract: imm4 bit 3 must be 0 for the 64-bit variant");
+        if (instruction.GetBits(22, 2) != 0 || !q && index.TestBit(3))
+            return Arm64Instruction.Undefined;
 
-        var arrangement = q ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB;
+        var arrangement = GetArrangement(0b00, q);
 
         return new()
         {
             Mnemonic = Arm64Mnemonic.EXT,
-            Op0Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.V0 + rd,
-            Op0Arrangement = arrangement,
-            Op1Kind = Arm64OperandKind.Register,
-            Op1Reg = Arm64Register.V0 + rn,
-            Op1Arrangement = arrangement,
-            Op2Kind = Arm64OperandKind.Register,
-            Op2Reg = Arm64Register.V0 + rm,
-            Op2Arrangement = arrangement,
-            Op3Kind = Arm64OperandKind.Immediate,
-            Op3Imm = imm4,
             MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
-        };
-    }
-
-    private static Arm64Instruction AdvancedSimdTwoRegisterMiscFp16(uint instruction)
-    {
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.Unspecified, //Could be convert to/from float, or fp comparison, or fp math
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = GetVector(instruction, 5, arrangement),
+            Op2 = GetVector(instruction, 16, arrangement),
+            Op3 = Arm64Operand.FromImmediate(index),
         };
     }
 
     private static Arm64Instruction AdvancedSimdTwoRegisterMisc(uint instruction)
     {
+        var q = instruction.TestBit(30);
+        var u = instruction.TestBit(29);
+        var size = instruction.GetBits(22, 2);
+        var opcode = instruction.GetBits(12, 5);
+
+        switch (opcode)
+        {
+            case 0b00010 or 0b00110:
+                return AddLongPairwise(instruction, q, u, size, opcode);
+            case 0b10010 or 0b10011 or 0b10100:
+                return NarrowOrShiftLong(instruction, q, u, size, opcode);
+            case >= 0b01100:
+                return FloatingPointTwoRegisterMisc(instruction, q, u, size, opcode);
+        }
+
+        var mnemonic = opcode switch
+        {
+            0b00000 when u => size <= 0b01 ? Arm64Mnemonic.REV32 : Arm64Mnemonic.INVALID,
+            0b00000 when size != 0b11 => Arm64Mnemonic.REV64,
+            0b00001 when !u && size == 0b00 => Arm64Mnemonic.REV16,
+            0b00011 => u ? Arm64Mnemonic.USQADD : Arm64Mnemonic.SUQADD,
+            0b00100 when size != 0b11 => u ? Arm64Mnemonic.CLZ : Arm64Mnemonic.CLS,
+            0b00101 when size == 0b00 => u ? Arm64Mnemonic.NOT : Arm64Mnemonic.CNT,
+            0b00101 when u && size == 0b01 => Arm64Mnemonic.RBIT,
+            0b00111 => u ? Arm64Mnemonic.SQNEG : Arm64Mnemonic.SQABS,
+            0b01000 => u ? Arm64Mnemonic.CMGE : Arm64Mnemonic.CMGT,
+            0b01001 => u ? Arm64Mnemonic.CMLE : Arm64Mnemonic.CMEQ,
+            0b01010 when !u => Arm64Mnemonic.CMLT,
+            0b01011 => u ? Arm64Mnemonic.NEG : Arm64Mnemonic.ABS,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID || IsSingleDoubleword(size, q))
+            return Arm64Instruction.Undefined;
+
+        //RBIT works on bytes, its size only tells it from NOT
+        var arrangement = GetArrangement(mnemonic == Arm64Mnemonic.RBIT ? 0b00 : size, q);
+        var isComparison = opcode is 0b01000 or 0b01001 or 0b01010;
+
         return new()
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.Unspecified, //could be comparison, math, general data processing, or comparison
+            Mnemonic = mnemonic,
+            MnemonicCategory = isComparison ? Arm64MnemonicCategory.SimdComparison : Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = GetVector(instruction, 5, arrangement),
+            Op2 = isComparison ? Arm64Operand.FromImmediate(0) : default,
         };
     }
 
-    private static Arm64Instruction AdvancedSimdAcrossLanes(uint instruction)
+    private static Arm64Instruction AddLongPairwise(uint instruction, bool q, bool u, uint size, uint opcode)
     {
+        if (size == 0b11)
+            return Arm64Instruction.Undefined;
+
+        var accumulates = opcode == 0b00110;
+
         return new()
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath, 
+            Mnemonic = accumulates
+                ? u ? Arm64Mnemonic.UADALP : Arm64Mnemonic.SADALP
+                : u ? Arm64Mnemonic.UADDLP : Arm64Mnemonic.SADDLP,
+            MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, GetArrangement(size + 1, q)),
+            Op1 = GetVector(instruction, 5, GetArrangement(size, q)),
         };
+    }
+
+    private static Arm64Instruction NarrowOrShiftLong(uint instruction, bool q, bool u, uint size, uint opcode)
+    {
+        if (size == 0b11)
+            return Arm64Instruction.Undefined;
+
+        var narrow = GetArrangement(size, q);
+        var wide = GetArrangement(size + 1, true);
+
+        if (opcode == 0b10011)
+        {
+            if (!u)
+                return Arm64Instruction.Undefined;
+
+            return new()
+            {
+                Mnemonic = q ? Arm64Mnemonic.SHLL2 : Arm64Mnemonic.SHLL,
+                MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+                Op0 = GetVector(instruction, 0, wide),
+                Op1 = GetVector(instruction, 5, narrow),
+                Op2 = Arm64Operand.FromImmediate(8 << (int)size),
+            };
+        }
+
+        return new()
+        {
+            Mnemonic = opcode switch
+            {
+                0b10010 when u => q ? Arm64Mnemonic.SQXTUN2 : Arm64Mnemonic.SQXTUN,
+                0b10010 => q ? Arm64Mnemonic.XTN2 : Arm64Mnemonic.XTN,
+                _ when u => q ? Arm64Mnemonic.UQXTN2 : Arm64Mnemonic.UQXTN,
+                _ => q ? Arm64Mnemonic.SQXTN2 : Arm64Mnemonic.SQXTN,
+            },
+            MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, narrow),
+            Op1 = GetVector(instruction, 5, wide),
+        };
+    }
+
+    private static Arm64Instruction FloatingPointTwoRegisterMisc(uint instruction, bool q, bool u, uint size, uint opcode)
+    {
+        //The upper bit of size belongs to the opcode here, the lower one is the precision
+        var isAlternative = size.TestBit(1);
+        var isDouble = size.TestBit(0);
+
+        if (opcode is 0b10110 or 0b10111)
+            return ConvertPrecision(instruction, q, u, size, opcode);
+
+        var mnemonic = GetFloatingPointMnemonic(u, isAlternative, opcode);
+        if (mnemonic == Arm64Mnemonic.INVALID)
+        {
+            mnemonic = opcode switch
+            {
+                0b11100 when isAlternative && !isDouble => u ? Arm64Mnemonic.URSQRTE : Arm64Mnemonic.URECPE,
+                0b11110 when !isAlternative => u ? Arm64Mnemonic.FRINT32X : Arm64Mnemonic.FRINT32Z,
+                0b11111 when !isAlternative => u ? Arm64Mnemonic.FRINT64X : Arm64Mnemonic.FRINT64Z,
+                _ => Arm64Mnemonic.INVALID,
+            };
+        }
+
+        if (mnemonic == Arm64Mnemonic.INVALID || isDouble && !q)
+            return Arm64Instruction.Undefined;
+
+        return CreateFloatingPointTwoRegisterMisc(instruction, mnemonic, opcode, GetArrangement(isDouble ? 0b11u : 0b10u, q));
+    }
+
+    private static Arm64Instruction ConvertPrecision(uint instruction, bool q, bool u, uint size, uint opcode)
+    {
+        var lengthens = opcode == 0b10111;
+        var mnemonic = size switch
+        {
+            0b00 or 0b01 when lengthens && !u => q ? Arm64Mnemonic.FCVTL2 : Arm64Mnemonic.FCVTL,
+            0b00 or 0b01 when !lengthens && !u => q ? Arm64Mnemonic.FCVTN2 : Arm64Mnemonic.FCVTN,
+            0b01 when !lengthens => q ? Arm64Mnemonic.FCVTXN2 : Arm64Mnemonic.FCVTXN,
+            0b10 when !lengthens && !u => q ? Arm64Mnemonic.BFCVTN2 : Arm64Mnemonic.BFCVTN,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        var narrowSize = size.TestBit(0) ? 0b10u : 0b01u;
+        var narrow = GetArrangement(narrowSize, q);
+        var wide = GetArrangement(narrowSize + 1, true);
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.FloatingPointConversion,
+            Op0 = GetVector(instruction, 0, lengthens ? wide : narrow),
+            Op1 = GetVector(instruction, 5, lengthens ? narrow : wide),
+        };
+    }
+
+    private static Arm64Instruction AdvancedSimdTwoRegisterMiscFp16(uint instruction)
+    {
+        if (!instruction.TestBit(22))
+            return Arm64Instruction.Undefined;
+
+        var opcode = instruction.GetBits(12, 5);
+        var mnemonic = GetFloatingPointMnemonic(instruction.TestBit(29), instruction.TestBit(23), opcode);
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        return CreateFloatingPointTwoRegisterMisc(instruction, mnemonic, opcode, GetArrangement(0b01, instruction.TestBit(30)));
+    }
+
+    private static Arm64Instruction CreateFloatingPointTwoRegisterMisc(uint instruction, Arm64Mnemonic mnemonic, uint opcode, Arm64ArrangementSpecifier arrangement)
+    {
+        var isComparison = opcode is 0b01100 or 0b01101 or 0b01110;
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = isComparison
+                ? Arm64MnemonicCategory.SimdComparison
+                : IsIntegerConversion(mnemonic)
+                    ? Arm64MnemonicCategory.FloatingPointConversion
+                    : Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = GetVector(instruction, 5, arrangement),
+            Op2 = isComparison ? Arm64Operand.FromFloatingPointImmediate(0) : default,
+        };
+    }
+
+    /// <summary>
+    /// The instructions that exist in all three precisions.
+    /// </summary>
+    private static Arm64Mnemonic GetFloatingPointMnemonic(bool u, bool isAlternative, uint opcode)
+    {
+        if (isAlternative)
+        {
+            return opcode switch
+            {
+                0b01100 => u ? Arm64Mnemonic.FCMGE : Arm64Mnemonic.FCMGT,
+                0b01101 => u ? Arm64Mnemonic.FCMLE : Arm64Mnemonic.FCMEQ,
+                0b01110 when !u => Arm64Mnemonic.FCMLT,
+                0b01111 => u ? Arm64Mnemonic.FNEG : Arm64Mnemonic.FABS,
+                0b11000 when !u => Arm64Mnemonic.FRINTP,
+                0b11001 => u ? Arm64Mnemonic.FRINTI : Arm64Mnemonic.FRINTZ,
+                0b11010 => u ? Arm64Mnemonic.FCVTPU : Arm64Mnemonic.FCVTPS,
+                0b11011 => u ? Arm64Mnemonic.FCVTZU : Arm64Mnemonic.FCVTZS,
+                0b11101 => u ? Arm64Mnemonic.FRSQRTE : Arm64Mnemonic.FRECPE,
+                0b11111 when u => Arm64Mnemonic.FSQRT,
+                _ => Arm64Mnemonic.INVALID,
+            };
+        }
+
+        return opcode switch
+        {
+            0b11000 => u ? Arm64Mnemonic.FRINTA : Arm64Mnemonic.FRINTN,
+            0b11001 => u ? Arm64Mnemonic.FRINTX : Arm64Mnemonic.FRINTM,
+            0b11010 => u ? Arm64Mnemonic.FCVTNU : Arm64Mnemonic.FCVTNS,
+            0b11011 => u ? Arm64Mnemonic.FCVTMU : Arm64Mnemonic.FCVTMS,
+            0b11100 => u ? Arm64Mnemonic.FCVTAU : Arm64Mnemonic.FCVTAS,
+            0b11101 => u ? Arm64Mnemonic.UCVTF : Arm64Mnemonic.SCVTF,
+            _ => Arm64Mnemonic.INVALID,
+        };
+    }
+
+    private static bool IsIntegerConversion(Arm64Mnemonic mnemonic) => mnemonic
+        is Arm64Mnemonic.FCVTNS or Arm64Mnemonic.FCVTNU
+        or Arm64Mnemonic.FCVTMS or Arm64Mnemonic.FCVTMU
+        or Arm64Mnemonic.FCVTAS or Arm64Mnemonic.FCVTAU
+        or Arm64Mnemonic.FCVTPS or Arm64Mnemonic.FCVTPU
+        or Arm64Mnemonic.FCVTZS or Arm64Mnemonic.FCVTZU
+        or Arm64Mnemonic.SCVTF or Arm64Mnemonic.UCVTF;
+
+    private static Arm64Instruction AdvancedSimdAcrossLanes(uint instruction)
+    {
+        var q = instruction.TestBit(30);
+        var u = instruction.TestBit(29);
+        var size = instruction.GetBits(22, 2);
+        var opcode = instruction.GetBits(12, 5);
+
+        if (opcode is 0b01100 or 0b01111)
+            return FloatingPointAcrossLanes(instruction, q, u, size, opcode);
+
+        var mnemonic = opcode switch
+        {
+            0b00011 => u ? Arm64Mnemonic.UADDLV : Arm64Mnemonic.SADDLV,
+            0b01010 => u ? Arm64Mnemonic.UMAXV : Arm64Mnemonic.SMAXV,
+            0b11010 => u ? Arm64Mnemonic.UMINV : Arm64Mnemonic.SMINV,
+            0b11011 when !u => Arm64Mnemonic.ADDV,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        //Two elements are what the pairwise instructions are for
+        if (mnemonic == Arm64Mnemonic.INVALID || size == 0b11 || size == 0b10 && !q)
+            return Arm64Instruction.Undefined;
+
+        var isLong = opcode == 0b00011;
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetScalar(instruction, isLong ? size + 1 : size),
+            Op1 = GetVector(instruction, 5, GetArrangement(size, q)),
+        };
+    }
+
+    private static Arm64Instruction FloatingPointAcrossLanes(uint instruction, bool q, bool u, uint size, uint opcode)
+    {
+        //U is the precision here, half or single, and single needs four elements
+        if (size.TestBit(0) || u && !q)
+            return Arm64Instruction.Undefined;
+
+        var isMinimum = size.TestBit(1);
+        var elementSize = u ? 0b10u : 0b01u;
+
+        return new()
+        {
+            Mnemonic = opcode == 0b01100
+                ? isMinimum ? Arm64Mnemonic.FMINNMV : Arm64Mnemonic.FMAXNMV
+                : isMinimum ? Arm64Mnemonic.FMINV : Arm64Mnemonic.FMAXV,
+            MnemonicCategory = Arm64MnemonicCategory.SimdVectorMath,
+            Op0 = GetScalar(instruction, elementSize),
+            Op1 = GetVector(instruction, 5, GetArrangement(elementSize, q)),
+        };
+    }
+
+    private static Arm64Instruction CryptoAes(uint instruction)
+    {
+        var isAllocated = instruction.TestBit(30) && !instruction.TestBit(29) && instruction.GetBits(22, 2) == 0;
+        var mnemonic = instruction.GetBits(12, 5) switch
+        {
+            0b00100 => Arm64Mnemonic.AESE,
+            0b00101 => Arm64Mnemonic.AESD,
+            0b00110 => Arm64Mnemonic.AESMC,
+            0b00111 => Arm64Mnemonic.AESIMC,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (!isAllocated || mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.SimdCryptographic,
+            Op0 = GetVector(instruction, 0, Arm64ArrangementSpecifier.SixteenB),
+            Op1 = GetVector(instruction, 5, Arm64ArrangementSpecifier.SixteenB),
+        };
+    }
+
+    /// <summary>
+    /// Whether a vector would be a single doubleword (1D), which most instructions only support in their scalar form.
+    /// </summary>
+    private static bool IsSingleDoubleword(uint size, bool q) => size == 0b11 && !q;
+
+    private static Arm64ArrangementSpecifier GetArrangement(uint size, bool q) => size switch
+    {
+        0b00 => q ? Arm64ArrangementSpecifier.SixteenB : Arm64ArrangementSpecifier.EightB,
+        0b01 => q ? Arm64ArrangementSpecifier.EightH : Arm64ArrangementSpecifier.FourH,
+        0b10 => q ? Arm64ArrangementSpecifier.FourS : Arm64ArrangementSpecifier.TwoS,
+        _ => q ? Arm64ArrangementSpecifier.TwoD : Arm64ArrangementSpecifier.OneD,
+    };
+
+    private static Arm64Operand GetVector(uint instruction, int lowestBit, Arm64ArrangementSpecifier arrangement) =>
+        Arm64Operand.FromRegister(Arm64Register.V0 + (int)instruction.GetBits(lowestBit, 5), arrangement);
+
+    private static Arm64Operand GetElement(uint instruction, int lowestBit, uint size, uint index) => new()
+    {
+        Kind = Arm64OperandKind.VectorRegisterElement,
+        Register = Arm64Register.V0 + (int)instruction.GetBits(lowestBit, 5),
+        VectorElement = new(Arm64VectorElementWidth.B + (int)size, (int)index),
+    };
+
+    private static Arm64Operand GetGeneral(uint instruction, int lowestBit, bool is64Bit) =>
+        Arm64Operand.FromRegister(is64Bit ? instruction.GetX(lowestBit) : instruction.GetW(lowestBit));
+
+    private static Arm64Operand GetScalar(uint instruction, uint size)
+    {
+        var firstRegister = size switch
+        {
+            0b00 => Arm64Register.B0,
+            0b01 => Arm64Register.H0,
+            0b10 => Arm64Register.S0,
+            _ => Arm64Register.D0,
+        };
+
+        return Arm64Operand.FromRegister(firstRegister + (int)instruction.GetBits(0, 5));
     }
 }
