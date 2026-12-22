@@ -231,6 +231,36 @@ public class InstructionModelTests
     }
 
     [Fact]
+    public void RegisterListsAreOneOperand()
+    {
+        var instruction = Disassembler.DisassembleSingleInstruction(0x4C9F0024); //st4 { v4.16b, v5.16b, v6.16b, v7.16b }, [x1], #64
+
+        Assert.Equal(2, instruction.OperandCount);
+        Assert.Equal(Arm64OperandKind.RegisterList, instruction.Op0Kind);
+        Assert.Equal(Arm64Register.V4, instruction.Op0Reg);
+        Assert.Equal(4, instruction.Op0.RegisterCount);
+        Assert.Equal(1, instruction.Op0.RegisterStride);
+        Assert.Equal(Arm64ArrangementSpecifier.SixteenB, instruction.Op0Arrangement);
+        Assert.Equal(Arm64OperandKind.Memory, instruction.Op1Kind);
+        Assert.Equal(Arm64MemoryIndexMode.PostIndex, instruction.MemIndexMode);
+        Assert.Equal(64, instruction.MemOffset);
+    }
+
+    [Fact]
+    public void IndexedRegisterListsHaveAnElement()
+    {
+        var instruction = Disassembler.DisassembleSingleInstruction(0x4DE39041); //ld2 { v1.s, v2.s }[3], [x2], x3
+
+        Assert.Equal(2, instruction.OperandCount);
+        Assert.Equal(Arm64OperandKind.IndexedRegisterList, instruction.Op0Kind);
+        Assert.Equal(Arm64Register.V1, instruction.Op0Reg);
+        Assert.Equal(2, instruction.Op0.RegisterCount);
+        Assert.Equal(Arm64ArrangementSpecifier.S, instruction.Op0Arrangement);
+        Assert.Equal(3, instruction.Op0VectorElement.Index);
+        Assert.Equal(Arm64Register.X3, instruction.MemAddendReg);
+    }
+
+    [Fact]
     public void VectorRegistersOnlyGoByTheirQNameAsAWhole()
     {
         Assert.Equal("q1", Arm64Operand.FromRegister(Arm64Register.V1).ToString());
