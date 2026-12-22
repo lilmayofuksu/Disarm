@@ -497,4 +497,21 @@ public class LoadStoreTests : BaseDisarmTest
         //option<1> == 0 is unallocated for register offset loads/stores
         DisassembleAndCheckMnemonic(0xB8638841, Arm64Mnemonic.INVALID);
     }
+
+    [Fact]
+    public void TestLoadAcquireRcPc()
+    {
+        //compilers set every bit of Rs, which is ignored
+        var insn = DisassembleAndCheckMnemonic(0xB8BFC020, Arm64Mnemonic.LDAPR);
+        Assert.Equal("0x00000000 ldapr w0, [x1]", insn.ToString());
+
+        insn = DisassembleAndCheckMnemonic(0xF8BFC020, Arm64Mnemonic.LDAPR);
+        Assert.Equal("0x00000000 ldapr x0, [x1]", insn.ToString());
+
+        insn = DisassembleAndCheckMnemonic(0x38BFC020, Arm64Mnemonic.LDAPRB);
+        Assert.Equal("0x00000000 ldaprb w0, [x1]", insn.ToString());
+
+        insn = DisassembleAndCheckMnemonic(0x78BFC020, Arm64Mnemonic.LDAPRH);
+        Assert.Equal("0x00000000 ldaprh w0, [x1]", insn.ToString());
+    }
 }
