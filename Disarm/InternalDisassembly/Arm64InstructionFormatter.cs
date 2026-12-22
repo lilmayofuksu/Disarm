@@ -71,7 +71,7 @@ internal static class Arm64InstructionFormatter
                     text.Append('!');
                 break;
             case Arm64OperandKind.VectorRegisterElement:
-                AppendRegister(text, operand.Register, operand.Arrangement);
+                AppendVectorRegister(text, operand.Register, operand.Arrangement);
                 if (operand.VectorElement.Width != Arm64VectorElementWidth.None)
                     text.Append('.').Append(char.ToLowerInvariant(operand.VectorElement.Width.ToString()[0]));
                 text.Append('[').Append(operand.VectorElement.Index).Append(']');
