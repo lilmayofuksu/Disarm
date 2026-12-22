@@ -17,6 +17,8 @@ public class ScalableModelTests
     [InlineData(0x44A54048, Arm64ArrangementSpecifier.B, Arm64VectorElementWidth.S, 0)] //cdot z8.s, z2.b, z5.b[0], #0
     [InlineData(0x44F0478D, Arm64ArrangementSpecifier.H, Arm64VectorElementWidth.D, 1)] //cdot z13.d, z28.h, z0.h[1], #90
     [InlineData(0x64394210, Arm64ArrangementSpecifier.H, Arm64VectorElementWidth.S, 3)] //fdot z16.s, z16.h, z1.h[3]
+    [InlineData(0x642A4792, Arm64ArrangementSpecifier.B, Arm64VectorElementWidth.H, 2)] //fdot z18.h, z28.b, z2.b[2]
+    [InlineData(0x64624608, Arm64ArrangementSpecifier.B, Arm64VectorElementWidth.S, 0)] //fdot z8.s, z16.b, z2.b[0]
     [InlineData(0x6471403A, Arm64ArrangementSpecifier.H, Arm64VectorElementWidth.S, 2)] //bfdot z26.s, z1.h, z1.h[2]
     [InlineData(0xC1549622, Arm64ArrangementSpecifier.B, Arm64VectorElementWidth.S, 1)] //sdot za.s[w8, 2, vgx4], { z16.b - z19.b }, z4.b[1]
     [InlineData(0xC1D7C40F, Arm64ArrangementSpecifier.H, Arm64VectorElementWidth.D, 1)] //sdot za.d[w10, 7, vgx4], { z0.h - z3.h }, z7.h[1]
