@@ -1,0 +1,1 @@
+0xFFFFEC00 0xD91F0C00 GCSSTR and GCSSTTR store to the address in Xn|SP, which the architecture and later LLVM versions write as [Xn|SP]; LLVM 17 leaves out the brackets

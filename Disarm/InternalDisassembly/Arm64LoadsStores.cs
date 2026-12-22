@@ -1,1108 +1,394 @@
 ﻿namespace Disarm.InternalDisassembly;
 
-internal static class Arm64LoadsStores
+/// <summary>
+/// Loads and stores, except those of whole vector structures.
+/// </summary>
+internal static partial class Arm64LoadsStores
 {
+    //By the size and opc fields
+    private static readonly Arm64Mnemonic[] ScaledMnemonics =
+    {
+        Arm64Mnemonic.STRB, Arm64Mnemonic.LDRB, Arm64Mnemonic.LDRSB, Arm64Mnemonic.LDRSB,
+        Arm64Mnemonic.STRH, Arm64Mnemonic.LDRH, Arm64Mnemonic.LDRSH, Arm64Mnemonic.LDRSH,
+        Arm64Mnemonic.STR, Arm64Mnemonic.LDR, Arm64Mnemonic.LDRSW, Arm64Mnemonic.INVALID,
+        Arm64Mnemonic.STR, Arm64Mnemonic.LDR, Arm64Mnemonic.PRFM, Arm64Mnemonic.INVALID,
+    };
+
+    private static readonly Arm64Mnemonic[] UnscaledMnemonics =
+    {
+        Arm64Mnemonic.STURB, Arm64Mnemonic.LDURB, Arm64Mnemonic.LDURSB, Arm64Mnemonic.LDURSB,
+        Arm64Mnemonic.STURH, Arm64Mnemonic.LDURH, Arm64Mnemonic.LDURSH, Arm64Mnemonic.LDURSH,
+        Arm64Mnemonic.STUR, Arm64Mnemonic.LDUR, Arm64Mnemonic.LDURSW, Arm64Mnemonic.INVALID,
+        Arm64Mnemonic.STUR, Arm64Mnemonic.LDUR, Arm64Mnemonic.PRFUM, Arm64Mnemonic.INVALID,
+    };
+
+    private static readonly Arm64Mnemonic[] UnprivilegedMnemonics =
+    {
+        Arm64Mnemonic.STTRB, Arm64Mnemonic.LDTRB, Arm64Mnemonic.LDTRSB, Arm64Mnemonic.LDTRSB,
+        Arm64Mnemonic.STTRH, Arm64Mnemonic.LDTRH, Arm64Mnemonic.LDTRSH, Arm64Mnemonic.LDTRSH,
+        Arm64Mnemonic.STTR, Arm64Mnemonic.LDTR, Arm64Mnemonic.LDTRSW, Arm64Mnemonic.INVALID,
+        Arm64Mnemonic.STTR, Arm64Mnemonic.LDTR, Arm64Mnemonic.INVALID, Arm64Mnemonic.INVALID,
+    };
+
     public static Arm64Instruction Disassemble(uint instruction)
     {
-        var op0 = instruction >> 28; //Bits 28-31
-        var op1 = (instruction >> 26) & 1; //Bit 26
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op3 = (instruction >> 16) & 0b11_1111; //Bits 16-21
-        var op4 = (instruction >> 10) & 0b11; //Bits 10-11
-
-        //As can perhaps be imagined, this is by far the most deeply-nested tree of instructions
-        //At this level, despite having 5 separate operands to differentiate which path we take, most of these paths are defined by masks, not by values.
-        //Unfortunately, this makes the code a bit ugly.
-
-        //They are, at least, *somewhat* grouped by category using op0
-        if (op0 == 0b1101 && op1 == 0 && op2 >> 1 == 1 && op3 >> 5 == 1)
-            //Literally the only concretely defined value for op0, but it still needs others to match conditions - load/store memory tags
-            return DisassembleLoadStoreMemoryTags(instruction);
-
-        //Five more categories for op0
-
-        if ((op0 & 0b1011) == 0b1000)
+        return instruction.GetBits(28, 2) switch
         {
-            //Load/store exclusive pair, or undefined
-            if (op1 == 0 && op2 == 0 && op3.TestBit(5))
-                return LoadStoreExclusivePair(instruction);
+            0b00 => DisassembleExclusiveOrderedOrCompareAndSwap(instruction),
+            0b01 when !instruction.TestBit(24) => LoadLiteral(instruction),
+            0b01 => DisassembleOrderedOffsetTagOrMemoryCopy(instruction),
+            0b10 => LoadStorePair(instruction),
+            _ => DisassembleRegisterOrAtomic(instruction),
+        };
+    }
 
-            if (op1 == 1)
-                throw new Arm64UndefinedInstructionException($"Load/store: Undefined instruction - op0={op0} and op1={op1}");
-            
-            //Drop to below
+    private static Arm64Instruction DisassembleExclusiveOrderedOrCompareAndSwap(uint instruction)
+    {
+        //Neither vector registers nor bit 24 are used here
+        if (instruction.TestBit(26) || instruction.TestBit(24))
+            return Arm64Instruction.Undefined;
+
+        var isPairOrCompare = instruction.TestBit(21);
+        if (instruction.TestBit(23))
+            return isPairOrCompare ? CompareAndSwap(instruction) : LoadStoreOrdered(instruction);
+
+        if (!isPairOrCompare)
+            return LoadStoreExclusive(instruction);
+
+        return instruction.TestBit(31) ? LoadStoreExclusivePair(instruction) : CompareAndSwapPair(instruction);
+    }
+
+    private static Arm64Instruction DisassembleOrderedOffsetTagOrMemoryCopy(uint instruction)
+    {
+        var size = instruction.GetBits(30, 2);
+        var kind = instruction.GetBits(10, 2);
+
+        if (instruction.TestBit(21))
+        {
+            if (instruction.TestBit(26))
+                return Arm64Instruction.Undefined;
+
+            return size switch
+            {
+                0b11 => LoadStoreTag(instruction),
+                0b10 => Arm64Instruction.Undefined,
+                _ => kind switch
+                {
+                    0b00 => AtomicPair(instruction),
+                    0b10 => CheckedCompareAndSwap(instruction),
+                    0b11 => CheckedCompareAndSwapPair(instruction),
+                    _ => Arm64Instruction.Undefined,
+                },
+            };
         }
 
-        //The last 4 categories look only at the last 2 bits of op0, so we can switch now
-        op0 &= 0b11;
+        if (kind == 0b01)
+            return size == 0 ? MemoryCopyOrSet(instruction) : Arm64Instruction.Undefined;
 
-        //Ok i lied half of these are barely grouped at all in any way that makes sense to me 
-        return op0 switch
+        if (instruction.TestBit(26))
+            return kind == 0b10 ? LoadStoreOrderedUnscaled(instruction) : Arm64Instruction.Undefined;
+
+        return kind switch
         {
-            0b00 => DisassembleLoadStoreExclusiveRegOrderedOrCompareSwap(instruction), //load/store exclusive reg, load/store ordered, or compare + swap 
-            0b01 => DisassembleLdAprRegisterLiteralOrMemoryCopySet(instruction), //ldapr/stlr unscaled immediate, load register literal, or memory copy/set
-            0b10 => DisassembleLoadStorePairs(instruction), //actual group! load/store pairs
-            0b11 => DisassembleLoadStoreRegisterOrAtomic(instruction), //various kinds of load/store register, or atomic memory operations
-            _ => throw new("Loads/stores: Impossible op0 value")
+            0b00 => LoadStoreOrderedUnscaled(instruction),
+            0b10 when size.TestBit(1) => LoadStoreOrderedPairOrWriteBack(instruction),
+            0b11 when size == 0b11 => GuardedControlStackStore(instruction),
+            _ => Arm64Instruction.Undefined,
         };
     }
 
-    private static Arm64Instruction DisassembleLoadStoreMemoryTags(uint instruction)
+    private static Arm64Instruction DisassembleRegisterOrAtomic(uint instruction)
     {
-        var opc = (instruction >> 22) & 0b11; // Bits 22-23
-        var imm9 = (long) (instruction >> 12) & 0b1_1111_1111; // Bits 12-20
-        var op2 = (instruction >> 10) & 0b11; // Bits 10-11
-        var rn = (int)(instruction >> 5) & 0b1_1111; // Bits 5-9
-        var rt = (int)instruction & 0b1_1111; // Bits 0-5
+        if (instruction.TestBit(24))
+            return LoadStoreUnsignedOffset(instruction);
 
-        imm9 = Arm64CommonUtils.SignExtend(imm9, 9, 64);
-        var offset = imm9 << Arm64CommonUtils.LOG2_TAG_GRANULE;
-        
-        return opc switch
+        var kind = instruction.GetBits(10, 2);
+
+        if (instruction.TestBit(21))
         {
-            0b00 when offset != 0 => new()
+            return kind switch
             {
-                Mnemonic = Arm64Mnemonic.STG,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                MemIndexMode = op2 switch
-                {
-                    0b01 => Arm64MemoryIndexMode.PostIndex,
-                    0b10 => Arm64MemoryIndexMode.Offset,
-                    0b11 => Arm64MemoryIndexMode.PreIndex,
-                    _ => throw new Arm64UndefinedInstructionException("Bad memory index mode")
-                },
-                MemOffset = offset,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.X0 + rn,
-                MemBase = Arm64Register.X0 + rt
-            },
-            0b00 when offset == 0 => new()
-            {
-                Mnemonic = Arm64Mnemonic.STZGM,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                Op1Reg = Arm64Register.X0 + rt
-            },
-            0b01 when op2 == 0 =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.LDG,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                Op1Reg = Arm64Register.X0 + rt
-            },
-            0b01 when op2 != 0 =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.STZG,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                MemIndexMode = op2 switch
-                {
-                    0b01 => Arm64MemoryIndexMode.PostIndex,
-                    0b10 => Arm64MemoryIndexMode.Offset,
-                    0b11 => Arm64MemoryIndexMode.PreIndex,
-                    _ => throw new Arm64UndefinedInstructionException("Bad memory index mode")
-                },
-                MemOffset = offset,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.X0 + rn,
-                MemBase = Arm64Register.X0 + rt
-            },
-            0b10 when offset != 0 =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.ST2G,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                MemIndexMode = op2 switch
-                {
-                    0b01 => Arm64MemoryIndexMode.PostIndex,
-                    0b10 => Arm64MemoryIndexMode.Offset,
-                    0b11 => Arm64MemoryIndexMode.PreIndex,
-                    _ => throw new Arm64UndefinedInstructionException("Bad memory index mode")
-                },
-                MemOffset = offset,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.X0 + rn,
-                MemBase = Arm64Register.X0 + rt
-            },
-            0b10 when offset == 0 && op2 == 0 =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.STGM,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                Op1Reg = Arm64Register.X0 + rt
-            },
-            0b11 when offset != 0 =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.STZ2G,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                MemIndexMode = op2 switch
-                {
-                    0b01 => Arm64MemoryIndexMode.PostIndex,
-                    0b10 => Arm64MemoryIndexMode.Offset,
-                    0b11 => Arm64MemoryIndexMode.PreIndex,
-                    _ => throw new Arm64UndefinedInstructionException("Bad memory index mode")
-                },
-                MemOffset = offset,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.X0 + rn,
-                MemBase = Arm64Register.X0 + rt
-            },
-            0b11 when offset == 0 && op2 == 0 =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.LDGM,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                Op1Reg = Arm64Register.X0 + rt
-            },
-            _ => throw new Arm64UndefinedInstructionException("Unallocated")
-        };
-    }
-
-    private static Arm64Instruction DisassembleLoadStoreExclusiveRegOrderedOrCompareSwap(uint instruction)
-    {
-        //Load/store exclusive register, load/store ordered, or compare + swap
-        var op0 = (instruction >> 28) & 0b1111; //Bits 28-31
-        var op1 = instruction.TestBit(26); //Bit 26
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op3 = (instruction >> 16) & 0b11_1111; //Bits 16-21
-        var op4 = (instruction >> 10) & 0b11; // Bits 10-11
-        
-        if(op1)
-            throw new Arm64UndefinedInstructionException("Load/store (exclusive register|ordered)|compare/swap: op1 set");
-
-        //op3 top bit distinguishes the exclusive/ordered forms from the compare/swap ones
-        return op2 switch
-        {
-            0b00 when !op3.TestBit(5) => LoadStoreExclusive(instruction),
-            0b00 => CompareAndSwap(instruction), //compare and swap pair
-            0b01 when !op3.TestBit(5) => LoadStoreOrdered(instruction),
-            0b01 => CompareAndSwap(instruction),
-            _ => throw new Arm64UndefinedInstructionException($"Load/store (exclusive register|ordered)|compare/swap: op0 {op0}, op1 {op1}, op2 {op2}, op3 {op3}, op4 {op4}")
-        };
-    }
-
-    private static Arm64Instruction LoadStoreExclusive(uint instruction)
-    {
-        var size = (instruction >> 30) & 0b11; //Bits 30-31
-        var isLoad = instruction.TestBit(22);
-        var rs = (int)(instruction >> 16) & 0b1_1111; //Bits 16-20
-        var o0 = instruction.TestBit(15);
-        var rn = (int)(instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rt = (int)(instruction & 0b1_1111); //Bits 0-4
-
-        var mnemonic = size switch
-        {
-            0b00 when isLoad => o0 ? Arm64Mnemonic.LDAXRB : Arm64Mnemonic.LDXRB,
-            0b00 => o0 ? Arm64Mnemonic.STLXRB : Arm64Mnemonic.STXRB,
-            0b01 when isLoad => o0 ? Arm64Mnemonic.LDAXRH : Arm64Mnemonic.LDXRH,
-            0b01 => o0 ? Arm64Mnemonic.STLXRH : Arm64Mnemonic.STXRH,
-            _ when isLoad => o0 ? Arm64Mnemonic.LDAXR : Arm64Mnemonic.LDXR,
-            _ => o0 ? Arm64Mnemonic.STLXR : Arm64Mnemonic.STXR,
-        };
-
-        var dataBaseReg = size == 0b11 ? Arm64Register.X0 : Arm64Register.W0;
-
-        if (isLoad)
-            return new()
-            {
-                Mnemonic = mnemonic,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Memory,
-                Op0Reg = dataBaseReg + rt,
-                MemBase = Arm64Register.X0 + rn,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+                0b00 => AtomicMemoryOperation(instruction),
+                0b10 => LoadStoreRegisterOffset(instruction),
+                _ => LoadAuthenticated(instruction),
             };
-
-        //stores get a status register, which is always a w reg
-        return new()
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Memory,
-            Op0Reg = Arm64Register.W0 + rs,
-            Op1Reg = dataBaseReg + rt,
-            MemBase = Arm64Register.X0 + rn,
-            MemIndexMode = Arm64MemoryIndexMode.Offset,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-        };
-    }
-    
-    private static Arm64Instruction CompareAndSwap(uint instruction)
-    {
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.Comparison, 
-        };
-    }
-    
-    private static Arm64Instruction LoadStoreOrdered(uint instruction)
-    {
-        var size = (instruction >> 30) & 0b11; // 00 = B, 01 = H, 10 = 32-bit variant, 11 = 64-bit variant
-        var L = instruction.TestBit(22); //1 = Load, 0 = Store
-        var o0 = instruction.TestBit(15); //0 = FEAT_LOR instruction group
-
-        var mnemonic = size switch
-        {
-            0b00 when L && !o0 => Arm64Mnemonic.LDLARB,
-            0b00 when L => Arm64Mnemonic.LDARB,
-            0b00 when !L && !o0 => Arm64Mnemonic.STLLRB,
-            0b00 when !L => Arm64Mnemonic.STLRB,
-
-            0b01 when L && !o0 => Arm64Mnemonic.LDLARH,
-            0b01 when L => Arm64Mnemonic.LDARH,
-            0b01 when !L && !o0 => Arm64Mnemonic.STLLRH,
-            0b01 when !L => Arm64Mnemonic.STLRH,
-
-            0b10 when L && !o0 => Arm64Mnemonic.LDLAR,
-            0b10 when L => Arm64Mnemonic.LDAR,
-            0b10 when !L && !o0 => Arm64Mnemonic.STLLR,
-            0b10 when !L => Arm64Mnemonic.STLR,
-
-            0b11 when L && !o0 => Arm64Mnemonic.LDLAR,
-            0b11 when L => Arm64Mnemonic.LDAR,
-            0b11 when !L && !o0 => Arm64Mnemonic.STLLR,
-            0b11 when !L => Arm64Mnemonic.STLR,
-
-            _ => throw new Arm64UndefinedInstructionException("LoadStoreOrdered: Impossible combination")
-        };
-
-        var Rs = instruction >> 16 & 0b1_1111; //doesn't appear to actually be used
-        var Rt2  = instruction >> 10 & 0b1_1111; //doesn't appear to actually be used
-        var Rn = instruction >> 5 & 0b1_1111;
-        var Rt = instruction & 0b1_1111;
-
-        var baseTReg = size switch
-        {
-            0b00 or 0b01 or 0b10 => Arm64Register.W0,
-            0b11 => Arm64Register.X0,
-            _ => throw new Arm64UndefinedInstructionException("LoadStoreOrdered: Impossible combination")
-        };
-        
-        return new()
-        {
-            Mnemonic = mnemonic,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Memory,
-            Op0Reg = baseTReg + (int)Rt,
-            MemBase = Arm64Register.X0 + (int)Rn,
-            MemIndexMode = Arm64MemoryIndexMode.Offset,
-        };
-    }
-
-    private static Arm64Instruction DisassembleLdAprRegisterLiteralOrMemoryCopySet(uint instruction)
-    {
-        //LDAPR/STLR, load/store register literal, memory copy, or memory set
-        var op1 = instruction.TestBit(26); //Bit 26
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op3 = (instruction >> 16) & 0b11_1111; //Bits 16-21
-        var op4 = (instruction >> 10) & 0b11; //Bits 10-11
-
-        if (!op2.TestBit(1))
-            return LoadRegisterLiteral(instruction);
-        
-        if(op3.TestBit(5))
-            throw new Arm64UndefinedInstructionException("LdAprRegisterLiteralOrMemoryCopySet: op3 hi bit set");
-
-        return op4.TestBit(0)
-            ? MemoryCopyOrSet(instruction)
-            : LdarpOrStlr(instruction);
-    }
-    
-    private static Arm64Instruction LoadRegisterLiteral(uint instruction)
-    {
-        var opc = (instruction >> 30) & 0b11; // Bits 30-31
-        var v = instruction.TestBit(26);
-        var imm19 = (instruction >> 5) & 0b111_1111_1111_1111_1111; // Bits 5-23
-        imm19 <<= 2; //4-byte aligned
-        var label = Arm64CommonUtils.SignExtend(imm19, 21, 64); //21 is 19 + 2 for the left shift
-        var rt = (int)instruction & 0b1_1111;
-        
-        return opc switch
-        {
-            (0b00 or 0b01) when !v => new()
-            {
-                Mnemonic = Arm64Mnemonic.LDR,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister, 
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.ImmediatePcRelative,
-                Op0Reg = (opc == 0b00 ? Arm64Register.W0 : Arm64Register.X0) + rt,
-                Op1Imm = label
-            },
-            0b10 when !v =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.LDRSW,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister, 
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.ImmediatePcRelative,
-                Op0Reg = Arm64Register.X0 + rt,
-                Op1Imm = label
-            },
-            0b11 when !v =>  new()
-            {
-                Mnemonic = Arm64Mnemonic.PRFM,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister, 
-                Op0Kind = Arm64OperandKind.Immediate,
-                Op1Kind = Arm64OperandKind.ImmediatePcRelative,
-                Op0Imm = rt, //TODO Prefetch isn't just a raw imm, it's a combination of well-defined type | cache level | cache policy
-                Op1Imm = label
-            },
-            (0b00 or 0b01 or 0b10) when v => new()
-            {
-                Mnemonic = Arm64Mnemonic.LDR,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister, 
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.ImmediatePcRelative,
-                Op0Reg = (opc == 0b00 ? Arm64Register.S0 : opc == 0b01 ? Arm64Register.D0 : Arm64Register.V0) + rt,
-                Op1Imm = label
-            },
-            _ => throw new Arm64UndefinedInstructionException("Unallocated")
-        };
-    }
-    
-    private static Arm64Instruction MemoryCopyOrSet(uint instruction)
-    {
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.Move, 
-        };
-    }
-    
-    private static Arm64Instruction LdarpOrStlr(uint instruction)
-    {
-        // FEAT_LRCPC2
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister, 
-        };
-    }
-
-    private static Arm64Instruction DisassembleLoadStorePairs(uint instruction)
-    {
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-
-        return op2 switch
-        {
-            0b00 => LoadStoreNoAllocatePairs(instruction), //load/store no-allocate pairs
-            0b01 => LoadStoreRegisterPair(instruction, Arm64MemoryIndexMode.PostIndex), //load/store register pair (post-indexed)
-            0b10 => LoadStoreRegisterPair(instruction, Arm64MemoryIndexMode.Offset), //load/store register pair (offset)
-            0b11 => LoadStoreRegisterPair(instruction, Arm64MemoryIndexMode.PreIndex), //load/store register pair (pre-indexed)
-            _ => throw new("Loads/store pairs: Impossible op2 value")
-        };
-    }
-
-    //The 'xx11' category of loads/stores
-    private static Arm64Instruction DisassembleLoadStoreRegisterOrAtomic(uint instruction)
-    {
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op3 = (instruction >> 16) & 0b11_1111; //Bits 16-21
-        var op4 = (instruction >> 10) & 0b11; //Bits 10-11
-
-        //Bottom bit of op2 is irrelevant
-        op2 >>= 1;
-
-        if (op2 == 1)
-            //Load/store reg unsigned immediate
-            return LoadStoreRegFromImmUnsigned(instruction);
-
-        //Check top bit of op3
-        if (op3 >> 5 == 1)
-            //Atomic, or load/store reg with non-immediate, depending on op1
-            return op4 switch
-            {
-                0b00 => AtomicMemoryOperation(instruction), //Atomic
-                0b10 => LoadStoreRegisterFromRegisterOffset(instruction), //Load/store (reg), (reg + x)
-                _ => LoadStoreRegisterFromPac(instruction), //Load store (reg), (pac)
-            };
-
-        //Some kind of load/store reg with an immediate
-        return op4 switch
-        {
-            0b00 => LoadStoreRegisterFromImmUnscaled(instruction), //Load/store (reg), (unscaled immediate)
-            0b01 => LoadStoreRegisterFromImm(instruction, Arm64MemoryIndexMode.PostIndex), //Load/store (reg), (post-indexed immediate)
-            0b10 => LoadStoreRegisterUnprivileged(instruction), //Load/store (reg), (unprivileged)
-            0b11 => LoadStoreRegisterFromImm(instruction, Arm64MemoryIndexMode.PreIndex), //Load/Store (reg), (pre-indexed immediate)
-            _ => throw new("Impossible op4"),
-        };
-    }
-
-    private static Arm64Instruction LoadStoreRegisterFromImm(uint instruction, Arm64MemoryIndexMode memoryIndexMode)
-    {
-        // Load/store immediate pre-indexed
-
-        var size = (instruction >> 30) & 0b11; //Bits 30-31
-        var isVector = instruction.TestBit(26); //Bit 26
-        var opc = (instruction >> 22) & 0b11; //Bits 22-23
-        var imm9 = (instruction >> 12) & 0b1_1111_1111; //Bits 12-20
-        var rn = (int)(instruction >> 5) & 0b11111; //Bits 5-9
-        var rt = (int)(instruction & 0b11111); //Bits 0-4
-
-        if (size is 0b10 or 0b11)
-        {
-            var invalid = isVector ? opc is 0b10 or 0b11 : opc is 0b11;
-            
-            if (invalid)
-                throw new Arm64UndefinedInstructionException($"Load/store immediate pre-indexed: Invalid size/opc combination. size: {size}, opc: {opc}");
         }
-        
-        //Note to self - this logic is copied from further down but has had some minor adjustments made, it may still be incorrect in places
-        //so if something seems wrong, it probably is!
-        var mnemonic = opc switch
+
+        return kind switch
         {
-            0b00 => size switch
+            0b00 => LoadStoreSignedOffset(instruction, UnscaledMnemonics, Arm64Mnemonic.STUR, Arm64Mnemonic.LDUR),
+            0b01 => LoadStoreWriteBack(instruction, Arm64MemoryIndexMode.PostIndex),
+            0b10 when instruction.TestBit(26) => Arm64Instruction.Undefined,
+            0b10 => LoadStoreSignedOffset(instruction, UnprivilegedMnemonics, Arm64Mnemonic.INVALID, Arm64Mnemonic.INVALID),
+            _ => LoadStoreWriteBack(instruction, Arm64MemoryIndexMode.PreIndex),
+        };
+    }
+
+    private static Arm64Instruction LoadLiteral(uint instruction)
+    {
+        var opc = instruction.GetBits(30, 2);
+        var number = (int)instruction.GetBits(0, 5);
+        var isVector = instruction.TestBit(26);
+
+        if (isVector && opc == 0b11)
+            return Arm64Instruction.Undefined;
+
+        var target = opc switch
+        {
+            0b00 => Arm64Operand.FromRegister((isVector ? Arm64Register.S0 : Arm64Register.W0) + number),
+            0b01 => Arm64Operand.FromRegister((isVector ? Arm64Register.D0 : Arm64Register.X0) + number),
+            0b10 => Arm64Operand.FromRegister((isVector ? Arm64Register.V0 : Arm64Register.X0) + number),
+            _ => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.PrefetchOperation, number),
+        };
+
+        return new()
+        {
+            Mnemonic = opc switch
             {
-                0b00 when !isVector => Arm64Mnemonic.STRB,
-                0b01 when !isVector => Arm64Mnemonic.STRH,
-                0b10 or 0b11 when !isVector => Arm64Mnemonic.STR,
-                _ when isVector => Arm64Mnemonic.STR,
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b01 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDRB,
-                0b01 when !isVector => Arm64Mnemonic.LDRH,
-                0b10 or 0b11 when !isVector => Arm64Mnemonic.LDR,
-                _ when isVector => Arm64Mnemonic.LDR,
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b10 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDRSB, //64-bit variant
-                0b01 when !isVector => Arm64Mnemonic.LDRSH, //64-bit variant
                 0b10 when !isVector => Arm64Mnemonic.LDRSW,
-                0b00 when isVector => Arm64Mnemonic.STR, //128-bit store
-                _ => throw new($"Impossible size: {size}")
+                0b11 => Arm64Mnemonic.PRFM,
+                _ => Arm64Mnemonic.LDR,
             },
-            0b11 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDRSB, //32-bit variant
-                0b01 when !isVector => Arm64Mnemonic.LDRSH, //32-bit variant
-                0b00 when isVector => Arm64Mnemonic.LDR, //128-bit load
-                _ => throw new($"Impossible size: {size}")
-            },
-            _ => throw new("Impossible opc value")
-        };
-        
-        var baseReg = mnemonic switch
-        {
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when isVector && opc is 0 or 1 => size switch
-            {
-                0 => Arm64Register.B0,
-                1 => Arm64Register.H0,
-                2 => Arm64Register.S0,
-                3 => Arm64Register.D0,
-                _ => throw new("Impossible size")
-            },
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when isVector => Arm64Register.V0, //128-bit vector
-            Arm64Mnemonic.STRB or Arm64Mnemonic.LDRB or Arm64Mnemonic.STRH or Arm64Mnemonic.LDRH => Arm64Register.W0,
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when size is 0b10 => Arm64Register.W0,
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR => Arm64Register.X0,
-            Arm64Mnemonic.LDRSB or Arm64Mnemonic.LDRSH when opc is 0b10 => Arm64Register.X0,
-            Arm64Mnemonic.LDRSB or Arm64Mnemonic.LDRSH => Arm64Register.W0,
-            Arm64Mnemonic.LDRSW => Arm64Register.X0,
-            _ => throw new("Impossible mnemonic")
-        };
-        
-        var regT = baseReg + rt;
-        var regN = Arm64Register.X0 + rn;
-        
-        var offset = Arm64CommonUtils.SignExtend(imm9, 9, 64);
-
-        return new()
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Memory,
-            MemIndexMode = memoryIndexMode,
-            Op0Reg = regT,
-            MemBase = regN,
-            MemOffset = offset,
             MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+            Op0 = target,
+            Op1 = Arm64Operand.FromPcRelative(instruction.GetSignedBits(5, 19) * 4L),
         };
     }
 
-    private static Arm64Instruction LoadStoreNoAllocatePairs(uint instruction)
+    private static Arm64Instruction LoadStorePair(uint instruction)
     {
-        var opc = (instruction >> 30) & 0b11; // Bits 30-31
-        var v = instruction.TestBit(26);
-        var l = instruction.TestBit(22);
-
-        var imm7 = (instruction >> 15) & 0b111_1111; // Bits - 15-21
-        var rt2 = (int)(instruction >> 10) & 0b1_1111; // Bits - 10-14
-        var rn = (int)(instruction >> 5) & 0b1_1111; // Bits - 5-9
-        var rt = (int)instruction & 0b1_1111; // Bits - 0-14
-
-        var offset = Arm64CommonUtils.SignExtend(imm7, 7, 64) << (v ? 2 + (int)opc : opc == 0b00 ? 2 : 3);
-        
-        return opc switch
-        {
-            (0b00 or 0b10) when !v && !l => new()
-            {
-                Mnemonic = Arm64Mnemonic.STNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = (opc == 0b00 ? Arm64Register.W0 : Arm64Register.X0) + rt,
-                Op1Reg = (opc == 0b00 ? Arm64Register.W0 : Arm64Register.X0) + rt2
-            },
-            (0b00 or 0b10) when !v && l => new()
-            {
-                Mnemonic = Arm64Mnemonic.LDNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = (opc == 0b00 ? Arm64Register.W0 : Arm64Register.X0) + rt,
-                Op1Reg = (opc == 0b00 ? Arm64Register.W0 : Arm64Register.X0) + rt2
-            },
-            0b00 when v && !l => new()
-            {
-                Mnemonic = Arm64Mnemonic.STNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.S0 + rt,
-                Op1Reg = Arm64Register.S0 + rt2
-            },
-            0b01 when v && !l => new()
-            {
-                Mnemonic = Arm64Mnemonic.STNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.D0 + rt,
-                Op1Reg = Arm64Register.D0 + rt2
-            },
-            0b10 when v && !l => new()
-            {
-                Mnemonic = Arm64Mnemonic.STNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.V0 + rt, // aka Q0
-                Op1Reg = Arm64Register.V0 + rt2 // aka Q0
-            },
-            0b00 when v && l => new()
-            {
-                Mnemonic = Arm64Mnemonic.LDNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.S0 + rt,
-                Op1Reg = Arm64Register.S0 + rt2
-            },
-            0b01 when v && l => new()
-            {
-                Mnemonic = Arm64Mnemonic.LDNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.D0 + rt,
-                Op1Reg = Arm64Register.D0 + rt2
-            },
-            0b10 when v && l => new()
-            {
-                Mnemonic = Arm64Mnemonic.LDNP,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MemOffset = offset,
-                MemBase = Arm64Register.X0 + rn,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Memory,
-                Op0Reg = Arm64Register.V0 + rt, // aka Q0
-                Op1Reg = Arm64Register.V0 + rt2 // aka Q0
-            },
-            _ => throw new Arm64UndefinedInstructionException("Unallocated")
-        };
-    }
-
-    private static Arm64Instruction LoadStoreRegisterPair(uint instruction, Arm64MemoryIndexMode mode)
-    {
-        //Page C4-559
-
-        var opc = (instruction >> 30) & 0b11; //Bits 30-31
-        var imm7 = (instruction >> 15) & 0b111_1111; //Bits 15-21
-        var rt2 = (int)(instruction >> 10) & 0b1_1111; //Bits 10-14
-        var rn = (int)(instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rt = (int)(instruction & 0b1_1111); //Bits 0-4
-
+        var opc = instruction.GetBits(30, 2);
         var isVector = instruction.TestBit(26);
         var isLoad = instruction.TestBit(22);
-
-        //opc: 
-        //00 - stp/ldp (32-bit + 32-bit fp)
-        //01 - stgp, ldpsw, stp/ldp (64-bit fp)
-        //10 - stp/ldp (64-bit + 128-bit fp)
-        //11 - reserved
+        var mode = instruction.GetBits(23, 2);
+        var isNonTemporal = mode == 0b00;
 
         if (opc == 0b11)
-            throw new Arm64UndefinedInstructionException("Load/store register pair (pre-indexed): opc == 0b11");
+            return Arm64Instruction.Undefined;
 
-        var mnemonic = isLoad ? Arm64Mnemonic.LDP : Arm64Mnemonic.STP;
+        var mnemonic = isNonTemporal
+            ? isLoad ? Arm64Mnemonic.LDNP : Arm64Mnemonic.STNP
+            : isLoad ? Arm64Mnemonic.LDP : Arm64Mnemonic.STP;
+        Arm64Register firstRegister;
+        int scale;
 
-        if (opc == 1 && !isVector)
-            mnemonic = isLoad ? Arm64Mnemonic.LDPSW : Arm64Mnemonic.STGP; //Store Allocation taG (64-bit) and Pair/LoaD Pair of registers Signed Ward (32-bit) 
-
-        var destBaseReg = opc switch
-        {
-            0b00 when isVector => Arm64Register.S0, //32-bit vector
-            0b00 => Arm64Register.W0, //32-bit
-            0b01 when isVector => Arm64Register.D0, //64-bit vector
-            0b01 => Arm64Register.X0, //ldpsw and stgp both use x regs
-            0b10 when isVector => Arm64Register.V0, //128-bit vector
-            0b10 => Arm64Register.X0, //64-bit
-            _ => throw new("Impossible opc value")
-        };
-
-        //ldpsw loads two 32-bit words, stgp works on 16-byte tag granules, everything else matches register width
-        var offsetScaleBytes = opc switch
-        {
-            0b00 => 4,
-            0b01 when mnemonic == Arm64Mnemonic.LDPSW => 4,
-            0b01 when mnemonic == Arm64Mnemonic.STGP => 16,
-            0b01 => 8,
-            0b10 when isVector => 16,
-            0b10 => 8,
-            _ => throw new("Impossible opc value")
-        };
-
-        //The offset must be aligned to the size of the data so is stored in imm7 divided by this factor
-        //So we multiply by the size of the data to get the offset
-        //It is stored signed.
-        var realImm7 = Arm64CommonUtils.CorrectSignBit(imm7, 7);
-
-        var reg1 = destBaseReg + rt;
-        var reg2 = destBaseReg + rt2;
-        var regN = Arm64Register.X0 + rn;
-
-        return new()
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Memory,
-            Op0Reg = reg1,
-            Op1Reg = reg2,
-            MemBase = regN,
-            MemOffset = realImm7 * offsetScaleBytes,
-            MemIndexMode = mode,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-        };
-    }
-
-    private static Arm64Instruction LoadStoreRegFromImmUnsigned(uint instruction)
-    {
-        var size = (instruction >> 30) & 0b11; //Bits 30-31
-        var isVector = instruction.TestBit(26);
-        var opc = (instruction >> 22) & 0b11; //Bits 22-23
-        var imm12 = (instruction >> 10) & 0b1111_1111_1111; //Bits 10-21
-        var rn = (int)(instruction >> 5) & 0b11111; //Bits 5-9
-        var rt = (int)(instruction & 0b11111); //Bits 0-4
-        
-        //Zero extend imm12 to 64-bit
-        var immediate = (long)imm12;
-        immediate <<= (int) size; //Shift left by the size... apparently?
-
-        Arm64Register baseReg;
-        Arm64Mnemonic mnemonic;
-        
         if (isVector)
         {
-            //For once, SIMD/FP is the simple path. It's always LDR or STR, and for all but the 128-bit version, the register depends on size
-            //Let's get the 128-bit check out first
-            if (opc is 0b10 or 0b11)
+            firstRegister = opc switch
             {
-                //128-bit. Ensure size is 00
-                if (size != 0)
-                    throw new Arm64UndefinedInstructionException("Load/store register from immediate (unsigned): opc 0b10/0b11 unallocated for size > 0");
-                
-                mnemonic = opc == 0b10 ? Arm64Mnemonic.STR : Arm64Mnemonic.LDR;
-                baseReg = Arm64Register.V0; //128-bit variant
-                immediate <<= 4; //size is 00 for q regs, the actual scale is 16 bytes
-            }
-            else
-            {
-                mnemonic = opc == 0b00 ? Arm64Mnemonic.STR : Arm64Mnemonic.LDR;
-                baseReg = size switch
-                {
-                    0b00 => Arm64Register.B0, //8-bit variant
-                    0b01 => Arm64Register.H0, //16-bit variant
-                    0b10 => Arm64Register.S0, //32-bit variant
-                    0b11 => Arm64Register.D0, //64-bit variant
-                    _ => throw new("Impossible size")
-                };
-            }
-            
-            return new()
-            {
-                Mnemonic = mnemonic,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Memory,
-                Op0Reg = baseReg + rt,
-                MemBase = Arm64Register.X0 + rn,
-                MemOffset = immediate,
-                MemIndexMode = Arm64MemoryIndexMode.Offset,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+                0b00 => Arm64Register.S0,
+                0b01 => Arm64Register.D0,
+                _ => Arm64Register.V0,
             };
+            scale = 2 + (int)opc;
         }
-        
-        //Now we have to deal with the non-SIMD/FP case.
-
-        //This is considerably less clean than it perhaps could be because they don't stick to patterns and 
-        //the mnemonics are different for different sizes.
-        //Example - in general, even opc is a store, odd is a load. But opc == 11 && !v && size = 0 => LDRSB. :(
-        mnemonic = opc switch
+        else if (opc == 0b01)
         {
-            0b00 => size switch
-            {
-                0b00 => Arm64Mnemonic.STRB,
-                0b01 => Arm64Mnemonic.STRH,
-                0b10 or 0b11 => Arm64Mnemonic.STR, //32 or 64-bit
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b01 => size switch
-            {
-                0b00 => Arm64Mnemonic.LDRB,
-                0b01 => Arm64Mnemonic.LDRH,
-                0b10 or 0b11 => Arm64Mnemonic.LDR, //32 or 64-bit
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b10 => size switch
-            {
-                //These all break the rules, they are loads but they are even opc
-                0b00 => Arm64Mnemonic.LDRSB, //64-bit variant
-                0b01 => Arm64Mnemonic.LDRSH, //64-bit variant
-                0b10 => Arm64Mnemonic.LDRSW,
-                0b11 => throw new Arm64UndefinedInstructionException("Load/store register from immediate (unsigned): opc 0b10 unallocated for size 0b11"), 
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b11 => size switch
-            {
-                0b00 => Arm64Mnemonic.LDRSB, //32-bit variant
-                0b01 => Arm64Mnemonic.LDRSH, //32-bit variant
-                0b10 => Arm64Mnemonic.PRFM, //TODO?
-                0b11 => throw new Arm64UndefinedInstructionException("Load/store register from immediate (unsigned): opc 0b11 unallocated for size 0b11"),
-                _ => throw new($"Impossible size: {size}")
-            },
-            _ => throw new("Impossible opc value")
+            if (isNonTemporal)
+                return Arm64Instruction.Undefined;
+
+            //LDPSW loads two words, STGP writes the tag of a whole granule
+            mnemonic = isLoad ? Arm64Mnemonic.LDPSW : Arm64Mnemonic.STGP;
+            firstRegister = Arm64Register.X0;
+            scale = isLoad ? 2 : Arm64CommonUtils.LOG2_TAG_GRANULE;
+        }
+        else
+        {
+            firstRegister = opc == 0b00 ? Arm64Register.W0 : Arm64Register.X0;
+            scale = opc == 0b00 ? 2 : 3;
+        }
+
+        var first = firstRegister + (int)instruction.GetBits(0, 5);
+        var second = firstRegister + (int)instruction.GetBits(10, 5);
+        var indexMode = mode switch
+        {
+            0b01 => Arm64MemoryIndexMode.PostIndex,
+            0b11 => Arm64MemoryIndexMode.PreIndex,
+            _ => Arm64MemoryIndexMode.Offset,
         };
 
-        if (mnemonic == Arm64Mnemonic.PRFM)
-            throw new NotImplementedException("If you're seeing this, reach out, because PRFM is not implemented.");
+        return CreateTransfer(mnemonic, first, second, instruction, (long)instruction.GetSignedBits(15, 7) << scale, indexMode);
+    }
 
-        baseReg = mnemonic switch
+    private static Arm64Instruction LoadStoreUnsignedOffset(uint instruction)
+    {
+        var mnemonic = GetScaledMnemonic(instruction);
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        return CreateTransfer(mnemonic, GetTransferredOperand(instruction, mnemonic), instruction, (long)instruction.GetBits(10, 12) << GetScale(instruction));
+    }
+
+    private static Arm64Instruction LoadStoreWriteBack(uint instruction, Arm64MemoryIndexMode indexMode)
+    {
+        var mnemonic = GetScaledMnemonic(instruction);
+
+        //A prefetch can't update its base
+        if (mnemonic is Arm64Mnemonic.INVALID or Arm64Mnemonic.PRFM)
+            return Arm64Instruction.Undefined;
+
+        return CreateTransfer(mnemonic, GetTransferredOperand(instruction, mnemonic), instruction, instruction.GetSignedBits(12, 9), indexMode);
+    }
+
+    private static Arm64Instruction LoadStoreSignedOffset(uint instruction, Arm64Mnemonic[] generalMnemonics, Arm64Mnemonic vectorStore, Arm64Mnemonic vectorLoad)
+    {
+        var mnemonic = GetMnemonic(instruction, generalMnemonics, vectorStore, vectorLoad);
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        return CreateTransfer(mnemonic, GetTransferredOperand(instruction, mnemonic), instruction, instruction.GetSignedBits(12, 9));
+    }
+
+    private static Arm64Instruction LoadStoreRegisterOffset(uint instruction)
+    {
+        var option = instruction.GetBits(13, 3);
+        var mnemonic = GetScaledMnemonic(instruction);
+        if (mnemonic == Arm64Mnemonic.INVALID || !option.TestBit(1))
+            return Arm64Instruction.Undefined;
+
+        if (mnemonic == Arm64Mnemonic.PRFM && instruction.GetBits(3, 2) == 0b11)
+            return RangePrefetch(instruction);
+
+        var is64BitOffset = option.TestBit(0);
+        var isShifted = instruction.TestBit(12);
+        var result = CreateTransfer(mnemonic, GetTransferredOperand(instruction, mnemonic), instruction, 0);
+        result.MemAddendReg = is64BitOffset ? instruction.GetX(16) : instruction.GetW(16);
+
+        if (isShifted)
+            result.MemExtendOrShiftAmount = GetScale(instruction);
+
+        if (option != 0b011)
         {
-            Arm64Mnemonic.STRB or Arm64Mnemonic.LDRB or Arm64Mnemonic.STRH or Arm64Mnemonic.LDRH => Arm64Register.W0,
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when size is 0b10 => Arm64Register.W0,
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR => Arm64Register.X0,
-            Arm64Mnemonic.LDRSB or Arm64Mnemonic.LDRSH when opc is 0b10 => Arm64Register.X0,
-            Arm64Mnemonic.LDRSB or Arm64Mnemonic.LDRSH => Arm64Register.W0,
-            Arm64Mnemonic.LDRSW => Arm64Register.X0,
-            _ => throw new("Impossible mnemonic")
-        };
+            result.MemExtendType = (Arm64ExtendType)option;
+            result.MemHasExplicitExtendAmount = isShifted;
+        }
+        else if (isShifted)
+            result.MemShiftType = Arm64ShiftType.LSL;
+
+        return result;
+    }
+
+    private static Arm64Instruction RangePrefetch(uint instruction)
+    {
+        //The operation is spread over what a prefetch with a register offset has as option<2>, option<0>, S and Rt<2:0>
+        var operation = (instruction.GetBits(15, 1) << 5) | (instruction.GetBits(12, 2) << 3) | instruction.GetBits(0, 3);
 
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Memory,
-            Op0Reg = baseReg + rt,
-            MemBase = Arm64Register.X0 + rn,
-            MemOffset = immediate,
-            MemIndexMode = Arm64MemoryIndexMode.Offset,
+            Mnemonic = Arm64Mnemonic.RPRFM,
             MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+            Op0 = Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.RangePrefetchOperation, operation),
+            Op1 = Arm64Operand.FromRegister(instruction.GetX(16)),
+            Op2 = Arm64Operand.FromMemory(),
+            MemBase = instruction.GetXOrSp(5),
         };
     }
 
-    private static Arm64Instruction AtomicMemoryOperation(uint instruction)
+    private static Arm64Instruction LoadAuthenticated(uint instruction)
     {
-        return new()
+        if (instruction.GetBits(30, 2) != 0b11 || instruction.TestBit(26))
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = instruction.TestBit(23) ? Arm64Mnemonic.LDRAB : Arm64Mnemonic.LDRAA;
+        var indexMode = instruction.TestBit(11) ? Arm64MemoryIndexMode.PreIndex : Arm64MemoryIndexMode.Offset;
+
+        //The sign of the offset is apart from the rest of it, in bit 22
+        var offset = (long)instruction.GetBits(12, 9) - (instruction.TestBit(22) ? 512 : 0);
+
+        var result = CreateTransfer(mnemonic, Arm64Operand.FromRegister(instruction.GetX(0)), instruction, offset * 8, indexMode);
+        result.MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication;
+        return result;
+    }
+
+    private static Arm64Instruction GuardedControlStackStore(uint instruction)
+    {
+        return instruction.GetBits(12, 12) switch
         {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+            0b0001_1111_0000 => CreateTransfer(Arm64Mnemonic.GCSSTR, Arm64Operand.FromRegister(instruction.GetX(0)), instruction),
+            0b0001_1111_0001 => CreateTransfer(Arm64Mnemonic.GCSSTTR, Arm64Operand.FromRegister(instruction.GetX(0)), instruction),
+            _ => Arm64Instruction.Undefined,
         };
     }
 
-    private static Arm64Instruction LoadStoreRegisterFromRegisterOffset(uint instruction)
+    private static Arm64Mnemonic GetScaledMnemonic(uint instruction) => GetMnemonic(instruction, ScaledMnemonics, Arm64Mnemonic.STR, Arm64Mnemonic.LDR);
+
+    /// <summary>
+    /// Finds the mnemonic from the size, V and opc fields that most loads and stores have in the same place.
+    /// </summary>
+    private static Arm64Mnemonic GetMnemonic(uint instruction, Arm64Mnemonic[] generalMnemonics, Arm64Mnemonic vectorStore, Arm64Mnemonic vectorLoad)
     {
-        var size = (instruction >> 30) & 0b11; //Bits 30-31
-        var isVector = instruction.TestBit(26);
-        var opc = (instruction >> 22) & 0b11; //Bits 22-23
-        var rm = (int)(instruction >> 16) & 0b1_1111; //Bits 16-20
-        var option = (instruction >> 13) & 0b111; //Bits 13-15
-        var sFlag = instruction.TestBit(12);
-        var rn = (int)(instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rt = (int)(instruction & 0b1_1111); //Bits 0-4
+        var size = instruction.GetBits(30, 2);
+        var opc = instruction.GetBits(22, 2);
 
-        if (!option.TestBit(1))
-            throw new Arm64UndefinedInstructionException("Load/store register from register offset: option<1> == 0 is unallocated");
+        if (!instruction.TestBit(26))
+            return generalMnemonics[(size << 2) | opc];
 
-        var mnemonic = opc switch
+        //The high bit of opc makes it a 128-bit register, which leaves nothing for the size to say
+        if (opc.TestBit(1) && size != 0)
+            return Arm64Mnemonic.INVALID;
+
+        return opc.TestBit(0) ? vectorLoad : vectorStore;
+    }
+
+    /// <summary>
+    /// Reads what is loaded, stored or prefetched, from the same fields as <see cref="GetMnemonic"/>.
+    /// </summary>
+    private static Arm64Operand GetTransferredOperand(uint instruction, Arm64Mnemonic mnemonic)
+    {
+        var size = instruction.GetBits(30, 2);
+        var opc = instruction.GetBits(22, 2);
+        var number = (int)instruction.GetBits(0, 5);
+
+        if (mnemonic is Arm64Mnemonic.PRFM or Arm64Mnemonic.PRFUM)
+            return Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.PrefetchOperation, number);
+
+        if (instruction.TestBit(26))
         {
-            0b00 => size switch
+            var firstVectorRegister = size switch
             {
-                0b00 when !isVector => Arm64Mnemonic.STRB,
-                0b01 when !isVector => Arm64Mnemonic.STRH,
-                0b10 or 0b11 when !isVector => Arm64Mnemonic.STR,
-                _ when isVector => Arm64Mnemonic.STR,
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b01 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDRB,
-                0b01 when !isVector => Arm64Mnemonic.LDRH,
-                0b10 or 0b11 when !isVector => Arm64Mnemonic.LDR,
-                _ when isVector => Arm64Mnemonic.LDR,
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b10 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDRSB, //64-bit variant
-                0b01 when !isVector => Arm64Mnemonic.LDRSH, //64-bit variant
-                0b10 when !isVector => Arm64Mnemonic.LDRSW,
-                0b11 when !isVector => Arm64Mnemonic.PRFM,
-                0b00 when isVector => Arm64Mnemonic.STR, 
-                _ when isVector => throw new Arm64UndefinedInstructionException("Load/store register from register offset: opc 0b10 unallocated for vectors when size > 0"),
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b11 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDRSB, //32-bit variant
-                0b01 when !isVector => Arm64Mnemonic.LDRSH, //32-bit variant
-                0b00 when isVector => Arm64Mnemonic.LDR, //128-bit load
-                0b10 or 0b11 => throw new Arm64UndefinedInstructionException("Load/store register from register offset: opc 0b11 unallocated for size 0b1x"),
-                _ when isVector => throw new Arm64UndefinedInstructionException("Load/store register from register offset: opc 0b11 unallocated for vectors when size > 0"),
-                _ => throw new($"Impossible size: {size}")
-            },
-            _ => throw new("Impossible opc value")
-        };
-
-        var isShiftedRegister = option == 0b011;
-        
-        if (mnemonic == Arm64Mnemonic.PRFM)
-            throw new NotImplementedException("If you're seeing this, reach out, because PRFM is not implemented.");
-
-        var baseReg = mnemonic switch
-        {
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when isVector && opc is 0 or 1 => size switch
-            {
-                0 => Arm64Register.B0,
-                1 => Arm64Register.H0,
-                2 => Arm64Register.S0,
-                3 => Arm64Register.D0,
-                _ => throw new("Impossible size")
-            },
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when isVector => Arm64Register.V0, //128-bit vector
-            Arm64Mnemonic.STRB or Arm64Mnemonic.LDRB or Arm64Mnemonic.STRH or Arm64Mnemonic.LDRH => Arm64Register.W0,
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR when size is 0b10 => Arm64Register.W0,
-            Arm64Mnemonic.STR or Arm64Mnemonic.LDR => Arm64Register.X0,
-            Arm64Mnemonic.LDRSB or Arm64Mnemonic.LDRSH when opc is 0b10 => Arm64Register.X0,
-            Arm64Mnemonic.LDRSB or Arm64Mnemonic.LDRSH => Arm64Register.W0,
-            Arm64Mnemonic.LDRSW => Arm64Register.X0,
-            _ => throw new("Impossible mnemonic")
-        };
-
-        var secondReg64Bit = option.TestBit(0);
-        var secondRegBase = secondReg64Bit ? Arm64Register.X0 : Arm64Register.W0;
-        var extendKind = (Arm64ExtendType)option;
-        //Extended register: Mnemonic Wt, [Xn, Xm|Wm, ExtendKind Amount]
-        //Shifted register: Mnemonic Wt, [Xn, Xm|Wm, LSL Amount]
-
-        var shiftAmount = 0;
-        if (sFlag)
-        {
-            //S bit set, amount is size-dependent and applies to both shifted and extended forms
-            shiftAmount = size switch
-            {
-                0b00 when isVector && opc is 0b10 or 0b11 => 4, //128-bit variant
-                0b00 => 0, //8-bit variant, vector or otherwise
-                0b01 => 1,
-                0b10 => 2,
-                0b11 => 3,
-                _ => throw new("Impossible size")
+                _ when opc.TestBit(1) => Arm64Register.V0,
+                0b00 => Arm64Register.B0,
+                0b01 => Arm64Register.H0,
+                0b10 => Arm64Register.S0,
+                _ => Arm64Register.D0,
             };
+            return Arm64Operand.FromRegister(firstVectorRegister + number);
         }
-        
-        return new()
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Memory,
-            Op0Reg = baseReg + rt,
-            MemBase = Arm64Register.X0 + rn,
-            MemAddendReg = secondRegBase + rm,
-            MemIndexMode = Arm64MemoryIndexMode.Offset,
-            MemExtendType = isShiftedRegister ? Arm64ExtendType.NONE : extendKind,
-            MemShiftType = isShiftedRegister && sFlag ? Arm64ShiftType.LSL : Arm64ShiftType.NONE, //lsl without the s flag is just a plain register offset
 
-            MemExtendOrShiftAmount = shiftAmount,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-        };
+        //Opc 10 sign-extends to 64 bits, 11 to 32
+        var is64Bit = size == 0b11 || opc == 0b10;
+        return Arm64Operand.FromRegister((is64Bit ? Arm64Register.X0 : Arm64Register.W0) + number);
     }
 
-    private static Arm64Instruction LoadStoreRegisterFromPac(uint instruction)
+    /// <summary>
+    /// Returns the power of two an offset is multiplied by, which is the size of the transfer.
+    /// </summary>
+    private static int GetScale(uint instruction)
     {
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication,
-        };
+        var is128Bit = instruction.TestBit(26) && instruction.TestBit(23);
+        return is128Bit ? 4 : (int)instruction.GetBits(30, 2);
     }
 
-    private static Arm64Instruction LoadStoreRegisterFromImmUnscaled(uint instruction)
+    private static Arm64Instruction CreateTransfer(Arm64Mnemonic mnemonic, Arm64Operand transferred, uint instruction, long offset = 0, Arm64MemoryIndexMode indexMode = Arm64MemoryIndexMode.Offset) => new()
     {
-        var size = (instruction >> 30) & 0b11; //Bits 30-31
-        var isVector = instruction.TestBit(26);
-        var opc = (instruction >> 22) & 0b11; //Bits 22-23
-        var imm9 = (instruction >> 12) & 0b1_1111_1111; //Bits 12-20
-        var rn = (int)(instruction >> 5) & 0b1_1111; //Bits 5-9
-        var rt = (int)(instruction & 0b1_1111); //Bits 0-4
-        
-        if(size is 1 or 3 && isVector && opc > 1)
-            throw new Arm64UndefinedInstructionException("Load/store register from immediate (unsigned): opc > 1 unallocated for vectors when size > 1");
-        
-        //Here we go with this dance again...
-        var mnemonic = opc switch
-        {
-            0b00 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.STURB,
-                0b01 when !isVector => Arm64Mnemonic.STURH,
-                0b10 or 0b11 when !isVector => Arm64Mnemonic.STUR,
-                _ when isVector => Arm64Mnemonic.STUR,
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b01 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDURB,
-                0b01 when !isVector => Arm64Mnemonic.LDURH,
-                0b10 or 0b11 when !isVector => Arm64Mnemonic.LDUR,
-                _ when isVector => Arm64Mnemonic.LDUR,
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b10 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDURSB, //64-bit variant
-                0b01 when !isVector => Arm64Mnemonic.LDURSH, //64-bit variant
-                0b10 when !isVector => Arm64Mnemonic.LDURSW,
-                0b00 when isVector => Arm64Mnemonic.STUR, //128-bit store
-                _ when isVector => throw new Arm64UndefinedInstructionException("Load/store register from immediate (unscaled): opc 0b10 unallocated for vectors when size > 0"),
-                _ => throw new($"Impossible size: {size}")
-            },
-            0b11 => size switch
-            {
-                0b00 when !isVector => Arm64Mnemonic.LDURSB, //32-bit variant
-                0b01 when !isVector => Arm64Mnemonic.LDURSH, //32-bit variant
-                0b10 when !isVector => Arm64Mnemonic.PRFUM, //TODO?
-                0b00 when isVector => Arm64Mnemonic.LDUR, //128-bit store
-                0b11 => throw new Arm64UndefinedInstructionException("Load/store register from immediate (unscaled): opc 0b11 unallocated for size 0b11"),
-                _ => throw new($"Impossible size: {size}")
-            },
-            _ => throw new("Impossible opc value")
-        };
-        
-        if (mnemonic == Arm64Mnemonic.PRFUM)
-            throw new NotImplementedException("If you're seeing this, reach out, because PRFUM is not implemented.");
-        
-        var baseReg = mnemonic switch
-        {
-            Arm64Mnemonic.STUR or Arm64Mnemonic.LDUR when isVector && opc is 0 or 1 => size switch
-            {
-                0 => Arm64Register.B0,
-                1 => Arm64Register.H0,
-                2 => Arm64Register.S0,
-                3 => Arm64Register.D0,
-                _ => throw new("Impossible size")
-            },
-            Arm64Mnemonic.STUR or Arm64Mnemonic.LDUR when isVector => Arm64Register.V0, //128-bit vector
-            Arm64Mnemonic.STURB or Arm64Mnemonic.LDURB or Arm64Mnemonic.STURH or Arm64Mnemonic.LDURH => Arm64Register.W0,
-            Arm64Mnemonic.STUR or Arm64Mnemonic.LDUR when size is 0b10 => Arm64Register.W0,
-            Arm64Mnemonic.STUR or Arm64Mnemonic.LDUR => Arm64Register.X0,
-            Arm64Mnemonic.LDURSB or Arm64Mnemonic.LDURSH when opc is 0b10 => Arm64Register.X0,
-            Arm64Mnemonic.LDURSB or Arm64Mnemonic.LDURSH => Arm64Register.W0,
-            Arm64Mnemonic.LDURSW => Arm64Register.X0,
-            _ => throw new("Impossible mnemonic")
-        };
-        
-        var regT = baseReg + rt;
-        var regN = Arm64Register.X0 + rn;
-        
-        //Sign extend imm9 to 64-bit
-        var immediate = Arm64CommonUtils.SignExtend(imm9, 9, 64);
-        
-        return new()
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Memory,
-            Op0Reg = regT,
-            MemBase = regN,
-            MemOffset = immediate,
-            MemIndexMode = Arm64MemoryIndexMode.Offset,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-        };
-    }
+        Mnemonic = mnemonic,
+        MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+        Op0 = transferred,
+        Op1 = Arm64Operand.FromMemory(),
+        MemBase = instruction.GetXOrSp(5),
+        MemOffset = offset,
+        MemIndexMode = indexMode,
+    };
 
-    private static Arm64Instruction LoadStoreRegisterUnprivileged(uint instruction)
+    private static Arm64Instruction CreateTransfer(Arm64Mnemonic mnemonic, Arm64Register first, Arm64Register second, uint instruction, long offset = 0, Arm64MemoryIndexMode indexMode = Arm64MemoryIndexMode.Offset) => new()
     {
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
-        };
-    }
-
-    private static Arm64Instruction LoadStoreExclusivePair(uint instruction)
-    {
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister, 
-        };
-    }
+        Mnemonic = mnemonic,
+        MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+        Op0 = Arm64Operand.FromRegister(first),
+        Op1 = Arm64Operand.FromRegister(second),
+        Op2 = Arm64Operand.FromMemory(),
+        MemBase = instruction.GetXOrSp(5),
+        MemOffset = offset,
+        MemIndexMode = indexMode,
+    };
 }
