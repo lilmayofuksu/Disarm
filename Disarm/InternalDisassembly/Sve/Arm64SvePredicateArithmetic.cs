@@ -27,7 +27,7 @@ internal static class Arm64SvePredicateArithmetic
     };
 
     /// <summary>
-    /// CNTP, increments and decrements by the count, WRFFR and SETFFR
+    /// CNTP, FIRSTP, LASTP, increments and decrements by the count, WRFFR and SETFFR
     /// </summary>
     public static Arm64Instruction DisassembleCount(uint instruction)
     {
@@ -35,7 +35,7 @@ internal static class Arm64SvePredicateArithmetic
             return Arm64Instruction.Undefined;
 
         if (!instruction.TestBit(19))
-            return DisassembleElementCount(instruction);
+            return DisassembleElementCountOrPosition(instruction);
 
         return instruction.GetBits(11, 3) switch
         {
@@ -90,14 +90,21 @@ internal static class Arm64SvePredicateArithmetic
         }
     }
 
-    private static Arm64Instruction DisassembleElementCount(uint instruction)
+    private static Arm64Instruction DisassembleElementCountOrPosition(uint instruction)
     {
-        if (instruction.GetBits(16, 3) != 0b000)
+        var mnemonic = instruction.GetBits(16, 3) switch
+        {
+            0b000 => Arm64Mnemonic.CNTP,
+            0b001 => Arm64Mnemonic.FIRSTP,
+            0b010 => Arm64Mnemonic.LASTP,
+            _ => Arm64Mnemonic.INVALID,
+        };
+        if (mnemonic == Arm64Mnemonic.INVALID)
             return Arm64Instruction.Undefined;
 
         var result = new Arm64Instruction
         {
-            Mnemonic = Arm64Mnemonic.CNTP,
+            Mnemonic = mnemonic,
             MnemonicCategory = Arm64MnemonicCategory.ScalableVectorExtension,
             Op0 = Arm64Operand.FromRegister(instruction.GetX(0)),
         };
@@ -109,7 +116,8 @@ internal static class Arm64SvePredicateArithmetic
             return result;
         }
 
-        if (instruction.GetBits(11, 3) != 0b000)
+        //Only CNTP takes a predicate-as-counter
+        if (mnemonic != Arm64Mnemonic.CNTP || instruction.GetBits(11, 3) != 0b000)
             return Arm64Instruction.Undefined;
 
         result.Op1 = Arm64Operand.FromRegister(Arm64Register.PN0 + (int)instruction.GetBits(5, 4), Arm64SveUtils.ToArrangement(instruction.GetBits(22, 2)));

@@ -37,6 +37,8 @@ internal static class Arm64SveIntegerPredicated
             0b00000 => Arm64Mnemonic.ADD,
             0b00001 => Arm64Mnemonic.SUB,
             0b00011 => Arm64Mnemonic.SUBR,
+            0b00100 when size == 3 => Arm64Mnemonic.ADDPT,
+            0b00101 when size == 3 => Arm64Mnemonic.SUBPT,
             0b01000 => Arm64Mnemonic.SMAX,
             0b01001 => Arm64Mnemonic.UMAX,
             0b01010 => Arm64Mnemonic.SMIN,
@@ -205,30 +207,31 @@ internal static class Arm64SveIntegerPredicated
     private static Arm64Instruction Unary(uint instruction)
     {
         var size = instruction.GetBits(22, 2);
-        var mnemonic = instruction.GetBits(16, 5) switch
+        var mode = instruction.TestBit(20) ? Arm64PredicateMode.Merging : Arm64PredicateMode.Zeroing;
+        var mnemonic = instruction.GetBits(16, 4) switch
         {
-            0b10000 when size >= 1 => Arm64Mnemonic.SXTB,
-            0b10001 when size >= 1 => Arm64Mnemonic.UXTB,
-            0b10010 when size >= 2 => Arm64Mnemonic.SXTH,
-            0b10011 when size >= 2 => Arm64Mnemonic.UXTH,
-            0b10100 when size == 3 => Arm64Mnemonic.SXTW,
-            0b10101 when size == 3 => Arm64Mnemonic.UXTW,
-            0b10110 => Arm64Mnemonic.ABS,
-            0b10111 => Arm64Mnemonic.NEG,
-            0b11000 => Arm64Mnemonic.CLS,
-            0b11001 => Arm64Mnemonic.CLZ,
-            0b11010 => Arm64Mnemonic.CNT,
-            0b11011 => Arm64Mnemonic.CNOT,
-            0b11100 when size >= 1 => Arm64Mnemonic.FABS,
-            0b11101 when size >= 1 => Arm64Mnemonic.FNEG,
-            0b11110 => Arm64Mnemonic.NOT,
+            0b0000 when size >= 1 => Arm64Mnemonic.SXTB,
+            0b0001 when size >= 1 => Arm64Mnemonic.UXTB,
+            0b0010 when size >= 2 => Arm64Mnemonic.SXTH,
+            0b0011 when size >= 2 => Arm64Mnemonic.UXTH,
+            0b0100 when size == 3 => Arm64Mnemonic.SXTW,
+            0b0101 when size == 3 => Arm64Mnemonic.UXTW,
+            0b0110 => Arm64Mnemonic.ABS,
+            0b0111 => Arm64Mnemonic.NEG,
+            0b1000 => Arm64Mnemonic.CLS,
+            0b1001 => Arm64Mnemonic.CLZ,
+            0b1010 => Arm64Mnemonic.CNT,
+            0b1011 => Arm64Mnemonic.CNOT,
+            0b1100 when size >= 1 => Arm64Mnemonic.FABS,
+            0b1101 when size >= 1 => Arm64Mnemonic.FNEG,
+            0b1110 => Arm64Mnemonic.NOT,
             _ => Arm64Mnemonic.INVALID,
         };
 
         return Arm64SveInteger.Create(
             mnemonic,
             Arm64SveInteger.GetVector(instruction, 0, size),
-            GetPredicate(instruction, Arm64PredicateMode.Merging),
+            GetPredicate(instruction, mode),
             Arm64SveInteger.GetVector(instruction, 5, size));
     }
 }

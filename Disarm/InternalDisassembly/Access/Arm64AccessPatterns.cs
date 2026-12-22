@@ -42,6 +42,7 @@ internal static class Arm64AccessPatterns
             case Arm64Mnemonic.SADALP or Arm64Mnemonic.UADALP or Arm64Mnemonic.ADCLB or Arm64Mnemonic.ADCLT or Arm64Mnemonic.SBCLB or Arm64Mnemonic.SBCLT:
             case Arm64Mnemonic.SDOT or Arm64Mnemonic.UDOT or Arm64Mnemonic.USDOT or Arm64Mnemonic.SUDOT or Arm64Mnemonic.CDOT:
             case Arm64Mnemonic.SMMLA or Arm64Mnemonic.UMMLA or Arm64Mnemonic.USMMLA:
+            case Arm64Mnemonic.MLAPT or Arm64Mnemonic.MADPT or Arm64Mnemonic.PMLAL:
             case Arm64Mnemonic.SSRA or Arm64Mnemonic.USRA or Arm64Mnemonic.SRSRA or Arm64Mnemonic.URSRA:
             //Accumulating floating-point numbers
             case Arm64Mnemonic.FMLA or Arm64Mnemonic.FMLAL or Arm64Mnemonic.FMLAL2 or Arm64Mnemonic.FMLALB or Arm64Mnemonic.FMLALT:

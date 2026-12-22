@@ -34,7 +34,9 @@
 05e98761 261d84 clastb z1.d, p1, z1.d, z27.d
 0569923d 2648f4 clastb z29.h, p4, z29.h, z17.h
 05a98e7b 2639ec clastb z27.s, p3, z27.s, z19.s
+052185b7 616dc compact z23.b, p1, z13.b
 05e181e9 607a4 compact z9.d, p0, z15.d
+056189ce 62738 compact z14.h, p2, z14.h
 05a19aac 66ab0 compact z12.s, p6, z21.s
 05c01725 5c94 dupm z5.b, #0xcc
 05c3cfb5 f3ed4 dupm z21.d, #0xffffffffffffff9f
@@ -48,6 +50,10 @@
 054343a4 d0e90 eor z4.d, z4.d, #0x3fffffff000000
 054084ab 212ac eor z11.h, z11.h, #0x3f
 05404a86 12a18 eor z6.s, z6.s, #0xff800fff
+05318329 60ca4 expand z9.b, p0, z25.b
+05f19dcd 67734 expand z13.d, p7, z14.d
+05719934 664d0 expand z20.h, p6, z9.h
+05b18f5f 63d7c expand z31.s, p3, z26.s
 052908f9 2423e4 ext z25.b, z25.b, z7.b, #0x4a
 057b0b08 2c2c20 ext z8.b, { z24.b, z25.b }, #0xda
 056e24c1 389304 extq z1.b, z1.b, z6.b, #0xe
@@ -306,9 +312,13 @@
 053140a0 50280 punpkhi p0.h, p5.b
 053041c0 10700 punpklo p0.h, p14.b
 052795b2 1e56c8 rbit z18.b, p5/m, z13.b
+0527a925 1ea494 rbit z5.b, p2/z, z9.b
 05e79600 1e5800 rbit z0.d, p5/m, z16.d
+05e7bd13 1ef44c rbit z19.d, p7/z, z8.d
 05679b97 1e6e5c rbit z23.h, p6/m, z28.h
+0567a9d5 1ea754 rbit z21.h, p2/z, z14.h
 05a78056 1e0158 rbit z22.s, p0/m, z2.s
+05a7a34a 1e8d28 rbit z10.s, p0/z, z26.s
 05344041 110104 rev p1.b, p2.b
 05f4410b 11042c rev p11.d, p8.d
 0574414b 11052c rev p11.h, p10.h
@@ -318,12 +328,19 @@
 05783947 20e51c rev z7.h, z10.h
 05b839a4 20e690 rev z4.s, z13.s
 05e49c12 127048 revb z18.d, p7/m, z0.d
+05e4a1e8 1287a0 revb z8.d, p0/z, z15.d
 05648222 120888 revb z2.h, p0/m, z17.h
+0564a130 1284c0 revb z16.h, p0/z, z9.h
 05a49ec5 127b14 revb z5.s, p7/m, z22.s
+05a4bd58 12f560 revb z24.s, p7/z, z10.s
 052e96ee 3a5bb8 revd z14.q, p5/m, z23.q
+052ea3af 3a8ebc revd z15.q, p0/z, z29.q
 05e59f15 167c54 revh z21.d, p7/m, z24.d
+05e5ae20 16b880 revh z0.d, p3/z, z17.d
 05a58903 16240c revh z3.s, p2/m, z8.s
+05a5a807 16a01c revh z7.s, p2/z, z0.s
 05e697bd 1a5ef4 revw z29.d, p5/m, z29.d
+05e6a4a2 1a9288 revw z2.d, p1/z, z5.d
 052deeba 37bae8 sel z26.b, p11, z21.b, z13.b
 05fce4d5 339354 sel z21.d, p9, z6.d, z28.d
 0567da1b 1f686c sel z27.h, p6, z16.h, z7.h

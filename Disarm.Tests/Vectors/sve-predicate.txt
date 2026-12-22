@@ -184,6 +184,14 @@
 25ad81f6 3607d8 decp z22.s, p15.s
 25094b8a 252e28 eor p10.b, p2/z, p12.b, p9.b
 25477f65 1dfd94 eors p5.b, p15/z, p11.b, p7.b
+25218008 60020 firstp x8, p0, p0.b
+25e1a995 6a654 firstp x21, p10, p12.d
+2561a0a7 6829c firstp x7, p8, p5.h
+25a1ac14 6b050 firstp x20, p11, p0.s
+2521995f 6657c firstp xzr, p6, p10.b
+25e180ff 603fc firstp xzr, p0, p7.d
+2561b9bf 6e6fc firstp xzr, p14, p13.h
+25a18c9f 6327c firstp xzr, p3, p4.s
 25f9d778 275de0 fmov z24.d, #-27.00000000
 25f9de3a 2778e8 fmov z26.d, #-1.06250000
 25f9d818 276060 fmov z24.d, #-0.12500000
@@ -348,6 +356,14 @@
 25ec80c3 32030c incp z3.d, p6.d
 256c802b 3200ac incp z11.h, p1.h
 25ac80e0 320380 incp z0.s, p7.s
+25228501 a1404 lastp x1, p1, p8.b
+25e2a8a7 aa29c lastp x7, p10, p5.d
+256294b8 a52e0 lastp x24, p5, p5.h
+25a2997e a65f8 lastp x30, p6, p11.s
+25229d5f a757c lastp xzr, p7, p10.b
+25e2a55f a957c lastp xzr, p9, p10.d
+2562b81f ae07c lastp xzr, p14, p0.h
+25a289bf a26fc lastp xzr, p2, p13.s
 258a6945 29a514 mov p5.b, p10.b
 25006370 18dc0 mov p0.b, p8/m, p11.b
 250e6dca 39b728 mov p10.b, p11/z, p14.b

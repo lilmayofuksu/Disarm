@@ -22,7 +22,7 @@ internal static partial class Arm64Sve2Integer
         {
             0b100 => DisassemblePredicatedSaturatingAndHalving(instruction),
             0b101 => DisassemblePredicatedPairwiseAndUnary(instruction),
-            0b110 or 0b111 => DisassembleClampTwoWayDotAndQuadwordPermute(instruction),
+            0b110 or 0b111 => DisassembleClampAccumulateAndQuadwordPermute(instruction),
             _ => DisassembleMultiplyAdd(instruction),
         };
     }
@@ -74,12 +74,12 @@ internal static partial class Arm64Sve2Integer
     }
 
     /// <summary>
-    /// Zd, Pg/M, Zn.
+    /// Zd, Pg/M or Pg/Z, Zn.
     /// </summary>
-    private static Arm64Instruction CreatePredicatedUnary(uint instruction, Arm64Mnemonic mnemonic, uint destinationSize, uint sourceSize) => Create(mnemonic) with
+    private static Arm64Instruction CreatePredicatedUnary(uint instruction, Arm64Mnemonic mnemonic, Arm64PredicateMode mode, uint destinationSize, uint sourceSize) => Create(mnemonic) with
     {
         Op0 = Arm64Operand.FromRegister(instruction.GetZ(0), Arm64SveUtils.ToArrangement(destinationSize)),
-        Op1 = Arm64Operand.FromPredicate(instruction.GetPredicate(10, 3), Arm64PredicateMode.Merging),
+        Op1 = Arm64Operand.FromPredicate(instruction.GetPredicate(10, 3), mode),
         Op2 = Arm64Operand.FromRegister(instruction.GetZ(5), Arm64SveUtils.ToArrangement(sourceSize)),
     };
 
