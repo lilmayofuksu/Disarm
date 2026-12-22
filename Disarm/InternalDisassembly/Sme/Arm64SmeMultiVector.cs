@@ -19,6 +19,8 @@ internal static class Arm64SmeMultiVector
                 ? DisassembleNarrowingShift(instruction)
                 : DisassemblePermuteOfTwoVectors(instruction),
             0b110 when instruction.GetBits(10, 2) == 0 => DisassembleUnary(instruction),
+            0b110 when instruction.GetBits(10, 2) != 0b11 => DisassembleMultiplication(instruction),
+            0b111 => Arm64SmeLookupTables.DisassembleSixBitLookupInVectors(instruction),
             _ => Arm64Instruction.Undefined,
         };
     }
@@ -73,6 +75,8 @@ internal static class Arm64SmeMultiVector
             0b001000 => isMinimum ? Arm64Mnemonic.FMIN : Arm64Mnemonic.FMAX,
             0b001001 when size == 0 => isMinimum ? Arm64Mnemonic.BFMINNM : Arm64Mnemonic.BFMAXNM,
             0b001001 => isMinimum ? Arm64Mnemonic.FMINNM : Arm64Mnemonic.FMAXNM,
+            0b001010 when size != 0 && hasSecondGroup => isMinimum ? Arm64Mnemonic.FAMIN : Arm64Mnemonic.FAMAX,
+            0b001100 when !isMinimum => size == 0 ? Arm64Mnemonic.BFSCALE : Arm64Mnemonic.FSCALE,
             0b010001 => isUnsigned ? Arm64Mnemonic.URSHL : Arm64Mnemonic.SRSHL,
             0b011000 when !isUnsigned && !hasSecondGroup => Arm64Mnemonic.ADD,
             0b100000 when !isUnsigned => Arm64Mnemonic.SQDMULH,
@@ -98,6 +102,36 @@ internal static class Arm64SmeMultiVector
             MnemonicCategory = Arm64MnemonicCategory.ScalableMatrixExtension,
             Op0 = group,
             Op1 = group,
+            Op2 = hasSecondGroup ? CreateGroup(zm, count, arrangement) : Arm64Operand.FromRegister(Arm64Register.Z0 + (int)zm, arrangement),
+        };
+    }
+
+    /// <summary>
+    /// Multiplies a group by one vector (bit 11 set) or by another group (bit 10 set).
+    /// </summary>
+    private static Arm64Instruction DisassembleMultiplication(uint instruction)
+    {
+        var size = instruction.GetBits(22, 2);
+        var hasSecondGroup = instruction.TestBit(10);
+        var count = instruction.TestBit(16) ? 4 : 2;
+        var zd = instruction.GetBits(0, 5);
+        var zn = instruction.GetBits(5, 5);
+
+        //A single vector can only be one of the first 16
+        var zm = instruction.GetBits(17, 4);
+        if (hasSecondGroup)
+            zm <<= 1;
+        if (!IsAligned(zd, count) || !IsAligned(zn, count) || hasSecondGroup && !IsAligned(zm, count))
+            return Arm64Instruction.Undefined;
+
+        //The size of bytes stands for BF16
+        var arrangement = size == 0 ? Arm64ArrangementSpecifier.H : Arm64SveUtils.ToArrangement(size);
+        return new()
+        {
+            Mnemonic = size == 0 ? Arm64Mnemonic.BFMUL : Arm64Mnemonic.FMUL,
+            MnemonicCategory = Arm64MnemonicCategory.ScalableMatrixExtension,
+            Op0 = CreateGroup(zd, count, arrangement),
+            Op1 = CreateGroup(zn, count, arrangement),
             Op2 = hasSecondGroup ? CreateGroup(zm, count, arrangement) : Arm64Operand.FromRegister(Arm64Register.Z0 + (int)zm, arrangement),
         };
     }
@@ -224,6 +258,13 @@ internal static class Arm64SmeMultiVector
                 return CreateSameSize(instruction, Arm64Mnemonic.FRINTA);
             case 0b00011 when size <= 0b01:
                 return CreateNarrowing(instruction, GetSaturatingConversion(size == 0b01, instruction.TestBit(5), false), 2, Arm64ArrangementSpecifier.H, Arm64ArrangementSpecifier.S);
+            //Conversions to and from 8-bit floating-point numbers
+            case 0b00100 when size <= 0b01 && !instruction.TestBit(5):
+                return CreateNarrowing(instruction, size == 0b01 ? Arm64Mnemonic.BFCVT : Arm64Mnemonic.FCVT, 2, Arm64ArrangementSpecifier.B, Arm64ArrangementSpecifier.H);
+            case 0b10100 when size == 0b00 && !instruction.TestBit(6):
+                return CreateNarrowing(instruction, instruction.TestBit(5) ? Arm64Mnemonic.FCVTN : Arm64Mnemonic.FCVT, 4, Arm64ArrangementSpecifier.B, Arm64ArrangementSpecifier.S);
+            case 0b00110:
+                return CreateWidening(instruction, GetEightBitWidening(size, instruction.TestBit(0)), 2, Arm64ArrangementSpecifier.H, Arm64ArrangementSpecifier.B);
             case 0b10011:
                 return CreateNarrowing(
                     instruction,
@@ -246,6 +287,17 @@ internal static class Arm64SmeMultiVector
                 return Arm64Instruction.Undefined;
         }
     }
+
+    /// <summary>
+    /// The 1 and 2 in the names stand for two 8-bit formats, which FPMR selects.
+    /// </summary>
+    private static Arm64Mnemonic GetEightBitWidening(uint opcode, bool isInterleaving) => opcode switch
+    {
+        0b00 => isInterleaving ? Arm64Mnemonic.F1CVTL : Arm64Mnemonic.F1CVT,
+        0b01 => isInterleaving ? Arm64Mnemonic.BF1CVTL : Arm64Mnemonic.BF1CVT,
+        0b10 => isInterleaving ? Arm64Mnemonic.F2CVTL : Arm64Mnemonic.F2CVT,
+        _ => isInterleaving ? Arm64Mnemonic.BF2CVTL : Arm64Mnemonic.BF2CVT,
+    };
 
     private static Arm64Mnemonic GetSaturatingConversion(bool isSignedToUnsigned, bool isUnsigned, bool isInterleaving)
     {

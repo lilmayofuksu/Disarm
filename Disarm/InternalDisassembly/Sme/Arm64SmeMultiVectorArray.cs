@@ -42,6 +42,12 @@ internal static class Arm64SmeMultiVectorArray
         public bool IsUndefined => Mnemonic == Arm64Mnemonic.INVALID;
     }
 
+    //The operations on 8-bit floating-point numbers. Their format is in FPMR.
+    private static readonly ArrayOperation EightBitLongMultiply = new(Arm64Mnemonic.FMLAL, Arm64ArrangementSpecifier.H, Arm64ArrangementSpecifier.B, 2);
+    private static readonly ArrayOperation EightBitQuadrupleLongMultiply = new(Arm64Mnemonic.FMLALL, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.B, 4);
+    private static readonly ArrayOperation EightBitDotProductOfTwo = new(Arm64Mnemonic.FDOT, Arm64ArrangementSpecifier.H, Arm64ArrangementSpecifier.B);
+    private static readonly ArrayOperation EightBitDotProductOfFour = new(Arm64Mnemonic.FDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.B);
+
     /// <summary>
     /// One vector times an element of another.
     /// </summary>
@@ -54,6 +60,14 @@ internal static class Arm64SmeMultiVectorArray
             case 0b000 or 0b001:
                 operation = GetQuadrupleLongMultiply(instruction.GetBits(2, 3), false);
                 index = instruction.GetBits(15, 1) << 3 | instruction.GetBits(10, 3);
+                break;
+            case 0b010 or 0b011 when instruction.GetBits(2, 3) == 0:
+                operation = EightBitQuadrupleLongMultiply;
+                index = instruction.GetBits(15, 1) << 3 | instruction.GetBits(10, 3);
+                break;
+            case 0b110 when !instruction.TestBit(4):
+                operation = EightBitLongMultiply;
+                index = instruction.GetBits(15, 1) << 3 | instruction.GetBits(10, 2) << 1 | instruction.GetBits(3, 1);
                 break;
             case 0b100 when !instruction.TestBit(2):
                 operation = GetQuadrupleLongMultiply(instruction.GetBits(2, 3), true);
@@ -84,12 +98,27 @@ internal static class Arm64SmeMultiVectorArray
     {
         //Whichever of the bits below the group's register number aren't an opcode or the slice are the low bits of the element's index
         var count = instruction.TestBit(15) ? 4 : 2;
+        var vectorGroupSize = count;
         var opcode = instruction.GetBits(3, 3);
         var index = instruction.GetBits(10, 2);
+
+        //The number of the first of 4 vectors takes one bit less, which is a fourth opcode bit instead
+        var zn = count == 4 ? instruction.GetBits(7, 3) << 2 : instruction.GetBits(6, 4) << 1;
+        var hasFourthOpcodeBit = count == 4 && instruction.TestBit(6);
         ArrayOperation operation;
 
         switch (instruction.GetBits(22, 2) << 1 | instruction.GetBits(12, 1))
         {
+            case 0b000 when hasFourthOpcodeBit && opcode == 0:
+                operation = EightBitQuadrupleLongMultiply;
+                index = index << 2 | instruction.GetBits(1, 2);
+                break;
+            case 0b001 when hasFourthOpcodeBit && opcode <= 0b001:
+                operation = EightBitDotProductOfTwo;
+                index = index << 1 | instruction.GetBits(3, 1);
+                break;
+            case var _ when hasFourthOpcodeBit:
+                return Arm64Instruction.Undefined;
             case 0b000:
                 operation = GetQuadrupleLongMultiply(instruction.GetBits(3, 2) << 1 | instruction.GetBits(5, 1), false);
                 index = index << 2 | instruction.GetBits(1, 2);
@@ -104,6 +133,10 @@ internal static class Arm64SmeMultiVectorArray
             case 0b011:
                 operation = GetDotProductByElement(opcode);
                 break;
+            case 0b100 when count == 2 && opcode == 0b100:
+                operation = EightBitQuadrupleLongMultiply;
+                index = index << 2 | instruction.GetBits(1, 2);
+                break;
             case 0b100 when !instruction.TestBit(5) && !instruction.TestBit(11):
                 operation = GetQuadrupleLongMultiply(instruction.GetBits(3, 2) << 1, true);
                 index = index << 2 | instruction.GetBits(1, 2);
@@ -111,6 +144,24 @@ internal static class Arm64SmeMultiVectorArray
             case 0b101 or 0b111 when !instruction.TestBit(5):
                 operation = GetLongMultiply(instruction.GetBits(3, 1) | instruction.GetBits(4, 1) << 1, instruction.TestBit(22));
                 index = index << 1 | instruction.GetBits(2, 1);
+                break;
+            case 0b101 when instruction.TestBit(4) == (count == 2):
+                operation = EightBitLongMultiply;
+                index = index << 2 | instruction.GetBits(2, 2);
+                break;
+            case 0b111 when count == 2 && !instruction.TestBit(4):
+                operation = new(Arm64Mnemonic.FVDOT, Arm64ArrangementSpecifier.H, Arm64ArrangementSpecifier.B);
+                index = index << 1 | instruction.GetBits(3, 1);
+                break;
+            case 0b110 when count == 2 && opcode is 0b100 or 0b101:
+                operation = EightBitDotProductOfTwo;
+                index = index << 1 | instruction.GetBits(3, 1);
+                break;
+            case 0b110 when count == 2 && instruction.TestBit(11) && !instruction.TestBit(5):
+                //These use the bottom or the top elements of 2 vectors, but have results for 4
+                operation = new(instruction.TestBit(4) ? Arm64Mnemonic.FVDOTT : Arm64Mnemonic.FVDOTB, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.B);
+                index = instruction.GetBits(10, 1) << 1 | instruction.GetBits(3, 1);
+                vectorGroupSize = 4;
                 break;
             case 0b110:
                 operation = GetDoubleWordOperation(opcode, instruction.TestBit(11), count);
@@ -120,13 +171,12 @@ internal static class Arm64SmeMultiVectorArray
                 return Arm64Instruction.Undefined;
         }
 
-        var zn = instruction.GetBits(6, 4) << 1;
-        if (operation.IsUndefined || !Arm64SmeMultiVector.IsAligned(zn, count))
+        if (operation.IsUndefined)
             return Arm64Instruction.Undefined;
 
         return Create(
             operation,
-            CreateSlice(instruction, operation, count),
+            CreateSlice(instruction, operation, vectorGroupSize),
             Arm64SmeMultiVector.CreateGroup(zn, count, operation.VectorArrangement),
             CreateElement(instruction, operation, index));
     }
@@ -140,12 +190,12 @@ internal static class Arm64SmeMultiVectorArray
         var category = instruction.GetBits(10, 3);
         var hasGroup = category is not (0b001 or 0b011);
         var count = instruction.TestBit(20) ? 4 : 2;
-        if (!hasGroup && count == 4)
-            return Arm64Instruction.Undefined;
-
+        var isEightBitFloat = hasGroup ? HasLowestOpcodeBit(instruction) : instruction.TestBit(20);
         var isMixedDotProduct = category == 0b101 && !instruction.TestBit(22) && instruction.GetBits(3, 2) == 0b11;
         ArrayOperation operation;
-        if (category == 0b111)
+        if (isEightBitFloat)
+            operation = GetEightBitOperation(instruction);
+        else if (category == 0b111)
             operation = instruction.TestBit(4) ? default : GetHalfPrecisionMultiply(instruction.TestBit(22), instruction.TestBit(3));
         else if (isMixedDotProduct)
             operation = new(Arm64Mnemonic.SUDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.B);
@@ -169,7 +219,7 @@ internal static class Arm64SmeMultiVectorArray
     {
         //Bit 16 is the size of the groups, so it isn't part of the second one's register number
         var count = instruction.TestBit(16) ? 4 : 2;
-        var zn = instruction.GetBits(5, 5);
+        var zn = instruction.GetBits(6, 4) << 1;
         var zm = instruction.GetBits(17, 4) << 1;
         if (!Arm64SmeMultiVector.IsAligned(zn, count) || !Arm64SmeMultiVector.IsAligned(zm, count))
             return Arm64Instruction.Undefined;
@@ -179,6 +229,9 @@ internal static class Arm64SmeMultiVectorArray
         {
             case 0b001 or 0b011:
                 return Arm64Instruction.Undefined;
+            case var _ when instruction.TestBit(5):
+                operation = HasLowestOpcodeBit(instruction) ? default : GetEightBitOperation(instruction);
+                break;
             case 0b100 when instruction.TestBit(3):
                 operation = GetHalfPrecisionMultiply(instruction.TestBit(22), instruction.TestBit(4));
                 break;
@@ -225,6 +278,34 @@ internal static class Arm64SmeMultiVectorArray
         var arrangement = isHalfPrecision ? Arm64ArrangementSpecifier.H : GetWordArrangement(isWide);
         var operation = new ArrayOperation(mnemonic, arrangement, arrangement);
         return Create(operation, CreateSlice(instruction, operation, count), Arm64SmeMultiVector.CreateGroup(zn, count, arrangement), default);
+    }
+
+    /// <summary>
+    /// Whether the bit above the slice's offset is set, for the operations where it's part of the opcode. It selects 8-bit floating-point numbers when the last operand is a single vector.
+    /// </summary>
+    private static bool HasLowestOpcodeBit(uint instruction) => instruction.GetBits(10, 3) switch
+    {
+        0b000 => instruction.TestBit(1),
+        0b010 => instruction.TestBit(2),
+        0b100 => instruction.TestBit(3),
+        _ => false,
+    };
+
+    /// <summary>
+    /// The operations on 8-bit floating-point numbers with a single vector or a group as the last operand.
+    /// </summary>
+    private static ArrayOperation GetEightBitOperation(uint instruction)
+    {
+        if (instruction.TestBit(22))
+            return default;
+
+        return instruction.GetBits(10, 3) switch
+        {
+            0b000 or 0b001 when instruction.GetBits(2, 3) == 0 => EightBitQuadrupleLongMultiply,
+            0b010 or 0b011 when instruction.GetBits(3, 2) == 0 => EightBitLongMultiply,
+            0b100 => instruction.TestBit(4) ? EightBitDotProductOfFour : EightBitDotProductOfTwo,
+            _ => default,
+        };
     }
 
     /// <summary>
@@ -332,12 +413,14 @@ internal static class Arm64SmeMultiVectorArray
         0b011 => new(Arm64Mnemonic.BFVDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.H),
         0b100 => new(Arm64Mnemonic.SVDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.H),
         0b110 => new(Arm64Mnemonic.UVDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.H),
+        0b111 => EightBitDotProductOfFour,
         _ => default,
     };
 
     private static ArrayOperation GetSingleWordOperationOfFourVectors(uint opcode) => opcode switch
     {
         0b000 => new(Arm64Mnemonic.FMLA, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.S),
+        0b001 => EightBitDotProductOfFour,
         0b010 => new(Arm64Mnemonic.FMLS, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.S),
         0b100 => new(Arm64Mnemonic.SVDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.B),
         0b101 => new(Arm64Mnemonic.USVDOT, Arm64ArrangementSpecifier.S, Arm64ArrangementSpecifier.B),

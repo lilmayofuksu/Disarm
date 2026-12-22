@@ -20,10 +20,15 @@ c163ab08 eac20 add { z8.h - z11.h }, { z8.h - z11.h }, z3.h
 c167a308 1e8c20 add { z8.h, z9.h }, { z8.h, z9.h }, z7.h
 c1a7ab14 1eac50 add { z20.s - z23.s }, { z20.s - z23.s }, z7.s
 c1aca31c 328c70 add { z28.s, z29.s }, { z28.s, z29.s }, z12.s
+c166e21c 1b8870 bf1cvt { z28.h, z29.h }, z16.b
+c166e14f 1b853c bf1cvtl { z14.h, z15.h }, z10.b
+c1e6e012 1b8048 bf2cvt { z18.h, z19.h }, z0.b
+c1e6e18b 1b862c bf2cvtl { z10.h, z11.h }, z12.b
 c1e57c07 15f01c bfadd za.h[w11, 7, vgx4], { z0.h - z3.h }
 c1e43f40 10fd00 bfadd za.h[w9, 0, vgx2], { z26.h, z27.h }
 c125cbb0 172ec0 bfclamp { z16.h - z19.h }, z29.h, z5.h
 c12fc0d0 3f0340 bfclamp { z16.h, z17.h }, z6.h, z15.h
+c164e0c3 13830c bfcvt z3.b, { z6.h, z7.h }
 c160e099 38264 bfcvt z25.h, { z4.s, z5.s }
 c160e0ed 383b4 bfcvtn z13.h, { z6.s, z7.s }
 c1335372 d4dc8 bfdot za.s[w10, 2, vgx4], { z27.h - z30.h }, z3.h
@@ -81,29 +86,70 @@ c1be09d8 382760 bfmlsl za.s[w8, 0x0:0x1, vgx2], { z14.h, z15.h }, { z30.h, z31.h
 c1364bfb 192fec bfmlsl za.s[w10, 0x6:0x7, vgx4], { z31.h, z0.h, z1.h, z2.h }, z6.h
 c12b0f18 2c3c60 bfmlsl za.s[w8, 0x0:0x1], z24.h, z11.h
 c18c551d 315474 bfmlsl za.s[w10, 0xa:0xb], z8.h, z12.h[1]
+c121eb1c 7ac70 bfmul { z28.h - z31.h }, { z24.h - z27.h }, z0.h
+c135e580 179600 bfmul { z0.h - z3.h }, { z12.h - z15.h }, { z20.h - z23.h }
+c132ea40 ba900 bfmul { z0.h, z1.h }, { z18.h, z19.h }, z9.h
+c124e78e 139e38 bfmul { z14.h, z15.h }, { z28.h, z29.h }, { z4.h, z5.h }
+c125a99c 16a670 bfscale { z28.h - z31.h }, { z28.h - z31.h }, z5.h
+c134b990 12e640 bfscale { z16.h - z19.h }, { z16.h - z19.h }, { z20.h - z23.h }
+c124a19c 128670 bfscale { z28.h, z29.h }, { z28.h, z29.h }, z4.h
+c12eb196 3ac658 bfscale { z22.h, z23.h }, { z22.h, z23.h }, { z14.h, z15.h }
 c1e51f8a 147e28 bfsub za.h[w8, 2, vgx4], { z28.h - z31.h }
 c1e47d4e 11f538 bfsub za.h[w11, 6, vgx2], { z10.h, z11.h }
 c15228da 8a368 bfvdot za.s[w9, 2, vgx2], { z6.h, z7.h }, z2.h[2]
+c126e138 1b84e0 f1cvt { z24.h, z25.h }, z9.b
+c126e099 1b8264 f1cvtl { z24.h, z25.h }, z4.b
+c1a6e0d0 1b8340 f2cvt { z16.h, z17.h }, z6.b
+c1a6e093 1b824c f2cvtl { z18.h, z19.h }, z4.b
 c1e17e86 5fa18 fadd za.d[w11, 6, vgx4], { z20.d - z23.d }
 c1e05e81 17a04 fadd za.d[w10, 1, vgx2], { z20.d, z21.d }
 c1a55f02 157c08 fadd za.h[w10, 2, vgx4], { z24.h - z27.h }
 c1a45c86 117218 fadd za.h[w10, 6, vgx2], { z4.h, z5.h }
 c1a15d87 5761c fadd za.s[w10, 7, vgx4], { z12.s - z15.s }
 c1a07d00 1f400 fadd za.s[w11, 0, vgx2], { z8.s, z9.s }
+c1fcb958 32e560 famax { z24.d - z27.d }, { z24.d - z27.d }, { z28.d - z31.d }
+c1fcb15c 32c570 famax { z28.d, z29.d }, { z28.d, z29.d }, { z28.d, z29.d }
+c170b944 2e510 famax { z4.h - z7.h }, { z4.h - z7.h }, { z16.h - z19.h }
+c174b156 12c558 famax { z22.h, z23.h }, { z22.h, z23.h }, { z20.h, z21.h }
+c1b0b944 2e510 famax { z4.s - z7.s }, { z4.s - z7.s }, { z16.s - z19.s }
+c1b8b142 22c508 famax { z2.s, z3.s }, { z2.s, z3.s }, { z24.s, z25.s }
+c1e0b94d 2e534 famin { z12.d - z15.d }, { z12.d - z15.d }, { z0.d - z3.d }
+c1e2b15f ac57c famin { z30.d, z31.d }, { z30.d, z31.d }, { z2.d, z3.d }
+c160b95d 2e574 famin { z28.h - z31.h }, { z28.h - z31.h }, { z0.h - z3.h }
+c164b147 12c51c famin { z6.h, z7.h }, { z6.h, z7.h }, { z4.h, z5.h }
+c1bcb941 32e504 famin { z0.s - z3.s }, { z0.s - z3.s }, { z28.s - z31.s }
+c1b0b15d 2c574 famin { z28.s, z29.s }, { z28.s, z29.s }, { z16.s, z17.s }
 c1e8cbcc 232f30 fclamp { z12.d - z15.d }, z30.d, z8.d
 c1fac2f8 2b0be0 fclamp { z24.d, z25.d }, z23.d, z26.d
 c172c934 b24d0 fclamp { z20.h - z23.h }, z9.h, z18.h
 c164c090 130240 fclamp { z16.h, z17.h }, z4.h, z4.h
 c1a6c898 1b2260 fclamp { z24.s - z27.s }, z4.s, z6.s
 c1b5c30e 170c38 fclamp { z14.s, z15.s }, z24.s, z21.s
+c124e14d 138534 fcvt z13.b, { z10.h, z11.h }
+c134e215 138854 fcvt z21.b, { z16.s - z19.s }
 c120e152 38548 fcvt z18.h, { z10.s, z11.s }
 c1a0e160 38580 fcvt { z0.s, z1.s }, z11.h
 c1a0e133 384cc fcvtl { z18.s, z19.s }, z9.h
+c134e0b1 1382c4 fcvtn z17.b, { z4.s - z7.s }
 c120e367 38d9c fcvtn z7.h, { z26.s, z27.s }
 c131e004 78010 fcvtzs { z4.s - z7.s }, { z0.s - z3.s }
 c121e38a 78e28 fcvtzs { z10.s, z11.s }, { z28.s, z29.s }
 c131e3a0 78e80 fcvtzu { z0.s - z3.s }, { z28.s - z31.s }
 c121e362 78d88 fcvtzu { z2.s, z3.s }, { z26.s, z27.s }
+c13571e9 15c7a4 fdot za.h[w11, 1, vgx4], { z15.b - z18.b }, z5.b
+c11ef643 3bd90c fdot za.h[w11, 3, vgx4], { z16.b - z19.b }, z14.b[2]
+c1b91221 244884 fdot za.h[w8, 1, vgx4], { z16.b - z19.b }, { z24.b - z27.b }
+c120306a c1a8 fdot za.h[w9, 2, vgx2], { z3.b, z4.b }, z0.b
+c1db6564 2d9590 fdot za.h[w11, 4, vgx2], { z10.b, z11.b }, z11.b[2]
+c1be31e1 38c784 fdot za.h[w9, 1, vgx2], { z14.b, z15.b }, { z30.b, z31.b }
+c13213ed 84fb4 fdot za.h[w8, 5, vgx4], { z31.b, z0.b, z1.b, z2.b }, z2.b
+c1313018 4c060 fdot za.s[w9, 0, vgx4], { z0.b - z3.b }, z1.b
+c15c8d0b 32342c fdot za.s[w8, 3, vgx4], { z8.b - z11.b }, z12.b[3]
+c1b95333 254ccc fdot za.s[w10, 3, vgx4], { z24.b - z27.b }, { z24.b - z27.b }
+c125723f 15c8fc fdot za.s[w11, 7, vgx2], { z17.b, z18.b }, z5.b
+c15a49b9 2926e4 fdot za.s[w10, 1, vgx2], { z12.b, z13.b }, z10.b[2]
+c1b011f1 47c4 fdot za.s[w8, 1, vgx2], { z14.b, z15.b }, { z16.b, z17.b }
+c13873b9 21cee4 fdot za.s[w11, 1, vgx4], { z29.b, z30.b, z31.b, z0.b }, z8.b
 c13b52c4 2d4b10 fdot za.s[w10, 4, vgx4], { z22.h - z25.h }, z11.h
 c152b68b ada2c fdot za.s[w9, 3, vgx4], { z20.h - z23.h }, z2.h[1]
 c1b17006 5c018 fdot za.s[w11, 6, vgx4], { z0.h - z3.h }, { z16.h - z19.h }
@@ -180,6 +226,15 @@ c12b1883 2c620c fmla za.s[w8, 3, vgx2], { z4.s, z5.s }, z11.s
 c15e6c05 39b014 fmla za.s[w11, 5, vgx2], { z0.s, z1.s }, z14.s[3]
 c1a63a46 18e918 fmla za.s[w9, 6, vgx2], { z18.s, z19.s }, { z6.s, z7.s }
 c1307bc3 1ef0c fmla za.s[w11, 3, vgx4], { z30.s, z31.s, z0.s, z1.s }, z0.s
+c1334b66 d2d98 fmlal za.h[w10, 0x4:0x5, vgx4], { z27.b - z30.b }, z3.b
+c195d2ab 174aac fmlal za.h[w10, 0x6:0x7, vgx4], { z20.b - z23.b }, z5.b[2]
+c1a16ba2 5ae88 fmlal za.h[w11, 0x4:0x5, vgx4], { z28.b - z31.b }, { z0.b - z3.b }
+c1230885 c2214 fmlal za.h[w8, 0x2:0x3, vgx2], { z4.b, z5.b }, z3.b
+c19c57ba 315ee8 fmlal za.h[w10, 0x4:0x5, vgx2], { z28.b, z29.b }, z12.b[6]
+c1b608e3 18238c fmlal za.h[w8, 0x6:0x7, vgx2], { z6.b, z7.b }, { z22.b, z23.b }
+c13a2be7 28af9c fmlal za.h[w9, 0x6:0x7, vgx4], { z31.b, z0.b, z1.b, z2.b }, z10.b
+c13e4ca0 393280 fmlal za.h[w10, 0x0:0x1], z5.b, z14.b
+c1cf458e 3d1638 fmlal za.h[w10, 0xc:0xd], z12.b, z15.b[3]
 c1390941 242504 fmlal za.s[w8, 0x2:0x3, vgx4], { z10.h - z13.h }, z9.h
 c196fb03 1bec0c fmlal za.s[w11, 0x6:0x7, vgx4], { z24.h - z27.h }, z6.h[4]
 c1bd0982 342608 fmlal za.s[w8, 0x4:0x5, vgx4], { z12.h - z15.h }, { z28.h - z31.h }
@@ -189,6 +244,15 @@ c1ac2882 30a208 fmlal za.s[w9, 0x4:0x5, vgx2], { z4.h, z5.h }, { z12.h, z13.h }
 c1390bc0 242f00 fmlal za.s[w8, 0x0:0x1, vgx4], { z30.h, z31.h, z0.h, z1.h }, z9.h
 c1206f41 1bd04 fmlal za.s[w11, 0x2:0x3], z26.h, z0.h
 c18f5fe7 3d7f9c fmlal za.s[w10, 0xe:0xf], z31.h, z15.h[3]
+c13b20c3 2c830c fmlall za.s[w9, 0x4:0x7,  vgx4], { z6.b - z9.b }, z11.b
+c1220003 8000c fmlall za.s[w8, 0x4:0x7,  vgx2], { z0.b, z1.b }, z2.b
+c13d63e3 358f8c fmlall za.s[w11, 0x4:0x7,  vgx4], { z31.b, z0.b, z1.b, z2.b }, z13.b
+c119e644 279910 fmlall za.s[w11, 0x0:0x3, vgx4], { z16.b - z19.b }, z9.b[6]
+c1b14221 50884 fmlall za.s[w10, 0x4:0x7, vgx4], { z16.b - z19.b }, { z16.b - z19.b }
+c19b0fe3 2c3f8c fmlall za.s[w8, 0x4:0x7, vgx2], { z30.b, z31.b }, z11.b[13]
+c1ba61a0 298680 fmlall za.s[w11, 0x0:0x3, vgx2], { z12.b, z13.b }, { z26.b, z27.b }
+c13b24c2 2c9308 fmlall za.s[w9, 0x8:0xb], z6.b, z11.b
+c14c4882 312208 fmlall za.s[w10, 0x8:0xb], z4.b, z12.b[2]
 c17d594d 356534 fmls za.d[w10, 5, vgx4], { z10.d - z13.d }, z13.d
 c1d18496 61258 fmls za.d[w8, 6, vgx4], { z4.d - z7.d }, z1.d[1]
 c1e1188f 4623c fmls za.d[w8, 7, vgx4], { z4.d - z7.d }, { z0.d - z3.d }
@@ -219,6 +283,18 @@ c1a04a4b 1292c fmlsl za.s[w10, 0x6:0x7, vgx2], { z18.h, z19.h }, { z0.h, z1.h }
 c1316be9 5afa4 fmlsl za.s[w11, 0x2:0x3, vgx4], { z31.h, z0.h, z1.h, z2.h }, z1.h
 c12e2d0c 38b430 fmlsl za.s[w9, 0x8:0x9], z8.h, z14.h
 c18b59cc 2d6730 fmlsl za.s[w10, 0x8:0x9], z14.h, z11.h[2]
+c1f3eb98 fae60 fmul { z24.d - z27.d }, { z28.d - z31.d }, z9.d
+c1f5e608 179820 fmul { z8.d - z11.d }, { z16.d - z19.d }, { z20.d - z23.d }
+c1e4eada 13ab68 fmul { z26.d, z27.d }, { z22.d, z23.d }, z2.d
+c1eee51e 3b9478 fmul { z30.d, z31.d }, { z8.d, z9.d }, { z14.d, z15.d }
+c163e99c fa670 fmul { z28.h - z31.h }, { z12.h - z15.h }, z1.h
+c179e680 279a00 fmul { z0.h - z3.h }, { z20.h - z23.h }, { z24.h - z27.h }
+c160e9d6 3a758 fmul { z22.h, z23.h }, { z14.h, z15.h }, z0.h
+c16ce71a 339c68 fmul { z26.h, z27.h }, { z24.h, z25.h }, { z12.h, z13.h }
+c1bbeb90 2fae40 fmul { z16.s - z19.s }, { z28.s - z31.s }, z13.s
+c1a9e614 279850 fmul { z20.s - z23.s }, { z16.s - z19.s }, { z8.s - z11.s }
+c1aee844 3ba110 fmul { z4.s, z5.s }, { z2.s, z3.s }, z7.s
+c1aae500 2b9400 fmul { z0.s, z1.s }, { z8.s, z9.s }, { z10.s, z11.s }
 c1bce118 338460 frinta { z24.s - z27.s }, { z8.s - z11.s }
 c1ace218 338860 frinta { z24.s, z25.s }, { z16.s, z17.s }
 c1bae210 2b8840 frintm { z16.s - z19.s }, { z16.s - z19.s }
@@ -227,13 +303,30 @@ c1b8e290 238a40 frintn { z16.s - z19.s }, { z20.s - z23.s }
 c1a8e1c8 238720 frintn { z8.s, z9.s }, { z14.s, z15.s }
 c1b9e19c 278670 frintp { z28.s - z31.s }, { z12.s - z15.s }
 c1a9e294 278a50 frintp { z20.s, z21.s }, { z20.s, z21.s }
+c1e9a990 26a640 fscale { z16.d - z19.d }, { z16.d - z19.d }, z9.d
+c1ecb988 32e620 fscale { z8.d - z11.d }, { z8.d - z11.d }, { z12.d - z15.d }
+c1e5a18a 168628 fscale { z10.d, z11.d }, { z10.d, z11.d }, z5.d
+c1f8b18e 22c638 fscale { z14.d, z15.d }, { z14.d, z15.d }, { z24.d, z25.d }
+c161a994 6a650 fscale { z20.h - z23.h }, { z20.h - z23.h }, z1.h
+c170b988 2e620 fscale { z8.h - z11.h }, { z8.h - z11.h }, { z16.h - z19.h }
+c161a196 68658 fscale { z22.h, z23.h }, { z22.h, z23.h }, z1.h
+c16cb186 32c618 fscale { z6.h, z7.h }, { z6.h, z7.h }, { z12.h, z13.h }
+c1ada988 36a620 fscale { z8.s - z11.s }, { z8.s - z11.s }, z13.s
+c1a8b980 22e600 fscale { z0.s - z3.s }, { z0.s - z3.s }, { z8.s - z11.s }
+c1a1a180 68600 fscale { z0.s, z1.s }, { z0.s, z1.s }, z1.s
+c1a4b196 12c658 fscale { z22.s, z23.s }, { z22.s, z23.s }, { z4.s, z5.s }
 c1e13f0e 4fc38 fsub za.d[w9, 6, vgx4], { z24.d - z27.d }
 c1e05f09 17c24 fsub za.d[w10, 1, vgx2], { z24.d, z25.d }
 c1a55e09 157824 fsub za.h[w10, 1, vgx4], { z16.h - z19.h }
 c1a45e4a 117928 fsub za.h[w10, 2, vgx2], { z18.h, z19.h }
 c1a15e08 57820 fsub za.s[w10, 0, vgx4], { z16.s - z19.s }
 c1a05d0a 17428 fsub za.s[w10, 2, vgx2], { z8.s, z9.s }
+c1d4192f 1064bc fvdot za.h[w8, 7, vgx2], { z8.b, z9.b }, z4.b[5]
 c15b0588 2c1620 fvdot za.s[w8, 0, vgx2], { z12.h, z13.h }, z11.h[1]
+c1d90a88 242a20 fvdotb za.s[w8, 0, vgx4], { z20.b, z21.b }, z9.b[1]
+c1db0c52 2c3148 fvdott za.s[w8, 2, vgx4], { z2.b, z3.b }, z11.b[2]
+c16af7f0 2bdfc0 luti6 { z16.h - z19.h }, { z31.h, z0.h }, { z10, z11 }[1]
+c16bfef3 2ffbcc luti6 { z19.h, z23.h, z27.h, z31.h }, { z23.h, z24.h }, { z11, z12 }[1]
 c133cf50 f3d40 sclamp { z16.b - z19.b }, z26.b, z19.b
 c130c72e 31cb8 sclamp { z14.b, z15.b }, z25.b, z16.b
 c1f1cddc 73770 sclamp { z28.d - z31.d }, z14.d, z17.d
