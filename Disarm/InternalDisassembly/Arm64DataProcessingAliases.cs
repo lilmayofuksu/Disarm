@@ -284,6 +284,16 @@ internal static class Arm64DataProcessingAliases
             instruction.Mnemonic = Arm64Mnemonic.BFI;
             instruction.Op2Imm = registerSize - immr;
             instruction.Op3Imm = imms + 1;
+
+            if (instruction.Op1Reg.IsZr())
+            {
+                //Inserting zeroes clears the field: BFI Rd, ZR, #lsb, #width => BFC Rd, #lsb, #width
+                instruction.Mnemonic = Arm64Mnemonic.BFC;
+                instruction.Op1 = instruction.Op2;
+                instruction.Op2 = instruction.Op3;
+                instruction.Op3 = default;
+            }
+
             return;
         }
 

@@ -1,0 +1,2 @@
+0xffff03e0 0x330003e0 LLVM prints bfc for BFM Wd, WZR, #0, #imms, but BFC is only preferred when imms < immr. This is BFXIL.
+0xffff03e0 0xb34003e0 LLVM prints bfc for BFM Xd, XZR, #0, #imms, but BFC is only preferred when imms < immr. This is BFXIL.
