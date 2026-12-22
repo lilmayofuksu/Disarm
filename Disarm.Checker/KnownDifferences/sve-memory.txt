@@ -1,0 +1,10 @@
+0xffe0e000 0xa5008000 LD1W into quadwords, scalar plus scalar: LLVM 17 has this SVE2.1 instruction, but its disassembler only decodes it with +sve2p1, which +all doesn't imply
+0xffe0e000 0xa5808000 LD1D into quadwords, scalar plus scalar: likewise
+0xfff0e000 0xa5102000 LD1W into quadwords, scalar plus immediate: likewise
+0xfff0e000 0xa5902000 LD1D into quadwords, scalar plus immediate: likewise
+0xffe0e000 0xc400a000 LD1Q gather: likewise
+0xffe0e000 0xe5004000 ST1W from quadwords, scalar plus scalar: likewise
+0xffe0e000 0xe5c04000 ST1D from quadwords, scalar plus scalar: likewise
+0xfff0e000 0xe500e000 ST1W from quadwords, scalar plus immediate: likewise
+0xfff0e000 0xe5c0e000 ST1D from quadwords, scalar plus immediate: likewise
+0xffe0e000 0xe4202000 ST1Q scatter: likewise
