@@ -25,14 +25,12 @@ internal static class Arm64Simd
     {
         var op0 = encoding >> 28;
 
-        //Scalar floating-point instructions have no aliases
-        if (op0.TestPattern(0b0101, 0b0001))
+        //Scalar floating-point and cryptography instructions have no aliases
+        if (op0.TestPattern(0b0101, 0b0001) || op0.TestPattern(0b1001, 0b1000))
             return;
 
         if (op0.TestPattern(0b1101, 0b0101))
             Arm64ScalarSimdAliases.RemapAlias(ref instruction, encoding);
-        else if (op0.TestPattern(0b1001, 0b1000))
-            Arm64Cryptography.RemapAlias(ref instruction, encoding);
         else if (IsVectorArithmetic(encoding))
             Arm64VectorArithmetic.RemapAlias(ref instruction, encoding);
         else

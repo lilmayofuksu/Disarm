@@ -82,7 +82,7 @@ internal static class Arm64SvePredicateArithmetic
                     MnemonicCategory = Arm64MnemonicCategory.ScalableVectorExtension,
                     Op0 = GetSizedVector(instruction),
                     //The 8 bits expand to the same value in every precision
-                    Op1 = Arm64Operand.FromFloatingPointImmediate(Arm64CommonUtils.DecodeFPImm(0b00, instruction.GetBits(5, 8))),
+                    Op1 = Arm64Operand.FromFloatingPointImmediate(Arm64CommonUtils.DecodeFPImm(instruction.GetBits(5, 8))),
                 };
 
             default:

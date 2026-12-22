@@ -24,10 +24,6 @@ internal static class Arm64Cryptography
         };
     }
 
-    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
-    {
-    }
-
     private static Arm64Instruction FourRegisters(uint instruction, Arm64Mnemonic mnemonic, Arm64ArrangementSpecifier arrangement) =>
         Create(instruction, mnemonic, arrangement) with
         {

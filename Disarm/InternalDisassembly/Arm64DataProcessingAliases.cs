@@ -64,6 +64,9 @@ internal static class Arm64DataProcessingAliases
                 instruction.Op2 = instruction.Op3;
                 instruction.Op3 = default;
                 break;
+            case Arm64Mnemonic.SUBPS when instruction.Op0Reg.IsZr():
+                RemapToComparison(ref instruction, Arm64Mnemonic.CMPP);
+                break;
             case Arm64Mnemonic.IRG when instruction.Op2Reg.IsZr():
                 //Not excluding any tags is the default
                 instruction.Op2 = default;

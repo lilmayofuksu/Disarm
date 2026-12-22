@@ -311,7 +311,7 @@ internal static class Arm64FloatingPoint
             Mnemonic = Arm64Mnemonic.FMOV,
             MnemonicCategory = Arm64MnemonicCategory.FloatingPointDataProcessing,
             Op0 = GetRegister(instruction, 0, firstRegister),
-            Op1 = Arm64Operand.FromFloatingPointImmediate(Arm64CommonUtils.DecodeFPImm(instruction.GetBits(22, 2), instruction.GetBits(13, 8))),
+            Op1 = Arm64Operand.FromFloatingPointImmediate(Arm64CommonUtils.DecodeFPImm(instruction.GetBits(13, 8))),
         };
     }
 

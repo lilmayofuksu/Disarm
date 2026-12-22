@@ -3215,10 +3215,6 @@ badf03e0 3c0f80 subps x0, sp, sp
 bac803f2 efa54 subps x18, sp, x8
 badf0051 26ef3c subps x17, x2, sp
 bace03a7 24970 subps x7, x29, x14
-badf03ff 3c0ffc subps xzr, sp, sp
-bac003ff ffc subps xzr, sp, x0
-badf017f 2f35c4 subps xzr, x11, sp
-bad0023f ce7c subps xzr, x17, x16
 71027e02 38 subs w2, w16, #0x9f
 71430508 e4 subs w8, w8, #0xc1, lsl #12
 6b000060 79c subs w0, w3, w0

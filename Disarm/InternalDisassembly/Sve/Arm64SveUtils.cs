@@ -26,4 +26,29 @@ internal static class Arm64SveUtils
     /// The scalable arrangement of an element size: 0 for B up to 4 for Q.
     /// </summary>
     public static Arm64ArrangementSpecifier ToArrangement(uint size) => Arm64ArrangementSpecifier.B + (int)size;
+
+    /// <summary>
+    /// The highest set bit of the 4-bit tsz field is the element size. The bits below it belong to the shift amount.
+    /// </summary>
+    public static bool TryGetShiftedElementSize(uint tsz, out uint size)
+    {
+        size = tsz switch
+        {
+            0b0000 or 0b0001 => 0,
+            <= 0b0011 => 1,
+            <= 0b0111 => 2,
+            _ => 3,
+        };
+        return tsz != 0;
+    }
+
+    /// <summary>
+    /// Left shifts go from 0 to the element size minus 1.
+    /// </summary>
+    public static Arm64Operand GetLeftShiftAmount(uint tsz, uint imm3, uint size) => Arm64Operand.FromImmediate((tsz << 3 | imm3) - (8u << (int)size));
+
+    /// <summary>
+    /// Right shifts go from 1 to the element size, and are encoded in reverse.
+    /// </summary>
+    public static Arm64Operand GetRightShiftAmount(uint tsz, uint imm3, uint size) => Arm64Operand.FromImmediate((16u << (int)size) - (tsz << 3 | imm3));
 }

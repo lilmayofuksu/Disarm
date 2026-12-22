@@ -16,10 +16,6 @@ internal static partial class Arm64SveFloatingPoint
     }
 
     //None of these have a preferred alias
-    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
-    {
-    }
-
     /// <summary>
     /// The arrangement for the size field at bit 22. Elements can't be bytes, so where size 0 is allocated it stands for BF16.
     /// </summary>

@@ -52,7 +52,7 @@ internal static class Arm64CommonUtils
         return true;
     }
 
-    public static double DecodeFPImm(uint pType, uint imm8)
+    public static double DecodeFPImm(uint imm8)
     {
         var fraction = 16 + imm8.GetBits(0, 4);
         var exponent = (int)(imm8.GetBits(4, 3) ^ 0b100);

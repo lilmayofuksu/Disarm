@@ -5,7 +5,7 @@ namespace Disarm.Tests;
 public class FloatingPointImmediateTests
 {
     /// <summary>
-    /// Compares every immediate with the bits that VFPExpandImm in the ARM manual gives for a precision, whichever ptype is asked for.
+    /// Compares every immediate with the bits that VFPExpandImm in the ARM manual gives for a precision.
     /// </summary>
     [Theory]
     [InlineData(5, 10)]
@@ -13,11 +13,8 @@ public class FloatingPointImmediateTests
     [InlineData(11, 52)]
     public void MatchesExpandedBits(int exponentBits, int fractionBits)
     {
-        for (var pType = 0U; pType < 4; pType++)
-        {
-            for (var imm8 = 0U; imm8 < 256; imm8++)
-                Assert.Equal(ExpandImmediate(imm8, exponentBits, fractionBits), Arm64CommonUtils.DecodeFPImm(pType, imm8));
-        }
+        for (var imm8 = 0U; imm8 < 256; imm8++)
+            Assert.Equal(ExpandImmediate(imm8, exponentBits, fractionBits), Arm64CommonUtils.DecodeFPImm(imm8));
     }
 
     private static double ExpandImmediate(ulong imm8, int exponentBits, int fractionBits)

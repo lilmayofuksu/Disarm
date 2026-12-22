@@ -56,31 +56,6 @@ internal static class Arm64SveInteger
     internal static Arm64Operand GetVector(uint instruction, int lowestBit, uint size) =>
         Arm64Operand.FromRegister(instruction.GetZ(lowestBit), Arm64SveUtils.ToArrangement(size));
 
-    /// <summary>
-    /// The highest set bit of the 4-bit tsz field is the element size. The bits below it belong to the shift amount.
-    /// </summary>
-    internal static bool TryGetShiftedElementSize(uint tsz, out uint size)
-    {
-        size = tsz switch
-        {
-            0b0000 or 0b0001 => 0,
-            <= 0b0011 => 1,
-            <= 0b0111 => 2,
-            _ => 3,
-        };
-        return tsz != 0;
-    }
-
-    /// <summary>
-    /// Left shifts go from 0 to the element size minus 1.
-    /// </summary>
-    internal static Arm64Operand GetLeftShiftAmount(uint tsz, uint imm3, uint size) => Arm64Operand.FromImmediate((tsz << 3 | imm3) - (8u << (int)size));
-
-    /// <summary>
-    /// Right shifts go from 1 to the element size, and are encoded in reverse.
-    /// </summary>
-    internal static Arm64Operand GetRightShiftAmount(uint tsz, uint imm3, uint size) => Arm64Operand.FromImmediate((16u << (int)size) - (tsz << 3 | imm3));
-
     private static Arm64Instruction AddSubtract(uint instruction)
     {
         var mnemonic = instruction.GetBits(10, 3) switch
@@ -172,11 +147,11 @@ internal static class Arm64SveInteger
     private static Arm64Instruction ExclusiveOrAndRotate(uint instruction)
     {
         var tsz = GetUnpredicatedTsz(instruction);
-        if (!TryGetShiftedElementSize(tsz, out var size))
+        if (!Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size))
             return Arm64Instruction.Undefined;
 
         var destination = GetVector(instruction, 0, size);
-        return Create(Arm64Mnemonic.XAR, destination, destination, GetVector(instruction, 5, size), GetRightShiftAmount(tsz, instruction.GetBits(16, 3), size));
+        return Create(Arm64Mnemonic.XAR, destination, destination, GetVector(instruction, 5, size), Arm64SveUtils.GetRightShiftAmount(tsz, instruction.GetBits(16, 3), size));
     }
 
     private static uint GetUnpredicatedTsz(uint instruction) => instruction.GetBits(22, 2) << 2 | instruction.GetBits(19, 2);
@@ -203,11 +178,11 @@ internal static class Arm64SveInteger
         }
 
         var tsz = GetUnpredicatedTsz(instruction);
-        if (!TryGetShiftedElementSize(tsz, out var size))
+        if (!Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size))
             return Arm64Instruction.Undefined;
 
         var imm3 = instruction.GetBits(16, 3);
-        var amount = opc == 0b11 ? GetLeftShiftAmount(tsz, imm3, size) : GetRightShiftAmount(tsz, imm3, size);
+        var amount = opc == 0b11 ? Arm64SveUtils.GetLeftShiftAmount(tsz, imm3, size) : Arm64SveUtils.GetRightShiftAmount(tsz, imm3, size);
         return Create(mnemonic, GetVector(instruction, 0, size), GetVector(instruction, 5, size), amount);
     }
 

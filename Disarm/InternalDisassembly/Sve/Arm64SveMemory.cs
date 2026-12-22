@@ -701,8 +701,4 @@ internal static class Arm64SveMemory
     }
 
     #endregion
-
-    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
-    {
-    }
 }

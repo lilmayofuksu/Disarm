@@ -288,4 +288,13 @@ public class DataProcessingTests : BaseDisarmTest
         Assert.Equal(0x1C67F78UL, insn.Op1PcRelImm);
         Assert.Equal("0x01C67FA4 adr x0, 0x1c67f78", insn.ToString());
     }
+
+    [Fact]
+    public void TestCompareTagSubtractAlias()
+    {
+        var insn = DisassembleAndCheckMnemonic(0xBAC2003F, Arm64Mnemonic.CMPP);
+
+        Assert.Equal(Arm64MnemonicCategory.Comparison, insn.MnemonicCategory);
+        Assert.Equal("0x00000000 cmpp x1, x2", insn.ToString());
+    }
 }

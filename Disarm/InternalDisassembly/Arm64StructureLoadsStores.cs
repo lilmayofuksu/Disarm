@@ -14,11 +14,6 @@ internal static class Arm64StructureLoadsStores
         ? DisassembleSingleStructure(instruction)
         : DisassembleMultipleStructures(instruction);
 
-    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
-    {
-        //None of these instructions have aliases
-    }
-
     private static Arm64Instruction DisassembleMultipleStructures(uint instruction)
     {
         var hasUnallocatedBits = IsPostIndexed(instruction) ? instruction.TestBit(21) : instruction.GetBits(16, 6) != 0;

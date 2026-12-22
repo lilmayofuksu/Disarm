@@ -8,9 +8,8 @@ internal static class Arm64Sme
 
     public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
     {
-        if (encoding >> 24 == 0xC1)
-            Arm64SmeMultiVector.RemapAlias(ref instruction, encoding);
-        else
+        //The multi-vector instructions have no aliases
+        if (encoding >> 24 != 0xC1)
             Arm64SmeMatrix.RemapAlias(ref instruction, encoding);
     }
 }

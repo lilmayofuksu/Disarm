@@ -121,7 +121,7 @@ internal static class Arm64SvePermute
             return Arm64Instruction.Undefined;
 
         //The immediate stands for the same number in every element size
-        var immediate = Arm64Operand.FromFloatingPointImmediate(Arm64CommonUtils.DecodeFPImm(0b00, instruction.GetBits(5, 8)));
+        var immediate = Arm64Operand.FromFloatingPointImmediate(Arm64CommonUtils.DecodeFPImm(instruction.GetBits(5, 8)));
         var predicate = Arm64Operand.FromPredicate(instruction.GetPredicate(16, 4), Arm64PredicateMode.Merging);
 
         return Create(Arm64Mnemonic.FCPY, GetVector(instruction, 0, size), predicate, immediate);

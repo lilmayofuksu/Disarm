@@ -27,11 +27,6 @@ internal static partial class Arm64Sve2Integer
         };
     }
 
-    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
-    {
-        //None of these instructions has an alias
-    }
-
     private static Arm64Instruction Create(Arm64Mnemonic mnemonic) => new()
     {
         Mnemonic = mnemonic,
@@ -104,20 +99,4 @@ internal static partial class Arm64Sve2Integer
             Op3 = Arm64Operand.FromRegister(instruction.GetZ(5), arrangement),
         };
     }
-
-    /// <summary>
-    /// The element size that the position of the highest set bit of a tsz field stands for: 0 for B up to 3 for D. The field must not be 0.
-    /// </summary>
-    private static uint GetSizeOfShiftedElement(uint tsz) => tsz switch
-    {
-        >= 8 => 3,
-        >= 4 => 2,
-        >= 2 => 1,
-        _ => 0,
-    };
-
-    //The bits below the highest one of tsz:imm3 count up for a left shift, and down from the element size for a right shift
-    private static Arm64Operand GetLeftShift(uint tsz, uint imm3, uint size) => Arm64Operand.FromImmediate((tsz << 3 | imm3) - (8u << (int)size));
-
-    private static Arm64Operand GetRightShift(uint tsz, uint imm3, uint size) => Arm64Operand.FromImmediate((16u << (int)size) - (tsz << 3 | imm3));
 }

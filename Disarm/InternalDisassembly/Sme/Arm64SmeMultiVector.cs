@@ -26,10 +26,6 @@ internal static class Arm64SmeMultiVector
     /// <summary>
     /// None of these instructions has an alias.
     /// </summary>
-    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
-    {
-    }
-
     /// <summary>
     /// The registers of a group are consecutive and the first one's number is a multiple of their count.
     /// </summary>

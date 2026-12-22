@@ -171,11 +171,11 @@ internal static class Arm64SveIntegerPredicated
         };
 
         var tsz = instruction.GetBits(22, 2) << 2 | instruction.GetBits(8, 2);
-        if (!Arm64SveInteger.TryGetShiftedElementSize(tsz, out var size))
+        if (!Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size))
             return Arm64Instruction.Undefined;
 
         var imm3 = instruction.GetBits(5, 3);
-        var amount = isLeftShift ? Arm64SveInteger.GetLeftShiftAmount(tsz, imm3, size) : Arm64SveInteger.GetRightShiftAmount(tsz, imm3, size);
+        var amount = isLeftShift ? Arm64SveUtils.GetLeftShiftAmount(tsz, imm3, size) : Arm64SveUtils.GetRightShiftAmount(tsz, imm3, size);
         return CreateDestructive(instruction, mnemonic, size, amount);
     }
 

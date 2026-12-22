@@ -264,35 +264,32 @@ internal static partial class Arm64Sve2Integer
     private static Arm64Instruction CreateShift(uint instruction, Arm64Mnemonic mnemonic)
     {
         var tsz = instruction.GetBits(22, 2) << 2 | instruction.GetBits(19, 2);
-        if (tsz == 0)
+        if (!Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size))
             return Arm64Instruction.Undefined;
 
-        var size = GetSizeOfShiftedElement(tsz);
         var imm3 = instruction.GetBits(16, 3);
         return CreateTwoVectors(instruction, mnemonic, size, size) with
         {
-            Op2 = mnemonic == Arm64Mnemonic.SLI ? GetLeftShift(tsz, imm3, size) : GetRightShift(tsz, imm3, size),
+            Op2 = mnemonic == Arm64Mnemonic.SLI ? Arm64SveUtils.GetLeftShiftAmount(tsz, imm3, size) : Arm64SveUtils.GetRightShiftAmount(tsz, imm3, size),
         };
     }
 
     private static Arm64Instruction CreateLongShiftLeft(uint instruction, Arm64Mnemonic mnemonic)
     {
         var tsz = GetNarrowingTsz(instruction);
-        if (instruction.TestBit(23) || tsz == 0)
+        if (instruction.TestBit(23) || !Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size))
             return Arm64Instruction.Undefined;
 
-        var size = GetSizeOfShiftedElement(tsz);
-        return CreateTwoVectors(instruction, mnemonic, size + 1, size) with { Op2 = GetLeftShift(tsz, instruction.GetBits(16, 3), size) };
+        return CreateTwoVectors(instruction, mnemonic, size + 1, size) with { Op2 = Arm64SveUtils.GetLeftShiftAmount(tsz, instruction.GetBits(16, 3), size) };
     }
 
     private static Arm64Instruction CreateNarrowingShift(uint instruction, Arm64Mnemonic mnemonic)
     {
         var tsz = GetNarrowingTsz(instruction);
-        if (tsz == 0)
+        if (!Arm64SveUtils.TryGetShiftedElementSize(tsz, out var size))
             return Arm64Instruction.Undefined;
 
-        var size = GetSizeOfShiftedElement(tsz);
-        return CreateTwoVectors(instruction, mnemonic, size, size + 1) with { Op2 = GetRightShift(tsz, instruction.GetBits(16, 3), size) };
+        return CreateTwoVectors(instruction, mnemonic, size, size + 1) with { Op2 = Arm64SveUtils.GetRightShiftAmount(tsz, instruction.GetBits(16, 3), size) };
     }
 
     private static Arm64Instruction CreateRegisterPairNarrowing(uint instruction, Arm64Mnemonic mnemonic) => Create(mnemonic) with

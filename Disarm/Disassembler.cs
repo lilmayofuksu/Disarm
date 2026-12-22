@@ -276,13 +276,11 @@ public static class Disassembler
             case 0b1010 or 0b1011:
                 Arm64SystemAliases.RemapAlias(ref decoded, instruction);
                 break;
-            case 0b1110 or 0b1100 or 0b0110 or 0b0100 when IsStructureLoadOrStore(instruction):
-                Arm64StructureLoadsStores.RemapAlias(ref decoded, instruction);
-                break;
-            case 0b1110 or 0b1100 or 0b0110 or 0b0100:
+            //The loads and stores of structures have no aliases
+            case 0b1110 or 0b1100 or 0b0110 or 0b0100 when !IsStructureLoadOrStore(instruction):
                 Arm64LoadStoreAliases.RemapAlias(ref decoded, instruction);
                 break;
-            default:
+            case 0b0111 or 0b1111:
                 Arm64Simd.RemapAlias(ref decoded, instruction);
                 break;
         }
