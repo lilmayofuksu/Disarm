@@ -24,6 +24,8 @@ public enum Arm64NamedImmediateKind : byte
     TraceBarrierOption,
     /// <summary>GCSB</summary>
     GuardedControlStackBarrierOption,
+    /// <summary>STSHH and SHUH</summary>
+    SharedMemoryHintOption,
     /// <summary>BTI</summary>
     BranchTargetKind,
     /// <summary>AT</summary>
@@ -34,6 +36,14 @@ public enum Arm64NamedImmediateKind : byte
     InstructionCacheOperation,
     /// <summary>TLBI and TLBIP</summary>
     TlbInvalidation,
+    /// <summary>PLBI</summary>
+    PermissionLookasideBufferInvalidation,
+    /// <summary>GIC and GICR</summary>
+    InterruptControllerOperation,
+    /// <summary>GSB</summary>
+    InterruptControllerBarrierOption,
+    /// <summary>TCHANGEF, TCHANGEB, TENTER and TEXIT</summary>
+    TIndexHint,
     /// <summary>CFP, CPP, COSP and DVP</summary>
     PredictionRestriction,
     /// <summary>BRB</summary>

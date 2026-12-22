@@ -11,6 +11,7 @@ internal static class Arm64DataProcessingImmediate
         0b100 => LogicalImmediate(instruction),
         0b101 => MoveWideImmediate(instruction),
         0b110 => Bitfield(instruction),
+        _ when instruction.GetBits(29, 2) == 0b11 => AuthenticateWithSigningAddress(instruction),
         _ => Extract(instruction),
     };
 
@@ -212,6 +213,24 @@ internal static class Arm64DataProcessingImmediate
             Op1 = Arm64Operand.FromRegister(baseReg + rn),
             Op2 = Arm64Operand.FromImmediate(immr),
             Op3 = Arm64Operand.FromImmediate(imms),
+        };
+    }
+
+    //AUTIASPPC and AUTIBSPPC with a label (FEAT_PAuth_LR)
+    private static Arm64Instruction AuthenticateWithSigningAddress(uint instruction)
+    {
+        var is64Bit = instruction.TestBit(31);
+        var opc = instruction.GetBits(21, 2);
+        var rd = instruction.GetBits(0, 5);
+
+        if (!is64Bit || opc > 0b01 || rd != 0b11111)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = opc == 0b01 ? Arm64Mnemonic.AUTIBSPPC : Arm64Mnemonic.AUTIASPPC,
+            MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication,
+            Op0 = Arm64Branches.GetSigningAddress(instruction),
         };
     }
 

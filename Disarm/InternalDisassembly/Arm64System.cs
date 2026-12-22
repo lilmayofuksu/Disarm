@@ -7,14 +7,14 @@ internal static class Arm64System
 {
     public static Arm64Instruction Disassemble(uint instruction)
     {
-        //Bit 23 is always 0, bit 22 is set for instructions on a pair of registers and bit 21 for those that read (L). Bits 19 and 20 are op0:
-        //0 is for instructions with fields of their own, 1 for system operations, and 2 and 3 for system registers.
+        //Bit 23 is only set for changes of TINDEX, bit 22 for instructions on a pair of registers and bit 21 for those that read (L). Bits 19 and 20
+        //are op0: 0 is for instructions with fields of their own, 1 for system operations, and 2 and 3 for system registers.
         switch (instruction.GetBits(19, 5))
         {
             case 0b0_0_0_00:
                 return HintBarrierOrPstate(instruction);
-            case 0b0_0_1_00:
-                return WithResult(instruction);
+            case 0b0_0_1_00 when IsHint(instruction):
+                return Arm64Hints.DisassembleExtended(instruction);
             case 0b0_0_0_01 or 0b0_0_1_01:
                 return General(instruction);
             case 0b0_0_0_10 or 0b0_0_0_11 or 0b0_0_1_10 or 0b0_0_1_11:
@@ -23,6 +23,10 @@ internal static class Arm64System
                 return GeneralPair(instruction);
             case 0b0_1_0_10 or 0b0_1_0_11 or 0b0_1_1_10 or 0b0_1_1_11:
                 return RegisterPairMove(instruction);
+            case 0b1_0_0_00:
+                return ChangeTIndexToRegister(instruction);
+            case 0b1_0_0_10:
+                return ChangeTIndexToImmediate(instruction);
             default:
                 return Arm64Instruction.Undefined;
         }
@@ -37,30 +41,22 @@ internal static class Arm64System
         if (crn == 0b0001 && op1 == 0b011)
             return WithRegisterArgument(instruction);
 
+        if (IsHint(instruction) && (op1 != 0b011 || rt != 0b11111))
+            return Arm64Hints.DisassembleExtended(instruction);
+
         if (rt != 0b11111)
             return Arm64Instruction.Undefined;
 
         return crn switch
         {
-            0b0010 when op1 == 0b011 => Arm64Hints.Disassemble(instruction),
+            0b0010 => Arm64Hints.Disassemble(instruction),
             0b0011 when op1 == 0b011 => Arm64Barriers.Disassemble(instruction),
             0b0100 => Arm64Pstate.Disassemble(instruction),
             _ => Arm64Instruction.Undefined,
         };
     }
 
-    //TSTART and TTEST (FEAT_TME)
-    private static Arm64Instruction WithResult(uint instruction)
-    {
-        var mnemonic = instruction.GetBits(5, 14) switch //op1:CRn:CRm:op2
-        {
-            0b011_0011_0000_011 => Arm64Mnemonic.TSTART,
-            0b011_0011_0001_011 => Arm64Mnemonic.TTEST,
-            _ => Arm64Mnemonic.INVALID,
-        };
-
-        return mnemonic == Arm64Mnemonic.INVALID ? Arm64Instruction.Undefined : Create(mnemonic, Arm64Operand.FromRegister(instruction.GetX(0)));
-    }
+    private static bool IsHint(uint instruction) => instruction.GetBits(12, 4) == 0b0010;
 
     //WFET and WFIT (FEAT_WFxT)
     private static Arm64Instruction WithRegisterArgument(uint instruction)
@@ -135,6 +131,25 @@ internal static class Arm64System
             ? Create(Arm64Mnemonic.MRRS, first, second, Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.ReadableSystemRegister, systemRegister))
             : Create(Arm64Mnemonic.MSRR, Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.WritableSystemRegister, systemRegister), first, second);
     }
+
+    //TCHANGEF and TCHANGEB with a register (FEAT_S1POE2)
+    private static Arm64Instruction ChangeTIndexToRegister(uint instruction)
+    {
+        if (instruction.GetBits(10, 7) != 0)
+            return Arm64Instruction.Undefined;
+
+        return ChangeTIndex(instruction, Arm64Operand.FromRegister(instruction.GetX(5)));
+    }
+
+    private static Arm64Instruction ChangeTIndexToImmediate(uint instruction) => ChangeTIndex(instruction, Arm64Operand.FromImmediate(instruction.GetBits(5, 7)));
+
+    private static Arm64Instruction ChangeTIndex(uint instruction, Arm64Operand newValue) =>
+        Create(instruction.TestBit(18) ? Arm64Mnemonic.TCHANGEB : Arm64Mnemonic.TCHANGEF, Arm64Operand.FromRegister(instruction.GetX(0)), newValue, GetTIndexHint(instruction.TestBit(17)));
+
+    /// <summary>
+    /// The optional last operand of the instructions that change TINDEX.
+    /// </summary>
+    public static Arm64Operand GetTIndexHint(bool isPresent) => isPresent ? Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.TIndexHint, 1) : default;
 
     /// <summary>
     /// The register that follows <paramref name="rt"/>, or XZR when that is XZR itself.

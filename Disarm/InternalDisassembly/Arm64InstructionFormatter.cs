@@ -22,7 +22,7 @@ internal static class Arm64InstructionFormatter
         var text = new StringBuilder(48);
         text.Append(MnemonicNames[(int)instruction.Mnemonic]);
 
-        if (instruction.MnemonicConditionCode != Arm64ConditionCode.NONE)
+        if (instruction.HasFlagsConditionInMnemonic)
             text.Append('.').Append(ConditionNames[(int)instruction.MnemonicConditionCode]);
 
         for (var i = 0; i < Arm64Instruction.MaxOperandCount; i++)

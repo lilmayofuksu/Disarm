@@ -378,6 +378,22 @@ ba1f03ff 3c0ffc adcs xzr, xzr, xzr
 91ae3c7f 38f1fc addg sp, x3, #0x2e0, #0xf
 919d53e1 354f84 addg x1, sp, #0x1d0, #0x4
 919b4175 2d05d4 addg x21, x11, #0x1b0, #0x0
+9a1523ff 148ffc addpt sp, sp, x21
+9a1027ff 9ffc addpt sp, sp, x16, lsl #1
+9a1f23ff 3c8ffc addpt sp, sp, xzr
+9a1f27ff 3c9ffc addpt sp, sp, xzr, lsl #1
+9a0b239f 2c8e7c addpt sp, x28, x11
+9a0a347f 28d1fc addpt sp, x3, x10, lsl #5
+9a1f219f 3c867c addpt sp, x12, xzr
+9a1f249f 3c927c addpt sp, x4, xzr, lsl #1
+9a0c23ec 308fb0 addpt x12, sp, x12
+9a002fe3 bf8c addpt x3, sp, x0, lsl #3
+9a1f23fb 3c8fec addpt x27, sp, xzr
+9a1f37f1 3cdfc4 addpt x17, sp, xzr, lsl #5
+9a08212c 2084b0 addpt x12, x9, x8
+9a183763 20dd8c addpt x3, x27, x24, lsl #5
+9a1f23c2 3c8f08 addpt x2, x30, xzr
+9a1f3cbd 3cf2f4 addpt x29, x5, xzr, lsl #7
 313f0a0b 3c282c adds w11, w16, #0xfc2
 317918a7 24629c adds w7, w5, #0xe46, lsl #12
 2b1a01bd 2806f4 adds w29, w13, w26
@@ -722,10 +738,18 @@ dac113e7 44f9c autia x7, sp
 dac1106f 441bc autia x15, x3
 dac113ff 44ffc autia xzr, sp
 dac112bf 44afc autia xzr, x21
+dac1bbfe 6eff8 autia171615
+f3992bbf 24aefc autiasppc 0x218988
+dac1921e 64878 autiasppcr x16
+dac193fe 64ff8 autiasppcr xzr
 dac117fb 45fec autib x27, sp
 dac116e1 45b84 autib x1, x23
 dac117ff 45ffc autib xzr, sp
 dac116ff 45bfc autib xzr, x23
+dac1bffe 6fff8 autib171615
+f3b2c6ff b1bfc autibsppc 0x8c320
+dac197de 65f78 autibsppcr x30
+dac197fe 65ff8 autibsppcr xzr
 dac133eb 4cfac autiza x11
 dac133ff 4cffc autiza xzr
 dac137ed 4dfb4 autizb x13
@@ -3174,6 +3198,22 @@ d37fffff 3ffffc lsr xzr, xzr, #63
 9b1f277f 3c9dfc madd xzr, x27, xzr, x9
 9b0f2fff 3cbffc madd xzr, xzr, x15, x11
 9b1f0bff 3c2ffc madd xzr, xzr, xzr, x2
+9b7169b7 5a6dc maddpt x23, x13, x17, x26
+9b657e87 15fa1c maddpt x7, x20, x5, xzr
+9b7f6f31 3dbcc4 maddpt x17, x25, xzr, x27
+9b7f7f10 3dfc40 maddpt x16, x24, xzr, xzr
+9b742be3 10af8c maddpt x3, xzr, x20, x10
+9b657ffb 15ffec maddpt x27, xzr, x5, xzr
+9b7f33e6 3ccf98 maddpt x6, xzr, xzr, x12
+9b7f7ff1 3dffc4 maddpt x17, xzr, xzr, xzr
+9b692abf 24aafc maddpt xzr, x21, x9, x10
+9b6a7c5f 29f17c maddpt xzr, x2, x10, xzr
+9b7f3c5f 3cf17c maddpt xzr, x2, xzr, x15
+9b7f7f1f 3dfc7c maddpt xzr, x24, xzr, xzr
+9b6523ff 148ffc maddpt xzr, xzr, x5, x8
+9b6a7fff 29fffc maddpt xzr, xzr, x10, xzr
+9b7f3fff 3cfffc maddpt xzr, xzr, xzr, x15
+9b7f7fff 3dfffc maddpt xzr, xzr, xzr, xzr
 1b19fc75 27f1d4 mneg w21, w3, w25
 1b1ffc80 3ff200 mneg w0, w4, wzr
 1b02fff3 bffcc mneg w19, wzr, w2
@@ -3250,6 +3290,22 @@ d2a0001f 7c movz xzr, #0x0, lsl #16
 9b1fae3f 3eb8fc msub xzr, x17, xzr, x11
 9b09dfff 277ffc msub xzr, xzr, x9, x23
 9b1fd3ff 3f4ffc msub xzr, xzr, xzr, x20
+9b6be022 2f8088 msubpt x2, x1, x11, x24
+9b68fda8 23f6a0 msubpt x8, x13, x8, xzr
+9b7fbbcd 3eef34 msubpt x13, x30, xzr, x14
+9b7fff27 3ffc9c msubpt x7, x25, xzr, xzr
+9b7193f8 64fe0 msubpt x24, xzr, x17, x4
+9b62ffed bffb4 msubpt x13, xzr, x2, xzr
+9b7fabed 3eafb4 msubpt x13, xzr, xzr, x10
+9b7fffe2 3fff88 msubpt x2, xzr, xzr, xzr
+9b71d37f 74dfc msubpt xzr, x27, x17, x20
+9b61fc7f 7f1fc msubpt xzr, x3, x1, xzr
+9b7fbe1f 3ef87c msubpt xzr, x16, xzr, x15
+9b7fff9f 3ffe7c msubpt xzr, x28, xzr, xzr
+9b66d7ff 1b5ffc msubpt xzr, xzr, x6, x21
+9b7bffff 2ffffc msubpt xzr, xzr, x27, xzr
+9b7f9bff 3e6ffc msubpt xzr, xzr, xzr, x6
+9b7fffff 3ffffc msubpt xzr, xzr, xzr, xzr
 1b1d7e95 35fa54 mul w21, w20, w29
 1b1f7cf2 3df3c8 mul w18, w7, wzr
 1b187feb 21ffac mul w11, wzr, w24
@@ -3514,14 +3570,20 @@ dac103f0 40fc0 pacia x16, sp
 dac10222 40888 pacia x2, x17
 dac103ff 40ffc pacia xzr, sp
 dac1027f 409fc pacia xzr, x19
+dac18bfe 62ff8 pacia171615
+dac1a3fe 68ff8 paciasppc
 dac107e2 41f88 pacib x2, sp
 dac10530 414c0 pacib x16, x9
 dac107ff 41ffc pacib xzr, sp
 dac1067f 419fc pacib xzr, x19
+dac18ffe 63ff8 pacib171615
+dac1a7fe 69ff8 pacibsppc
 dac123e1 48f84 paciza x1
 dac123ff 48ffc paciza xzr
 dac127e7 49f9c pacizb x7
 dac127ff 49ffc pacizb xzr
+dac183fe 60ff8 pacnbiasppc
+dac187fe 61ff8 pacnbibsppc
 5ac00146 518 rbit w6, w10
 5ac003ea fa8 rbit w10, wzr
 5ac001bf 6fc rbit wzr, w13
@@ -4052,6 +4114,22 @@ badf03fd 3c0ff4 subps x29, sp, sp
 bac003f3 fcc subps x19, sp, x0
 badf0329 3c0ca4 subps x9, x25, sp
 bac4034f 100d3c subps x15, x26, x4
+da1523ff 148ffc subpt sp, sp, x21
+da153fff 14fffc subpt sp, sp, x21, lsl #7
+da1f23ff 3c8ffc subpt sp, sp, xzr
+da1f37ff 3cdffc subpt sp, sp, xzr, lsl #5
+da1720bf 1c82fc subpt sp, x5, x23
+da153fbf 14fefc subpt sp, x29, x21, lsl #7
+da1f221f 3c887c subpt sp, x16, xzr
+da1f269f 3c9a7c subpt sp, x20, xzr, lsl #1
+da1c23f9 308fe4 subpt x25, sp, x28
+da0727fe 1c9ff8 subpt x30, sp, x7, lsl #1
+da1f23f8 3c8fe0 subpt x24, sp, xzr
+da1f3ffa 3cffe8 subpt x26, sp, xzr, lsl #7
+da1a239b 288e6c subpt x27, x28, x26
+da162771 189dc4 subpt x17, x27, x22, lsl #1
+da1f2360 3c8d80 subpt x0, x27, xzr
+da1f3adc 3ceb70 subpt x28, x22, xzr, lsl #6
 713a06c7 281b1c subs w7, w22, #0xe81
 71416436 590d8 subs w22, w1, #0x59, lsl #12
 6b0f017b 3c05ec subs w27, w11, w15

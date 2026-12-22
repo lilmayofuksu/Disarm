@@ -292,7 +292,9 @@ public static class Disassembler
     {
         0x54 => Arm64Branches.ConditionalBranchImmediate(instruction),
         (>= 0x14 and <= 0x17) or (>= 0x94 and <= 0x97) => Arm64Branches.UnconditionalBranchImmediate(instruction),
+        0x55 => Arm64Branches.ReturnWithSigningAddress(instruction),
         0x34 or 0x35 or 0xB4 or 0xB5 => Arm64Branches.CompareAndBranch(instruction),
+        0x74 or 0x75 or 0xF4 or 0xF5 => Arm64Branches.CompareValuesAndBranch(instruction),
         0x36 or 0x37 or 0xB6 or 0xB7 => Arm64Branches.TestAndBranch(instruction),
         0xD6 or 0xD7 => Arm64Branches.UnconditionalBranchRegister(instruction),
         0xD4 => Arm64ExceptionGeneration.Disassemble(instruction),

@@ -12,6 +12,9 @@ internal static class Arm64ExceptionGeneration
         if (op2 != 0)
             return Arm64Instruction.Undefined;
 
+        if (opc == 0b111 && ll == 0)
+            return EnterExceptionLikeVector(instruction);
+
         var mnemonic = (opc << 2 | ll) switch
         {
             0b000_01 => Arm64Mnemonic.SVC,
@@ -19,7 +22,6 @@ internal static class Arm64ExceptionGeneration
             0b000_11 => Arm64Mnemonic.SMC,
             0b001_00 => Arm64Mnemonic.BRK,
             0b010_00 => Arm64Mnemonic.HLT,
-            0b011_00 => Arm64Mnemonic.TCANCEL,
             0b101_01 => Arm64Mnemonic.DCPS1,
             0b101_10 => Arm64Mnemonic.DCPS2,
             0b101_11 => Arm64Mnemonic.DCPS3,
@@ -37,6 +39,21 @@ internal static class Arm64ExceptionGeneration
             Mnemonic = mnemonic,
             MnemonicCategory = Arm64MnemonicCategory.Exception,
             Op0 = isImmediateOmitted ? default : Arm64Operand.FromImmediate(imm16),
+        };
+    }
+
+    //TENTER (FEAT_TEV)
+    private static Arm64Instruction EnterExceptionLikeVector(uint instruction)
+    {
+        if (instruction.GetBits(18, 3) != 0)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = Arm64Mnemonic.TENTER,
+            MnemonicCategory = Arm64MnemonicCategory.Exception,
+            Op0 = Arm64Operand.FromImmediate(instruction.GetBits(5, 7)),
+            Op1 = Arm64System.GetTIndexHint(instruction.TestBit(17)),
         };
     }
 }

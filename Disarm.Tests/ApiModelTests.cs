@@ -78,6 +78,10 @@ public class ApiModelTests
     [InlineData(0x35000041)] //cbnz w1
     [InlineData(0x36180041)] //tbz w1, #3
     [InlineData(0xB7180041)] //tbnz x1, #0x23
+    [InlineData(0xF4020041)] //cbgt x1, x2
+    [InlineData(0xF5218041)] //cblt x1, #3
+    [InlineData(0x74428041)] //cbbhi w1, w2
+    [InlineData(0x74E2C041)] //cbhne w1, w2
     public void EveryDirectBranchHasATarget(uint encoding)
     {
         var instruction = Assert.Single(Disassembler.Disassemble(ToBytes(encoding), 0x1000));

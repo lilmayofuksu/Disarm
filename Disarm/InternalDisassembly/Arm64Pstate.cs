@@ -10,7 +10,7 @@ internal static class Arm64Pstate
 
         switch (op1 << 3 | op2)
         {
-            case 0b000_000 when crm == 0:
+            case 0b000_000:
                 return Create(Arm64Mnemonic.CFINV);
             case 0b000_001:
                 return Create(Arm64Mnemonic.XAFLAG);

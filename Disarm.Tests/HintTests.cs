@@ -69,10 +69,19 @@ public class HintTests : BaseDisarmTest
     [Fact]
     public void TestBti()
     {
-        DisassembleAndCheckMnemonic(0xD503241F, Arm64Mnemonic.BTI);
+        Assert.Equal("0x00000000 bti r", DisassembleAndCheckMnemonic(0xD503241F, Arm64Mnemonic.BTI).ToString());
         Assert.Equal("0x00000000 bti c", DisassembleAndCheckMnemonic(0xD503245F, Arm64Mnemonic.BTI).ToString());
         Assert.Equal("0x00000000 bti j", DisassembleAndCheckMnemonic(0xD503249F, Arm64Mnemonic.BTI).ToString());
         Assert.Equal("0x00000000 bti jc", DisassembleAndCheckMnemonic(0xD50324DF, Arm64Mnemonic.BTI).ToString());
+    }
+
+    [Fact]
+    public void TestExtendedHints()
+    {
+        Assert.Equal(0, DisassembleAndCheckMnemonic(0xD5002000, Arm64Mnemonic.HINTE).Op0Imm);
+        Assert.Equal(0x3FFE, DisassembleAndCheckMnemonic(0xD5032FFE, Arm64Mnemonic.HINTE).Op0Imm);
+        Assert.Equal(0xFFFF, DisassembleAndCheckMnemonic(0xD5272FFF, Arm64Mnemonic.HINTE).Op0Imm);
+        DisassembleAndCheckMnemonic(0xD5032FFF, Arm64Mnemonic.HINT);
     }
 
     [Fact]

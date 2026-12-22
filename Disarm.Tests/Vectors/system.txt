@@ -1,3 +1,5 @@
+d50e7016 39c058 apas x22
+d50e701f 39c07c apas xzr
 d50e7957 39e55c at s1e3a, x23
 d508795f 21e57c at s1e1a, xzr
 d50c7894 31e250 at s12e1r, x20
@@ -80,10 +82,130 @@ d61f0fff 3c3ffc brabz xzr
 d509729f 25ca7c brb iall
 d50972bf 25cafc brb inj
 d4274920 1d2480 brk #0x3a49
-d503241f c907c bti
 d503245f c917c bti c
 d503249f c927c bti j
 d50324df c937c bti jc
+d503241f c907c bti r
+74c5b254 16c950 cbbeq w20, w5, 0x16c798
+74df87b4 3e1ed0 cbbeq w20, wzr, 0x3e1fc4
+74dca3df 328f7c cbbeq wzr, w28, 0x328bf4
+74dfb31f 3ecc7c cbbeq wzr, wzr, 0x3ecadc
+7436857e 1a15f8 cbbge w30, w22, 0x1a16a4
+743f97cf 3e5f3c cbbge w15, wzr, 0x3e6234
+742a9ddf 2a777c cbbge wzr, w10, 0x2a7b34
+743f87ff 3e1ffc cbbge wzr, wzr, 0x3e20f8
+7419800d 260034 cbbgt w13, w25, 0x260034
+741f87f0 3e1fc0 cbbgt w16, wzr, 0x3e20bc
+741ab8bf 2ae2fc cbbgt wzr, w26, 0x2ae210
+741fa15f 3e857c cbbgt wzr, wzr, 0x3e81a4
+745eb1fe 3ac7f8 cbbhi w30, w30, 0x3ac634
+745fbac8 3eeb20 cbbhi w8, wzr, 0x3eea78
+7453b5df ed77c cbbhi wzr, w19, 0xed634
+745fab1f 3eac7c cbbhi wzr, wzr, 0x3ea9dc
+7469b6af 26dabc cbbhs w15, w9, 0x26d990
+747fab8f 3eae3c cbbhs w15, wzr, 0x3eabac
+7477aa5f 1ea97c cbbhs wzr, w23, 0x1ea6c4
+747facdf 3eb37c cbbhs wzr, wzr, 0x3eb114
+74feb54b 3ad52c cbbne w11, w30, 0x3ad3d4
+74ffbd28 3ef4a0 cbbne w8, wzr, 0x3ef444
+74f5a69f 169a7c cbbne wzr, w21, 0x16974c
+74ff94df 3e537c cbbne wzr, wzr, 0x3e5614
+75c5b412 16d048 cbeq w18, #0xb, 0x16cec8
+74c30fd4 c3f50 cbeq w20, w3, 0xc4148
+74df2cd4 3cb350 cbeq w20, wzr, 0x3cb0e8
+75c9203f 2480fc cbeq wzr, #0x12, 0x247d00
+74da293f 28a4fc cbeq wzr, w26, 0x28a220
+74df0c7f 3c31fc cbeq wzr, wzr, 0x3c3388
+f5c51b2b 146cac cbeq x11, #0xa, 0x147010
+f4c00a40 2900 cbeq x0, x0, 0x2a48
+f4df3427 3cd09c cbeq x7, xzr, 0x3ccf20
+f5c134ff 4d3fc cbeq xzr, #0x2, 0x4d298
+f4c00c3f 30fc cbeq xzr, x0, 0x3280
+f4df093f 3c24fc cbeq xzr, xzr, 0x3c2620
+74320256 80958 cbge w22, w18, 0x809a0
+743f0498 3c1260 cbge w24, wzr, 0x3c12f0
+74300bdf 2f7c cbge wzr, w16, 0x30f4
+743f2fff 3cbffc cbge wzr, wzr, 0x3cbdf8
+f43225d6 89758 cbge x22, x18, 0x89410
+f43f3bb1 3ceec4 cbge x17, xzr, 0x3cee38
+f427155f 1c557c cbge xzr, x7, 0x1c5824
+f43f343f 3cd0fc cbge xzr, xzr, 0x3ccf80
+751202e0 80b80 cbgt w0, #0x24, 0x80bdc
+740129f2 4a7c8 cbgt w18, w1, 0x4a504
+741f1efa 3c7be8 cbgt w26, wzr, 0x3c7fc4
+750e80ff 3a03fc cbgt wzr, #0x1d, 0x3a0418
+741a361f 28d87c cbgt wzr, w26, 0x28d73c
+741f255f 3c957c cbgt wzr, wzr, 0x3c9224
+f51489e8 1227a0 cbgt x8, #0x29, 0x1228dc
+f40a3691 28da44 cbgt x17, x10, 0x28d914
+f41f21a4 3c8690 cbgt x4, xzr, 0x3c82c4
+f51b939f 2e4e7c cbgt xzr, #0x37, 0x2e50ec
+f41a167f 2859fc cbgt xzr, x26, 0x285cc8
+f41f0d3f 3c34fc cbgt xzr, xzr, 0x3c36a0
+74dbf3d5 2fcf54 cbheq w21, w27, 0x2fcdcc
+74dfe731 3f9cc4 cbheq w17, wzr, 0x3f99a8
+74d5c71f 171c7c cbheq wzr, w21, 0x171d5c
+74dffddf 3ff77c cbheq wzr, wzr, 0x3ff734
+7424fe82 13fa08 cbhge w2, w4, 0x13f9d8
+743ff219 3fc864 cbhge w25, wzr, 0x3fc6a4
+743bdf9f 2f7e7c cbhge wzr, w27, 0x2f826c
+743fc67f 3f19fc cbhge wzr, wzr, 0x3f1ac8
+741edc44 3b7110 cbhgt w4, w30, 0x3b7498
+741fc73b 3f1cec cbhgt w27, wzr, 0x3f1dd0
+741ecc5f 3b317c cbhgt wzr, w30, 0x3b3304
+741fd0df 3f437c cbhgt wzr, wzr, 0x3f4594
+7444c2e1 130b84 cbhhi w1, w4, 0x130be0
+745fc0ab 3f02ac cbhhi w11, wzr, 0x3f02c0
+7455f6bf 17dafc cbhhi wzr, w21, 0x17d9d0
+745fd49f 3f527c cbhhi wzr, wzr, 0x3f550c
+7474f4bd 13d2f4 cbhhs w29, w20, 0x13d188
+747ffdf1 3ff7c4 cbhhs w17, wzr, 0x3ff780
+7460dc3f 370fc cbhhs wzr, w0, 0x37480
+747fd0bf 3f42fc cbhhs wzr, wzr, 0x3f4510
+754faf06 3ebc18 cbhi w6, #0x1f, 0x3eb9f8
+745a3ed0 28fb40 cbhi w16, w26, 0x28fb18
+745f288b 3ca22c cbhi w11, wzr, 0x3c9f3c
+755fb73f 3edcfc cbhi wzr, #0x3f, 0x3edbe0
+745b3fbf 2cfefc cbhi wzr, w27, 0x2cfef0
+745f155f 3c557c cbhi wzr, wzr, 0x3c5824
+f55232f4 8cbd0 cbhi x20, #0x24, 0x8ca2c
+f44b1dfa 2c77e8 cbhi x26, x11, 0x2c7ba4
+f45f01a6 3c0698 cbhi x6, xzr, 0x3c06cc
+f5412bff 4affc cbhi xzr, #0x2, 0x4ad78
+f44709df 1c277c cbhi xzr, x7, 0x1c28b4
+f45f271f 3c9c7c cbhi xzr, xzr, 0x3c995c
+74e5db98 176e60 cbhne w24, w5, 0x1771d0
+74fff9ca 3fe728 cbhne w10, wzr, 0x3fe660
+74e0f7bf 3defc cbhne wzr, w0, 0x3ddf0
+74fffe9f 3ffa7c cbhne wzr, wzr, 0x3ffa4c
+74680b0a 202c28 cbhs w10, w8, 0x202d88
+747f1791 3c5e44 cbhs w17, wzr, 0x3c6134
+74732f5f cbd7c cbhs wzr, w19, 0xcbb64
+747f0bdf 3c2f7c cbhs wzr, wzr, 0x3c30f4
+f463284b ca12c cbhs x11, x3, 0xc9e34
+f47f2f65 3cbd94 cbhs x5, xzr, 0x3cbb80
+f47c14bf 3052fc cbhs xzr, x28, 0x305590
+f47f091f 3c247c cbhs xzr, xzr, 0x3c259c
+757d2656 349958 cblo w22, #0x3a, 0x349620
+75731b5f c6d7c cblo wzr, #0x26, 0xc70e4
+f562b973 ae5cc cblo x19, #0x5, 0xae4f8
+f57c9a1f 32687c cblo xzr, #0x39, 0x326bbc
+75373acd 1ceb34 cblt w13, #0x2e, 0x1cea8c
+753c8d1f 32347c cblt wzr, #0x39, 0x32361c
+f5383b7c 20edf0 cblt x28, #0x30, 0x20ed5c
+f53112bf 44afc cblt xzr, #0x22, 0x44d50
+75ffaa6f 3ea9bc cbne w15, #0x3f, 0x3ea708
+74f32eab cbaac cbne w11, w19, 0xcb880
+74ff33f4 3ccfd0 cbne w20, wzr, 0x3cce4c
+75f1955f 6557c cbne wzr, #0x23, 0x65824
+74e4261f 10987c cbne wzr, w4, 0x10953c
+74ff071f 3c1c7c cbne wzr, wzr, 0x3c1d5c
+f5f192e1 64b84 cbne x1, #0x23, 0x64de0
+f4ec366e 30d9b8 cbne x14, x12, 0x30d884
+f4ff19a9 3c66a4 cbne x9, xzr, 0x3c69d8
+f5fd9edf 367b7c cbne xzr, #0x3b, 0x367f54
+f4ef159f 3c567c cbne xzr, x15, 0x3c592c
+f4ff389f 3ce27c cbne xzr, xzr, 0x3ce18c
 35f9c16a 2705a8 cbnz w10, 0x263dd4
 3532d69f b5a7c cbnz wzr, 0x11b54c
 b5c88602 221808 cbnz x2, 0x1b28c8
@@ -92,7 +214,7 @@ b5075b5f 1d6d7c cbnz xzr, 0x1e58e4
 347d667f 3599fc cbz wzr, 0x4546c8
 b4dd3fe8 34ffa0 cbz x8, 0x30a79c
 b42da2bf 368afc cbz xzr, 0x3c3f50
-d500401f 1007c cfinv
+d5004e1f 1387c cfinv
 d50b739c 2dce70 cfp rctx, x28
 d50b739f 2dce7c cfp rctx, xzr
 d503251f c947c chkfeat x16
@@ -110,6 +232,8 @@ d50b7aa3 2dea8c dc cgdvac, x3
 d50b7abf 2deafc dc cgdvac, xzr
 d50b7da5 2df694 dc cgdvadp, x5
 d50b7dbf 2df6fc dc cgdvadp, xzr
+d50b7bea 2defa8 dc cgdvaoc, x10
+d50b7bff 2deffc dc cgdvaoc, xzr
 d50b7cab 2df2ac dc cgdvap, x11
 d50b7cbf 2df2fc dc cgdvap, xzr
 d5087a9d 21ea74 dc cgsw, x29
@@ -122,30 +246,46 @@ d50b7c63 2df18c dc cgvap, x3
 d50b7c7f 2df1fc dc cgvap, xzr
 d50c7ef9 31fbe4 dc cigdpae, x25
 d50c7eff 31fbfc dc cigdpae, xzr
+d50e7eb3 39facc dc cigdpapa, x19
+d50e7ebf 39fafc dc cigdpapa, xzr
 d5087edd 21fb74 dc cigdsw, x29
 d5087edf 21fb7c dc cigdsw, xzr
 d50b7ea6 2dfa98 dc cigdvac, x6
 d50b7ebf 2dfafc dc cigdvac, xzr
+d50b7fe4 2dff90 dc cigdvaoc, x4
+d50b7fff 2dfffc dc cigdvaoc, xzr
+d5087fb0 21fec0 dc cigdvaps, x16
+d5087fbf 21fefc dc cigdvaps, xzr
 d5087e96 21fa58 dc cigsw, x22
 d5087e9f 21fa7c dc cigsw, xzr
 d50b7e63 2df98c dc cigvac, x3
 d50b7e7f 2df9fc dc cigvac, xzr
 d50c7e1d 31f874 dc cipae, x29
 d50c7e1f 31f87c dc cipae, xzr
+d50e7e28 39f8a0 dc cipapa, x8
+d50e7e3f 39f8fc dc cipapa, xzr
 d5087e53 21f94c dc cisw, x19
 d5087e5f 21f97c dc cisw, xzr
 d50b7e20 2df880 dc civac, x0
 d50b7e3f 2df8fc dc civac, xzr
+d50b7f0c 2dfc30 dc civaoc, x12
+d50b7f1f 2dfc7c dc civaoc, xzr
+d5087f27 21fc9c dc civaps, x7
+d5087f3f 21fcfc dc civaps, xzr
 d5087a59 21e964 dc csw, x25
 d5087a5f 21e97c dc csw, xzr
 d50b7a26 2de898 dc cvac, x6
 d50b7a3f 2de8fc dc cvac, xzr
 d50b7d2c 2df4b0 dc cvadp, x12
 d50b7d3f 2df4fc dc cvadp, xzr
+d50b7b07 2dec1c dc cvaoc, x7
+d50b7b1f 2dec7c dc cvaoc, xzr
 d50b7c2b 2df0ac dc cvap, x11
 d50b7c3f 2df0fc dc cvap, xzr
 d50b7b27 2dec9c dc cvau, x7
 d50b7b3f 2decfc dc cvau, xzr
+d50b74f7 2dd3dc dc gbva, x23
+d50b74ff 2dd3fc dc gbva, xzr
 d50b7464 2dd190 dc gva, x4
 d50b747f 2dd1fc dc gva, xzr
 d50b7495 2dd254 dc gzva, x21
@@ -162,6 +302,8 @@ d508765e 21d978 dc isw, x30
 d508765f 21d97c dc isw, xzr
 d508762e 21d8b8 dc ivac, x14
 d508763f 21d8fc dc ivac, xzr
+d50b74b1 2dd2c4 dc zgbva, x17
+d50b74bf 2dd2fc dc zgbva, xzr
 d50b7438 2dd0e0 dc zva, x24
 d50b743f 2dd0fc dc zva, xzr
 d4a00001 4 dcps1
@@ -221,17 +363,77 @@ d50b7746 2ddd18 gcsss1 x6
 d50b775f 2ddd7c gcsss1 xzr
 d52b7770 2dddc0 gcsss2 x16
 d52b777f 2dddfc gcsss2 xzr
-d503269f c9a7c hint #0x34
+d508c163 23058c gic cdaff, x3
+d508c17f 2305fc gic cdaff, xzr
+d508c219 230864 gic cddi, x25
+d508c21f 23087c gic cddi, xzr
+d508c103 23040c gic cddis, x3
+d508c11f 23047c gic cddis, xzr
+d508c129 2304a4 gic cden, x9
+d508c13f 2304fc gic cden, xzr
+d508c1ff 2307fc gic cdeoi
+d508c222 230888 gic cdhm, x2
+d508c23f 2308fc gic cdhm, xzr
+d508c193 23064c gic cdpend, x19
+d508c19f 23067c gic cdpend, xzr
+d508c156 230558 gic cdpri, x22
+d508c15f 23057c gic cdpri, xzr
+d508c1bb 2306ec gic cdrcfg, x27
+d508c1bf 2306fc gic cdrcfg, xzr
+d50ec17e 3b05f8 gic ldaff, x30
+d50ec17f 3b05fc gic ldaff, xzr
+d50ec210 3b0840 gic lddi, x16
+d50ec21f 3b087c gic lddi, xzr
+d50ec105 3b0414 gic lddis, x5
+d50ec11f 3b047c gic lddis, xzr
+d50ec12e 3b04b8 gic lden, x14
+d50ec13f 3b04fc gic lden, xzr
+d50ec223 3b088c gic ldhm, x3
+d50ec23f 3b08fc gic ldhm, xzr
+d50ec18f 3b063c gic ldpend, x15
+d50ec19f 3b067c gic ldpend, xzr
+d50ec142 3b0508 gic ldpri, x2
+d50ec15f 3b057c gic ldpri, xzr
+d50ec1b7 3b06dc gic ldrcfg, x23
+d50ec1bf 3b06fc gic ldrcfg, xzr
+d50cc17d 3305f4 gic vdaff, x29
+d50cc17f 3305fc gic vdaff, xzr
+d50cc201 330804 gic vddi, x1
+d50cc21f 33087c gic vddi, xzr
+d50cc108 330420 gic vddis, x8
+d50cc11f 33047c gic vddis, xzr
+d50cc123 33048c gic vden, x3
+d50cc13f 3304fc gic vden, xzr
+d50cc238 3308e0 gic vdhm, x24
+d50cc23f 3308fc gic vdhm, xzr
+d50cc183 33060c gic vdpend, x3
+d50cc19f 33067c gic vdpend, xzr
+d50cc148 330520 gic vdpri, x8
+d50cc15f 33057c gic vdpri, xzr
+d50cc1b1 3306c4 gic vdrcfg, x17
+d50cc1bf 3306fc gic vdrcfg, xzr
+d528c31e 230c78 gicr x30, cdia
+d528c323 230c8c gicr x3, cdnmia
+d528c31f 230c7c gicr xzr, cdia
+d528c33f 230cfc gicr xzr, cdnmia
+d508c03f 2300fc gsb ack
+d508c01f 23007c gsb sys
+d50328df ca37c hint #0x46
+d5242dbe 10b6f8 hinte #0xcdbe
 d457ef80 1fbe00 hlt #0xbf7c
 d40aed22 2bb488 hvc #0x5769
-d508751a 21d468 ic iallu
-d508711d 21c474 ic ialluis
+d508751f 21d47c ic iallu
+d508711f 21c47c ic ialluis
 d50b753e 2dd4f8 ic ivau, x30
 d50b753f 2dd4fc ic ivau, xzr
 d5033fdf cff7c isb
 d50339df ce77c isb #9
 d578d0aa 2342a8 mrrs x10, x11, ACCDATA_EL1
+d57814a4 205290 mrrs x4, x5, ACTLRALIAS_EL1
+d578142a 2050a8 mrrs x10, x11, ACTLRMASK_EL1
 d5781022 204088 mrrs x2, x3, ACTLR_EL1
+d5783712 20dc48 mrrs x18, x19, AFGDTP8_EL1
+d578393c 20e4f0 mrrs x28, x29, AFGDTU9_EL1
 d5785120 214480 mrrs x0, x1, AFSR1_EL1
 d57900f4 2403d0 mrrs x20, x21, AIDR_EL1
 d578430e 210c38 mrrs x14, x15, ALLINT
@@ -304,8 +506,10 @@ d57be326 2f8c98 mrrs x6, x7, CNTV_CTL_EL0
 d57de348 378d20 mrrs x8, x9, CNTV_CVAL_EL02
 d57be316 2f8c58 mrrs x22, x23, CNTV_TVAL_EL0
 d57dd030 3740c0 mrrs x16, x17, CONTEXTIDR_EL12
+d578148c 205230 mrrs x12, x13, CPACRALIAS_EL1
+d578145c 205170 mrrs x28, x29, CPACRMASK_EL1
 d5781042 204108 mrrs x2, x3, CPACR_EL1
-d57ff218 3fc860 mrrs x24, x25, CPM_IOACC_CTL_EL3
+d57c145c 305170 mrrs x28, x29, CPTRMASK_EL2
 d57e1140 384500 mrrs x0, x1, CPTR_EL3
 d57a000a 280028 mrrs x10, x11, CSSELR_EL1
 d57b002e 2c00b8 mrrs x14, x15, CTR_EL0
@@ -327,6 +531,8 @@ d57b00e0 2c0380 mrrs x0, x1, DCZID_EL0
 d578c130 2304c0 mrrs x16, x17, DISR_EL1
 d57b42b8 2d0ae0 mrrs x24, x25, DIT
 d57b4530 2d14c0 mrrs x16, x17, DLR_EL0
+d57b4540 2d1500 mrrs x0, x1, DPOCR_EL0
+d57d20ee 3483b8 mrrs x14, x15, DPOTBR1_EL12
 d57b4510 2d1440 mrrs x16, x17, DSPSR_EL0
 d578402a 2100a8 mrrs x10, x11, ELR_EL1
 d578531c 214c70 mrrs x28, x29, ERRIDR_EL1
@@ -342,20 +548,31 @@ d5785496 215258 mrrs x22, x23, ERXPFGF_EL1
 d5785442 215108 mrrs x2, x3, ERXSTATUS_EL1
 d57d5214 354850 mrrs x20, x21, ESR_EL12
 d5786004 218010 mrrs x4, x5, FAR_EL1
+d5783386 20ce18 mrrs x6, x7, FGDTP12_EL1
+d57c357c 30d5f0 mrrs x28, x29, FGDTU11_EL2
+d57e11ae 3846b8 mrrs x14, x15, FGWTE3_EL3
 d57b4400 2d1000 mrrs x0, x1, FPCR
 d57c530e 314c38 mrrs x14, x15, FPEXC32_EL2
+d57b444a 2d1128 mrrs x10, x11, FPMR
 d57b4428 2d10a0 mrrs x8, x9, FPSR
 d57810c8 204320 mrrs x8, x9, GCR_EL1
 d5782546 209518 mrrs x6, x7, GCSCRE0_EL1
 d5782500 209400 mrrs x0, x1, GCSCR_EL1
 d57c2526 309498 mrrs x6, x7, GCSPR_EL2
 d5790092 240248 mrrs x18, x19, GMID_EL1
+d57e21b2 3886c8 mrrs x18, x19, GPCBW_EL3
 d57e21ca 388728 mrrs x10, x11, GPCCR_EL3
 d57e2192 388648 mrrs x18, x19, GPTBR_EL3
+d57c238e 308e38 mrrs x14, x15, HACDBSBR_EL2
+d57c23b2 308ec8 mrrs x18, x19, HACDBSCONS_EL2
 d57c11f2 3047c8 mrrs x18, x19, HACR_EL2
 d57c31c2 30c708 mrrs x2, x3, HAFGRTR_EL2
+d57c15c4 305710 mrrs x4, x5, HCRMASK_EL2
+d57c15e8 3057a0 mrrs x8, x9, HCRXMASK_EL2
 d57c1246 304918 mrrs x6, x7, HCRX_EL2
 d57c1118 304460 mrrs x24, x25, HCR_EL2
+d57c2354 308d50 mrrs x20, x21, HDBSSBR_EL2
+d57c2378 308de0 mrrs x24, x25, HDBSSPROD_EL2
 d57c3114 30c450 mrrs x20, x21, HDFGRTR2_EL2
 d57c3184 30c610 mrrs x4, x5, HDFGRTR_EL2
 d57c3130 30c4c0 mrrs x16, x17, HDFGWTR2_EL2
@@ -369,25 +586,56 @@ d57c11ac 3046b0 mrrs x12, x13, HFGWTR_EL2
 d57c6090 318240 mrrs x16, x17, HPFAR_EL2
 d57c116c 3045b0 mrrs x12, x13, HSTR_EL2
 d578c94c 232530 mrrs x12, x13, ICC_AP1R2_EL1
+d579c012 270048 mrrs x18, x19, ICC_APR_EL1
 d578c876 2321d8 mrrs x22, x23, ICC_BPR0_EL1
+d57ec906 3b2418 mrrs x6, x7, ICC_CR0_EL3
 d57ecc92 3b3248 mrrs x18, x19, ICC_CTLR_EL3
+d57ec84c 3b2130 mrrs x12, x13, ICC_DOMHPPIR_EL3
+d579c062 270188 mrrs x2, x3, ICC_HAPR_EL1
 d578cc46 233118 mrrs x6, x7, ICC_HPPIR1_EL1
+d578ca60 232980 mrrs x0, x1, ICC_HPPIR_EL1
+d578caaa 232aa8 mrrs x10, x11, ICC_IAFFIDR_EL1
 d578cc16 233058 mrrs x22, x23, ICC_IAR1_EL1
+d578ca80 232a00 mrrs x0, x1, ICC_ICSR_EL1
+d578ca46 232918 mrrs x6, x7, ICC_IDR0_EL1
 d578cce4 233390 mrrs x4, x5, ICC_IGRPEN1_EL1
 d578c9a2 232688 mrrs x2, x3, ICC_NMIAR1_EL1
+d57ec83a 3b20e8 mrrs x26, x27, ICC_PCR_EL3
 d5784600 211800 mrrs x0, x1, ICC_PMR_EL1
+d578cd3a 2334e8 mrrs x26, x27, ICC_PPI_CACTIVER1_EL1
+d578cdae 2336b8 mrrs x14, x15, ICC_PPI_CPENDR1_EL1
+d57ec882 3b2208 mrrs x2, x3, ICC_PPI_DOMAINR0_EL3
+d578caec 232bb0 mrrs x12, x13, ICC_PPI_ENABLER1_EL1
+d578ca38 2328e0 mrrs x24, x25, ICC_PPI_HMR1_EL1
+d578cf52 233d48 mrrs x18, x19, ICC_PPI_PRIORITYR10_EL1
+d578cd6c 2335b0 mrrs x12, x13, ICC_PPI_SACTIVER1_EL1
+d578cdc0 233700 mrrs x0, x1, ICC_PPI_SPENDR0_EL1
 d578cb7a 232de8 mrrs x26, x27, ICC_RPR_EL1
 d578ccb4 2332d0 mrrs x20, x21, ICC_SRE_EL1
 d57cc962 332588 mrrs x2, x3, ICH_AP1R3_EL2
+d57cc88c 332230 mrrs x12, x13, ICH_APR_EL2
+d57ccbd4 332f50 mrrs x20, x21, ICH_CONTEXTR_EL2
 d57ccb68 332da0 mrrs x8, x9, ICH_EISR_EL2
 d57ccbb2 332ec8 mrrs x18, x19, ICH_ELRSR_EL2
 d57ccb04 332c10 mrrs x4, x5, ICH_HCR_EL2
+d57cc9fa 3327e8 mrrs x26, x27, ICH_HFGITR_EL2
+d57cc98a 332628 mrrs x10, x11, ICH_HFGRTR_EL2
+d57cc9cc 332730 mrrs x12, x13, ICH_HFGWTR_EL2
+d57cc8b6 3322d8 mrrs x22, x23, ICH_HPPIR_EL2
 d57ccd02 333408 mrrs x2, x3, ICH_LR8_EL2
 d57ccb58 332d60 mrrs x24, x25, ICH_MISR_EL2
+d57ccac2 332b08 mrrs x2, x3, ICH_PPI_ACTIVER0_EL2
+d57cca0a 332828 mrrs x10, x11, ICH_PPI_DVIR0_EL2
+d57cca46 332918 mrrs x6, x7, ICH_PPI_ENABLER0_EL2
+d57cc728 331ca0 mrrs x8, x9, ICH_PPI_HVIR1_EL2
+d57ccaba 332ae8 mrrs x26, x27, ICH_PPI_PENDR1_EL2
+d57cceea 333ba8 mrrs x10, x11, ICH_PPI_PRIORITYR7_EL2
+d57ccb96 332e58 mrrs x22, x23, ICH_VCTLR_EL2
 d57ccbe4 332f90 mrrs x4, x5, ICH_VMCR_EL2
 d57ccb38 332ce0 mrrs x24, x25, ICH_VTR_EL2
 d5780598 201660 mrrs x24, x25, ID_AA64AFR0_EL1
-d5780518 201460 mrrs x24, x25, ID_AA64DFR0_EL1
+d578054e 201538 mrrs x14, x15, ID_AA64DFR2_EL1
+d57804fc 2013f0 mrrs x28, x29, ID_AA64FPFR0_EL1
 d5780632 2018c8 mrrs x18, x19, ID_AA64ISAR1_EL1
 d578070e 201c38 mrrs x14, x15, ID_AA64MMFR0_EL1
 d5780418 201060 mrrs x24, x25, ID_AA64PFR0_EL1
@@ -399,7 +647,10 @@ d578020e 200838 mrrs x14, x15, ID_ISAR0_EL1
 d57801e4 200790 mrrs x4, x5, ID_MMFR3_EL1
 d5780118 200460 mrrs x24, x25, ID_PFR0_EL1
 d57c5020 314080 mrrs x0, x1, IFSR32_EL2
+d57e20aa 3882a8 mrrs x10, x11, IRTBRP_EL3
+d57c209a 308268 mrrs x26, x27, IRTBRU_EL2
 d578c10c 230430 mrrs x12, x13, ISR_EL1
+d57d21f0 3487c0 mrrs x16, x17, LDSTT_EL12
 d578a466 229198 mrrs x6, x7, LORC_EL1
 d578a43c 2290f0 mrrs x28, x29, LOREA_EL1
 d578a4fc 2293f0 mrrs x28, x29, LORID_EL1
@@ -413,6 +664,7 @@ d57c1132 3044c8 mrrs x18, x19, MDCR_EL2
 d5701002 4008 mrrs x2, x3, MDRAR_EL1
 d5700246 918 mrrs x6, x7, MDSCR_EL1
 d570044a 1128 mrrs x10, x11, MDSELR_EL1
+d5700544 1510 mrrs x4, x5, MDSTEPOP_EL1
 d57ca8e8 32a3a0 mrrs x8, x9, MECIDR_EL2
 d57ca87c 32a1f0 mrrs x28, x29, MECID_A1_EL2
 d57ca816 32a058 mrrs x22, x23, MECID_P0_EL2
@@ -420,6 +672,11 @@ d57eaa3c 3aa8f0 mrrs x28, x29, MECID_RL_A_EL3
 d57e60a8 3982a0 mrrs x8, x9, MFAR_EL3
 d578000a 200028 mrrs x10, x11, MIDR_EL1
 d57ea50e 3a9438 mrrs x14, x15, MPAM3_EL3
+d57da580 369600 mrrs x0, x1, MPAMBW1_EL12
+d57ca5cc 329730 mrrs x12, x13, MPAMBWCAP_EL2
+d578a4a2 229288 mrrs x2, x3, MPAMBWIDR_EL1
+d578a5ea 2297a8 mrrs x10, x11, MPAMBWSM_EL1
+d57ca54e 329538 mrrs x14, x15, MPAMCTL_EL2
 d57ca400 329000 mrrs x0, x1, MPAMHCR_EL2
 d578a494 229250 mrrs x20, x21, MPAMIDR_EL1
 d578a566 229598 mrrs x6, x7, MPAMSM_EL1
@@ -428,6 +685,10 @@ d57ca428 3290a0 mrrs x8, x9, MPAMVPMV_EL2
 d57800aa 2002a8 mrrs x10, x11, MPIDR_EL1
 d57c0096 300258 mrrs x22, x23, MPUIR_EL2
 d578030a 200c28 mrrs x10, x11, MVFR0_EL1
+d57c1594 305650 mrrs x20, x21, NVHCRMASK_EL2
+d57c15ba 3056e8 mrrs x26, x27, NVHCRXMASK_EL2
+d57c153a 3054e8 mrrs x26, x27, NVHCRX_EL2
+d57c151a 305468 mrrs x26, x27, NVHCR_EL2
 d57b420c 2d0830 mrrs x12, x13, NZCV
 d5701396 4e58 mrrs x22, x23, OSDLR_EL1
 d5700042 108 mrrs x2, x3, OSDTRRX_EL1
@@ -442,6 +703,7 @@ d57ca268 3289a0 mrrs x8, x9, PIR_EL2
 d578432c 210cb0 mrrs x12, x13, PM
 d5789af6 226bd8 mrrs x22, x23, PMBIDR_EL1
 d5789a1c 226870 mrrs x28, x29, PMBLIMITR_EL1
+d5789aa6 226a98 mrrs x6, x7, PMBMAR_EL1
 d5789a30 2268c0 mrrs x16, x17, PMBPTR_EL1
 d5789a6a 2269a8 mrrs x10, x11, PMBSR_EL1
 d57beff6 2fbfd8 mrrs x22, x23, PMCCFILTR_EL0
@@ -497,8 +759,13 @@ d57ec020 3b0080 mrrs x0, x1, RVBAR_EL3
 d57ca2a6 328a98 mrrs x6, x7, S2PIR_EL2
 d578a2a0 228a80 mrrs x0, x1, S2POR_EL1
 d57777c0 1ddf00 mrrs x0, x1, S2_7_C7_C7_6
+d57e1248 384920 mrrs x8, x9, SCR2_EL3
 d57e1112 384448 mrrs x18, x19, SCR_EL3
+d57814f0 2053c0 mrrs x16, x17, SCTLR2ALIAS_EL1
+d57d146a 3451a8 mrrs x10, x11, SCTLR2MASK_EL12
 d57e106a 3841a8 mrrs x10, x11, SCTLR2_EL3
+d57814cc 205330 mrrs x12, x13, SCTLRALIAS_EL1
+d5781410 205040 mrrs x16, x17, SCTLRMASK_EL1
 d578100e 204038 mrrs x14, x15, SCTLR_EL1
 d57ed0f6 3b43d8 mrrs x22, x23, SCXTNUM_EL3
 d57e1126 384498 mrrs x6, x7, SDER32_EL3
@@ -534,23 +801,32 @@ d57c4354 310d50 mrrs x20, x21, SPSR_und
 d5784208 210820 mrrs x8, x9, SPSel
 d5784114 210450 mrrs x20, x21, SP_EL0
 d57b42c0 2d0b00 mrrs x0, x1, SSBS
+d5784058 210160 mrrs x24, x25, STINDEX_EL1
 d57b4254 2d0950 mrrs x20, x21, SVCR
 d57b42e4 2d0b90 mrrs x4, x5, TCO
+d57827e6 209f98 mrrs x6, x7, TCR2ALIAS_EL1
+d5782766 209d98 mrrs x6, x7, TCR2MASK_EL1
 d5782072 2081c8 mrrs x18, x19, TCR2_EL1
+d57827c0 209f00 mrrs x0, x1, TCRALIAS_EL1
+d57c2754 309d50 mrrs x20, x21, TCRMASK_EL2
 d57e204c 388130 mrrs x12, x13, TCR_EL3
 d5720012 80048 mrrs x18, x19, TEECR32_EL1
 d572101a 84068 mrrs x26, x27, TEEHBR32_EL1
 d5785636 2158d8 mrrs x22, x23, TFSRE0_EL1
 d57e560a 395828 mrrs x10, x11, TFSR_EL3
-d57bd0ba 2f42e8 mrrs x26, x27, TPIDR2_EL0
+d57c4076 3101d8 mrrs x22, x23, TINDEX_EL2
+d578a4c6 229318 mrrs x6, x7, TLBIDIDR_EL1
+d57d2284 348a10 mrrs x4, x5, TPCR0_EL12
+d57dd01c 374070 mrrs x28, x29, TPIDR3_EL12
 d57bd078 2f41e0 mrrs x24, x25, TPIDRRO_EL0
 d57ed05a 3b4168 mrrs x26, x27, TPIDR_EL3
 d5789b42 226d08 mrrs x2, x3, TRBBASER_EL1
 d5789be0 226f80 mrrs x0, x1, TRBIDR_EL1
 d5789b16 226c58 mrrs x22, x23, TRBLIMITR_EL1
 d5789b92 226e48 mrrs x18, x19, TRBMAR_EL1
+d5789ba0 226e80 mrrs x0, x1, TRBMPAM_EL1
 d5789b2a 226ca8 mrrs x10, x11, TRBPTR_EL1
-d5789b6e 226db8 mrrs x14, x15, TRBSR_EL1
+d57c9b60 326d80 mrrs x0, x1, TRBSR_EL2
 d5789bdc 226f70 mrrs x28, x29, TRBTRG_EL1
 d571247c 491f0 mrrs x28, x29, TRCACATR10
 d5712a06 4a818 mrrs x6, x7, TRCACVR5
@@ -613,22 +889,31 @@ d571325a 4c968 mrrs x26, x27, TRCVMIDCCTLR0
 d5713c38 4f0e0 mrrs x24, x25, TRCVMIDCVR6
 d578122c 2048b0 mrrs x12, x13, TRFCR_EL1
 d57d200c 348030 mrrs x12, x13, TTBR0_EL12
+d57ca2f4 328bd0 mrrs x20, x21, TTTBRP_EL2
+d57ca2cc 328b30 mrrs x12, x13, TTTBRU_EL2
 d5784282 210a08 mrrs x2, x3, UAO
 d578c00a 230028 mrrs x10, x11, VBAR_EL1
-d57cc130 3304c0 mrrs x16, x17, VDISR_EL2
+d57ec12c 3b04b0 mrrs x12, x13, VDISR_EL3
 d57ca922 32a488 mrrs x2, x3, VMECID_A_EL2
 d57ca902 32a408 mrrs x2, x3, VMECID_P_EL2
 d57c00a4 300290 mrrs x4, x5, VMPIDR_EL2
+d57c2228 3088a0 mrrs x8, x9, VNCCR_EL2
 d57c2204 308810 mrrs x4, x5, VNCR_EL2
 d57c001c 300070 mrrs x28, x29, VPIDR_EL2
-d57c527a 3149e8 mrrs x26, x27, VSESR_EL2
+d57e5272 3949c8 mrrs x18, x19, VSESR_EL3
 d57c264a 309928 mrrs x10, x11, VSTCR_EL2
 d57c261c 309870 mrrs x28, x29, VSTTBR_EL2
 d57c2150 308540 mrrs x16, x17, VTCR_EL2
+d57c2802 30a008 mrrs x2, x3, VTLBID0_EL2
+d57c292c 30a4b0 mrrs x12, x13, VTLBIDOS1_EL2
 d57c210e 308438 mrrs x14, x15, VTTBR_EL2
 d57e1210 384840 mrrs x16, x17, ZCR_EL3
 d578d0be 2342f8 mrrs x30, xzr, ACCDATA_EL1
+d57814be 2052f8 mrrs x30, xzr, ACTLRALIAS_EL1
+d578143e 2050f8 mrrs x30, xzr, ACTLRMASK_EL1
 d57e103e 3840f8 mrrs x30, xzr, ACTLR_EL3
+d57c36be 30daf8 mrrs x30, xzr, AFGDTP5_EL2
+d57c38be 30e2f8 mrrs x30, xzr, AFGDTU5_EL2
 d57d513e 3544f8 mrrs x30, xzr, AFSR1_EL12
 d57900fe 2403f8 mrrs x30, xzr, AIDR_EL1
 d578431e 210c78 mrrs x30, xzr, ALLINT
@@ -701,8 +986,10 @@ d57de33e 378cf8 mrrs x30, xzr, CNTV_CTL_EL02
 d57be35e 2f8d78 mrrs x30, xzr, CNTV_CVAL_EL0
 d57be31e 2f8c78 mrrs x30, xzr, CNTV_TVAL_EL0
 d57dd03e 3740f8 mrrs x30, xzr, CONTEXTIDR_EL12
+d578149e 205278 mrrs x30, xzr, CPACRALIAS_EL1
+d57d145e 345178 mrrs x30, xzr, CPACRMASK_EL12
 d57d105e 344178 mrrs x30, xzr, CPACR_EL12
-d57ff21e 3fc878 mrrs x30, xzr, CPM_IOACC_CTL_EL3
+d57c145e 305178 mrrs x30, xzr, CPTRMASK_EL2
 d57e115e 384578 mrrs x30, xzr, CPTR_EL3
 d57a001e 280078 mrrs x30, xzr, CSSELR_EL1
 d57b003e 2c00f8 mrrs x30, xzr, CTR_EL0
@@ -724,6 +1011,8 @@ d57b00fe 2c03f8 mrrs x30, xzr, DCZID_EL0
 d578c13e 2304f8 mrrs x30, xzr, DISR_EL1
 d57b42be 2d0af8 mrrs x30, xzr, DIT
 d57b453e 2d14f8 mrrs x30, xzr, DLR_EL0
+d57b455e 2d1578 mrrs x30, xzr, DPOCR_EL0
+d57c20de 308378 mrrs x30, xzr, DPOTBR0_EL2
 d57b451e 2d1478 mrrs x30, xzr, DSPSR_EL0
 d578403e 2100f8 mrrs x30, xzr, ELR_EL1
 d578531e 214c78 mrrs x30, xzr, ERRIDR_EL1
@@ -739,20 +1028,31 @@ d578549e 215278 mrrs x30, xzr, ERXPFGF_EL1
 d578545e 215178 mrrs x30, xzr, ERXSTATUS_EL1
 d578521e 214878 mrrs x30, xzr, ESR_EL1
 d57c601e 318078 mrrs x30, xzr, FAR_EL2
+d578337e 20cdf8 mrrs x30, xzr, FGDTP11_EL1
+d57d35de 34d778 mrrs x30, xzr, FGDTU14_EL12
+d57e11be 3846f8 mrrs x30, xzr, FGWTE3_EL3
 d57b441e 2d1078 mrrs x30, xzr, FPCR
 d57c531e 314c78 mrrs x30, xzr, FPEXC32_EL2
+d57b445e 2d1178 mrrs x30, xzr, FPMR
 d57b443e 2d10f8 mrrs x30, xzr, FPSR
 d57810de 204378 mrrs x30, xzr, GCR_EL1
 d578255e 209578 mrrs x30, xzr, GCSCRE0_EL1
 d578251e 209478 mrrs x30, xzr, GCSCR_EL1
 d57e253e 3894f8 mrrs x30, xzr, GCSPR_EL3
 d579009e 240278 mrrs x30, xzr, GMID_EL1
+d57e21be 3886f8 mrrs x30, xzr, GPCBW_EL3
 d57e21de 388778 mrrs x30, xzr, GPCCR_EL3
 d57e219e 388678 mrrs x30, xzr, GPTBR_EL3
+d57c239e 308e78 mrrs x30, xzr, HACDBSBR_EL2
+d57c23be 308ef8 mrrs x30, xzr, HACDBSCONS_EL2
 d57c11fe 3047f8 mrrs x30, xzr, HACR_EL2
 d57c31de 30c778 mrrs x30, xzr, HAFGRTR_EL2
+d57c15de 305778 mrrs x30, xzr, HCRMASK_EL2
+d57c15fe 3057f8 mrrs x30, xzr, HCRXMASK_EL2
 d57c125e 304978 mrrs x30, xzr, HCRX_EL2
 d57c111e 304478 mrrs x30, xzr, HCR_EL2
+d57c235e 308d78 mrrs x30, xzr, HDBSSBR_EL2
+d57c237e 308df8 mrrs x30, xzr, HDBSSPROD_EL2
 d57c311e 30c478 mrrs x30, xzr, HDFGRTR2_EL2
 d57c319e 30c678 mrrs x30, xzr, HDFGRTR_EL2
 d57c313e 30c4f8 mrrs x30, xzr, HDFGWTR2_EL2
@@ -766,25 +1066,56 @@ d57c11be 3046f8 mrrs x30, xzr, HFGWTR_EL2
 d57c609e 318278 mrrs x30, xzr, HPFAR_EL2
 d57c117e 3045f8 mrrs x30, xzr, HSTR_EL2
 d578c89e 232278 mrrs x30, xzr, ICC_AP0R0_EL1
+d57ec81e 3b2078 mrrs x30, xzr, ICC_APR_EL3
 d578c87e 2321f8 mrrs x30, xzr, ICC_BPR0_EL1
+d57ec91e 3b2478 mrrs x30, xzr, ICC_CR0_EL3
 d57ecc9e 3b3278 mrrs x30, xzr, ICC_CTLR_EL3
+d57ec85e 3b2178 mrrs x30, xzr, ICC_DOMHPPIR_EL3
+d579c07e 2701f8 mrrs x30, xzr, ICC_HAPR_EL1
 d578cc5e 233178 mrrs x30, xzr, ICC_HPPIR1_EL1
+d578ca7e 2329f8 mrrs x30, xzr, ICC_HPPIR_EL1
+d578cabe 232af8 mrrs x30, xzr, ICC_IAFFIDR_EL1
 d578cc1e 233078 mrrs x30, xzr, ICC_IAR1_EL1
+d578ca9e 232a78 mrrs x30, xzr, ICC_ICSR_EL1
+d578ca5e 232978 mrrs x30, xzr, ICC_IDR0_EL1
 d57eccfe 3b33f8 mrrs x30, xzr, ICC_IGRPEN1_EL3
 d578c9be 2326f8 mrrs x30, xzr, ICC_NMIAR1_EL1
+d57ec83e 3b20f8 mrrs x30, xzr, ICC_PCR_EL3
 d578461e 211878 mrrs x30, xzr, ICC_PMR_EL1
+d578cd3e 2334f8 mrrs x30, xzr, ICC_PPI_CACTIVER1_EL1
+d578cdbe 2336f8 mrrs x30, xzr, ICC_PPI_CPENDR1_EL1
+d57ec8be 3b22f8 mrrs x30, xzr, ICC_PPI_DOMAINR1_EL3
+d578cafe 232bf8 mrrs x30, xzr, ICC_PPI_ENABLER1_EL1
+d578ca1e 232878 mrrs x30, xzr, ICC_PPI_HMR0_EL1
+d578cf7e 233df8 mrrs x30, xzr, ICC_PPI_PRIORITYR11_EL1
+d578cd5e 233578 mrrs x30, xzr, ICC_PPI_SACTIVER0_EL1
+d578cdde 233778 mrrs x30, xzr, ICC_PPI_SPENDR0_EL1
 d578cb7e 232df8 mrrs x30, xzr, ICC_RPR_EL1
 d57eccbe 3b32f8 mrrs x30, xzr, ICC_SRE_EL3
 d57cc83e 3320f8 mrrs x30, xzr, ICH_AP0R1_EL2
+d57cc89e 332278 mrrs x30, xzr, ICH_APR_EL2
+d57ccbde 332f78 mrrs x30, xzr, ICH_CONTEXTR_EL2
 d57ccb7e 332df8 mrrs x30, xzr, ICH_EISR_EL2
 d57ccbbe 332ef8 mrrs x30, xzr, ICH_ELRSR_EL2
 d57ccb1e 332c78 mrrs x30, xzr, ICH_HCR_EL2
+d57cc9fe 3327f8 mrrs x30, xzr, ICH_HFGITR_EL2
+d57cc99e 332678 mrrs x30, xzr, ICH_HFGRTR_EL2
+d57cc9de 332778 mrrs x30, xzr, ICH_HFGWTR_EL2
+d57cc8be 3322f8 mrrs x30, xzr, ICH_HPPIR_EL2
 d57ccc9e 333278 mrrs x30, xzr, ICH_LR4_EL2
 d57ccb5e 332d78 mrrs x30, xzr, ICH_MISR_EL2
+d57ccafe 332bf8 mrrs x30, xzr, ICH_PPI_ACTIVER1_EL2
+d57cca1e 332878 mrrs x30, xzr, ICH_PPI_DVIR0_EL2
+d57cca7e 3329f8 mrrs x30, xzr, ICH_PPI_ENABLER1_EL2
+d57cc73e 331cf8 mrrs x30, xzr, ICH_PPI_HVIR1_EL2
+d57cca9e 332a78 mrrs x30, xzr, ICH_PPI_PENDR0_EL2
+d57cce3e 3338f8 mrrs x30, xzr, ICH_PPI_PRIORITYR1_EL2
+d57ccb9e 332e78 mrrs x30, xzr, ICH_VCTLR_EL2
 d57ccbfe 332ff8 mrrs x30, xzr, ICH_VMCR_EL2
 d57ccb3e 332cf8 mrrs x30, xzr, ICH_VTR_EL2
 d57805be 2016f8 mrrs x30, xzr, ID_AA64AFR1_EL1
 d578051e 201478 mrrs x30, xzr, ID_AA64DFR0_EL1
+d57804fe 2013f8 mrrs x30, xzr, ID_AA64FPFR0_EL1
 d578063e 2018f8 mrrs x30, xzr, ID_AA64ISAR1_EL1
 d578077e 201df8 mrrs x30, xzr, ID_AA64MMFR3_EL1
 d578045e 201178 mrrs x30, xzr, ID_AA64PFR2_EL1
@@ -796,7 +1127,10 @@ d57802be 200af8 mrrs x30, xzr, ID_ISAR5_EL1
 d57801fe 2007f8 mrrs x30, xzr, ID_MMFR3_EL1
 d578011e 200478 mrrs x30, xzr, ID_PFR0_EL1
 d57c503e 3140f8 mrrs x30, xzr, IFSR32_EL2
+d57c20be 3082f8 mrrs x30, xzr, IRTBRP_EL2
+d578209e 208278 mrrs x30, xzr, IRTBRU_EL1
 d578c11e 230478 mrrs x30, xzr, ISR_EL1
+d57c21fe 3087f8 mrrs x30, xzr, LDSTT_EL2
 d578a47e 2291f8 mrrs x30, xzr, LORC_EL1
 d578a43e 2290f8 mrrs x30, xzr, LOREA_EL1
 d578a4fe 2293f8 mrrs x30, xzr, LORID_EL1
@@ -810,6 +1144,7 @@ d57e133e 384cf8 mrrs x30, xzr, MDCR_EL3
 d570101e 4078 mrrs x30, xzr, MDRAR_EL1
 d570025e 978 mrrs x30, xzr, MDSCR_EL1
 d570045e 1178 mrrs x30, xzr, MDSELR_EL1
+d570055e 1578 mrrs x30, xzr, MDSTEPOP_EL1
 d57ca8fe 32a3f8 mrrs x30, xzr, MECIDR_EL2
 d57ca87e 32a1f8 mrrs x30, xzr, MECID_A1_EL2
 d57ca81e 32a078 mrrs x30, xzr, MECID_P0_EL2
@@ -817,6 +1152,11 @@ d57eaa3e 3aa8f8 mrrs x30, xzr, MECID_RL_A_EL3
 d57e60be 3982f8 mrrs x30, xzr, MFAR_EL3
 d578001e 200078 mrrs x30, xzr, MIDR_EL1
 d578a53e 2294f8 mrrs x30, xzr, MPAM0_EL1
+d578a59e 229678 mrrs x30, xzr, MPAMBW1_EL1
+d57ca5de 329778 mrrs x30, xzr, MPAMBWCAP_EL2
+d578a4be 2292f8 mrrs x30, xzr, MPAMBWIDR_EL1
+d578a5fe 2297f8 mrrs x30, xzr, MPAMBWSM_EL1
+d57ca55e 329578 mrrs x30, xzr, MPAMCTL_EL2
 d57ca41e 329078 mrrs x30, xzr, MPAMHCR_EL2
 d578a49e 229278 mrrs x30, xzr, MPAMIDR_EL1
 d578a57e 2295f8 mrrs x30, xzr, MPAMSM_EL1
@@ -825,6 +1165,10 @@ d57ca43e 3290f8 mrrs x30, xzr, MPAMVPMV_EL2
 d57800be 2002f8 mrrs x30, xzr, MPIDR_EL1
 d57c009e 300278 mrrs x30, xzr, MPUIR_EL2
 d578035e 200d78 mrrs x30, xzr, MVFR2_EL1
+d57c159e 305678 mrrs x30, xzr, NVHCRMASK_EL2
+d57c15be 3056f8 mrrs x30, xzr, NVHCRXMASK_EL2
+d57c153e 3054f8 mrrs x30, xzr, NVHCRX_EL2
+d57c151e 305478 mrrs x30, xzr, NVHCR_EL2
 d57b421e 2d0878 mrrs x30, xzr, NZCV
 d570139e 4e78 mrrs x30, xzr, OSDLR_EL1
 d570005e 178 mrrs x30, xzr, OSDTRRX_EL1
@@ -839,8 +1183,9 @@ d57ca27e 3289f8 mrrs x30, xzr, PIR_EL2
 d578433e 210cf8 mrrs x30, xzr, PM
 d5789afe 226bf8 mrrs x30, xzr, PMBIDR_EL1
 d5789a1e 226878 mrrs x30, xzr, PMBLIMITR_EL1
+d5789abe 226af8 mrrs x30, xzr, PMBMAR_EL1
 d5789a3e 2268f8 mrrs x30, xzr, PMBPTR_EL1
-d5789a7e 2269f8 mrrs x30, xzr, PMBSR_EL1
+d57d9a7e 3669f8 mrrs x30, xzr, PMBSR_EL12
 d57beffe 2fbff8 mrrs x30, xzr, PMCCFILTR_EL0
 d57b9d1e 2e7478 mrrs x30, xzr, PMCCNTR_EL0
 d570ebfe 3aff8 mrrs x30, xzr, PMCCNTSVR_EL1
@@ -894,8 +1239,13 @@ d57ec03e 3b00f8 mrrs x30, xzr, RVBAR_EL3
 d57ca2be 328af8 mrrs x30, xzr, S2PIR_EL2
 d578a2be 228af8 mrrs x30, xzr, S2POR_EL1
 d578515e 214578 mrrs x30, xzr, S3_0_C5_C1_2
+d57e125e 384978 mrrs x30, xzr, SCR2_EL3
 d57e111e 384478 mrrs x30, xzr, SCR_EL3
+d57814fe 2053f8 mrrs x30, xzr, SCTLR2ALIAS_EL1
+d578147e 2051f8 mrrs x30, xzr, SCTLR2MASK_EL1
 d57c107e 3041f8 mrrs x30, xzr, SCTLR2_EL2
+d57814de 205378 mrrs x30, xzr, SCTLRALIAS_EL1
+d578141e 205078 mrrs x30, xzr, SCTLRMASK_EL1
 d57c101e 304078 mrrs x30, xzr, SCTLR_EL2
 d57dd0fe 3743f8 mrrs x30, xzr, SCXTNUM_EL12
 d57c133e 304cf8 mrrs x30, xzr, SDER32_EL2
@@ -931,21 +1281,30 @@ d57c435e 310d78 mrrs x30, xzr, SPSR_und
 d578421e 210878 mrrs x30, xzr, SPSel
 d57c411e 310478 mrrs x30, xzr, SP_EL1
 d57b42de 2d0b78 mrrs x30, xzr, SSBS
+d57e405e 390178 mrrs x30, xzr, STINDEX_EL3
 d57b425e 2d0978 mrrs x30, xzr, SVCR
 d57b42fe 2d0bf8 mrrs x30, xzr, TCO
+d57827fe 209ff8 mrrs x30, xzr, TCR2ALIAS_EL1
+d57d277e 349df8 mrrs x30, xzr, TCR2MASK_EL12
 d57d207e 3481f8 mrrs x30, xzr, TCR2_EL12
+d57827de 209f78 mrrs x30, xzr, TCRALIAS_EL1
+d57c275e 309d78 mrrs x30, xzr, TCRMASK_EL2
 d57c205e 308178 mrrs x30, xzr, TCR_EL2
 d572001e 80078 mrrs x30, xzr, TEECR32_EL1
 d572101e 84078 mrrs x30, xzr, TEEHBR32_EL1
 d578563e 2158f8 mrrs x30, xzr, TFSRE0_EL1
 d578561e 215878 mrrs x30, xzr, TFSR_EL1
-d57bd0be 2f42f8 mrrs x30, xzr, TPIDR2_EL0
+d57e407e 3901f8 mrrs x30, xzr, TINDEX_EL3
+d578a4de 229378 mrrs x30, xzr, TLBIDIDR_EL1
+d57c229e 308a78 mrrs x30, xzr, TPCR0_EL2
+d57bd01e 2f4078 mrrs x30, xzr, TPIDR3_EL0
 d57bd07e 2f41f8 mrrs x30, xzr, TPIDRRO_EL0
 d57ed05e 3b4178 mrrs x30, xzr, TPIDR_EL3
 d5789b5e 226d78 mrrs x30, xzr, TRBBASER_EL1
 d5789bfe 226ff8 mrrs x30, xzr, TRBIDR_EL1
 d5789b1e 226c78 mrrs x30, xzr, TRBLIMITR_EL1
 d5789b9e 226e78 mrrs x30, xzr, TRBMAR_EL1
+d5789bbe 226ef8 mrrs x30, xzr, TRBMPAM_EL1
 d5789b3e 226cf8 mrrs x30, xzr, TRBPTR_EL1
 d5789b7e 226df8 mrrs x30, xzr, TRBSR_EL1
 d5789bde 226f78 mrrs x30, xzr, TRBTRG_EL1
@@ -1010,22 +1369,31 @@ d571325e 4c978 mrrs x30, xzr, TRCVMIDCCTLR0
 d571383e 4e0f8 mrrs x30, xzr, TRCVMIDCVR4
 d57d123e 3448f8 mrrs x30, xzr, TRFCR_EL12
 d57d201e 348078 mrrs x30, xzr, TTBR0_EL12
+d57ea2fe 3a8bf8 mrrs x30, xzr, TTTBRP_EL3
+d57da2de 368b78 mrrs x30, xzr, TTTBRU_EL12
 d578429e 210a78 mrrs x30, xzr, UAO
 d578c01e 230078 mrrs x30, xzr, VBAR_EL1
 d57cc13e 3304f8 mrrs x30, xzr, VDISR_EL2
 d57ca93e 32a4f8 mrrs x30, xzr, VMECID_A_EL2
 d57ca91e 32a478 mrrs x30, xzr, VMECID_P_EL2
 d57c00be 3002f8 mrrs x30, xzr, VMPIDR_EL2
+d57c223e 3088f8 mrrs x30, xzr, VNCCR_EL2
 d57c221e 308878 mrrs x30, xzr, VNCR_EL2
 d57c001e 300078 mrrs x30, xzr, VPIDR_EL2
-d57c527e 3149f8 mrrs x30, xzr, VSESR_EL2
+d57e527e 3949f8 mrrs x30, xzr, VSESR_EL3
 d57c265e 309978 mrrs x30, xzr, VSTCR_EL2
 d57c261e 309878 mrrs x30, xzr, VSTTBR_EL2
 d57c215e 308578 mrrs x30, xzr, VTCR_EL2
+d57c287e 30a1f8 mrrs x30, xzr, VTLBID3_EL2
+d57c291e 30a478 mrrs x30, xzr, VTLBIDOS0_EL2
 d57c211e 308478 mrrs x30, xzr, VTTBR_EL2
 d57c121e 304878 mrrs x30, xzr, ZCR_EL2
 d538d0b3 2342cc mrs x19, ACCDATA_EL1
+d53814b4 2052d0 mrs x20, ACTLRALIAS_EL1
+d5381433 2050cc mrs x19, ACTLRMASK_EL1
 d53e102c 3840b0 mrs x12, ACTLR_EL3
+d53d36f1 34dbc4 mrs x17, AFGDTP7_EL12
+d5383972 20e5c8 mrs x18, AFGDTU11_EL1
 d53d510d 354434 mrs x13, AFSR0_EL12
 d53900f9 2403e4 mrs x25, AIDR_EL1
 d5384300 210c00 mrs x0, ALLINT
@@ -1098,8 +1466,10 @@ d53be325 2f8c94 mrs x5, CNTV_CTL_EL0
 d53be351 2f8d44 mrs x17, CNTV_CVAL_EL0
 d53be317 2f8c5c mrs x23, CNTV_TVAL_EL0
 d53dd03d 3740f4 mrs x29, CONTEXTIDR_EL12
+d5381495 205254 mrs x21, CPACRALIAS_EL1
+d5381455 205154 mrs x21, CPACRMASK_EL1
 d538104d 204134 mrs x13, CPACR_EL1
-d53ff206 3fc818 mrs x6, CPM_IOACC_CTL_EL3
+d53c1444 305110 mrs x4, CPTRMASK_EL2
 d53c1145 304514 mrs x5, CPTR_EL2
 d53a0003 28000c mrs x3, CSSELR_EL1
 d53b0030 2c00c0 mrs x16, CTR_EL0
@@ -1121,6 +1491,8 @@ d53b00f9 2c03e4 mrs x25, DCZID_EL0
 d538c129 2304a4 mrs x9, DISR_EL1
 d53b42ad 2d0ab4 mrs x13, DIT
 d53b453c 2d14f0 mrs x28, DLR_EL0
+d53b4551 2d1544 mrs x17, DPOCR_EL0
+d53e20dd 388374 mrs x29, DPOTBR0_EL3
 d53b4508 2d1420 mrs x8, DSPSR_EL0
 d5384023 21008c mrs x3, ELR_EL1
 d538531a 214c68 mrs x26, ERRIDR_EL1
@@ -1136,20 +1508,31 @@ d538548b 21522c mrs x11, ERXPFGF_EL1
 d538545d 215174 mrs x29, ERXSTATUS_EL1
 d53c5204 314810 mrs x4, ESR_EL2
 d53d6002 358008 mrs x2, FAR_EL12
+d53d33dc 34cf70 mrs x28, FGDTP14_EL12
+d53d3568 34d5a0 mrs x8, FGDTU11_EL12
+d53e11ab 3846ac mrs x11, FGWTE3_EL3
 d53b440d 2d1034 mrs x13, FPCR
 d53c5318 314c60 mrs x24, FPEXC32_EL2
+d53b445d 2d1174 mrs x29, FPMR
 d53b442f 2d10bc mrs x15, FPSR
 d53810d7 20435c mrs x23, GCR_EL1
 d5382547 20951c mrs x7, GCSCRE0_EL1
 d53d2501 349404 mrs x1, GCSCR_EL12
 d53c2534 3094d0 mrs x20, GCSPR_EL2
 d5390095 240254 mrs x21, GMID_EL1
+d53e21af 3886bc mrs x15, GPCBW_EL3
 d53e21d2 388748 mrs x18, GPCCR_EL3
 d53e2180 388600 mrs x0, GPTBR_EL3
+d53c2389 308e24 mrs x9, HACDBSBR_EL2
+d53c23ae 308eb8 mrs x14, HACDBSCONS_EL2
 d53c11e2 304788 mrs x2, HACR_EL2
 d53c31c2 30c708 mrs x2, HAFGRTR_EL2
+d53c15d6 305758 mrs x22, HCRMASK_EL2
+d53c15fa 3057e8 mrs x26, HCRXMASK_EL2
 d53c124c 304930 mrs x12, HCRX_EL2
 d53c1117 30445c mrs x23, HCR_EL2
+d53c2345 308d14 mrs x5, HDBSSBR_EL2
+d53c2361 308d84 mrs x1, HDBSSPROD_EL2
 d53c3113 30c44c mrs x19, HDFGRTR2_EL2
 d53c319b 30c66c mrs x27, HDFGRTR_EL2
 d53c3126 30c498 mrs x6, HDFGWTR2_EL2
@@ -1163,25 +1546,56 @@ d53c11a1 304684 mrs x1, HFGWTR_EL2
 d53c608d 318234 mrs x13, HPFAR_EL2
 d53c117d 3045f4 mrs x29, HSTR_EL2
 d538c937 2324dc mrs x23, ICC_AP1R1_EL1
+d53ec807 3b201c mrs x7, ICC_APR_EL3
 d538c86f 2321bc mrs x15, ICC_BPR0_EL1
+d53ec915 3b2454 mrs x21, ICC_CR0_EL3
 d53ecc81 3b3204 mrs x1, ICC_CTLR_EL3
+d53ec84e 3b2138 mrs x14, ICC_DOMHPPIR_EL3
+d539c076 2701d8 mrs x22, ICC_HAPR_EL1
 d538cc47 23311c mrs x7, ICC_HPPIR1_EL1
+d538ca65 232994 mrs x5, ICC_HPPIR_EL1
+d538cab3 232acc mrs x19, ICC_IAFFIDR_EL1
 d538cc02 233008 mrs x2, ICC_IAR1_EL1
+d538ca80 232a00 mrs x0, ICC_ICSR_EL1
+d538ca45 232914 mrs x5, ICC_IDR0_EL1
 d53ecce0 3b3380 mrs x0, ICC_IGRPEN1_EL3
 d538c9af 2326bc mrs x15, ICC_NMIAR1_EL1
+d539c04e 270138 mrs x14, ICC_PCR_EL1
 d5384615 211854 mrs x21, ICC_PMR_EL1
+d538cd2c 2334b0 mrs x12, ICC_PPI_CACTIVER1_EL1
+d538cdb6 2336d8 mrs x22, ICC_PPI_CPENDR1_EL1
+d53ec8da 3b2368 mrs x26, ICC_PPI_DOMAINR2_EL3
+d538cae8 232ba0 mrs x8, ICC_PPI_ENABLER1_EL1
+d538ca23 23288c mrs x3, ICC_PPI_HMR1_EL1
+d538ce6c 2339b0 mrs x12, ICC_PPI_PRIORITYR3_EL1
+d538cd40 233500 mrs x0, ICC_PPI_SACTIVER0_EL1
+d538cde5 233794 mrs x5, ICC_PPI_SPENDR1_EL1
 d538cb6e 232db8 mrs x14, ICC_RPR_EL1
 d53cc9bb 3326ec mrs x27, ICC_SRE_EL2
 d53cc861 332184 mrs x1, ICH_AP0R3_EL2
+d53cc899 332264 mrs x25, ICH_APR_EL2
+d53ccbdc 332f70 mrs x28, ICH_CONTEXTR_EL2
 d53ccb69 332da4 mrs x9, ICH_EISR_EL2
 d53ccbae 332eb8 mrs x14, ICH_ELRSR_EL2
 d53ccb00 332c00 mrs x0, ICH_HCR_EL2
+d53cc9e8 3327a0 mrs x8, ICH_HFGITR_EL2
+d53cc990 332640 mrs x16, ICH_HFGRTR_EL2
+d53cc9da 332768 mrs x26, ICH_HFGWTR_EL2
+d53cc8bc 3322f0 mrs x28, ICH_HPPIR_EL2
 d53ccde8 3337a0 mrs x8, ICH_LR15_EL2
 d53ccb5d 332d74 mrs x29, ICH_MISR_EL2
+d53ccad4 332b50 mrs x20, ICH_PPI_ACTIVER0_EL2
+d53cca29 3328a4 mrs x9, ICH_PPI_DVIR1_EL2
+d53cca65 332994 mrs x5, ICH_PPI_ENABLER1_EL2
+d53cc724 331c90 mrs x4, ICH_PPI_HVIR1_EL2
+d53cca83 332a0c mrs x3, ICH_PPI_PENDR0_EL2
+d53ccfaa 333ea8 mrs x10, ICH_PPI_PRIORITYR13_EL2
+d53ccb91 332e44 mrs x17, ICH_VCTLR_EL2
 d53ccbee 332fb8 mrs x14, ICH_VMCR_EL2
 d53ccb20 332c80 mrs x0, ICH_VTR_EL2
 d53805bb 2016ec mrs x27, ID_AA64AFR1_EL1
 d538050f 20143c mrs x15, ID_AA64DFR0_EL1
+d53804e7 20139c mrs x7, ID_AA64FPFR0_EL1
 d538060e 201838 mrs x14, ID_AA64ISAR0_EL1
 d538070f 201c3c mrs x15, ID_AA64MMFR0_EL1
 d538044d 201134 mrs x13, ID_AA64PFR2_EL1
@@ -1193,7 +1607,10 @@ d53802ae 200ab8 mrs x14, ID_ISAR5_EL1
 d53801e1 200784 mrs x1, ID_MMFR3_EL1
 d5380113 20044c mrs x19, ID_PFR0_EL1
 d53c5027 31409c mrs x7, IFSR32_EL2
+d53820a2 208288 mrs x2, IRTBRP_EL1
+d53d209e 348278 mrs x30, IRTBRU_EL12
 d538c115 230454 mrs x21, ISR_EL1
+d53d21e2 348788 mrs x2, LDSTT_EL12
 d538a469 2291a4 mrs x9, LORC_EL1
 d538a433 2290cc mrs x19, LOREA_EL1
 d538a4e2 229388 mrs x2, LORID_EL1
@@ -1207,6 +1624,7 @@ d53e133e 384cf8 mrs x30, MDCR_EL3
 d5301015 4054 mrs x21, MDRAR_EL1
 d530025c 970 mrs x28, MDSCR_EL1
 d5300450 1140 mrs x16, MDSELR_EL1
+d5300555 1554 mrs x21, MDSTEPOP_EL1
 d53ca8ea 32a3a8 mrs x10, MECIDR_EL2
 d53ca83a 32a0e8 mrs x26, MECID_A0_EL2
 d53ca841 32a104 mrs x1, MECID_P1_EL2
@@ -1214,6 +1632,11 @@ d53eaa20 3aa880 mrs x0, MECID_RL_A_EL3
 d53e60b7 3982dc mrs x23, MFAR_EL3
 d5380002 200008 mrs x2, MIDR_EL1
 d53ea501 3a9404 mrs x1, MPAM3_EL3
+d538a581 229604 mrs x1, MPAMBW1_EL1
+d53ca5cd 329734 mrs x13, MPAMBWCAP_EL2
+d538a4bd 2292f4 mrs x29, MPAMBWIDR_EL1
+d538a5e0 229780 mrs x0, MPAMBWSM_EL1
+d53ea550 3a9540 mrs x16, MPAMCTL_EL3
 d53ca419 329064 mrs x25, MPAMHCR_EL2
 d538a498 229260 mrs x24, MPAMIDR_EL1
 d538a57e 2295f8 mrs x30, MPAMSM_EL1
@@ -1222,6 +1645,10 @@ d53ca432 3290c8 mrs x18, MPAMVPMV_EL2
 d53800a6 200298 mrs x6, MPIDR_EL1
 d5380088 200220 mrs x8, MPUIR_EL1
 d5380328 200ca0 mrs x8, MVFR1_EL1
+d53c159d 305674 mrs x29, NVHCRMASK_EL2
+d53c15a0 305680 mrs x0, NVHCRXMASK_EL2
+d53c152c 3054b0 mrs x12, NVHCRX_EL2
+d53c1501 305404 mrs x1, NVHCR_EL2
 d53b4212 2d0848 mrs x18, NZCV
 d5301399 4e64 mrs x25, OSDLR_EL1
 d530005b 16c mrs x27, OSDTRRX_EL1
@@ -1236,8 +1663,9 @@ d538a27e 2289f8 mrs x30, PIR_EL1
 d5384322 210c88 mrs x2, PM
 d5389ae3 226b8c mrs x3, PMBIDR_EL1
 d5389a19 226864 mrs x25, PMBLIMITR_EL1
+d5389aa5 226a94 mrs x5, PMBMAR_EL1
 d5389a2a 2268a8 mrs x10, PMBPTR_EL1
-d5389a79 2269e4 mrs x25, PMBSR_EL1
+d53d9a74 3669d0 mrs x20, PMBSR_EL12
 d53beff7 2fbfdc mrs x23, PMCCFILTR_EL0
 d53b9d14 2e7450 mrs x20, PMCCNTR_EL0
 d530ebe5 3af94 mrs x5, PMCCNTSVR_EL1
@@ -1291,8 +1719,13 @@ d53ec020 3b0080 mrs x0, RVBAR_EL3
 d53ca2a0 328a80 mrs x0, S2PIR_EL2
 d538a2b2 228ac8 mrs x18, S2POR_EL1
 d5365e69 1979a4 mrs x9, S2_6_C5_C14_3
+d53e1249 384924 mrs x9, SCR2_EL3
 d53e1108 384420 mrs x8, SCR_EL3
+d53814ec 2053b0 mrs x12, SCTLR2ALIAS_EL1
+d53d147d 3451f4 mrs x29, SCTLR2MASK_EL12
 d53d1074 3441d0 mrs x20, SCTLR2_EL12
+d53814d7 20535c mrs x23, SCTLRALIAS_EL1
+d53d1410 345040 mrs x16, SCTLRMASK_EL12
 d53d1019 344064 mrs x25, SCTLR_EL12
 d53bd0fb 2f43ec mrs x27, SCXTNUM_EL0
 d53c1336 304cd8 mrs x22, SDER32_EL2
@@ -1328,23 +1761,32 @@ d53c4349 310d24 mrs x9, SPSR_und
 d538420a 210828 mrs x10, SPSel
 d53e4104 390410 mrs x4, SP_EL2
 d53b42d4 2d0b50 mrs x20, SSBS
+d53d4044 350110 mrs x4, STINDEX_EL12
 d53b424d 2d0934 mrs x13, SVCR
 d53b42e1 2d0b84 mrs x1, TCO
+d53827f7 209fdc mrs x23, TCR2ALIAS_EL1
+d53d2767 349d9c mrs x7, TCR2MASK_EL12
 d53c2063 30818c mrs x3, TCR2_EL2
+d53827d3 209f4c mrs x19, TCRALIAS_EL1
+d5382752 209d48 mrs x18, TCRMASK_EL1
 d53e2045 388114 mrs x5, TCR_EL3
 d532000f 8003c mrs x15, TEECR32_EL1
 d5321009 84024 mrs x9, TEEHBR32_EL1
 d538563c 2158f0 mrs x28, TFSRE0_EL1
 d53c5618 315860 mrs x24, TFSR_EL2
-d53bd0bc 2f42f0 mrs x28, TPIDR2_EL0
+d53c4064 310190 mrs x4, TINDEX_EL2
+d538a4c1 229304 mrs x1, TLBIDIDR_EL1
+d5382288 208a20 mrs x8, TPCR0_EL1
+d53bd002 2f4008 mrs x2, TPIDR3_EL0
 d53bd073 2f41cc mrs x19, TPIDRRO_EL0
 d53cd041 334104 mrs x1, TPIDR_EL2
 d5389b58 226d60 mrs x24, TRBBASER_EL1
 d5389be0 226f80 mrs x0, TRBIDR_EL1
 d5389b1a 226c68 mrs x26, TRBLIMITR_EL1
 d5389b9a 226e68 mrs x26, TRBMAR_EL1
+d5389bae 226eb8 mrs x14, TRBMPAM_EL1
 d5389b35 226cd4 mrs x21, TRBPTR_EL1
-d5389b67 226d9c mrs x7, TRBSR_EL1
+d53c9b7d 326df4 mrs x29, TRBSR_EL2
 d5389bd6 226f58 mrs x22, TRBTRG_EL1
 d5312444 49110 mrs x4, TRCACATR2
 d531202b 480ac mrs x11, TRCACVR8
@@ -1407,22 +1849,31 @@ d531334e 4cd38 mrs x14, TRCVMIDCCTLR1
 d5313626 4d898 mrs x6, TRCVMIDCVR3
 d53d1226 344898 mrs x6, TRFCR_EL12
 d538202f 2080bc mrs x15, TTBR1_EL1
+d538a2e6 228b98 mrs x6, TTTBRP_EL1
+d53da2d9 368b64 mrs x25, TTTBRU_EL12
 d5384282 210a08 mrs x2, UAO
 d53cc017 33005c mrs x23, VBAR_EL2
-d53cc13d 3304f4 mrs x29, VDISR_EL2
+d53ec133 3b04cc mrs x19, VDISR_EL3
 d53ca928 32a4a0 mrs x8, VMECID_A_EL2
 d53ca90d 32a434 mrs x13, VMECID_P_EL2
 d53c00b0 3002c0 mrs x16, VMPIDR_EL2
+d53c2228 3088a0 mrs x8, VNCCR_EL2
 d53c2206 308818 mrs x6, VNCR_EL2
 d53c0013 30004c mrs x19, VPIDR_EL2
 d53c5268 3149a0 mrs x8, VSESR_EL2
 d53c2654 309950 mrs x20, VSTCR_EL2
 d53c2602 309808 mrs x2, VSTTBR_EL2
 d53c2142 308508 mrs x2, VTCR_EL2
+d53c2874 30a1d0 mrs x20, VTLBID3_EL2
+d53c291b 30a46c mrs x27, VTLBIDOS0_EL2
 d53c2117 30845c mrs x23, VTTBR_EL2
 d53d1208 344820 mrs x8, ZCR_EL12
 d538d0bf 2342fc mrs xzr, ACCDATA_EL1
+d53814bf 2052fc mrs xzr, ACTLRALIAS_EL1
+d53c143f 3050fc mrs xzr, ACTLRMASK_EL2
 d53e103f 3840fc mrs xzr, ACTLR_EL3
+d53d36df 34db7c mrs xzr, AFGDTP6_EL12
+d53d397f 34e5fc mrs xzr, AFGDTU11_EL12
 d53e511f 39447c mrs xzr, AFSR0_EL3
 d53900ff 2403fc mrs xzr, AIDR_EL1
 d538431f 210c7c mrs xzr, ALLINT
@@ -1495,8 +1946,10 @@ d53be33f 2f8cfc mrs xzr, CNTV_CTL_EL0
 d53de35f 378d7c mrs xzr, CNTV_CVAL_EL02
 d53be31f 2f8c7c mrs xzr, CNTV_TVAL_EL0
 d538d03f 2340fc mrs xzr, CONTEXTIDR_EL1
+d538149f 20527c mrs xzr, CPACRALIAS_EL1
+d538145f 20517c mrs xzr, CPACRMASK_EL1
 d538105f 20417c mrs xzr, CPACR_EL1
-d53ff21f 3fc87c mrs xzr, CPM_IOACC_CTL_EL3
+d53c145f 30517c mrs xzr, CPTRMASK_EL2
 d53e115f 38457c mrs xzr, CPTR_EL3
 d53a001f 28007c mrs xzr, CSSELR_EL1
 d53b003f 2c00fc mrs xzr, CTR_EL0
@@ -1518,6 +1971,8 @@ d53b00ff 2c03fc mrs xzr, DCZID_EL0
 d538c13f 2304fc mrs xzr, DISR_EL1
 d53b42bf 2d0afc mrs xzr, DIT
 d53b453f 2d14fc mrs xzr, DLR_EL0
+d53b455f 2d157c mrs xzr, DPOCR_EL0
+d53820df 20837c mrs xzr, DPOTBR0_EL1
 d53b451f 2d147c mrs xzr, DSPSR_EL0
 d538403f 2100fc mrs xzr, ELR_EL1
 d538531f 214c7c mrs xzr, ERRIDR_EL1
@@ -1533,20 +1988,31 @@ d538549f 21527c mrs xzr, ERXPFGF_EL1
 d538545f 21517c mrs xzr, ERXSTATUS_EL1
 d53e521f 39487c mrs xzr, ESR_EL3
 d538601f 21807c mrs xzr, FAR_EL1
+d53832ff 20cbfc mrs xzr, FGDTP7_EL1
+d53834ff 20d3fc mrs xzr, FGDTU7_EL1
+d53e11bf 3846fc mrs xzr, FGWTE3_EL3
 d53b441f 2d107c mrs xzr, FPCR
 d53c531f 314c7c mrs xzr, FPEXC32_EL2
+d53b445f 2d117c mrs xzr, FPMR
 d53b443f 2d10fc mrs xzr, FPSR
 d53810df 20437c mrs xzr, GCR_EL1
 d538255f 20957c mrs xzr, GCSCRE0_EL1
 d53d251f 34947c mrs xzr, GCSCR_EL12
 d53d253f 3494fc mrs xzr, GCSPR_EL12
 d539009f 24027c mrs xzr, GMID_EL1
+d53e21bf 3886fc mrs xzr, GPCBW_EL3
 d53e21df 38877c mrs xzr, GPCCR_EL3
 d53e219f 38867c mrs xzr, GPTBR_EL3
+d53c239f 308e7c mrs xzr, HACDBSBR_EL2
+d53c23bf 308efc mrs xzr, HACDBSCONS_EL2
 d53c11ff 3047fc mrs xzr, HACR_EL2
 d53c31df 30c77c mrs xzr, HAFGRTR_EL2
+d53c15df 30577c mrs xzr, HCRMASK_EL2
+d53c15ff 3057fc mrs xzr, HCRXMASK_EL2
 d53c125f 30497c mrs xzr, HCRX_EL2
 d53c111f 30447c mrs xzr, HCR_EL2
+d53c235f 308d7c mrs xzr, HDBSSBR_EL2
+d53c237f 308dfc mrs xzr, HDBSSPROD_EL2
 d53c311f 30c47c mrs xzr, HDFGRTR2_EL2
 d53c319f 30c67c mrs xzr, HDFGRTR_EL2
 d53c313f 30c4fc mrs xzr, HDFGWTR2_EL2
@@ -1560,25 +2026,56 @@ d53c11bf 3046fc mrs xzr, HFGWTR_EL2
 d53c609f 31827c mrs xzr, HPFAR_EL2
 d53c117f 3045fc mrs xzr, HSTR_EL2
 d538c8bf 2322fc mrs xzr, ICC_AP0R1_EL1
+d539c01f 27007c mrs xzr, ICC_APR_EL1
 d538cc7f 2331fc mrs xzr, ICC_BPR1_EL1
+d53ec91f 3b247c mrs xzr, ICC_CR0_EL3
 d53ecc9f 3b327c mrs xzr, ICC_CTLR_EL3
+d53ec85f 3b217c mrs xzr, ICC_DOMHPPIR_EL3
+d539c07f 2701fc mrs xzr, ICC_HAPR_EL1
 d538cc5f 23317c mrs xzr, ICC_HPPIR1_EL1
+d538ca7f 2329fc mrs xzr, ICC_HPPIR_EL1
+d538cabf 232afc mrs xzr, ICC_IAFFIDR_EL1
 d538cc1f 23307c mrs xzr, ICC_IAR1_EL1
+d538ca9f 232a7c mrs xzr, ICC_ICSR_EL1
+d538ca5f 23297c mrs xzr, ICC_IDR0_EL1
 d53eccff 3b33fc mrs xzr, ICC_IGRPEN1_EL3
 d538c9bf 2326fc mrs xzr, ICC_NMIAR1_EL1
+d539c05f 27017c mrs xzr, ICC_PCR_EL1
 d538461f 21187c mrs xzr, ICC_PMR_EL1
+d538cd1f 23347c mrs xzr, ICC_PPI_CACTIVER0_EL1
+d538cdbf 2336fc mrs xzr, ICC_PPI_CPENDR1_EL1
+d53ec8ff 3b23fc mrs xzr, ICC_PPI_DOMAINR3_EL3
+d538caff 232bfc mrs xzr, ICC_PPI_ENABLER1_EL1
+d538ca3f 2328fc mrs xzr, ICC_PPI_HMR1_EL1
+d538ce9f 233a7c mrs xzr, ICC_PPI_PRIORITYR4_EL1
+d538cd5f 23357c mrs xzr, ICC_PPI_SACTIVER0_EL1
+d538cdff 2337fc mrs xzr, ICC_PPI_SPENDR1_EL1
 d538cb7f 232dfc mrs xzr, ICC_RPR_EL1
 d53cc9bf 3326fc mrs xzr, ICC_SRE_EL2
 d53cc91f 33247c mrs xzr, ICH_AP1R0_EL2
+d53cc89f 33227c mrs xzr, ICH_APR_EL2
+d53ccbdf 332f7c mrs xzr, ICH_CONTEXTR_EL2
 d53ccb7f 332dfc mrs xzr, ICH_EISR_EL2
 d53ccbbf 332efc mrs xzr, ICH_ELRSR_EL2
 d53ccb1f 332c7c mrs xzr, ICH_HCR_EL2
+d53cc9ff 3327fc mrs xzr, ICH_HFGITR_EL2
+d53cc99f 33267c mrs xzr, ICH_HFGRTR_EL2
+d53cc9df 33277c mrs xzr, ICH_HFGWTR_EL2
+d53cc8bf 3322fc mrs xzr, ICH_HPPIR_EL2
 d53ccc9f 33327c mrs xzr, ICH_LR4_EL2
 d53ccb5f 332d7c mrs xzr, ICH_MISR_EL2
+d53ccadf 332b7c mrs xzr, ICH_PPI_ACTIVER0_EL2
+d53cca1f 33287c mrs xzr, ICH_PPI_DVIR0_EL2
+d53cca7f 3329fc mrs xzr, ICH_PPI_ENABLER1_EL2
+d53cc73f 331cfc mrs xzr, ICH_PPI_HVIR1_EL2
+d53ccabf 332afc mrs xzr, ICH_PPI_PENDR1_EL2
+d53cce1f 33387c mrs xzr, ICH_PPI_PRIORITYR0_EL2
+d53ccb9f 332e7c mrs xzr, ICH_VCTLR_EL2
 d53ccbff 332ffc mrs xzr, ICH_VMCR_EL2
 d53ccb3f 332cfc mrs xzr, ICH_VTR_EL2
 d53805bf 2016fc mrs xzr, ID_AA64AFR1_EL1
 d538053f 2014fc mrs xzr, ID_AA64DFR1_EL1
+d53804ff 2013fc mrs xzr, ID_AA64FPFR0_EL1
 d538061f 20187c mrs xzr, ID_AA64ISAR0_EL1
 d538077f 201dfc mrs xzr, ID_AA64MMFR3_EL1
 d538043f 2010fc mrs xzr, ID_AA64PFR1_EL1
@@ -1590,7 +2087,10 @@ d538021f 20087c mrs xzr, ID_ISAR0_EL1
 d53803df 200f7c mrs xzr, ID_MMFR5_EL1
 d538013f 2004fc mrs xzr, ID_PFR1_EL1
 d53c503f 3140fc mrs xzr, IFSR32_EL2
+d53e20bf 3882fc mrs xzr, IRTBRP_EL3
+d538209f 20827c mrs xzr, IRTBRU_EL1
 d538c11f 23047c mrs xzr, ISR_EL1
+d53821ff 2087fc mrs xzr, LDSTT_EL1
 d538a47f 2291fc mrs xzr, LORC_EL1
 d538a43f 2290fc mrs xzr, LOREA_EL1
 d538a4ff 2293fc mrs xzr, LORID_EL1
@@ -1604,6 +2104,7 @@ d53e133f 384cfc mrs xzr, MDCR_EL3
 d530101f 407c mrs xzr, MDRAR_EL1
 d530025f 97c mrs xzr, MDSCR_EL1
 d530045f 117c mrs xzr, MDSELR_EL1
+d530055f 157c mrs xzr, MDSTEPOP_EL1
 d53ca8ff 32a3fc mrs xzr, MECIDR_EL2
 d53ca87f 32a1fc mrs xzr, MECID_A1_EL2
 d53ca85f 32a17c mrs xzr, MECID_P1_EL2
@@ -1611,6 +2112,11 @@ d53eaa3f 3aa8fc mrs xzr, MECID_RL_A_EL3
 d53e60bf 3982fc mrs xzr, MFAR_EL3
 d538001f 20007c mrs xzr, MIDR_EL1
 d53da51f 36947c mrs xzr, MPAM1_EL12
+d53da59f 36967c mrs xzr, MPAMBW1_EL12
+d53ca5df 32977c mrs xzr, MPAMBWCAP_EL2
+d538a4bf 2292fc mrs xzr, MPAMBWIDR_EL1
+d538a5ff 2297fc mrs xzr, MPAMBWSM_EL1
+d53ea55f 3a957c mrs xzr, MPAMCTL_EL3
 d53ca41f 32907c mrs xzr, MPAMHCR_EL2
 d538a49f 22927c mrs xzr, MPAMIDR_EL1
 d538a57f 2295fc mrs xzr, MPAMSM_EL1
@@ -1619,6 +2125,10 @@ d53ca43f 3290fc mrs xzr, MPAMVPMV_EL2
 d53800bf 2002fc mrs xzr, MPIDR_EL1
 d538009f 20027c mrs xzr, MPUIR_EL1
 d538031f 200c7c mrs xzr, MVFR0_EL1
+d53c159f 30567c mrs xzr, NVHCRMASK_EL2
+d53c15bf 3056fc mrs xzr, NVHCRXMASK_EL2
+d53c153f 3054fc mrs xzr, NVHCRX_EL2
+d53c151f 30547c mrs xzr, NVHCR_EL2
 d53b421f 2d087c mrs xzr, NZCV
 d530139f 4e7c mrs xzr, OSDLR_EL1
 d530005f 17c mrs xzr, OSDTRRX_EL1
@@ -1633,8 +2143,9 @@ d53ea27f 3a89fc mrs xzr, PIR_EL3
 d538433f 210cfc mrs xzr, PM
 d5389aff 226bfc mrs xzr, PMBIDR_EL1
 d5389a1f 22687c mrs xzr, PMBLIMITR_EL1
+d5389abf 226afc mrs xzr, PMBMAR_EL1
 d5389a3f 2268fc mrs xzr, PMBPTR_EL1
-d5389a7f 2269fc mrs xzr, PMBSR_EL1
+d53d9a7f 3669fc mrs xzr, PMBSR_EL12
 d53befff 2fbffc mrs xzr, PMCCFILTR_EL0
 d53b9d1f 2e747c mrs xzr, PMCCNTR_EL0
 d530ebff 3affc mrs xzr, PMCCNTSVR_EL1
@@ -1688,8 +2199,13 @@ d538c03f 2300fc mrs xzr, RVBAR_EL1
 d53ca2bf 328afc mrs xzr, S2PIR_EL2
 d538a2bf 228afc mrs xzr, S2POR_EL1
 d531d71f 75c7c mrs xzr, S2_1_C13_C7_0
+d53e125f 38497c mrs xzr, SCR2_EL3
 d53e111f 38447c mrs xzr, SCR_EL3
+d53814ff 2053fc mrs xzr, SCTLR2ALIAS_EL1
+d53c147f 3051fc mrs xzr, SCTLR2MASK_EL2
 d53d107f 3441fc mrs xzr, SCTLR2_EL12
+d53814df 20537c mrs xzr, SCTLRALIAS_EL1
+d538141f 20507c mrs xzr, SCTLRMASK_EL1
 d53c101f 30407c mrs xzr, SCTLR_EL2
 d53cd0ff 3343fc mrs xzr, SCXTNUM_EL2
 d53e113f 3844fc mrs xzr, SDER32_EL3
@@ -1725,23 +2241,32 @@ d53c435f 310d7c mrs xzr, SPSR_und
 d538421f 21087c mrs xzr, SPSel
 d538411f 21047c mrs xzr, SP_EL0
 d53b42df 2d0b7c mrs xzr, SSBS
+d538405f 21017c mrs xzr, STINDEX_EL1
 d53b425f 2d097c mrs xzr, SVCR
 d53b42ff 2d0bfc mrs xzr, TCO
+d53827ff 209ffc mrs xzr, TCR2ALIAS_EL1
+d53c277f 309dfc mrs xzr, TCR2MASK_EL2
 d538207f 2081fc mrs xzr, TCR2_EL1
+d53827df 209f7c mrs xzr, TCRALIAS_EL1
+d53d275f 349d7c mrs xzr, TCRMASK_EL12
 d53d205f 34817c mrs xzr, TCR_EL12
 d532001f 8007c mrs xzr, TEECR32_EL1
 d532101f 8407c mrs xzr, TEEHBR32_EL1
 d538563f 2158fc mrs xzr, TFSRE0_EL1
 d53d561f 35587c mrs xzr, TFSR_EL12
-d53bd0bf 2f42fc mrs xzr, TPIDR2_EL0
+d53c407f 3101fc mrs xzr, TINDEX_EL2
+d538a4df 22937c mrs xzr, TLBIDIDR_EL1
+d53b229f 2c8a7c mrs xzr, TPCR0_EL0
+d53dd01f 37407c mrs xzr, TPIDR3_EL12
 d53bd07f 2f41fc mrs xzr, TPIDRRO_EL0
 d538d09f 23427c mrs xzr, TPIDR_EL1
 d5389b5f 226d7c mrs xzr, TRBBASER_EL1
 d5389bff 226ffc mrs xzr, TRBIDR_EL1
 d5389b1f 226c7c mrs xzr, TRBLIMITR_EL1
 d5389b9f 226e7c mrs xzr, TRBMAR_EL1
+d5389bbf 226efc mrs xzr, TRBMPAM_EL1
 d5389b3f 226cfc mrs xzr, TRBPTR_EL1
-d5389b7f 226dfc mrs xzr, TRBSR_EL1
+d53e9b7f 3a6dfc mrs xzr, TRBSR_EL3
 d5389bdf 226f7c mrs xzr, TRBTRG_EL1
 d5312a7f 4a9fc mrs xzr, TRCACATR13
 d531261f 4987c mrs xzr, TRCACVR3
@@ -1804,24 +2329,37 @@ d531325f 4c97c mrs xzr, TRCVMIDCCTLR0
 d5313a3f 4e8fc mrs xzr, TRCVMIDCVR5
 d538123f 2048fc mrs xzr, TRFCR_EL1
 d53d201f 34807c mrs xzr, TTBR0_EL12
+d53ca2ff 328bfc mrs xzr, TTTBRP_EL2
+d538a2df 228b7c mrs xzr, TTTBRU_EL1
 d538429f 210a7c mrs xzr, UAO
 d53dc01f 37007c mrs xzr, VBAR_EL12
-d53cc13f 3304fc mrs xzr, VDISR_EL2
+d53ec13f 3b04fc mrs xzr, VDISR_EL3
 d53ca93f 32a4fc mrs xzr, VMECID_A_EL2
 d53ca91f 32a47c mrs xzr, VMECID_P_EL2
 d53c00bf 3002fc mrs xzr, VMPIDR_EL2
+d53c223f 3088fc mrs xzr, VNCCR_EL2
 d53c221f 30887c mrs xzr, VNCR_EL2
 d53c001f 30007c mrs xzr, VPIDR_EL2
-d53c527f 3149fc mrs xzr, VSESR_EL2
+d53e527f 3949fc mrs xzr, VSESR_EL3
 d53c265f 30997c mrs xzr, VSTCR_EL2
 d53c261f 30987c mrs xzr, VSTTBR_EL2
 d53c215f 30857c mrs xzr, VTCR_EL2
+d53c281f 30a07c mrs xzr, VTLBID0_EL2
+d53c297f 30a5fc mrs xzr, VTLBIDOS3_EL2
 d53c211f 30847c mrs xzr, VTTBR_EL2
 d53c121f 30487c mrs xzr, ZCR_EL2
 d518d0a5 234294 msr ACCDATA_EL1, x5
 d518d0bf 2342fc msr ACCDATA_EL1, xzr
+d51814a8 2052a0 msr ACTLRALIAS_EL1, x8
+d51814bf 2052fc msr ACTLRALIAS_EL1, xzr
+d51d1430 3450c0 msr ACTLRMASK_EL12, x16
+d51c143f 3050fc msr ACTLRMASK_EL2, xzr
 d5181024 204090 msr ACTLR_EL1, x4
 d51c103f 3040fc msr ACTLR_EL2, xzr
+d51e36be 38daf8 msr AFGDTP5_EL3, x30
+d518367f 20d9fc msr AFGDTP3_EL1, xzr
+d518384f 20e13c msr AFGDTU2_EL1, x15
+d51c387f 30e1fc msr AFGDTU3_EL2, xzr
 d51e511a 394468 msr AFSR0_EL3, x26
 d51d511f 35447c msr AFSR0_EL12, xzr
 d501411f 5047c msr ALLINT, #0x1
@@ -1937,10 +2475,14 @@ d51de30f 378c3c msr CNTV_TVAL_EL02, x15
 d51de31f 378c7c msr CNTV_TVAL_EL02, xzr
 d51dd032 3740c8 msr CONTEXTIDR_EL12, x18
 d51dd03f 3740fc msr CONTEXTIDR_EL12, xzr
+d5181487 20521c msr CPACRALIAS_EL1, x7
+d518149f 20527c msr CPACRALIAS_EL1, xzr
+d5181441 205104 msr CPACRMASK_EL1, x1
+d51d145f 34517c msr CPACRMASK_EL12, xzr
 d51d105c 344170 msr CPACR_EL12, x28
 d51d105f 34417c msr CPACR_EL12, xzr
-d51ff203 3fc80c msr CPM_IOACC_CTL_EL3, x3
-d51ff21f 3fc87c msr CPM_IOACC_CTL_EL3, xzr
+d51c1457 30515c msr CPTRMASK_EL2, x23
+d51c145f 30517c msr CPTRMASK_EL2, xzr
 d51c1155 304554 msr CPTR_EL2, x21
 d51e115f 38457c msr CPTR_EL3, xzr
 d51a000b 28002c msr CSSELR_EL1, x11
@@ -1978,6 +2520,10 @@ d51b42a6 2d0a98 msr DIT, x6
 d51b42bf 2d0afc msr DIT, xzr
 d51b453e 2d14f8 msr DLR_EL0, x30
 d51b453f 2d14fc msr DLR_EL0, xzr
+d51b4546 2d1518 msr DPOCR_EL0, x6
+d51b455f 2d157c msr DPOCR_EL0, xzr
+d51820f6 2083d8 msr DPOTBR1_EL1, x22
+d51c20df 30837c msr DPOTBR0_EL2, xzr
 d51b450e 2d1438 msr DSPSR_EL0, x14
 d51b451f 2d147c msr DSPSR_EL0, xzr
 d51c4029 3100a4 msr ELR_EL2, x9
@@ -2000,10 +2546,18 @@ d51e521c 394870 msr ESR_EL3, x28
 d51d521f 35487c msr ESR_EL12, xzr
 d51e6001 398004 msr FAR_EL3, x1
 d51c601f 31807c msr FAR_EL2, xzr
+d518325c 20c970 msr FGDTP2_EL1, x28
+d51c331f 30cc7c msr FGDTP8_EL2, xzr
+d51c3533 30d4cc msr FGDTU9_EL2, x19
+d51c355f 30d57c msr FGDTU10_EL2, xzr
+d51e11b9 3846e4 msr FGWTE3_EL3, x25
+d51e11bf 3846fc msr FGWTE3_EL3, xzr
 d51b440b 2d102c msr FPCR, x11
 d51b441f 2d107c msr FPCR, xzr
 d51c5315 314c54 msr FPEXC32_EL2, x21
 d51c531f 314c7c msr FPEXC32_EL2, xzr
+d51b4449 2d1124 msr FPMR, x9
+d51b445f 2d117c msr FPMR, xzr
 d51b4425 2d1094 msr FPSR, x5
 d51b443f 2d10fc msr FPSR, xzr
 d51810c6 204318 msr GCR_EL1, x6
@@ -2014,18 +2568,32 @@ d51c2506 309418 msr GCSCR_EL2, x6
 d51c251f 30947c msr GCSCR_EL2, xzr
 d51d252e 3494b8 msr GCSPR_EL12, x14
 d51e253f 3894fc msr GCSPR_EL3, xzr
+d51e21a6 388698 msr GPCBW_EL3, x6
+d51e21bf 3886fc msr GPCBW_EL3, xzr
 d51e21d5 388754 msr GPCCR_EL3, x21
 d51e21df 38877c msr GPCCR_EL3, xzr
 d51e2182 388608 msr GPTBR_EL3, x2
 d51e219f 38867c msr GPTBR_EL3, xzr
+d51c2395 308e54 msr HACDBSBR_EL2, x21
+d51c239f 308e7c msr HACDBSBR_EL2, xzr
+d51c23b3 308ecc msr HACDBSCONS_EL2, x19
+d51c23bf 308efc msr HACDBSCONS_EL2, xzr
 d51c11e4 304790 msr HACR_EL2, x4
 d51c11ff 3047fc msr HACR_EL2, xzr
 d51c31ca 30c728 msr HAFGRTR_EL2, x10
 d51c31df 30c77c msr HAFGRTR_EL2, xzr
+d51c15c9 305724 msr HCRMASK_EL2, x9
+d51c15df 30577c msr HCRMASK_EL2, xzr
+d51c15f6 3057d8 msr HCRXMASK_EL2, x22
+d51c15ff 3057fc msr HCRXMASK_EL2, xzr
 d51c1253 30494c msr HCRX_EL2, x19
 d51c125f 30497c msr HCRX_EL2, xzr
 d51c1109 304424 msr HCR_EL2, x9
 d51c111f 30447c msr HCR_EL2, xzr
+d51c2346 308d18 msr HDBSSBR_EL2, x6
+d51c235f 308d7c msr HDBSSBR_EL2, xzr
+d51c236f 308dbc msr HDBSSPROD_EL2, x15
+d51c237f 308dfc msr HDBSSPROD_EL2, xzr
 d51c3105 30c414 msr HDFGRTR2_EL2, x5
 d51c311f 30c47c msr HDFGRTR2_EL2, xzr
 d51c319d 30c674 msr HDFGRTR_EL2, x29
@@ -2052,34 +2620,92 @@ d51c1179 3045e4 msr HSTR_EL2, x25
 d51c117f 3045fc msr HSTR_EL2, xzr
 d518c8b5 2322d4 msr ICC_AP0R1_EL1, x21
 d518c95f 23257c msr ICC_AP1R2_EL1, xzr
+d51ec816 3b2058 msr ICC_APR_EL3, x22
+d51ec81f 3b207c msr ICC_APR_EL3, xzr
 d518cbde 232f78 msr ICC_ASGI1R_EL1, x30
 d518cbdf 232f7c msr ICC_ASGI1R_EL1, xzr
 d518cc72 2331c8 msr ICC_BPR1_EL1, x18
 d518cc7f 2331fc msr ICC_BPR1_EL1, xzr
+d519c023 27008c msr ICC_CR0_EL1, x3
+d51ec91f 3b247c msr ICC_CR0_EL3, xzr
 d51ecc87 3b321c msr ICC_CTLR_EL3, x7
 d51ecc9f 3b327c msr ICC_CTLR_EL3, xzr
 d518cb2e 232cb8 msr ICC_DIR_EL1, x14
 d518cb3f 232cfc msr ICC_DIR_EL1, xzr
 d518cc29 2330a4 msr ICC_EOIR1_EL1, x9
 d518cc3f 2330fc msr ICC_EOIR1_EL1, xzr
+d518ca93 232a4c msr ICC_ICSR_EL1, x19
+d518ca9f 232a7c msr ICC_ICSR_EL1, xzr
 d51ecce9 3b33a4 msr ICC_IGRPEN1_EL3, x9
 d51eccff 3b33fc msr ICC_IGRPEN1_EL3, xzr
+d519c05a 270168 msr ICC_PCR_EL1, x26
+d519c05f 27017c msr ICC_PCR_EL1, xzr
 d5184613 21184c msr ICC_PMR_EL1, x19
 d518461f 21187c msr ICC_PMR_EL1, xzr
+d518cd22 233488 msr ICC_PPI_CACTIVER1_EL1, x2
+d518cd1f 23347c msr ICC_PPI_CACTIVER0_EL1, xzr
+d518cd9a 233668 msr ICC_PPI_CPENDR0_EL1, x26
+d518cdbf 2336fc msr ICC_PPI_CPENDR1_EL1, xzr
+d51ec8aa 3b22a8 msr ICC_PPI_DOMAINR1_EL3, x10
+d51ec8ff 3b23fc msr ICC_PPI_DOMAINR3_EL3, xzr
+d518cac6 232b18 msr ICC_PPI_ENABLER0_EL1, x6
+d518caff 232bfc msr ICC_PPI_ENABLER1_EL1, xzr
+d518ca09 232824 msr ICC_PPI_HMR0_EL1, x9
+d518ca1f 23287c msr ICC_PPI_HMR0_EL1, xzr
+d518cfd2 233f48 msr ICC_PPI_PRIORITYR14_EL1, x18
+d518ce9f 233a7c msr ICC_PPI_PRIORITYR4_EL1, xzr
+d518cd67 23359c msr ICC_PPI_SACTIVER1_EL1, x7
+d518cd7f 2335fc msr ICC_PPI_SACTIVER1_EL1, xzr
+d518cde3 23378c msr ICC_PPI_SPENDR1_EL1, x3
+d518cdff 2337fc msr ICC_PPI_SPENDR1_EL1, xzr
 d518cbbb 232eec msr ICC_SGI1R_EL1, x27
 d518cbbf 232efc msr ICC_SGI1R_EL1, xzr
 d51cc9ac 3326b0 msr ICC_SRE_EL2, x12
 d51eccbf 3b32fc msr ICC_SRE_EL3, xzr
 d51cc97c 3325f0 msr ICH_AP1R3_EL2, x28
 d51cc91f 33247c msr ICH_AP1R0_EL2, xzr
+d51cc898 332260 msr ICH_APR_EL2, x24
+d51cc89f 33227c msr ICH_APR_EL2, xzr
+d51ccbc3 332f0c msr ICH_CONTEXTR_EL2, x3
+d51ccbdf 332f7c msr ICH_CONTEXTR_EL2, xzr
 d51ccb0d 332c34 msr ICH_HCR_EL2, x13
 d51ccb1f 332c7c msr ICH_HCR_EL2, xzr
+d51cc9e9 3327a4 msr ICH_HFGITR_EL2, x9
+d51cc9ff 3327fc msr ICH_HFGITR_EL2, xzr
+d51cc988 332620 msr ICH_HFGRTR_EL2, x8
+d51cc99f 33267c msr ICH_HFGRTR_EL2, xzr
+d51cc9dd 332774 msr ICH_HFGWTR_EL2, x29
+d51cc9df 33277c msr ICH_HFGWTR_EL2, xzr
 d51ccc63 33318c msr ICH_LR3_EL2, x3
 d51ccddf 33377c msr ICH_LR14_EL2, xzr
+d51ccafa 332be8 msr ICH_PPI_ACTIVER1_EL2, x26
+d51ccadf 332b7c msr ICH_PPI_ACTIVER0_EL2, xzr
+d51cca29 3328a4 msr ICH_PPI_DVIR1_EL2, x9
+d51cca1f 33287c msr ICH_PPI_DVIR0_EL2, xzr
+d51cca63 33298c msr ICH_PPI_ENABLER1_EL2, x3
+d51cca7f 3329fc msr ICH_PPI_ENABLER1_EL2, xzr
+d51cc724 331c90 msr ICH_PPI_HVIR1_EL2, x4
+d51cc71f 331c7c msr ICH_PPI_HVIR0_EL2, xzr
+d51ccab2 332ac8 msr ICH_PPI_PENDR1_EL2, x18
+d51ccabf 332afc msr ICH_PPI_PENDR1_EL2, xzr
+d51ccebd 333af4 msr ICH_PPI_PRIORITYR5_EL2, x29
+d51cce1f 33387c msr ICH_PPI_PRIORITYR0_EL2, xzr
+d51ccb89 332e24 msr ICH_VCTLR_EL2, x9
+d51ccb9f 332e7c msr ICH_VCTLR_EL2, xzr
 d51ccbfe 332ff8 msr ICH_VMCR_EL2, x30
 d51ccbff 332ffc msr ICH_VMCR_EL2, xzr
+d519c078 2701e0 msr ICV_HAPR_EL1, x24
+d519c07f 2701fc msr ICV_HAPR_EL1, xzr
+d518ca72 2329c8 msr ICV_HPPIR_EL1, x18
+d518ca7f 2329fc msr ICV_HPPIR_EL1, xzr
 d51c5031 3140c4 msr IFSR32_EL2, x17
 d51c503f 3140fc msr IFSR32_EL2, xzr
+d51d20b8 3482e0 msr IRTBRP_EL12, x24
+d51e20bf 3882fc msr IRTBRP_EL3, xzr
+d51d209e 348278 msr IRTBRU_EL12, x30
+d518209f 20827c msr IRTBRU_EL1, xzr
+d51c21ec 3087b0 msr LDSTT_EL2, x12
+d51d21ff 3487fc msr LDSTT_EL12, xzr
 d518a471 2291c4 msr LORC_EL1, x17
 d518a47f 2291fc msr LORC_EL1, xzr
 d518a437 2290dc msr LOREA_EL1, x23
@@ -2100,6 +2726,8 @@ d510024d 934 msr MDSCR_EL1, x13
 d510025f 97c msr MDSCR_EL1, xzr
 d5100456 1158 msr MDSELR_EL1, x22
 d510045f 117c msr MDSELR_EL1, xzr
+d510054d 1534 msr MDSTEPOP_EL1, x13
+d510055f 157c msr MDSTEPOP_EL1, xzr
 d51ca82b 32a0ac msr MECID_A0_EL2, x11
 d51ca87f 32a1fc msr MECID_A1_EL2, xzr
 d51ca841 32a104 msr MECID_P1_EL2, x1
@@ -2110,6 +2738,14 @@ d51e60ab 3982ac msr MFAR_EL3, x11
 d51e60bf 3982fc msr MFAR_EL3, xzr
 d51ea50f 3a943c msr MPAM3_EL3, x15
 d51da51f 36947c msr MPAM1_EL12, xzr
+d518a584 229610 msr MPAMBW1_EL1, x4
+d51ea59f 3a967c msr MPAMBW3_EL3, xzr
+d51ca5dc 329770 msr MPAMBWCAP_EL2, x28
+d51ca5df 32977c msr MPAMBWCAP_EL2, xzr
+d518a5f3 2297cc msr MPAMBWSM_EL1, x19
+d518a5ff 2297fc msr MPAMBWSM_EL1, xzr
+d51ea555 3a9554 msr MPAMCTL_EL3, x21
+d51ea55f 3a957c msr MPAMCTL_EL3, xzr
 d51ca417 32905c msr MPAMHCR_EL2, x23
 d51ca41f 32907c msr MPAMHCR_EL2, xzr
 d518a56a 2295a8 msr MPAMSM_EL1, x10
@@ -2120,6 +2756,14 @@ d51ca426 329098 msr MPAMVPMV_EL2, x6
 d51ca43f 3290fc msr MPAMVPMV_EL2, xzr
 d518008d 200234 msr MPUIR_EL1, x13
 d518009f 20027c msr MPUIR_EL1, xzr
+d51c1592 305648 msr NVHCRMASK_EL2, x18
+d51c159f 30567c msr NVHCRMASK_EL2, xzr
+d51c15a9 3056a4 msr NVHCRXMASK_EL2, x9
+d51c15bf 3056fc msr NVHCRXMASK_EL2, xzr
+d51c152f 3054bc msr NVHCRX_EL2, x15
+d51c153f 3054fc msr NVHCRX_EL2, xzr
+d51c1514 305450 msr NVHCR_EL2, x20
+d51c151f 30547c msr NVHCR_EL2, xzr
 d51b4213 2d084c msr NZCV, x19
 d51b421f 2d087c msr NZCV, xzr
 d5101393 4e4c msr OSDLR_EL1, x19
@@ -2148,10 +2792,12 @@ d5184321 210c84 msr PM, x1
 d518433f 210cfc msr PM, xzr
 d5189a12 226848 msr PMBLIMITR_EL1, x18
 d5189a1f 22687c msr PMBLIMITR_EL1, xzr
+d5189ab0 226ac0 msr PMBMAR_EL1, x16
+d5189abf 226afc msr PMBMAR_EL1, xzr
 d5189a2f 2268bc msr PMBPTR_EL1, x15
 d5189a3f 2268fc msr PMBPTR_EL1, xzr
-d5189a7d 2269f4 msr PMBSR_EL1, x29
-d5189a7f 2269fc msr PMBSR_EL1, xzr
+d51d9a64 366990 msr PMBSR_EL12, x4
+d51e9a7f 3a69fc msr PMBSR_EL3, xzr
 d51beffb 2fbfec msr PMCCFILTR_EL0, x27
 d51befff 2fbffc msr PMCCFILTR_EL0, xzr
 d51b9d00 2e7400 msr PMCCNTR_EL0, x0
@@ -2242,10 +2888,20 @@ d518a2b0 228ac0 msr S2POR_EL1, x16
 d518a2bf 228afc msr S2POR_EL1, xzr
 d51441ce 110738 msr S2_4_C4_C1_6, x14
 d515013f 1404fc msr S2_5_C0_C1_1, xzr
+d51e124a 384928 msr SCR2_EL3, x10
+d51e125f 38497c msr SCR2_EL3, xzr
 d51e110c 384430 msr SCR_EL3, x12
 d51e111f 38447c msr SCR_EL3, xzr
+d51814eb 2053ac msr SCTLR2ALIAS_EL1, x11
+d51814ff 2053fc msr SCTLR2ALIAS_EL1, xzr
+d51d1476 3451d8 msr SCTLR2MASK_EL12, x22
+d518147f 2051fc msr SCTLR2MASK_EL1, xzr
 d5181079 2041e4 msr SCTLR2_EL1, x25
 d51d107f 3441fc msr SCTLR2_EL12, xzr
+d51814d4 205350 msr SCTLRALIAS_EL1, x20
+d51814df 20537c msr SCTLRALIAS_EL1, xzr
+d51d141b 34506c msr SCTLRMASK_EL12, x27
+d518141f 20507c msr SCTLRMASK_EL1, xzr
 d51c1019 304064 msr SCTLR_EL2, x25
 d518101f 20407c msr SCTLR_EL1, xzr
 d51dd0e5 374394 msr SCXTNUM_EL12, x5
@@ -2288,6 +2944,8 @@ d5179ee7 1e7b9c msr SPMSCR_EL1, x7
 d5179eff 1e7bfc msr SPMSCR_EL1, xzr
 d5139ca8 e72a0 msr SPMSELR_EL0, x8
 d5139cbf e72fc msr SPMSELR_EL0, xzr
+d5139c8a e7228 msr SPMZR_EL0, x10
+d5139c9f e727c msr SPMZR_EL0, xzr
 d5184006 210018 msr SPSR_EL1, x6
 d51d401f 35007c msr SPSR_EL12, xzr
 d51c433c 310cf0 msr SPSR_abt, x28
@@ -2306,13 +2964,23 @@ d518411f 21047c msr SP_EL0, xzr
 d503453f d14fc msr SSBS, #0x5
 d51b42d7 2d0b5c msr SSBS, x23
 d51b42df 2d0b7c msr SSBS, xzr
+d51d4058 350160 msr STINDEX_EL12, x24
+d51e405f 39017c msr STINDEX_EL3, xzr
 d51b4259 2d0964 msr SVCR, x25
 d51b425f 2d097c msr SVCR, xzr
 d503469f d1a7c msr TCO, #0x6
 d51b42fa 2d0be8 msr TCO, x26
 d51b42ff 2d0bfc msr TCO, xzr
+d51827ef 209fbc msr TCR2ALIAS_EL1, x15
+d51827ff 209ffc msr TCR2ALIAS_EL1, xzr
+d5182779 209de4 msr TCR2MASK_EL1, x25
+d51c277f 309dfc msr TCR2MASK_EL2, xzr
 d51c2067 30819c msr TCR2_EL2, x7
 d518207f 2081fc msr TCR2_EL1, xzr
+d51827cb 209f2c msr TCRALIAS_EL1, x11
+d51827df 209f7c msr TCRALIAS_EL1, xzr
+d51c2750 309d40 msr TCRMASK_EL2, x16
+d51d275f 349d7c msr TCRMASK_EL12, xzr
 d51d204d 348134 msr TCR_EL12, x13
 d51d205f 34817c msr TCR_EL12, xzr
 d5120012 80048 msr TEECR32_EL1, x18
@@ -2323,8 +2991,12 @@ d5185629 2158a4 msr TFSRE0_EL1, x9
 d518563f 2158fc msr TFSRE0_EL1, xzr
 d5185618 215860 msr TFSR_EL1, x24
 d51d561f 35587c msr TFSR_EL12, xzr
+d51c407d 3101f4 msr TINDEX_EL2, x29
+d51d407f 3501fc msr TINDEX_EL12, xzr
+d518229e 208a78 msr TPCR0_EL1, x30
+d518229f 208a7c msr TPCR0_EL1, xzr
 d51bd0ba 2f42e8 msr TPIDR2_EL0, x26
-d51bd0bf 2f42fc msr TPIDR2_EL0, xzr
+d518d01f 23407c msr TPIDR3_EL1, xzr
 d51bd067 2f419c msr TPIDRRO_EL0, x7
 d51bd07f 2f41fc msr TPIDRRO_EL0, xzr
 d518d084 234210 msr TPIDR_EL1, x4
@@ -2335,10 +3007,12 @@ d5189b0d 226c34 msr TRBLIMITR_EL1, x13
 d5189b1f 226c7c msr TRBLIMITR_EL1, xzr
 d5189b84 226e10 msr TRBMAR_EL1, x4
 d5189b9f 226e7c msr TRBMAR_EL1, xzr
+d5189bae 226eb8 msr TRBMPAM_EL1, x14
+d5189bbf 226efc msr TRBMPAM_EL1, xzr
 d5189b23 226c8c msr TRBPTR_EL1, x3
 d5189b3f 226cfc msr TRBPTR_EL1, xzr
-d5189b7a 226de8 msr TRBSR_EL1, x26
-d5189b7f 226dfc msr TRBSR_EL1, xzr
+d51d9b64 366d90 msr TRBSR_EL12, x4
+d51e9b7f 3a6dfc msr TRBSR_EL3, xzr
 d5189bd5 226f54 msr TRBTRG_EL1, x21
 d5189bdf 226f7c msr TRBTRG_EL1, xzr
 d5112c40 4b100 msr TRCACATR6, x0
@@ -2443,19 +3117,25 @@ d5181235 2048d4 msr TRFCR_EL1, x21
 d51d123f 3448fc msr TRFCR_EL12, xzr
 d51d201e 348078 msr TTBR0_EL12, x30
 d51d201f 34807c msr TTBR0_EL12, xzr
+d51da2eb 368bac msr TTTBRP_EL12, x11
+d518a2ff 228bfc msr TTTBRP_EL1, xzr
+d51da2ce 368b38 msr TTTBRU_EL12, x14
+d51da2df 368b7c msr TTTBRU_EL12, xzr
 d500487f 121fc msr UAO, #0x8
 d5184292 210a48 msr UAO, x18
 d518429f 210a7c msr UAO, xzr
 d518c01a 230068 msr VBAR_EL1, x26
 d51ec01f 3b007c msr VBAR_EL3, xzr
 d51cc139 3304e4 msr VDISR_EL2, x25
-d51cc13f 3304fc msr VDISR_EL2, xzr
+d51ec13f 3b04fc msr VDISR_EL3, xzr
 d51ca92c 32a4b0 msr VMECID_A_EL2, x12
 d51ca93f 32a4fc msr VMECID_A_EL2, xzr
 d51ca910 32a440 msr VMECID_P_EL2, x16
 d51ca91f 32a47c msr VMECID_P_EL2, xzr
 d51c00af 3002bc msr VMPIDR_EL2, x15
 d51c00bf 3002fc msr VMPIDR_EL2, xzr
+d51c2238 3088e0 msr VNCCR_EL2, x24
+d51c223f 3088fc msr VNCCR_EL2, xzr
 d51c2205 308814 msr VNCR_EL2, x5
 d51c221f 30887c msr VNCR_EL2, xzr
 d51c0010 300040 msr VPIDR_EL2, x16
@@ -2468,14 +3148,26 @@ d51c2607 30981c msr VSTTBR_EL2, x7
 d51c261f 30987c msr VSTTBR_EL2, xzr
 d51c2140 308500 msr VTCR_EL2, x0
 d51c215f 30857c msr VTCR_EL2, xzr
+d51c2840 30a100 msr VTLBID2_EL2, x0
+d51c285f 30a17c msr VTLBID2_EL2, xzr
+d51c2932 30a4c8 msr VTLBIDOS1_EL2, x18
+d51c293f 30a4fc msr VTLBIDOS1_EL2, xzr
 d51c210e 308438 msr VTTBR_EL2, x14
 d51c211f 30847c msr VTTBR_EL2, xzr
 d51c1213 30484c msr ZCR_EL2, x19
 d51e121f 38487c msr ZCR_EL3, xzr
 d558d0b2 2342c8 msrr ACCDATA_EL1, x18, x19
 d558d0be 2342f8 msrr ACCDATA_EL1, x30, xzr
-d55e1028 3840a0 msrr ACTLR_EL3, x8, x9
+d55814a4 205290 msrr ACTLRALIAS_EL1, x4, x5
+d55814be 2052f8 msrr ACTLRALIAS_EL1, x30, xzr
+d558143c 2050f0 msrr ACTLRMASK_EL1, x28, x29
+d55d143e 3450f8 msrr ACTLRMASK_EL12, x30, xzr
+d55d1022 344088 msrr ACTLR_EL12, x2, x3
 d55c103e 3040f8 msrr ACTLR_EL2, x30, xzr
+d55c37ec 30dfb0 msrr AFGDTP15_EL2, x12, x13
+d558375e 20dd78 msrr AFGDTP10_EL1, x30, xzr
+d55d38a0 34e280 msrr AFGDTU5_EL12, x0, x1
+d55d393e 34e4f8 msrr AFGDTU9_EL12, x30, xzr
 d55e5108 394420 msrr AFSR0_EL3, x8, x9
 d558513e 2144f8 msrr AFSR1_EL1, x30, xzr
 d558431c 210c70 msrr ALLINT, x28, x29
@@ -2590,10 +3282,14 @@ d55de306 378c18 msrr CNTV_TVAL_EL02, x6, x7
 d55be31e 2f8c78 msrr CNTV_TVAL_EL0, x30, xzr
 d55cd026 334098 msrr CONTEXTIDR_EL2, x6, x7
 d55dd03e 3740f8 msrr CONTEXTIDR_EL12, x30, xzr
+d5581484 205210 msrr CPACRALIAS_EL1, x4, x5
+d558149e 205278 msrr CPACRALIAS_EL1, x30, xzr
+d5581448 205120 msrr CPACRMASK_EL1, x8, x9
+d55d145e 345178 msrr CPACRMASK_EL12, x30, xzr
 d5581050 204140 msrr CPACR_EL1, x16, x17
 d558105e 204178 msrr CPACR_EL1, x30, xzr
-d55ff21a 3fc868 msrr CPM_IOACC_CTL_EL3, x26, x27
-d55ff21e 3fc878 msrr CPM_IOACC_CTL_EL3, x30, xzr
+d55c145a 305168 msrr CPTRMASK_EL2, x26, x27
+d55c145e 305178 msrr CPTRMASK_EL2, x30, xzr
 d55c1150 304540 msrr CPTR_EL2, x16, x17
 d55e115e 384578 msrr CPTR_EL3, x30, xzr
 d55a001a 280068 msrr CSSELR_EL1, x26, x27
@@ -2628,6 +3324,10 @@ d55b42ac 2d0ab0 msrr DIT, x12, x13
 d55b42be 2d0af8 msrr DIT, x30, xzr
 d55b4520 2d1480 msrr DLR_EL0, x0, x1
 d55b453e 2d14f8 msrr DLR_EL0, x30, xzr
+d55b454e 2d1538 msrr DPOCR_EL0, x14, x15
+d55b455e 2d1578 msrr DPOCR_EL0, x30, xzr
+d55c20fc 3083f0 msrr DPOTBR1_EL2, x28, x29
+d55d20de 348378 msrr DPOTBR0_EL12, x30, xzr
 d55b4504 2d1410 msrr DSPSR_EL0, x4, x5
 d55b451e 2d1478 msrr DSPSR_EL0, x30, xzr
 d558402a 2100a8 msrr ELR_EL1, x10, x11
@@ -2650,10 +3350,18 @@ d55e5208 394820 msrr ESR_EL3, x8, x9
 d55d521e 354878 msrr ESR_EL12, x30, xzr
 d5586008 218020 msrr FAR_EL1, x8, x9
 d55c601e 318078 msrr FAR_EL2, x30, xzr
+d55c3334 30ccd0 msrr FGDTP9_EL2, x20, x21
+d55e339e 38ce78 msrr FGDTP12_EL3, x30, xzr
+d55d35d2 34d748 msrr FGDTU14_EL12, x18, x19
+d55d343e 34d0f8 msrr FGDTU1_EL12, x30, xzr
+d55e11b4 3846d0 msrr FGWTE3_EL3, x20, x21
+d55e11be 3846f8 msrr FGWTE3_EL3, x30, xzr
 d55b4416 2d1058 msrr FPCR, x22, x23
 d55b441e 2d1078 msrr FPCR, x30, xzr
 d55c5318 314c60 msrr FPEXC32_EL2, x24, x25
 d55c531e 314c78 msrr FPEXC32_EL2, x30, xzr
+d55b444a 2d1128 msrr FPMR, x10, x11
+d55b445e 2d1178 msrr FPMR, x30, xzr
 d55b4420 2d1080 msrr FPSR, x0, x1
 d55b443e 2d10f8 msrr FPSR, x30, xzr
 d55810c2 204308 msrr GCR_EL1, x2, x3
@@ -2664,18 +3372,32 @@ d55c2512 309448 msrr GCSCR_EL2, x18, x19
 d558251e 209478 msrr GCSCR_EL1, x30, xzr
 d558252e 2094b8 msrr GCSPR_EL1, x14, x15
 d55d253e 3494f8 msrr GCSPR_EL12, x30, xzr
+d55e21ae 3886b8 msrr GPCBW_EL3, x14, x15
+d55e21be 3886f8 msrr GPCBW_EL3, x30, xzr
 d55e21ce 388738 msrr GPCCR_EL3, x14, x15
 d55e21de 388778 msrr GPCCR_EL3, x30, xzr
 d55e2196 388658 msrr GPTBR_EL3, x22, x23
 d55e219e 388678 msrr GPTBR_EL3, x30, xzr
+d55c2392 308e48 msrr HACDBSBR_EL2, x18, x19
+d55c239e 308e78 msrr HACDBSBR_EL2, x30, xzr
+d55c23a4 308e90 msrr HACDBSCONS_EL2, x4, x5
+d55c23be 308ef8 msrr HACDBSCONS_EL2, x30, xzr
 d55c11fa 3047e8 msrr HACR_EL2, x26, x27
 d55c11fe 3047f8 msrr HACR_EL2, x30, xzr
 d55c31d6 30c758 msrr HAFGRTR_EL2, x22, x23
 d55c31de 30c778 msrr HAFGRTR_EL2, x30, xzr
+d55c15d6 305758 msrr HCRMASK_EL2, x22, x23
+d55c15de 305778 msrr HCRMASK_EL2, x30, xzr
+d55c15f8 3057e0 msrr HCRXMASK_EL2, x24, x25
+d55c15fe 3057f8 msrr HCRXMASK_EL2, x30, xzr
 d55c124c 304930 msrr HCRX_EL2, x12, x13
 d55c125e 304978 msrr HCRX_EL2, x30, xzr
 d55c1118 304460 msrr HCR_EL2, x24, x25
 d55c111e 304478 msrr HCR_EL2, x30, xzr
+d55c2346 308d18 msrr HDBSSBR_EL2, x6, x7
+d55c235e 308d78 msrr HDBSSBR_EL2, x30, xzr
+d55c2366 308d98 msrr HDBSSPROD_EL2, x6, x7
+d55c237e 308df8 msrr HDBSSPROD_EL2, x30, xzr
 d55c3104 30c410 msrr HDFGRTR2_EL2, x4, x5
 d55c311e 30c478 msrr HDFGRTR2_EL2, x30, xzr
 d55c319c 30c670 msrr HDFGRTR_EL2, x28, x29
@@ -2702,34 +3424,92 @@ d55c1168 3045a0 msrr HSTR_EL2, x8, x9
 d55c117e 3045f8 msrr HSTR_EL2, x30, xzr
 d558c8e2 232388 msrr ICC_AP0R3_EL1, x2, x3
 d558c93e 2324f8 msrr ICC_AP1R1_EL1, x30, xzr
+d559c012 270048 msrr ICC_APR_EL1, x18, x19
+d559c01e 270078 msrr ICC_APR_EL1, x30, xzr
 d558cbc4 232f10 msrr ICC_ASGI1R_EL1, x4, x5
 d558cbde 232f78 msrr ICC_ASGI1R_EL1, x30, xzr
 d558cc64 233190 msrr ICC_BPR1_EL1, x4, x5
 d558cc7e 2331f8 msrr ICC_BPR1_EL1, x30, xzr
+d55ec914 3b2450 msrr ICC_CR0_EL3, x20, x21
+d55ec91e 3b2478 msrr ICC_CR0_EL3, x30, xzr
 d55ecc8a 3b3228 msrr ICC_CTLR_EL3, x10, x11
 d55ecc9e 3b3278 msrr ICC_CTLR_EL3, x30, xzr
 d558cb34 232cd0 msrr ICC_DIR_EL1, x20, x21
 d558cb3e 232cf8 msrr ICC_DIR_EL1, x30, xzr
 d558cc20 233080 msrr ICC_EOIR1_EL1, x0, x1
 d558cc3e 2330f8 msrr ICC_EOIR1_EL1, x30, xzr
+d558ca96 232a58 msrr ICC_ICSR_EL1, x22, x23
+d558ca9e 232a78 msrr ICC_ICSR_EL1, x30, xzr
 d558cce2 233388 msrr ICC_IGRPEN1_EL1, x2, x3
 d558ccfe 2333f8 msrr ICC_IGRPEN1_EL1, x30, xzr
+d55ec836 3b20d8 msrr ICC_PCR_EL3, x22, x23
+d55ec83e 3b20f8 msrr ICC_PCR_EL3, x30, xzr
 d558460c 211830 msrr ICC_PMR_EL1, x12, x13
 d558461e 211878 msrr ICC_PMR_EL1, x30, xzr
+d558cd14 233450 msrr ICC_PPI_CACTIVER0_EL1, x20, x21
+d558cd1e 233478 msrr ICC_PPI_CACTIVER0_EL1, x30, xzr
+d558cd88 233620 msrr ICC_PPI_CPENDR0_EL1, x8, x9
+d558cdbe 2336f8 msrr ICC_PPI_CPENDR1_EL1, x30, xzr
+d55ec8ea 3b23a8 msrr ICC_PPI_DOMAINR3_EL3, x10, x11
+d55ec8be 3b22f8 msrr ICC_PPI_DOMAINR1_EL3, x30, xzr
+d558caf2 232bc8 msrr ICC_PPI_ENABLER1_EL1, x18, x19
+d558cade 232b78 msrr ICC_PPI_ENABLER0_EL1, x30, xzr
+d558ca2e 2328b8 msrr ICC_PPI_HMR1_EL1, x14, x15
+d558ca1e 232878 msrr ICC_PPI_HMR0_EL1, x30, xzr
+d558ce92 233a48 msrr ICC_PPI_PRIORITYR4_EL1, x18, x19
+d558cebe 233af8 msrr ICC_PPI_PRIORITYR5_EL1, x30, xzr
+d558cd4c 233530 msrr ICC_PPI_SACTIVER0_EL1, x12, x13
+d558cd5e 233578 msrr ICC_PPI_SACTIVER0_EL1, x30, xzr
+d558cdf6 2337d8 msrr ICC_PPI_SPENDR1_EL1, x22, x23
+d558cdde 233778 msrr ICC_PPI_SPENDR0_EL1, x30, xzr
 d558cbb2 232ec8 msrr ICC_SGI1R_EL1, x18, x19
 d558cbbe 232ef8 msrr ICC_SGI1R_EL1, x30, xzr
 d55cc9a6 332698 msrr ICC_SRE_EL2, x6, x7
 d55eccbe 3b32f8 msrr ICC_SRE_EL3, x30, xzr
 d55cc956 332558 msrr ICH_AP1R2_EL2, x22, x23
 d55cc95e 332578 msrr ICH_AP1R2_EL2, x30, xzr
+d55cc88a 332228 msrr ICH_APR_EL2, x10, x11
+d55cc89e 332278 msrr ICH_APR_EL2, x30, xzr
+d55ccbca 332f28 msrr ICH_CONTEXTR_EL2, x10, x11
+d55ccbde 332f78 msrr ICH_CONTEXTR_EL2, x30, xzr
 d55ccb04 332c10 msrr ICH_HCR_EL2, x4, x5
 d55ccb1e 332c78 msrr ICH_HCR_EL2, x30, xzr
+d55cc9ea 3327a8 msrr ICH_HFGITR_EL2, x10, x11
+d55cc9fe 3327f8 msrr ICH_HFGITR_EL2, x30, xzr
+d55cc998 332660 msrr ICH_HFGRTR_EL2, x24, x25
+d55cc99e 332678 msrr ICH_HFGRTR_EL2, x30, xzr
+d55cc9c6 332718 msrr ICH_HFGWTR_EL2, x6, x7
+d55cc9de 332778 msrr ICH_HFGWTR_EL2, x30, xzr
 d55ccc66 333198 msrr ICH_LR3_EL2, x6, x7
 d55ccc9e 333278 msrr ICH_LR4_EL2, x30, xzr
+d55ccada 332b68 msrr ICH_PPI_ACTIVER0_EL2, x26, x27
+d55ccade 332b78 msrr ICH_PPI_ACTIVER0_EL2, x30, xzr
+d55cca14 332850 msrr ICH_PPI_DVIR0_EL2, x20, x21
+d55cca1e 332878 msrr ICH_PPI_DVIR0_EL2, x30, xzr
+d55cca66 332998 msrr ICH_PPI_ENABLER1_EL2, x6, x7
+d55cca7e 3329f8 msrr ICH_PPI_ENABLER1_EL2, x30, xzr
+d55cc70e 331c38 msrr ICH_PPI_HVIR0_EL2, x14, x15
+d55cc71e 331c78 msrr ICH_PPI_HVIR0_EL2, x30, xzr
+d55ccaa0 332a80 msrr ICH_PPI_PENDR1_EL2, x0, x1
+d55cca9e 332a78 msrr ICH_PPI_PENDR0_EL2, x30, xzr
+d55cce2a 3338a8 msrr ICH_PPI_PRIORITYR1_EL2, x10, x11
+d55cce1e 333878 msrr ICH_PPI_PRIORITYR0_EL2, x30, xzr
+d55ccb82 332e08 msrr ICH_VCTLR_EL2, x2, x3
+d55ccb9e 332e78 msrr ICH_VCTLR_EL2, x30, xzr
 d55ccbee 332fb8 msrr ICH_VMCR_EL2, x14, x15
 d55ccbfe 332ff8 msrr ICH_VMCR_EL2, x30, xzr
+d559c070 2701c0 msrr ICV_HAPR_EL1, x16, x17
+d559c07e 2701f8 msrr ICV_HAPR_EL1, x30, xzr
+d558ca66 232998 msrr ICV_HPPIR_EL1, x6, x7
+d558ca7e 2329f8 msrr ICV_HPPIR_EL1, x30, xzr
 d55c503c 3140f0 msrr IFSR32_EL2, x28, x29
 d55c503e 3140f8 msrr IFSR32_EL2, x30, xzr
+d55c20b0 3082c0 msrr IRTBRP_EL2, x16, x17
+d55d20be 3482f8 msrr IRTBRP_EL12, x30, xzr
+d55c209c 308270 msrr IRTBRU_EL2, x28, x29
+d55c209e 308278 msrr IRTBRU_EL2, x30, xzr
+d55d21f8 3487e0 msrr LDSTT_EL12, x24, x25
+d55c21fe 3087f8 msrr LDSTT_EL2, x30, xzr
 d558a46e 2291b8 msrr LORC_EL1, x14, x15
 d558a47e 2291f8 msrr LORC_EL1, x30, xzr
 d558a420 229080 msrr LOREA_EL1, x0, x1
@@ -2750,6 +3530,8 @@ d550025c 970 msrr MDSCR_EL1, x28, x29
 d550025e 978 msrr MDSCR_EL1, x30, xzr
 d5500454 1150 msrr MDSELR_EL1, x20, x21
 d550045e 1178 msrr MDSELR_EL1, x30, xzr
+d5500542 1508 msrr MDSTEPOP_EL1, x2, x3
+d550055e 1578 msrr MDSTEPOP_EL1, x30, xzr
 d55ca834 32a0d0 msrr MECID_A0_EL2, x20, x21
 d55ca83e 32a0f8 msrr MECID_A0_EL2, x30, xzr
 d55ca818 32a060 msrr MECID_P0_EL2, x24, x25
@@ -2760,6 +3542,14 @@ d55e60ae 3982b8 msrr MFAR_EL3, x14, x15
 d55e60be 3982f8 msrr MFAR_EL3, x30, xzr
 d55ea516 3a9458 msrr MPAM3_EL3, x22, x23
 d55da51e 369478 msrr MPAM1_EL12, x30, xzr
+d55ea596 3a9658 msrr MPAMBW3_EL3, x22, x23
+d55da59e 369678 msrr MPAMBW1_EL12, x30, xzr
+d55ca5c2 329708 msrr MPAMBWCAP_EL2, x2, x3
+d55ca5de 329778 msrr MPAMBWCAP_EL2, x30, xzr
+d558a5f4 2297d0 msrr MPAMBWSM_EL1, x20, x21
+d558a5fe 2297f8 msrr MPAMBWSM_EL1, x30, xzr
+d55ea55a 3a9568 msrr MPAMCTL_EL3, x26, x27
+d55ca55e 329578 msrr MPAMCTL_EL2, x30, xzr
 d55ca406 329018 msrr MPAMHCR_EL2, x6, x7
 d55ca41e 329078 msrr MPAMHCR_EL2, x30, xzr
 d558a56a 2295a8 msrr MPAMSM_EL1, x10, x11
@@ -2770,6 +3560,14 @@ d55ca424 329090 msrr MPAMVPMV_EL2, x4, x5
 d55ca43e 3290f8 msrr MPAMVPMV_EL2, x30, xzr
 d5580080 200200 msrr MPUIR_EL1, x0, x1
 d55c009e 300278 msrr MPUIR_EL2, x30, xzr
+d55c1582 305608 msrr NVHCRMASK_EL2, x2, x3
+d55c159e 305678 msrr NVHCRMASK_EL2, x30, xzr
+d55c15aa 3056a8 msrr NVHCRXMASK_EL2, x10, x11
+d55c15be 3056f8 msrr NVHCRXMASK_EL2, x30, xzr
+d55c152a 3054a8 msrr NVHCRX_EL2, x10, x11
+d55c153e 3054f8 msrr NVHCRX_EL2, x30, xzr
+d55c1516 305458 msrr NVHCR_EL2, x22, x23
+d55c151e 305478 msrr NVHCR_EL2, x30, xzr
 d55b4206 2d0818 msrr NZCV, x6, x7
 d55b421e 2d0878 msrr NZCV, x30, xzr
 d5501380 4e00 msrr OSDLR_EL1, x0, x1
@@ -2796,10 +3594,12 @@ d5584332 210cc8 msrr PM, x18, x19
 d558433e 210cf8 msrr PM, x30, xzr
 d5589a0e 226838 msrr PMBLIMITR_EL1, x14, x15
 d5589a1e 226878 msrr PMBLIMITR_EL1, x30, xzr
+d5589aa0 226a80 msrr PMBMAR_EL1, x0, x1
+d5589abe 226af8 msrr PMBMAR_EL1, x30, xzr
 d5589a2c 2268b0 msrr PMBPTR_EL1, x12, x13
 d5589a3e 2268f8 msrr PMBPTR_EL1, x30, xzr
-d5589a60 226980 msrr PMBSR_EL1, x0, x1
-d5589a7e 2269f8 msrr PMBSR_EL1, x30, xzr
+d55d9a7a 3669e8 msrr PMBSR_EL12, x26, x27
+d55c9a7e 3269f8 msrr PMBSR_EL2, x30, xzr
 d55befea 2fbfa8 msrr PMCCFILTR_EL0, x10, x11
 d55beffe 2fbff8 msrr PMCCFILTR_EL0, x30, xzr
 d55b9d1a 2e7468 msrr PMCCNTR_EL0, x26, x27
@@ -2890,10 +3690,20 @@ d558a2a2 228a88 msrr S2POR_EL1, x2, x3
 d558a2be 228af8 msrr S2POR_EL1, x30, xzr
 d558ffb8 23fee0 msrr S3_0_C15_C15_5, x24, x25
 d551613e 584f8 msrr S2_1_C6_C1_1, x30, xzr
+d55e1258 384960 msrr SCR2_EL3, x24, x25
+d55e125e 384978 msrr SCR2_EL3, x30, xzr
 d55e1118 384460 msrr SCR_EL3, x24, x25
 d55e111e 384478 msrr SCR_EL3, x30, xzr
+d55814f6 2053d8 msrr SCTLR2ALIAS_EL1, x22, x23
+d55814fe 2053f8 msrr SCTLR2ALIAS_EL1, x30, xzr
+d55c1464 305190 msrr SCTLR2MASK_EL2, x4, x5
+d558147e 2051f8 msrr SCTLR2MASK_EL1, x30, xzr
 d55c107c 3041f0 msrr SCTLR2_EL2, x28, x29
 d55c107e 3041f8 msrr SCTLR2_EL2, x30, xzr
+d55814cc 205330 msrr SCTLRALIAS_EL1, x12, x13
+d55814de 205378 msrr SCTLRALIAS_EL1, x30, xzr
+d5581406 205018 msrr SCTLRMASK_EL1, x6, x7
+d55d141e 345078 msrr SCTLRMASK_EL12, x30, xzr
 d55e1012 384048 msrr SCTLR_EL3, x18, x19
 d558101e 204078 msrr SCTLR_EL1, x30, xzr
 d558d0ea 2343a8 msrr SCXTNUM_EL1, x10, x11
@@ -2936,6 +3746,8 @@ d5579efa 1e7be8 msrr SPMSCR_EL1, x26, x27
 d5579efe 1e7bf8 msrr SPMSCR_EL1, x30, xzr
 d5539ca4 e7290 msrr SPMSELR_EL0, x4, x5
 d5539cbe e72f8 msrr SPMSELR_EL0, x30, xzr
+d5539c88 e7220 msrr SPMZR_EL0, x8, x9
+d5539c9e e7278 msrr SPMZR_EL0, x30, xzr
 d55c4000 310000 msrr SPSR_EL2, x0, x1
 d55c401e 310078 msrr SPSR_EL2, x30, xzr
 d55c4322 310c88 msrr SPSR_abt, x2, x3
@@ -2952,12 +3764,22 @@ d55e4104 390410 msrr SP_EL2, x4, x5
 d558411e 210478 msrr SP_EL0, x30, xzr
 d55b42d0 2d0b40 msrr SSBS, x16, x17
 d55b42de 2d0b78 msrr SSBS, x30, xzr
+d55e4058 390160 msrr STINDEX_EL3, x24, x25
+d55d405e 350178 msrr STINDEX_EL12, x30, xzr
 d55b4246 2d0918 msrr SVCR, x6, x7
 d55b425e 2d0978 msrr SVCR, x30, xzr
 d55b42fc 2d0bf0 msrr TCO, x28, x29
 d55b42fe 2d0bf8 msrr TCO, x30, xzr
+d55827f0 209fc0 msrr TCR2ALIAS_EL1, x16, x17
+d55827fe 209ff8 msrr TCR2ALIAS_EL1, x30, xzr
+d55d276c 349db0 msrr TCR2MASK_EL12, x12, x13
+d558277e 209df8 msrr TCR2MASK_EL1, x30, xzr
 d55d2060 348180 msrr TCR2_EL12, x0, x1
 d55c207e 3081f8 msrr TCR2_EL2, x30, xzr
+d55827ce 209f38 msrr TCRALIAS_EL1, x14, x15
+d55827de 209f78 msrr TCRALIAS_EL1, x30, xzr
+d55c2748 309d20 msrr TCRMASK_EL2, x8, x9
+d558275e 209d78 msrr TCRMASK_EL1, x30, xzr
 d55e2040 388100 msrr TCR_EL3, x0, x1
 d55d205e 348178 msrr TCR_EL12, x30, xzr
 d5520012 80048 msrr TEECR32_EL1, x18, x19
@@ -2968,8 +3790,12 @@ d558562c 2158b0 msrr TFSRE0_EL1, x12, x13
 d558563e 2158f8 msrr TFSRE0_EL1, x30, xzr
 d55d560e 355838 msrr TFSR_EL12, x14, x15
 d55d561e 355878 msrr TFSR_EL12, x30, xzr
-d55bd0a8 2f42a0 msrr TPIDR2_EL0, x8, x9
-d55bd0be 2f42f8 msrr TPIDR2_EL0, x30, xzr
+d55c4070 3101c0 msrr TINDEX_EL2, x16, x17
+d55b407e 2d01f8 msrr TINDEX_EL0, x30, xzr
+d55b2294 2c8a50 msrr TPCR0_EL0, x20, x21
+d55d22be 348af8 msrr TPCR1_EL12, x30, xzr
+d558d00a 234028 msrr TPIDR3_EL1, x10, x11
+d55dd01e 374078 msrr TPIDR3_EL12, x30, xzr
 d55bd07a 2f41e8 msrr TPIDRRO_EL0, x26, x27
 d55bd07e 2f41f8 msrr TPIDRRO_EL0, x30, xzr
 d55bd04c 2f4130 msrr TPIDR_EL0, x12, x13
@@ -2980,10 +3806,12 @@ d5589b02 226c08 msrr TRBLIMITR_EL1, x2, x3
 d5589b1e 226c78 msrr TRBLIMITR_EL1, x30, xzr
 d5589b96 226e58 msrr TRBMAR_EL1, x22, x23
 d5589b9e 226e78 msrr TRBMAR_EL1, x30, xzr
+d5589bb2 226ec8 msrr TRBMPAM_EL1, x18, x19
+d5589bbe 226ef8 msrr TRBMPAM_EL1, x30, xzr
 d5589b38 226ce0 msrr TRBPTR_EL1, x24, x25
 d5589b3e 226cf8 msrr TRBPTR_EL1, x30, xzr
-d5589b6a 226da8 msrr TRBSR_EL1, x10, x11
-d5589b7e 226df8 msrr TRBSR_EL1, x30, xzr
+d55c9b6e 326db8 msrr TRBSR_EL2, x14, x15
+d55e9b7e 3a6df8 msrr TRBSR_EL3, x30, xzr
 d5589bca 226f28 msrr TRBTRG_EL1, x10, x11
 d5589bde 226f78 msrr TRBTRG_EL1, x30, xzr
 d5512a7c 4a9f0 msrr TRCACATR13, x28, x29
@@ -3088,23 +3916,29 @@ d5581238 2048e0 msrr TRFCR_EL1, x24, x25
 d55c123e 3048f8 msrr TRFCR_EL2, x30, xzr
 d5582016 208058 msrr TTBR0_EL1, x22, x23
 d55e201e 388078 msrr TTBR0_EL3, x30, xzr
+d55ca2e2 328b88 msrr TTTBRP_EL2, x2, x3
+d558a2fe 228bf8 msrr TTTBRP_EL1, x30, xzr
+d55da2ca 368b28 msrr TTTBRU_EL12, x10, x11
+d55ca2de 328b78 msrr TTTBRU_EL2, x30, xzr
 d558428e 210a38 msrr UAO, x14, x15
 d558429e 210a78 msrr UAO, x30, xzr
 d55cc008 330020 msrr VBAR_EL2, x8, x9
 d55ec01e 3b0078 msrr VBAR_EL3, x30, xzr
-d55cc13c 3304f0 msrr VDISR_EL2, x28, x29
-d55cc13e 3304f8 msrr VDISR_EL2, x30, xzr
+d55ec13c 3b04f0 msrr VDISR_EL3, x28, x29
+d55ec13e 3b04f8 msrr VDISR_EL3, x30, xzr
 d55ca920 32a480 msrr VMECID_A_EL2, x0, x1
 d55ca93e 32a4f8 msrr VMECID_A_EL2, x30, xzr
 d55ca918 32a460 msrr VMECID_P_EL2, x24, x25
 d55ca91e 32a478 msrr VMECID_P_EL2, x30, xzr
 d55c00b0 3002c0 msrr VMPIDR_EL2, x16, x17
 d55c00be 3002f8 msrr VMPIDR_EL2, x30, xzr
+d55c2224 308890 msrr VNCCR_EL2, x4, x5
+d55c223e 3088f8 msrr VNCCR_EL2, x30, xzr
 d55c220c 308830 msrr VNCR_EL2, x12, x13
 d55c221e 308878 msrr VNCR_EL2, x30, xzr
 d55c0014 300050 msrr VPIDR_EL2, x20, x21
 d55c001e 300078 msrr VPIDR_EL2, x30, xzr
-d55c5266 314998 msrr VSESR_EL2, x6, x7
+d55e5276 3949d8 msrr VSESR_EL3, x22, x23
 d55c527e 3149f8 msrr VSESR_EL2, x30, xzr
 d55c2646 309918 msrr VSTCR_EL2, x6, x7
 d55c265e 309978 msrr VSTCR_EL2, x30, xzr
@@ -3112,6 +3946,10 @@ d55c2608 309820 msrr VSTTBR_EL2, x8, x9
 d55c261e 309878 msrr VSTTBR_EL2, x30, xzr
 d55c2140 308500 msrr VTCR_EL2, x0, x1
 d55c215e 308578 msrr VTCR_EL2, x30, xzr
+d55c2864 30a190 msrr VTLBID3_EL2, x4, x5
+d55c287e 30a1f8 msrr VTLBID3_EL2, x30, xzr
+d55c2900 30a400 msrr VTLBIDOS0_EL2, x0, x1
+d55c297e 30a5f8 msrr VTLBIDOS3_EL2, x30, xzr
 d55c2112 308448 msrr VTTBR_EL2, x18, x19
 d55c211e 308478 msrr VTTBR_EL2, x30, xzr
 d55d121c 344870 msrr ZCR_EL12, x28, x29
@@ -3123,16 +3961,79 @@ d503231f c8c7c paciaz
 d503215f c857c pacib1716
 d503237f c8dfc pacibsp
 d503235f c8d7c pacibz
+d50324ff c93fc pacm
+d50ca71f 329c7c plbi alle2
+d50ca39f 328e7c plbi alle1is
+d50ca317 328c5c plbi alle2is, x23
+d50cab9f 32ae7c plbi alle1isnxs
+d50cab84 32ae10 plbi alle1isnxs, x4
+d50caf9f 32be7c plbi alle1nxs
+d50ca19f 32867c plbi alle1os
+d50ca118 328460 plbi alle2os, x24
+d50ca99f 32a67c plbi alle1osnxs
+d50ca902 32a408 plbi alle2osnxs, x2
+d508a750 229d40 plbi aside1, x16
+d508a75f 229d7c plbi aside1, xzr
+d508a356 228d58 plbi aside1is, x22
+d508a35f 228d7c plbi aside1is, xzr
+d508ab5d 22ad74 plbi aside1isnxs, x29
+d508ab5f 22ad7c plbi aside1isnxs, xzr
+d508af58 22bd60 plbi aside1nxs, x24
+d508af5f 22bd7c plbi aside1nxs, xzr
+d508a147 22851c plbi aside1os, x7
+d508a15f 22857c plbi aside1os, xzr
+d508a94c 22a530 plbi aside1osnxs, x12
+d508a95f 22a57c plbi aside1osnxs, xzr
+d508a777 229ddc plbi permae1, x23
+d508a77f 229dfc plbi permae1, xzr
+d508a378 228de0 plbi permae1is, x24
+d508a37f 228dfc plbi permae1is, xzr
+d508ab67 22ad9c plbi permae1isnxs, x7
+d508ab7f 22adfc plbi permae1isnxs, xzr
+d508af68 22bda0 plbi permae1nxs, x8
+d508af7f 22bdfc plbi permae1nxs, xzr
+d508a169 2285a4 plbi permae1os, x9
+d508a17f 2285fc plbi permae1os, xzr
+d508a96d 22a5b4 plbi permae1osnxs, x13
+d508a97f 22a5fc plbi permae1osnxs, xzr
+d50ca723 329c8c plbi perme2, x3
+d50ca73f 329cfc plbi perme2, xzr
+d508a325 228c94 plbi perme1is, x5
+d50ea33f 3a8cfc plbi perme3is, xzr
+d50eab26 3aac98 plbi perme3isnxs, x6
+d50eab3f 3aacfc plbi perme3isnxs, xzr
+d50eaf33 3abccc plbi perme3nxs, x19
+d50caf3f 32bcfc plbi perme2nxs, xzr
+d50ea136 3a84d8 plbi perme3os, x22
+d50ca13f 3284fc plbi perme2os, xzr
+d50ca92f 32a4bc plbi perme2osnxs, x15
+d508a93f 22a4fc plbi perme1osnxs, xzr
+d508a71f 229c7c plbi vmalle1
+d508a31f 228c7c plbi vmalle1is
+d508a311 228c44 plbi vmalle1is, x17
+d508ab1f 22ac7c plbi vmalle1isnxs
+d508ab1b 22ac6c plbi vmalle1isnxs, x27
+d508af1f 22bc7c plbi vmalle1nxs
+d508a11f 22847c plbi vmalle1os
+d508a10e 228438 plbi vmalle1os, x14
+d508a91f 22a47c plbi vmalle1osnxs
+d508a90b 22a42c plbi vmalle1osnxs, x11
 d503223f c88fc psb csync
 d503349f cd27c pssbb
 d65f03c0 3c0f00 ret
 d65f01e0 3c0780 ret x15
 d65f03e0 3c0f80 ret xzr
 d65f0bff 3c2ffc retaa
+55185cdf 21737c retaasppc 0x1e67e4
+d65f0bf4 3c2fd0 retaasppcr x20
 d65f0fff 3c3ffc retab
+55322d9f 8b67c retabsppc 0x670cc
+d65f0ff9 3c3fe4 retabsppcr x25
 d50334ff cd3fc sb
 d503209f c827c sev
 d50320bf c82fc sevl
+d503265f c997c shuh
+d503267f c99fc shuh ph
 d40fc7a3 3f1e8c smc #0x7e3d
 d503477f d1dfc smstart
 d503437f d0dfc smstart sm
@@ -3141,6 +4042,9 @@ d503467f d19fc smstop
 d503427f d09fc smstop sm
 d503447f d11fc smstop za
 d503309f cc27c ssbb
+d503269f c9a7c stcph
+d503261f c987c stshh keep
+d503263f c98fc stshh strm
 d406a0a1 1a8284 svc #0x3505
 d50efa1f 3be87c sys #0x6, c15, c10, #0x0
 d50c6ee4 31bb90 sys #0x4, c6, c14, #0x7, x4
@@ -3157,14 +4061,44 @@ b7aa499f 29267c tbnz xzr, #0x35, 0x296fac
 36427e7f 9f9fc tbz wzr, #0x8, 0xa49c8
 b620935b 24d6c tbz x27, #0x24, 0x25fd4
 b69ce03f 3380fc tbz xzr, #0x33, 0x331d00
-d460c140 30500 tcancel #0x60a
-d503307f cc1fc tcommit
-d50e8702 3a1c08 tlbi alle3
-d50c838b 320e2c tlbi alle1is
-d50c9313 324c4c tlbi alle2isnxs
-d50c9706 325c18 tlbi alle2nxs
-d50c819e 320678 tlbi alle1os
-d50e9107 3a441c tlbi alle3osnxs
+d595c91a 172468 tchangeb x26, #0x48
+d596ca96 1b2a58 tchangeb x22, #0x54, nb
+d58402ba 100ae8 tchangeb x26, x21
+d5860375 180dd4 tchangeb x21, x27, nb
+d58403e7 100f9c tchangeb x7, xzr
+d58603fa 180fe8 tchangeb x26, xzr, nb
+d595a4bf 1692fc tchangeb xzr, #0x25
+d5975edf 1d7b7c tchangeb xzr, #0x76, nb
+d58400df 10037c tchangeb xzr, x6
+d586017f 1805fc tchangeb xzr, x11, nb
+d58403ff 100ffc tchangeb xzr, xzr
+d58603ff 180ffc tchangeb xzr, xzr, nb
+d5918c44 63110 tchangef x4, #0x62
+d593d768 f5da0 tchangef x8, #0x3b, nb
+d58001b7 6dc tchangef x23, x13
+d582026f 809bc tchangef x15, x19, nb
+d58003ed fb4 tchangef x13, xzr
+d58203e3 80f8c tchangef x3, xzr, nb
+d5901cbf 72fc tchangef xzr, #0x65
+d59339df ce77c tchangef xzr, #0x4e, nb
+d58001bf 6fc tchangef xzr, x13
+d582029f 80a7c tchangef xzr, x20, nb
+d58003ff ffc tchangef xzr, xzr
+d58203ff 80ffc tchangef xzr, xzr, nb
+d4e1cb80 72e00 tenter #0x5c
+d4e273c0 9cf00 tenter #0x1e, nb
+d6ff03e0 3c0f80 texit
+d6ff07e0 3c1f80 texit nb
+d50c879f 321e7c tlbi alle1
+d50e831f 3a0c7c tlbi alle3is
+d50c838b 320e2c tlbi alle1is, x11
+d50c939f 324e7c tlbi alle1isnxs
+d50c9313 324c4c tlbi alle2isnxs, x19
+d50c971f 325c7c tlbi alle2nxs
+d50c811f 32047c tlbi alle2os
+d50c819e 320678 tlbi alle1os, x30
+d50c911f 32447c tlbi alle2osnxs
+d50e9107 3a441c tlbi alle3osnxs, x7
 d5088747 221d1c tlbi aside1, x7
 d508875f 221d7c tlbi aside1, xzr
 d5088348 220d20 tlbi aside1is, x8
@@ -3201,10 +4135,8 @@ d50c848f 32123c tlbi ipas2le1os, x15
 d50c849f 32127c tlbi ipas2le1os, xzr
 d50c9480 325200 tlbi ipas2le1osnxs, x0
 d50c949f 32527c tlbi ipas2le1osnxs, xzr
-d50e878c 3a1e30 tlbi paall
-d50e9795 3a5e54 tlbi paallnxs
-d50e818b 3a062c tlbi paallos
-d50e9181 3a4604 tlbi paallosnxs
+d50e879f 3a1e7c tlbi paall
+d50e819f 3a067c tlbi paallos
 d50c844c 321130 tlbi ripas2e1, x12
 d50c845f 32117c tlbi ripas2e1, xzr
 d50c8041 320104 tlbi ripas2e1is, x1
@@ -3231,12 +4163,8 @@ d50c94e6 325398 tlbi ripas2le1osnxs, x6
 d50c94ff 3253fc tlbi ripas2le1osnxs, xzr
 d50e84f6 3a13d8 tlbi rpalos, x22
 d50e84ff 3a13fc tlbi rpalos, xzr
-d50e94e1 3a5384 tlbi rpalosnxs, x1
-d50e94ff 3a53fc tlbi rpalosnxs, xzr
 d50e8466 3a1198 tlbi rpaos, x6
 d50e847f 3a11fc tlbi rpaos, xzr
-d50e9467 3a519c tlbi rpaosnxs, x7
-d50e947f 3a51fc tlbi rpaosnxs, xzr
 d5088676 2219d8 tlbi rvaae1, x22
 d508867f 2219fc tlbi rvaae1, xzr
 d5088277 2209dc tlbi rvaae1is, x23
@@ -3333,54 +4261,36 @@ d50e81be 3a06f8 tlbi vale3os, x30
 d50e81bf 3a06fc tlbi vale3os, xzr
 d50891b9 2246e4 tlbi vale1osnxs, x25
 d50c91bf 3246fc tlbi vale2osnxs, xzr
-d508871d 221c74 tlbi vmalle1
-d5088318 220c60 tlbi vmalle1is
-d5089312 224c48 tlbi vmalle1isnxs
-d508971a 225c68 tlbi vmalle1nxs
-d5088114 220450 tlbi vmalle1os
-d5089101 224404 tlbi vmalle1osnxs
-d50c87c2 321f08 tlbi vmalls12e1
-d50c83dd 320f74 tlbi vmalls12e1is
-d50c93de 324f78 tlbi vmalls12e1isnxs
-d50c97cf 325f3c tlbi vmalls12e1nxs
-d50c81da 320768 tlbi vmalls12e1os
-d50c91d2 324748 tlbi vmalls12e1osnxs
-d54c8706 321c18 tlbip alle2, x6, x7
-d54c879e 321e78 tlbip alle1, x30, xzr
-d54e871f 3a1c7c tlbip alle3, xzr, xzr
-d54c8304 320c10 tlbip alle2is, x4, x5
-d54e831e 3a0c78 tlbip alle3is, x30, xzr
-d54e831f 3a0c7c tlbip alle3is, xzr, xzr
-d54e9300 3a4c00 tlbip alle3isnxs, x0, x1
-d54e931e 3a4c78 tlbip alle3isnxs, x30, xzr
-d54c939f 324e7c tlbip alle1isnxs, xzr, xzr
-d54e9716 3a5c58 tlbip alle3nxs, x22, x23
-d54e971e 3a5c78 tlbip alle3nxs, x30, xzr
-d54c979f 325e7c tlbip alle1nxs, xzr, xzr
-d54e8106 3a0418 tlbip alle3os, x6, x7
-d54e811e 3a0478 tlbip alle3os, x30, xzr
-d54c819f 32067c tlbip alle1os, xzr, xzr
-d54c910c 324430 tlbip alle2osnxs, x12, x13
-d54c911e 324478 tlbip alle2osnxs, x30, xzr
-d54e911f 3a447c tlbip alle3osnxs, xzr, xzr
-d5488754 221d50 tlbip aside1, x20, x21
-d548875e 221d78 tlbip aside1, x30, xzr
-d548875f 221d7c tlbip aside1, xzr, xzr
-d548834e 220d38 tlbip aside1is, x14, x15
-d548835e 220d78 tlbip aside1is, x30, xzr
-d548835f 220d7c tlbip aside1is, xzr, xzr
-d548935a 224d68 tlbip aside1isnxs, x26, x27
-d548935e 224d78 tlbip aside1isnxs, x30, xzr
-d548935f 224d7c tlbip aside1isnxs, xzr, xzr
-d5489742 225d08 tlbip aside1nxs, x2, x3
-d548975e 225d78 tlbip aside1nxs, x30, xzr
-d548975f 225d7c tlbip aside1nxs, xzr, xzr
-d548814c 220530 tlbip aside1os, x12, x13
-d548815e 220578 tlbip aside1os, x30, xzr
-d548815f 22057c tlbip aside1os, xzr, xzr
-d5489152 224548 tlbip aside1osnxs, x18, x19
-d548915e 224578 tlbip aside1osnxs, x30, xzr
-d548915f 22457c tlbip aside1osnxs, xzr, xzr
+d508871f 221c7c tlbi vmalle1
+d508831f 220c7c tlbi vmalle1is
+d5088318 220c60 tlbi vmalle1is, x24
+d508931f 224c7c tlbi vmalle1isnxs
+d5089312 224c48 tlbi vmalle1isnxs, x18
+d508971f 225c7c tlbi vmalle1nxs
+d508811f 22047c tlbi vmalle1os
+d5088114 220450 tlbi vmalle1os, x20
+d508911f 22447c tlbi vmalle1osnxs
+d5089101 224404 tlbi vmalle1osnxs, x1
+d50c87df 321f7c tlbi vmalls12e1
+d50c83df 320f7c tlbi vmalls12e1is
+d50c83dd 320f74 tlbi vmalls12e1is, x29
+d50c93df 324f7c tlbi vmalls12e1isnxs
+d50c93de 324f78 tlbi vmalls12e1isnxs, x30
+d50c97df 325f7c tlbi vmalls12e1nxs
+d50c81df 32077c tlbi vmalls12e1os
+d50c81da 320768 tlbi vmalls12e1os, x26
+d50c91df 32477c tlbi vmalls12e1osnxs
+d50c91d2 324748 tlbi vmalls12e1osnxs, x18
+d50c865f 32197c tlbi vmallws2e1
+d50c825f 32097c tlbi vmallws2e1is
+d50c825b 32096c tlbi vmallws2e1is, x27
+d50c925f 32497c tlbi vmallws2e1isnxs
+d50c9246 324918 tlbi vmallws2e1isnxs, x6
+d50c965f 32597c tlbi vmallws2e1nxs
+d50c855f 32157c tlbi vmallws2e1os
+d50c8546 321518 tlbi vmallws2e1os, x6
+d50c955f 32557c tlbi vmallws2e1osnxs
+d50c9551 325544 tlbi vmallws2e1osnxs, x17
 d54c8432 3210c8 tlbip ipas2e1, x18, x19
 d54c843e 3210f8 tlbip ipas2e1, x30, xzr
 d54c843f 3210fc tlbip ipas2e1, xzr, xzr
@@ -3417,18 +4327,6 @@ d54c849f 32127c tlbip ipas2le1os, xzr, xzr
 d54c9496 325258 tlbip ipas2le1osnxs, x22, x23
 d54c949e 325278 tlbip ipas2le1osnxs, x30, xzr
 d54c949f 32527c tlbip ipas2le1osnxs, xzr, xzr
-d54e8790 3a1e40 tlbip paall, x16, x17
-d54e879e 3a1e78 tlbip paall, x30, xzr
-d54e879f 3a1e7c tlbip paall, xzr, xzr
-d54e9786 3a5e18 tlbip paallnxs, x6, x7
-d54e979e 3a5e78 tlbip paallnxs, x30, xzr
-d54e979f 3a5e7c tlbip paallnxs, xzr, xzr
-d54e819a 3a0668 tlbip paallos, x26, x27
-d54e819e 3a0678 tlbip paallos, x30, xzr
-d54e819f 3a067c tlbip paallos, xzr, xzr
-d54e918e 3a4638 tlbip paallosnxs, x14, x15
-d54e919e 3a4678 tlbip paallosnxs, x30, xzr
-d54e919f 3a467c tlbip paallosnxs, xzr, xzr
 d54c8458 321160 tlbip ripas2e1, x24, x25
 d54c845e 321178 tlbip ripas2e1, x30, xzr
 d54c845f 32117c tlbip ripas2e1, xzr, xzr
@@ -3465,18 +4363,6 @@ d54c84ff 3213fc tlbip ripas2le1os, xzr, xzr
 d54c94f8 3253e0 tlbip ripas2le1osnxs, x24, x25
 d54c94fe 3253f8 tlbip ripas2le1osnxs, x30, xzr
 d54c94ff 3253fc tlbip ripas2le1osnxs, xzr, xzr
-d54e84e6 3a1398 tlbip rpalos, x6, x7
-d54e84fe 3a13f8 tlbip rpalos, x30, xzr
-d54e84ff 3a13fc tlbip rpalos, xzr, xzr
-d54e94e8 3a53a0 tlbip rpalosnxs, x8, x9
-d54e94fe 3a53f8 tlbip rpalosnxs, x30, xzr
-d54e94ff 3a53fc tlbip rpalosnxs, xzr, xzr
-d54e8470 3a11c0 tlbip rpaos, x16, x17
-d54e847e 3a11f8 tlbip rpaos, x30, xzr
-d54e847f 3a11fc tlbip rpaos, xzr, xzr
-d54e9476 3a51d8 tlbip rpaosnxs, x22, x23
-d54e947e 3a51f8 tlbip rpaosnxs, x30, xzr
-d54e947f 3a51fc tlbip rpaosnxs, xzr, xzr
 d5488670 2219c0 tlbip rvaae1, x16, x17
 d548867e 2219f8 tlbip rvaae1, x30, xzr
 d548867f 2219fc tlbip rvaae1, xzr, xzr
@@ -3621,49 +4507,9 @@ d54e81bf 3a06fc tlbip vale3os, xzr, xzr
 d54e91b8 3a46e0 tlbip vale3osnxs, x24, x25
 d54891be 2246f8 tlbip vale1osnxs, x30, xzr
 d54e91bf 3a46fc tlbip vale3osnxs, xzr, xzr
-d5488702 221c08 tlbip vmalle1, x2, x3
-d548871e 221c78 tlbip vmalle1, x30, xzr
-d548871f 221c7c tlbip vmalle1, xzr, xzr
-d5488300 220c00 tlbip vmalle1is, x0, x1
-d548831e 220c78 tlbip vmalle1is, x30, xzr
-d548831f 220c7c tlbip vmalle1is, xzr, xzr
-d5489304 224c10 tlbip vmalle1isnxs, x4, x5
-d548931e 224c78 tlbip vmalle1isnxs, x30, xzr
-d548931f 224c7c tlbip vmalle1isnxs, xzr, xzr
-d5489716 225c58 tlbip vmalle1nxs, x22, x23
-d548971e 225c78 tlbip vmalle1nxs, x30, xzr
-d548971f 225c7c tlbip vmalle1nxs, xzr, xzr
-d548810c 220430 tlbip vmalle1os, x12, x13
-d548811e 220478 tlbip vmalle1os, x30, xzr
-d548811f 22047c tlbip vmalle1os, xzr, xzr
-d5489102 224408 tlbip vmalle1osnxs, x2, x3
-d548911e 224478 tlbip vmalle1osnxs, x30, xzr
-d548911f 22447c tlbip vmalle1osnxs, xzr, xzr
-d54c87c0 321f00 tlbip vmalls12e1, x0, x1
-d54c87de 321f78 tlbip vmalls12e1, x30, xzr
-d54c87df 321f7c tlbip vmalls12e1, xzr, xzr
-d54c83d4 320f50 tlbip vmalls12e1is, x20, x21
-d54c83de 320f78 tlbip vmalls12e1is, x30, xzr
-d54c83df 320f7c tlbip vmalls12e1is, xzr, xzr
-d54c93c2 324f08 tlbip vmalls12e1isnxs, x2, x3
-d54c93de 324f78 tlbip vmalls12e1isnxs, x30, xzr
-d54c93df 324f7c tlbip vmalls12e1isnxs, xzr, xzr
-d54c97d0 325f40 tlbip vmalls12e1nxs, x16, x17
-d54c97de 325f78 tlbip vmalls12e1nxs, x30, xzr
-d54c97df 325f7c tlbip vmalls12e1nxs, xzr, xzr
-d54c81dc 320770 tlbip vmalls12e1os, x28, x29
-d54c81de 320778 tlbip vmalls12e1os, x30, xzr
-d54c81df 32077c tlbip vmalls12e1os, xzr, xzr
-d54c91da 324768 tlbip vmalls12e1osnxs, x26, x27
-d54c91de 324778 tlbip vmalls12e1osnxs, x30, xzr
-d54c91df 32477c tlbip vmalls12e1osnxs, xzr, xzr
 d50b72e5 2dcb94 trcit x5
 d50b72ff 2dcbfc trcit xzr
 d503225f c897c tsb csync
-d5233064 cc190 tstart x4
-d523307f cc1fc tstart xzr
-d523316e cc5b8 ttest x14
-d523317f cc5fc ttest xzr
 d503205f c817c wfe
 d5031013 c404c wfet x19
 d503101f c407c wfet xzr

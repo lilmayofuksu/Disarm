@@ -14,8 +14,6 @@ internal static class Arm64Barriers
                 return Create(Arm64Mnemonic.DSB, Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.BarrierOptionNxs, 16 | (crm & 0b1100)));
             case 0b010:
                 return Create(Arm64Mnemonic.CLREX, crm == 0b1111 ? default : Arm64Operand.FromImmediate(crm));
-            case 0b011 when crm == 0: //FEAT_TME
-                return Create(Arm64Mnemonic.TCOMMIT) with { MnemonicCategory = Arm64MnemonicCategory.System };
             case 0b100:
                 return Create(Arm64Mnemonic.DSB, Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.BarrierOption, crm));
             case 0b101:
