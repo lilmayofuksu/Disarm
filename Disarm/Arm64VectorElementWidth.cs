@@ -6,4 +6,6 @@ public enum Arm64VectorElementWidth
     H, //Half
     S, //Single
     D, //Double
+    Q, //Quad
+    None, //The arrangement of the operand tells the size, or there is none
 }

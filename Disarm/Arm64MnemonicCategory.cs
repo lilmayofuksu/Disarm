@@ -23,6 +23,7 @@ public enum Arm64MnemonicCategory
     PointerAuthentication, //FEAT_PAuth - Pointer Authentication Extension, PACGA etc
     Pstate,
     Return,
+    ScalableMatrixExtension, //FEAT_SME - Scalable Matrix Extension, SME instructions
     ScalableVectorExtension, //FEAT_SVE - Scalable Vector Extension, SVE instructions
     SimdComparison,
     SimdConstantToRegister, //FMOV, MOVI, etc

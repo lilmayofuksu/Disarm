@@ -4,8 +4,8 @@ namespace Disarm;
 
 public static class Arm64EnumExtensions
 {
-    public static bool IsSp(this Arm64Register register) => register is Arm64Register.X31 or Arm64Register.W31;
-    public static bool IsZr(this Arm64Register register) => register.IsSp();
+    public static bool IsSp(this Arm64Register register) => register is Arm64Register.SP or Arm64Register.WSP;
+    public static bool IsZr(this Arm64Register register) => register is Arm64Register.XZR or Arm64Register.WZR;
 
     public static Arm64ConditionCode Invert(this Arm64ConditionCode conditionCode) => conditionCode switch
     {
@@ -28,14 +28,23 @@ public static class Arm64EnumExtensions
 
     public static string ToDisassemblyString(this Arm64ArrangementSpecifier specifier) => specifier switch
     {
-        Arm64ArrangementSpecifier.OneD => "1D",
-        Arm64ArrangementSpecifier.TwoD => "2D",
-        Arm64ArrangementSpecifier.FourH => "4H",
-        Arm64ArrangementSpecifier.FourS => "4S",
-        Arm64ArrangementSpecifier.TwoS => "2S",
-        Arm64ArrangementSpecifier.EightH => "8H",
-        Arm64ArrangementSpecifier.EightB => "8B",
-        Arm64ArrangementSpecifier.SixteenB => "16B",
+        Arm64ArrangementSpecifier.OneD => "1d",
+        Arm64ArrangementSpecifier.TwoD => "2d",
+        Arm64ArrangementSpecifier.TwoH => "2h",
+        Arm64ArrangementSpecifier.FourH => "4h",
+        Arm64ArrangementSpecifier.FourS => "4s",
+        Arm64ArrangementSpecifier.TwoS => "2s",
+        Arm64ArrangementSpecifier.EightH => "8h",
+        Arm64ArrangementSpecifier.EightB => "8b",
+        Arm64ArrangementSpecifier.SixteenB => "16b",
+        Arm64ArrangementSpecifier.OneQ => "1q",
+        Arm64ArrangementSpecifier.FourB => "4b",
+        Arm64ArrangementSpecifier.TwoB => "2b",
+        Arm64ArrangementSpecifier.B => "b",
+        Arm64ArrangementSpecifier.H => "h",
+        Arm64ArrangementSpecifier.S => "s",
+        Arm64ArrangementSpecifier.D => "d",
+        Arm64ArrangementSpecifier.Q => "q",
         _ => throw new ArgumentOutOfRangeException(nameof(specifier), specifier, null)
     };
 }

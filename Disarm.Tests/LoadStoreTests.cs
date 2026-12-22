@@ -55,7 +55,7 @@ public class LoadStoreTests : BaseDisarmTest
         Assert.Equal(Arm64OperandKind.Memory, insn.Op1Kind);
         
         Assert.Equal(Arm64Register.X0, insn.Op0Reg);
-        Assert.Equal(Arm64Register.X31, insn.MemBase);
+        Assert.Equal(Arm64Register.XZR, insn.MemBase);
         Assert.Equal(0x30, insn.MemOffset);
         
         Assert.Equal(Arm64MemoryIndexMode.PostIndex, insn.MemIndexMode);

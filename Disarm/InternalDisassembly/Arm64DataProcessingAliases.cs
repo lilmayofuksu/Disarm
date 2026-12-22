@@ -1,10 +1,10 @@
 ﻿namespace Disarm.InternalDisassembly;
 
-internal static class Arm64Aliases
+internal static class Arm64DataProcessingAliases
 {
-    public static void CheckForAlias(ref Arm64Instruction instruction)
+    public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
     {
-        if (instruction.Mnemonic == Arm64Mnemonic.ORR && instruction.Op2Kind == Arm64OperandKind.Register && instruction.Op3Imm == 0 && instruction.Op1Reg is Arm64Register.X31 or Arm64Register.W31)
+        if (instruction.Mnemonic == Arm64Mnemonic.ORR && instruction.Op2Kind == Arm64OperandKind.Register && instruction.Op3Imm == 0 && instruction.Op1Reg is Arm64Register.XZR or Arm64Register.WZR)
         {
             //Change ORR R1, X31, R2, 0 to MOV R1, R2
             instruction.Mnemonic = Arm64Mnemonic.MOV;
@@ -25,9 +25,9 @@ internal static class Arm64Aliases
             return;
         }
 
-        if (instruction.Mnemonic == Arm64Mnemonic.ORR && instruction.Op2Kind == Arm64OperandKind.Immediate && instruction.Op1Reg is Arm64Register.X31 or Arm64Register.W31)
+        if (instruction.Mnemonic == Arm64Mnemonic.ORR && instruction.Op2Kind == Arm64OperandKind.Immediate && instruction.Op1Reg is Arm64Register.XZR or Arm64Register.WZR)
         {
-            var is64Bit = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.X31;
+            var is64Bit = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.XZR;
             var value = (ulong)instruction.Op2Imm;
             if (!is64Bit)
                 value &= uint.MaxValue;
@@ -55,7 +55,7 @@ internal static class Arm64Aliases
             //MOVZ/MOVN Rd, #imm16, LSL #s => MOV Rd, #resolved
             if (instruction.Mnemonic == Arm64Mnemonic.MOVN)
             {
-                var mask = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.X31 ? ulong.MaxValue : uint.MaxValue;
+                var mask = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.XZR ? ulong.MaxValue : uint.MaxValue;
                 instruction.Op1Imm = unchecked((long)(~(ulong)instruction.Op1Imm & mask));
             }
 
@@ -78,7 +78,7 @@ internal static class Arm64Aliases
             return;
         }
 
-        if (instruction.Mnemonic == Arm64Mnemonic.SUBS && instruction.Op0Kind == Arm64OperandKind.Register && instruction.Op0Reg is Arm64Register.W31 or Arm64Register.X31 && instruction.Op1Kind == Arm64OperandKind.Register && instruction.Op2Kind is Arm64OperandKind.Immediate or Arm64OperandKind.Register)
+        if (instruction.Mnemonic == Arm64Mnemonic.SUBS && instruction.Op0Kind == Arm64OperandKind.Register && instruction.Op0Reg is Arm64Register.WZR or Arm64Register.XZR && instruction.Op1Kind == Arm64OperandKind.Register && instruction.Op2Kind is Arm64OperandKind.Immediate or Arm64OperandKind.Register)
         {
             //SUBS W31, WXX, [IMM|RXX] => CMP WXX, [IMM|RXX]
             
@@ -100,7 +100,7 @@ internal static class Arm64Aliases
             return;
         }
 
-        if (instruction.Mnemonic is Arm64Mnemonic.MADD or Arm64Mnemonic.MSUB or Arm64Mnemonic.SMADDL or Arm64Mnemonic.UMADDL or Arm64Mnemonic.SMSUBL or Arm64Mnemonic.UMSUBL && instruction.Op3Reg is Arm64Register.X31 or Arm64Register.W31)
+        if (instruction.Mnemonic is Arm64Mnemonic.MADD or Arm64Mnemonic.MSUB or Arm64Mnemonic.SMADDL or Arm64Mnemonic.UMADDL or Arm64Mnemonic.SMSUBL or Arm64Mnemonic.UMSUBL && instruction.Op3Reg is Arm64Register.XZR or Arm64Register.WZR)
         {
             //multiply-accumulates with a zr accumulator are plain multiplies (or negated ones)
             instruction.Mnemonic = instruction.Mnemonic switch
@@ -120,7 +120,7 @@ internal static class Arm64Aliases
 
         if (instruction.Mnemonic == Arm64Mnemonic.CSINC && instruction.FinalOpConditionCode is not Arm64ConditionCode.AL and not Arm64ConditionCode.NV && instruction.Op2Kind == Arm64OperandKind.Register && instruction.Op1Kind == Arm64OperandKind.Register)
         {
-            if(instruction.Op2Reg.IsSp() && instruction.Op1Reg.IsSp())
+            if(instruction.Op2Reg.IsZr() && instruction.Op1Reg.IsZr())
             {
                 //CSINC Rd, SP, SP, COND => CSET Rd, !COND
                 instruction.FinalOpConditionCode = instruction.FinalOpConditionCode.Invert();
@@ -131,7 +131,7 @@ internal static class Arm64Aliases
                 instruction.Mnemonic = Arm64Mnemonic.CSET;
                 return;
             }
-            else if(!instruction.Op2Reg.IsSp() && !instruction.Op1Reg.IsSp() && instruction.Op1Reg == instruction.Op2Reg)
+            else if(!instruction.Op2Reg.IsZr() && !instruction.Op1Reg.IsZr() && instruction.Op1Reg == instruction.Op2Reg)
             {
                 //CSINC Rd, Rn, Rn, COND => CINC Rd, Rn, !COND
                 instruction.FinalOpConditionCode = instruction.FinalOpConditionCode.Invert();
@@ -145,7 +145,7 @@ internal static class Arm64Aliases
 
         if (instruction.Mnemonic == Arm64Mnemonic.CSNEG && instruction.FinalOpConditionCode is not Arm64ConditionCode.AL and not Arm64ConditionCode.NV
             && instruction.Op1Kind == Arm64OperandKind.Register && instruction.Op2Kind == Arm64OperandKind.Register
-            && !instruction.Op1Reg.IsSp() && instruction.Op1Reg == instruction.Op2Reg)
+            && !instruction.Op1Reg.IsZr() && instruction.Op1Reg == instruction.Op2Reg)
         {
             //CSNEG Rd, Rn, Rn, COND => CNEG Rd, Rn, !COND
             instruction.FinalOpConditionCode = instruction.FinalOpConditionCode.Invert();
@@ -173,7 +173,7 @@ internal static class Arm64Aliases
             var isSigned = instruction.Mnemonic == Arm64Mnemonic.SBFM;
             var immr = instruction.Op2Imm;
             var imms = instruction.Op3Imm;
-            var is64Bit = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.X31;
+            var is64Bit = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.XZR;
             var regSize = is64Bit ? 64 : 32;
 
             //shift left, only exists for ubfm. encoded as immr = -shift MOD regsize, imms = regsize-1-shift
@@ -237,7 +237,7 @@ internal static class Arm64Aliases
         {
             var immr = instruction.Op2Imm;
             var imms = instruction.Op3Imm;
-            var regSize = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.X31 ? 64 : 32;
+            var regSize = instruction.Op0Reg is >= Arm64Register.X0 and <= Arm64Register.XZR ? 64 : 32;
 
             if (imms >= immr)
             {

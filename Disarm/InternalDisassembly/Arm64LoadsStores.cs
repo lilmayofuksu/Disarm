@@ -15,10 +15,6 @@ internal static class Arm64LoadsStores
         //Unfortunately, this makes the code a bit ugly.
 
         //They are, at least, *somewhat* grouped by category using op0
-        if ((op0 & 0b1011) == 0 && op1 == 1)
-            //Mostly undefined instructions, but a couple of them are defined
-            return DisassembleAdvancedLoadStore(instruction);
-
         if (op0 == 0b1101 && op1 == 0 && op2 >> 1 == 1 && op3 >> 5 == 1)
             //Literally the only concretely defined value for op0, but it still needs others to match conditions - load/store memory tags
             return DisassembleLoadStoreMemoryTags(instruction);
@@ -49,26 +45,6 @@ internal static class Arm64LoadsStores
             0b11 => DisassembleLoadStoreRegisterOrAtomic(instruction), //various kinds of load/store register, or atomic memory operations
             _ => throw new("Loads/stores: Impossible op0 value")
         };
-    }
-
-    private static Arm64Instruction DisassembleAdvancedLoadStore(uint instruction)
-    {
-        var op2 = (instruction >> 23) & 0b11; //Bits 23-24
-        var op3 = (instruction >> 16) & 0b11_1111; //Bits 16-21
-
-        if (op2 == 0b00 && op3 == 0)
-            return Arm64Simd.LoadStoreMultipleStructures(instruction);
-
-        if (op2 == 0b01 && !op3.TestBit(5))
-            return Arm64Simd.LoadStoreMultipleStructuresPostIndexed(instruction);
-
-        if (op2 == 0b10 && (op3 & 0b1_1111) == 0)
-            return Arm64Simd.LoadStoreSingleStructure(instruction);
-
-        if (op2 == 0b11)
-            return Arm64Simd.LoadStoreSingleStructurePostIndexed(instruction);
-
-        throw new Arm64UndefinedInstructionException($"Advanced load/store: Congrats, you hit the minefield of undefined instructions. op2: {op2}, op3: {op3}");
     }
 
     private static Arm64Instruction DisassembleLoadStoreMemoryTags(uint instruction)

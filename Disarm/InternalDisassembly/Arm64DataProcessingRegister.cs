@@ -247,12 +247,11 @@ internal static class Arm64DataProcessingRegister
             Op0Kind = Arm64OperandKind.Register,
             Op1Kind = Arm64OperandKind.Register,
             Op2Kind = Arm64OperandKind.Register,
-            Op3Kind = Arm64OperandKind.Immediate,
             Op0Reg = regD,
             Op1Reg = regN,
             Op2Reg = regM,
-            Op3Imm = imm6,
-            Op3ShiftType = imm6 == 0 ? Arm64ShiftType.NONE : (Arm64ShiftType) shift,
+            Op2ShiftAmount = (int) imm6,
+            Op2ShiftType = imm6 == 0 ? Arm64ShiftType.NONE : (Arm64ShiftType) shift,
             MnemonicCategory = Arm64MnemonicCategory.Math
         };
     }
@@ -286,12 +285,11 @@ internal static class Arm64DataProcessingRegister
             Op0Kind = Arm64OperandKind.Register,
             Op1Kind = Arm64OperandKind.Register,
             Op2Kind = Arm64OperandKind.Register,
-            Op3Kind = shiftAmount == 0 ? Arm64OperandKind.None : Arm64OperandKind.Immediate,
             Op0Reg = regD,
             Op1Reg = regN,
             Op2Reg = regM,
-            Op3Imm = shiftAmount,
-            FinalOpShiftType = shiftAmount == 0 ? Arm64ShiftType.NONE : shift,
+            Op2ShiftAmount = (int) shiftAmount,
+            Op2ShiftType = shiftAmount == 0 ? Arm64ShiftType.NONE : shift,
             MnemonicCategory = Arm64MnemonicCategory.Math
         };
     }
@@ -333,12 +331,11 @@ internal static class Arm64DataProcessingRegister
             Op0Kind = Arm64OperandKind.Register,
             Op1Kind = Arm64OperandKind.Register,
             Op2Kind = Arm64OperandKind.Register,
-            Op3Kind = shift != 0 ? Arm64OperandKind.Immediate : Arm64OperandKind.None,
             Op0Reg = regD,
             Op1Reg = regN,
             Op2Reg = regM,
-            Op3Imm = shift,
-            FinalOpExtendType = extendType,
+            Op2ShiftAmount = (int) shift,
+            Op2ExtendType = extendType,
             MnemonicCategory = Arm64MnemonicCategory.Math
         };
     }

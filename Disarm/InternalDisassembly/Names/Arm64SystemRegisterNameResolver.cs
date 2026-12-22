@@ -1,9 +1,13 @@
-namespace Disarm.InternalDisassembly;
+﻿namespace Disarm.InternalDisassembly;
 
 //maps packed o0:op1:CRn:CRm:op2 encodings to architectural names
 internal static class Arm64SystemRegisterNameResolver
 {
-    public static string? Resolve(long encoding) => encoding switch
+    public static string? ResolveReadable(long encoding) => Resolve(encoding);
+
+    public static string? ResolveWritable(long encoding) => Resolve(encoding);
+
+    private static string? Resolve(long encoding) => encoding switch
     {
         0xC000 => "MIDR_EL1",
         0xC005 => "MPIDR_EL1",

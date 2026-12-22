@@ -32,10 +32,9 @@ internal static class Arm64DataProcessingImmediate
         //If ADRP, concat 12 0s on the end, giving a 33-bit value - 8GB range, +/- 4GB, 4kb aligned
         var immRaw = immhi << 2 | immlo;
 
+        long offset = Arm64CommonUtils.CorrectSignBit(immRaw, 21);
         if (hasP)
-            immRaw <<= 12;
-        
-        var imm21 = Arm64CommonUtils.CorrectSignBit(immRaw, hasP ? 33 : 21);
+            offset <<= 12;
 
         var mnemonic = hasP ? Arm64Mnemonic.ADRP : Arm64Mnemonic.ADR;
 
@@ -45,10 +44,9 @@ internal static class Arm64DataProcessingImmediate
         {
             Mnemonic = mnemonic,
             Op0Kind = Arm64OperandKind.Register,
-            //adrp is page-relative so the raw offset stays a plain immediate, adr is a straight pc offset
-            Op1Kind = hasP ? Arm64OperandKind.Immediate : Arm64OperandKind.ImmediatePcRelative,
+            Op1Kind = hasP ? Arm64OperandKind.ImmediatePageRelative : Arm64OperandKind.ImmediatePcRelative,
             Op0Reg = regD,
-            Op1Imm = imm21,
+            Op1Imm = offset,
             MnemonicCategory = Arm64MnemonicCategory.LoadAddress,
         };
     }

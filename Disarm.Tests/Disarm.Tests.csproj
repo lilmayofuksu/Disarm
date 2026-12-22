@@ -30,4 +30,9 @@
       <ProjectReference Include="..\Disarm\Disarm.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Compile Include="..\Disarm.Checker\AssemblyText.cs" Link="AssemblyText.cs" />
+      <None Include="Vectors\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
 </Project>

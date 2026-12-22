@@ -8,4 +8,7 @@ public enum Arm64ShiftType
     ROR, // Rotate right
     
     NONE,
+    
+    MSL, // Shift left, filling with ones
+    MUL, // Multiplied by the shift amount rather than shifted
 }

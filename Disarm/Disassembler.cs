@@ -181,22 +181,27 @@ public static class Disassembler
 
         try
         {
-            instruction = DisassembleSingleInstruction(rawInstruction, offset, options.RemapAliases);
+            instruction = DisassembleSingleInstruction(rawInstruction, options.RemapAliases);
             instruction.Address = virtualAddress + (ulong)offset;
+
+            if (instruction.Mnemonic == Arm64Mnemonic.INVALID && !options.ContinueOnError)
+                throw new Arm64UndefinedInstructionException("The encoding is not allocated");
         }
         catch (Arm64UndefinedInstructionException e)
         {
             if (!options.ContinueOnError)
                 throw new($"Encountered undefined instruction 0x{rawInstruction:X8} at offset {offset}. Undefined reason: {e.Message}", e);
 
-            instruction = new() { Mnemonic = Arm64Mnemonic.INVALID };
+            instruction = Arm64Instruction.Undefined;
+            instruction.Address = virtualAddress + (ulong)offset;
         }
         catch (Exception e)
         {
             if (!options.ContinueOnError)
                 throw new($"Unhandled and unexpected exception disassembling instruction 0x{rawInstruction:X8} at offset {offset}", e);
 
-            instruction = new() { Mnemonic = Arm64Mnemonic.INVALID };
+            instruction = Arm64Instruction.Undefined;
+            instruction.Address = virtualAddress + (ulong)offset;
         }
 
         if (options.ThrowOnUnimplemented && instruction.Mnemonic == Arm64Mnemonic.UNIMPLEMENTED)
@@ -207,7 +212,7 @@ public static class Disassembler
         return instruction;
     }
 
-    internal static Arm64Instruction DisassembleSingleInstruction(uint instruction, int offset = 0, bool remapAliases = true)
+    internal static Arm64Instruction DisassembleSingleInstruction(uint instruction, bool remapAliases = true)
     {
         //Top bit splits into reserved/normal instruction
         var isReserved = instruction >> 31 == 0;
@@ -224,16 +229,15 @@ public static class Disassembler
             if (op0 == 0 && op1 == 0)
                 return new Arm64Instruction() { Mnemonic = Arm64Mnemonic.UDF, Op0Kind = Arm64OperandKind.Immediate, Op0Imm = (instruction & 0xFFFF)};
             
-            throw new Arm64UndefinedInstructionException($"Encountered reserved group of instructions");
+            return Arm64Instruction.Undefined;
         }
 
         if (type is 0b0001 or 0b0011)
-            throw new Arm64UndefinedInstructionException($"Unallocated instruction type (bits 25-28 are 0b0001 or 0b0011)");
+            return Arm64Instruction.Undefined;
 
         var decoded = type switch
         {
-            //SME (Scalable Matrix Extension, Arm V9 only)
-            0 => throw new NotImplementedException($"SME instruction encountered at offset {offset}: 0x{instruction:X} - they are not implemented because Arm V9 is not supported"),
+            0 => Arm64Sme.Disassemble(instruction), //SME (Scalable Matrix Extension, ARM v9)
 
             0b0010 => Arm64Sve.Disassemble(instruction), //SVE (Scalable Vector Extension, ARM v8.2)
 
@@ -242,17 +246,47 @@ public static class Disassembler
             0b1010 or 0b1011 => DisassembleBranchExceptionSystemInstruction(instruction), //Branches/Exceptions/System instructions
 
             //Just need to be 0100, ignoring odd bits (X1X0) - so last bit must be 0 and 2nd from left must be 1, other two are irrelevant
-            0b1110 or 0b1100 or 0b0110 or 0b0100 => Arm64LoadsStores.Disassemble(instruction), //Loads/Stores 
+            0b1110 or 0b1100 or 0b0110 or 0b0100 => IsStructureLoadOrStore(instruction) ? Arm64StructureLoadsStores.Disassemble(instruction) : Arm64LoadsStores.Disassemble(instruction), //Loads/Stores 
 
             //For these two the first bit is irrelevant here
             0b1101 or 0b0101 => Arm64DataProcessingRegister.Disassemble(instruction), //Data processing: register
             _ => Arm64Simd.Disassemble(instruction), //Advanced SIMD data processing
         };
 
-        if (remapAliases)
-            Arm64Aliases.CheckForAlias(ref decoded);
+        if (remapAliases && decoded.Mnemonic is not (Arm64Mnemonic.INVALID or Arm64Mnemonic.UNIMPLEMENTED))
+            RemapAlias(ref decoded, instruction, type);
 
         return decoded;
+    }
+
+    private static bool IsStructureLoadOrStore(uint instruction) => (instruction & 0xBE000000) == 0x0C000000;
+
+    private static void RemapAlias(ref Arm64Instruction decoded, uint instruction, uint type)
+    {
+        switch (type)
+        {
+            case 0:
+                Arm64Sme.RemapAlias(ref decoded, instruction);
+                break;
+            case 0b0010:
+                Arm64Sve.RemapAlias(ref decoded, instruction);
+                break;
+            case 0b1000 or 0b1001 or 0b1101 or 0b0101:
+                Arm64DataProcessingAliases.RemapAlias(ref decoded, instruction);
+                break;
+            case 0b1010 or 0b1011:
+                Arm64SystemAliases.RemapAlias(ref decoded, instruction);
+                break;
+            case 0b1110 or 0b1100 or 0b0110 or 0b0100 when IsStructureLoadOrStore(instruction):
+                Arm64StructureLoadsStores.RemapAlias(ref decoded, instruction);
+                break;
+            case 0b1110 or 0b1100 or 0b0110 or 0b0100:
+                Arm64LoadStoreAliases.RemapAlias(ref decoded, instruction);
+                break;
+            default:
+                Arm64Simd.RemapAlias(ref decoded, instruction);
+                break;
+        }
     }
 
     //These methods are here because some of them are branches but some are various other kinds so we can't really delegate to one class

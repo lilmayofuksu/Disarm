@@ -63,9 +63,9 @@ internal static class Arm64System
             {
                 Mnemonic = Arm64Mnemonic.MSR,
                 MnemonicCategory = Arm64MnemonicCategory.System, 
-                Op0Kind = Arm64OperandKind.Immediate, // SystemReg,
+                Op0Kind = Arm64OperandKind.NamedImmediate,
                 Op1Kind = Arm64OperandKind.Register,
-                Op0Imm = systemreg,
+                Op0 = Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.WritableSystemRegister, systemreg),
                 Op1Reg = Arm64Register.X0 + rt
             } 
             : new() // MRS <Xt>, (<systemreg>|S<op0>_<op1>_<Cn>_<Cm>_<op2>)
@@ -73,9 +73,9 @@ internal static class Arm64System
                 Mnemonic = Arm64Mnemonic.MRS,
                 MnemonicCategory = Arm64MnemonicCategory.System, 
                 Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Immediate, // SystemReg,
+                Op1Kind = Arm64OperandKind.NamedImmediate,
                 Op0Reg = Arm64Register.X0 + rt,
-                Op1Imm = systemreg
+                Op1 = Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.ReadableSystemRegister, systemreg),
             };
     }
 
