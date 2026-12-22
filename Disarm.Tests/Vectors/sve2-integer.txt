@@ -1,551 +1,612 @@
-4550d000 34000 adclb z0.d, z0.d, z16.d
-4510d000 34000 adclb z0.s, z0.s, z16.s
-4550d400 35000 adclt z0.d, z0.d, z16.d
-4510d400 35000 adclt z0.s, z0.s, z16.s
-45606000 18000 addhnb z0.b, z0.h, z0.h
-45a06000 18000 addhnb z0.h, z0.s, z0.s
-45e06000 18000 addhnb z0.s, z0.d, z0.d
-45606400 19000 addhnt z0.b, z0.h, z0.h
-45a06400 19000 addhnt z0.h, z0.s, z0.s
-45e06400 19000 addhnt z0.s, z0.d, z0.d
-4411a000 68000 addp z0.b, p0/m, z0.b, z0.b
-4451a000 68000 addp z0.h, p0/m, z0.h, z0.h
-4491a000 68000 addp z0.s, p0/m, z0.s, z0.s
-4522e400 b9000 aesd z0.b, z0.b, z0.b
-4522e000 b8000 aese z0.b, z0.b, z0.b
-4520e400 39000 aesimc z0.b, z0.b
-4520e000 38000 aesmc z0.b, z0.b
-4510b400 2d000 bdep z0.b, z0.b, z16.b
-4550b400 2d000 bdep z0.h, z0.h, z16.h
-4580b400 2d000 bdep z0.s, z0.s, z0.s
-4510b000 2c000 bext z0.b, z0.b, z16.b
-4550b000 2c000 bext z0.h, z0.h, z16.h
-4580b000 2c000 bext z0.s, z0.s, z0.s
-4510b800 2e000 bgrp z0.b, z0.b, z16.b
-4550b800 2e000 bgrp z0.h, z0.h, z16.h
-4580b800 2e000 bgrp z0.s, z0.s, z0.s
-4500d800 36000 cadd z0.b, z0.b, z0.b, #90
-4540d800 36000 cadd z0.h, z0.h, z0.h, #90
-4580d800 36000 cadd z0.s, z0.s, z0.s, #90
-44c01000 4000 cdot z0.d, z0.h, z0.h, #0
-44e04000 10000 cdot z0.d, z0.h, z0.h[0], #0
-44801000 4000 cdot z0.s, z0.b, z0.b, #0
-44a04000 10000 cdot z0.s, z0.b, z0.b[0], #0
-44102000 8000 cmla z0.b, z0.b, z16.b, #0
-44502000 8000 cmla z0.h, z0.h, z16.h, #0
-44a06000 18000 cmla z0.h, z0.h, z0.h[0], #0
-44802000 8000 cmla z0.s, z0.s, z0.s, #0
-44e06000 18000 cmla z0.s, z0.s, z0.s[0], #0
-45109000 24000 eorbt z0.b, z0.b, z16.b
-45509000 24000 eorbt z0.h, z0.h, z16.h
-45809000 24000 eorbt z0.s, z0.s, z0.s
-45109400 25000 eortb z0.b, z0.b, z16.b
-45509400 25000 eortb z0.h, z0.h, z16.h
-45809400 25000 eortb z0.s, z0.s, z0.s
-45e0c000 30000 histcnt z0.d, p0/z, z0.d, z0.d
-45a0c000 30000 histcnt z0.s, p0/z, z0.s, z0.s
-4520a000 28000 histseg z0.b, z0.b, z0.b
-45208000 20000 match p0.b, p0/z, z0.b, z0.b
-45608000 20000 match p0.h, p0/z, z0.h, z0.h
-44e00800 2000 mla z0.d, z0.d, z0.d[0]
-44200800 2000 mla z0.h, z0.h, z0.h[0]
-44a00800 2000 mla z0.s, z0.s, z0.s[0]
-44e00c00 3000 mls z0.d, z0.d, z0.d[0]
-44200c00 3000 mls z0.h, z0.h, z0.h[0]
-44a00c00 3000 mls z0.s, z0.s, z0.s[0]
-44e0f800 3e000 mul z0.d, z0.d, z0.d[0]
-4420f800 3e000 mul z0.h, z0.h, z0.h[0]
-44a0f800 3e000 mul z0.s, z0.s, z0.s[0]
-45208010 20040 nmatch p0.b, p0/z, z0.b, z0.b
-45608010 20040 nmatch p0.h, p0/z, z0.h, z0.h
-45d06800 1a000 pmullb z0.d, z0.s, z16.s
-45506800 1a000 pmullb z0.h, z0.b, z16.b
-45106800 1a000 pmullb z0.q, z0.d, z16.d
-45d06c00 1b000 pmullt z0.d, z0.s, z16.s
-45506c00 1b000 pmullt z0.h, z0.b, z16.b
-45106c00 1b000 pmullt z0.q, z0.d, z16.d
-45606800 1a000 raddhnb z0.b, z0.h, z0.h
-45a06800 1a000 raddhnb z0.h, z0.s, z0.s
-45e06800 1a000 raddhnb z0.s, z0.d, z0.d
-45606c00 1b000 raddhnt z0.b, z0.h, z0.h
-45a06c00 1b000 raddhnt z0.h, z0.s, z0.s
-45e06c00 1b000 raddhnt z0.s, z0.d, z0.d
-4520f400 3d000 rax1 z0.d, z0.d, z0.d
-45281800 206000 rshrnb z0.b, z0.h, #0x8
-45301800 6000 rshrnb z0.h, z0.s, #0x10
-45601800 6000 rshrnb z0.s, z0.d, #0x20
-45281c00 207000 rshrnt z0.b, z0.h, #0x8
-45301c00 7000 rshrnt z0.h, z0.s, #0x10
-45601c00 7000 rshrnt z0.s, z0.d, #0x20
-45607800 1e000 rsubhnb z0.b, z0.h, z0.h
-45a07800 1e000 rsubhnb z0.h, z0.s, z0.s
-45e07800 1e000 rsubhnb z0.s, z0.d, z0.d
-45607c00 1f000 rsubhnt z0.b, z0.h, z0.h
-45a07c00 1f000 rsubhnt z0.h, z0.s, z0.s
-45e07c00 1f000 rsubhnt z0.s, z0.d, z0.d
-4510f800 3e000 saba z0.b, z0.b, z16.b
-4550f800 3e000 saba z0.h, z0.h, z16.h
-4580f800 3e000 saba z0.s, z0.s, z0.s
-45d0c000 30000 sabalb z0.d, z0.s, z16.s
-4550c000 30000 sabalb z0.h, z0.b, z16.b
-4580c000 30000 sabalb z0.s, z0.h, z0.h
-45d0c400 31000 sabalt z0.d, z0.s, z16.s
-4550c400 31000 sabalt z0.h, z0.b, z16.b
-4580c400 31000 sabalt z0.s, z0.h, z0.h
-45d03000 c000 sabdlb z0.d, z0.s, z16.s
-45503000 c000 sabdlb z0.h, z0.b, z16.b
-45803000 c000 sabdlb z0.s, z0.h, z0.h
-45d03400 d000 sabdlt z0.d, z0.s, z16.s
-45503400 d000 sabdlt z0.h, z0.b, z16.b
-45803400 d000 sabdlt z0.s, z0.h, z0.h
-44c4a000 128000 sadalp z0.d, p0/m, z0.s
-4444a000 128000 sadalp z0.h, p0/m, z0.b
-4484a000 128000 sadalp z0.s, p0/m, z0.h
-45d00000 0 saddlb z0.d, z0.s, z16.s
-45500000 0 saddlb z0.h, z0.b, z16.b
-45800000 0 saddlb z0.s, z0.h, z0.h
-45d08000 20000 saddlbt z0.d, z0.s, z16.s
-45508000 20000 saddlbt z0.h, z0.b, z16.b
-45808000 20000 saddlbt z0.s, z0.h, z0.h
-45d00400 1000 saddlt z0.d, z0.s, z16.s
-45500400 1000 saddlt z0.h, z0.b, z16.b
-45800400 1000 saddlt z0.s, z0.h, z0.h
-45d04000 10000 saddwb z0.d, z0.d, z16.s
-45504000 10000 saddwb z0.h, z0.h, z16.b
-45804000 10000 saddwb z0.s, z0.s, z0.h
-45d04400 11000 saddwt z0.d, z0.d, z16.s
-45504400 11000 saddwt z0.h, z0.h, z16.b
-45804400 11000 saddwt z0.s, z0.s, z0.h
-45d0d000 34000 sbclb z0.d, z0.d, z16.d
-4580d000 34000 sbclb z0.s, z0.s, z0.s
-45d0d400 35000 sbclt z0.d, z0.d, z16.d
-4580d400 35000 sbclt z0.s, z0.s, z0.s
-4410c000 30000 sclamp z0.b, z0.b, z16.b
-4450c000 30000 sclamp z0.h, z0.h, z16.h
-4480c000 30000 sclamp z0.s, z0.s, z0.s
-44c00000 0 sdot z0.d, z0.h, z0.h
-44e00000 0 sdot z0.d, z0.h, z0.h[0]
-44800000 0 sdot z0.s, z0.b, z0.b
-44a00000 0 sdot z0.s, z0.b, z0.b[0]
-4410c800 32000 sdot z0.s, z0.h, z16.h
-4480c800 32000 sdot z0.s, z0.h, z0.h[0]
-44108000 20000 shadd z0.b, p0/m, z0.b, z0.b
-44508000 20000 shadd z0.h, p0/m, z0.h, z0.h
-44908000 20000 shadd z0.s, p0/m, z0.s, z0.s
-45281000 204000 shrnb z0.b, z0.h, #0x8
-45301000 4000 shrnb z0.h, z0.s, #0x10
-45601000 4000 shrnb z0.s, z0.d, #0x20
-45281400 205000 shrnt z0.b, z0.h, #0x8
-45301400 5000 shrnt z0.h, z0.s, #0x10
-45601400 5000 shrnt z0.s, z0.d, #0x20
-44128000 a0000 shsub z0.b, p0/m, z0.b, z0.b
-44528000 a0000 shsub z0.h, p0/m, z0.h, z0.h
-44928000 a0000 shsub z0.s, p0/m, z0.s, z0.s
-44168000 1a0000 shsubr z0.b, p0/m, z0.b, z0.b
-44568000 1a0000 shsubr z0.h, p0/m, z0.h, z0.h
-44968000 1a0000 shsubr z0.s, p0/m, z0.s, z0.s
-4580f400 3d000 sli z0.d, z0.d, #0x0
-4510f400 3d000 sli z0.h, z0.h, #0x0
-4550f400 3d000 sli z0.s, z0.s, #0x10
-4523e000 f8000 sm4e z0.s, z0.s, z0.s
-4520f000 3c000 sm4ekey z0.s, z0.s, z0.s
-4414a000 128000 smaxp z0.b, p0/m, z0.b, z0.b
-4454a000 128000 smaxp z0.h, p0/m, z0.h, z0.h
-4494a000 128000 smaxp z0.s, p0/m, z0.s, z0.s
-4416a000 1a8000 sminp z0.b, p0/m, z0.b, z0.b
-4456a000 1a8000 sminp z0.h, p0/m, z0.h, z0.h
-4496a000 1a8000 sminp z0.s, p0/m, z0.s, z0.s
-44c04000 10000 smlalb z0.d, z0.s, z0.s
-44e08000 20000 smlalb z0.d, z0.s, z0.s[0]
-44504000 10000 smlalb z0.h, z0.b, z16.b
-44804000 10000 smlalb z0.s, z0.h, z0.h
-44a08000 20000 smlalb z0.s, z0.h, z0.h[0]
-44c04400 11000 smlalt z0.d, z0.s, z0.s
-44e08400 21000 smlalt z0.d, z0.s, z0.s[0]
-44504400 11000 smlalt z0.h, z0.b, z16.b
-44804400 11000 smlalt z0.s, z0.h, z0.h
-44a08400 21000 smlalt z0.s, z0.h, z0.h[0]
-44c05000 14000 smlslb z0.d, z0.s, z0.s
-44e0a000 28000 smlslb z0.d, z0.s, z0.s[0]
-44505000 14000 smlslb z0.h, z0.b, z16.b
-44805000 14000 smlslb z0.s, z0.h, z0.h
-44a0a000 28000 smlslb z0.s, z0.h, z0.h[0]
-44c05400 15000 smlslt z0.d, z0.s, z0.s
-44e0a400 29000 smlslt z0.d, z0.s, z0.s[0]
-44505400 15000 smlslt z0.h, z0.b, z16.b
-44805400 15000 smlslt z0.s, z0.h, z0.h
-44a0a400 29000 smlslt z0.s, z0.h, z0.h[0]
-45109800 26000 smmla z0.s, z0.b, z16.b
-45d07000 1c000 smullb z0.d, z0.s, z16.s
-44e0c000 30000 smullb z0.d, z0.s, z0.s[0]
-45507000 1c000 smullb z0.h, z0.b, z16.b
-45807000 1c000 smullb z0.s, z0.h, z0.h
-44a0c000 30000 smullb z0.s, z0.h, z0.h[0]
-45d07400 1d000 smullt z0.d, z0.s, z16.s
-44e0c400 31000 smullt z0.d, z0.s, z0.s[0]
-45507400 1d000 smullt z0.h, z0.b, z16.b
-45807400 1d000 smullt z0.s, z0.h, z0.h
-44a0c400 31000 smullt z0.s, z0.h, z0.h[0]
-4408a000 228000 sqabs z0.b, p0/m, z0.b
-4448a000 228000 sqabs z0.h, p0/m, z0.h
-4488a000 228000 sqabs z0.s, p0/m, z0.s
-44188000 220000 sqadd z0.b, p0/m, z0.b, z0.b
-44588000 220000 sqadd z0.h, p0/m, z0.h, z0.h
-44988000 220000 sqadd z0.s, p0/m, z0.s, z0.s
-4501d800 76000 sqcadd z0.b, z0.b, z0.b, #90
-4541d800 76000 sqcadd z0.h, z0.h, z0.h, #90
-4581d800 76000 sqcadd z0.s, z0.s, z0.s, #90
-45314000 50000 sqcvtn z0.h, { z0.s, z1.s }
-45315000 54000 sqcvtun z0.h, { z0.s, z1.s }
-44c06000 18000 sqdmlalb z0.d, z0.s, z0.s
-44e02000 8000 sqdmlalb z0.d, z0.s, z0.s[0]
-44506000 18000 sqdmlalb z0.h, z0.b, z16.b
-44806000 18000 sqdmlalb z0.s, z0.h, z0.h
-44a02000 8000 sqdmlalb z0.s, z0.h, z0.h[0]
-44c00800 2000 sqdmlalbt z0.d, z0.s, z0.s
-44500800 2000 sqdmlalbt z0.h, z0.b, z16.b
-44800800 2000 sqdmlalbt z0.s, z0.h, z0.h
-44c06400 19000 sqdmlalt z0.d, z0.s, z0.s
-44e02400 9000 sqdmlalt z0.d, z0.s, z0.s[0]
-44506400 19000 sqdmlalt z0.h, z0.b, z16.b
-44806400 19000 sqdmlalt z0.s, z0.h, z0.h
-44a02400 9000 sqdmlalt z0.s, z0.h, z0.h[0]
-44c06800 1a000 sqdmlslb z0.d, z0.s, z0.s
-44e03000 c000 sqdmlslb z0.d, z0.s, z0.s[0]
-44506800 1a000 sqdmlslb z0.h, z0.b, z16.b
-44806800 1a000 sqdmlslb z0.s, z0.h, z0.h
-44a03000 c000 sqdmlslb z0.s, z0.h, z0.h[0]
-44c00c00 3000 sqdmlslbt z0.d, z0.s, z0.s
-44500c00 3000 sqdmlslbt z0.h, z0.b, z16.b
-44800c00 3000 sqdmlslbt z0.s, z0.h, z0.h
-44c06c00 1b000 sqdmlslt z0.d, z0.s, z0.s
-44e03400 d000 sqdmlslt z0.d, z0.s, z0.s[0]
-44506c00 1b000 sqdmlslt z0.h, z0.b, z16.b
-44806c00 1b000 sqdmlslt z0.s, z0.h, z0.h
-44a03400 d000 sqdmlslt z0.s, z0.h, z0.h[0]
-44e0f000 3c000 sqdmulh z0.d, z0.d, z0.d[0]
-4420f000 3c000 sqdmulh z0.h, z0.h, z0.h[0]
-44a0f000 3c000 sqdmulh z0.s, z0.s, z0.s[0]
-45d06000 18000 sqdmullb z0.d, z0.s, z16.s
-44e0e000 38000 sqdmullb z0.d, z0.s, z0.s[0]
-45506000 18000 sqdmullb z0.h, z0.b, z16.b
-45806000 18000 sqdmullb z0.s, z0.h, z0.h
-44a0e000 38000 sqdmullb z0.s, z0.h, z0.h[0]
-45d06400 19000 sqdmullt z0.d, z0.s, z16.s
-44e0e400 39000 sqdmullt z0.d, z0.s, z0.s[0]
-45506400 19000 sqdmullt z0.h, z0.b, z16.b
-45806400 19000 sqdmullt z0.s, z0.h, z0.h
-44a0e400 39000 sqdmullt z0.s, z0.h, z0.h[0]
-4409a000 268000 sqneg z0.b, p0/m, z0.b
-4449a000 268000 sqneg z0.h, p0/m, z0.h
-4489a000 268000 sqneg z0.s, p0/m, z0.s
-44103000 c000 sqrdcmlah z0.b, z0.b, z16.b, #0
-44503000 c000 sqrdcmlah z0.h, z0.h, z16.h, #0
-44a07000 1c000 sqrdcmlah z0.h, z0.h, z0.h[0], #0
-44803000 c000 sqrdcmlah z0.s, z0.s, z0.s, #0
-44e07000 1c000 sqrdcmlah z0.s, z0.s, z0.s[0], #0
-44107000 1c000 sqrdmlah z0.b, z0.b, z16.b
-44e01000 4000 sqrdmlah z0.d, z0.d, z0.d[0]
-44507000 1c000 sqrdmlah z0.h, z0.h, z16.h
-44201000 4000 sqrdmlah z0.h, z0.h, z0.h[0]
-44807000 1c000 sqrdmlah z0.s, z0.s, z0.s
-44a01000 4000 sqrdmlah z0.s, z0.s, z0.s[0]
-44107400 1d000 sqrdmlsh z0.b, z0.b, z16.b
-44e01400 5000 sqrdmlsh z0.d, z0.d, z0.d[0]
-44507400 1d000 sqrdmlsh z0.h, z0.h, z16.h
-44201400 5000 sqrdmlsh z0.h, z0.h, z0.h[0]
-44807400 1d000 sqrdmlsh z0.s, z0.s, z0.s
-44a01400 5000 sqrdmlsh z0.s, z0.s, z0.s[0]
-44e0f400 3d000 sqrdmulh z0.d, z0.d, z0.d[0]
-4420f400 3d000 sqrdmulh z0.h, z0.h, z0.h[0]
-44a0f400 3d000 sqrdmulh z0.s, z0.s, z0.s[0]
-440a8000 2a0000 sqrshl z0.b, p0/m, z0.b, z0.b
-444a8000 2a0000 sqrshl z0.h, p0/m, z0.h, z0.h
-448a8000 2a0000 sqrshl z0.s, p0/m, z0.s, z0.s
-440e8000 3a0000 sqrshlr z0.b, p0/m, z0.b, z0.b
-444e8000 3a0000 sqrshlr z0.h, p0/m, z0.h, z0.h
-448e8000 3a0000 sqrshlr z0.s, p0/m, z0.s, z0.s
-45b02800 a000 sqrshrn z0.h, { z0.s, z1.s }, #0x10
-45282800 20a000 sqrshrnb z0.b, z0.h, #0x8
-45302800 a000 sqrshrnb z0.h, z0.s, #0x10
-45602800 a000 sqrshrnb z0.s, z0.d, #0x20
-45282c00 20b000 sqrshrnt z0.b, z0.h, #0x8
-45302c00 b000 sqrshrnt z0.h, z0.s, #0x10
-45602c00 b000 sqrshrnt z0.s, z0.d, #0x20
-45b00800 2000 sqrshrun z0.h, { z0.s, z1.s }, #0x10
-45280800 202000 sqrshrunb z0.b, z0.h, #0x8
-45300800 2000 sqrshrunb z0.h, z0.s, #0x10
-45600800 2000 sqrshrunb z0.s, z0.d, #0x20
-45280c00 203000 sqrshrunt z0.b, z0.h, #0x8
-45300c00 3000 sqrshrunt z0.h, z0.s, #0x10
-45600c00 3000 sqrshrunt z0.s, z0.d, #0x20
-44088000 220000 sqshl z0.b, p0/m, z0.b, z0.b
-44488000 220000 sqshl z0.h, p0/m, z0.h, z0.h
-44888000 220000 sqshl z0.s, p0/m, z0.s, z0.s
-440c8000 320000 sqshlr z0.b, p0/m, z0.b, z0.b
-444c8000 320000 sqshlr z0.h, p0/m, z0.h, z0.h
-448c8000 320000 sqshlr z0.s, p0/m, z0.s, z0.s
-45282000 208000 sqshrnb z0.b, z0.h, #0x8
-45302000 8000 sqshrnb z0.h, z0.s, #0x10
-45602000 8000 sqshrnb z0.s, z0.d, #0x20
-45282400 209000 sqshrnt z0.b, z0.h, #0x8
-45302400 9000 sqshrnt z0.h, z0.s, #0x10
-45602400 9000 sqshrnt z0.s, z0.d, #0x20
-45280000 200000 sqshrunb z0.b, z0.h, #0x8
-45300000 0 sqshrunb z0.h, z0.s, #0x10
-45600000 0 sqshrunb z0.s, z0.d, #0x20
-45280400 201000 sqshrunt z0.b, z0.h, #0x8
-45300400 1000 sqshrunt z0.h, z0.s, #0x10
-45600400 1000 sqshrunt z0.s, z0.d, #0x20
-441a8000 2a0000 sqsub z0.b, p0/m, z0.b, z0.b
-445a8000 2a0000 sqsub z0.h, p0/m, z0.h, z0.h
-449a8000 2a0000 sqsub z0.s, p0/m, z0.s, z0.s
-441e8000 3a0000 sqsubr z0.b, p0/m, z0.b, z0.b
-445e8000 3a0000 sqsubr z0.h, p0/m, z0.h, z0.h
-449e8000 3a0000 sqsubr z0.s, p0/m, z0.s, z0.s
-45284000 210000 sqxtnb z0.b, z0.h
-45304000 10000 sqxtnb z0.h, z0.s
-45604000 10000 sqxtnb z0.s, z0.d
-45284400 211000 sqxtnt z0.b, z0.h
-45304400 11000 sqxtnt z0.h, z0.s
-45604400 11000 sqxtnt z0.s, z0.d
-45285000 214000 sqxtunb z0.b, z0.h
-45305000 14000 sqxtunb z0.h, z0.s
-45605000 14000 sqxtunb z0.s, z0.d
-45285400 215000 sqxtunt z0.b, z0.h
-45305400 15000 sqxtunt z0.h, z0.s
-45605400 15000 sqxtunt z0.s, z0.d
-44148000 120000 srhadd z0.b, p0/m, z0.b, z0.b
-44548000 120000 srhadd z0.h, p0/m, z0.h, z0.h
-44948000 120000 srhadd z0.s, p0/m, z0.s, z0.s
-4580f000 3c000 sri z0.d, z0.d, #0x40
-4510f000 3c000 sri z0.h, z0.h, #0x10
-4550f000 3c000 sri z0.s, z0.s, #0x10
-44028000 a0000 srshl z0.b, p0/m, z0.b, z0.b
-44428000 a0000 srshl z0.h, p0/m, z0.h, z0.h
-44828000 a0000 srshl z0.s, p0/m, z0.s, z0.s
-44068000 1a0000 srshlr z0.b, p0/m, z0.b, z0.b
-44468000 1a0000 srshlr z0.h, p0/m, z0.h, z0.h
-44868000 1a0000 srshlr z0.s, p0/m, z0.s, z0.s
-4580e800 3a000 srsra z0.d, z0.d, #0x40
-4510e800 3a000 srsra z0.h, z0.h, #0x10
-4550e800 3a000 srsra z0.s, z0.s, #0x10
-4550a000 28000 sshllb z0.d, z0.s, #0x10
-4508a000 228000 sshllb z0.h, z0.b, #0x0
-4510a000 28000 sshllb z0.s, z0.h, #0x0
-4550a400 29000 sshllt z0.d, z0.s, #0x10
-4508a400 229000 sshllt z0.h, z0.b, #0x0
-4510a400 29000 sshllt z0.s, z0.h, #0x0
-4580e000 38000 ssra z0.d, z0.d, #0x40
-4510e000 38000 ssra z0.h, z0.h, #0x10
-4550e000 38000 ssra z0.s, z0.s, #0x10
-45d01000 4000 ssublb z0.d, z0.s, z16.s
-45501000 4000 ssublb z0.h, z0.b, z16.b
-45801000 4000 ssublb z0.s, z0.h, z0.h
-45d08800 22000 ssublbt z0.d, z0.s, z16.s
-45508800 22000 ssublbt z0.h, z0.b, z16.b
-45808800 22000 ssublbt z0.s, z0.h, z0.h
-45d01400 5000 ssublt z0.d, z0.s, z16.s
-45501400 5000 ssublt z0.h, z0.b, z16.b
-45801400 5000 ssublt z0.s, z0.h, z0.h
-45d08c00 23000 ssubltb z0.d, z0.s, z16.s
-45508c00 23000 ssubltb z0.h, z0.b, z16.b
-45808c00 23000 ssubltb z0.s, z0.h, z0.h
-45d05000 14000 ssubwb z0.d, z0.d, z16.s
-45505000 14000 ssubwb z0.h, z0.h, z16.b
-45805000 14000 ssubwb z0.s, z0.s, z0.h
-45d05400 15000 ssubwt z0.d, z0.d, z16.s
-45505400 15000 ssubwt z0.h, z0.h, z16.b
-45805400 15000 ssubwt z0.s, z0.s, z0.h
-45607000 1c000 subhnb z0.b, z0.h, z0.h
-45a07000 1c000 subhnb z0.h, z0.s, z0.s
-45e07000 1c000 subhnb z0.s, z0.d, z0.d
-45607400 1d000 subhnt z0.b, z0.h, z0.h
-45a07400 1d000 subhnt z0.h, z0.s, z0.s
-45e07400 1d000 subhnt z0.s, z0.d, z0.d
-44a01c00 7000 sudot z0.s, z0.b, z0.b[0]
-441c8000 320000 suqadd z0.b, p0/m, z0.b, z0.b
-445c8000 320000 suqadd z0.h, p0/m, z0.h, z0.h
-449c8000 320000 suqadd z0.s, p0/m, z0.s, z0.s
-4410f800 3e000 tblq z0.b, { z0.b }, z16.b
-4450f800 3e000 tblq z0.h, { z0.h }, z16.h
-4480f800 3e000 tblq z0.s, { z0.s }, z0.s
-4510fc00 3f000 uaba z0.b, z0.b, z16.b
-4550fc00 3f000 uaba z0.h, z0.h, z16.h
-4580fc00 3f000 uaba z0.s, z0.s, z0.s
-45d0c800 32000 uabalb z0.d, z0.s, z16.s
-4550c800 32000 uabalb z0.h, z0.b, z16.b
-4580c800 32000 uabalb z0.s, z0.h, z0.h
-45d0cc00 33000 uabalt z0.d, z0.s, z16.s
-4550cc00 33000 uabalt z0.h, z0.b, z16.b
-4580cc00 33000 uabalt z0.s, z0.h, z0.h
-45d03800 e000 uabdlb z0.d, z0.s, z16.s
-45503800 e000 uabdlb z0.h, z0.b, z16.b
-45803800 e000 uabdlb z0.s, z0.h, z0.h
-45d03c00 f000 uabdlt z0.d, z0.s, z16.s
-45503c00 f000 uabdlt z0.h, z0.b, z16.b
-45803c00 f000 uabdlt z0.s, z0.h, z0.h
-44c5a000 168000 uadalp z0.d, p0/m, z0.s
-4445a000 168000 uadalp z0.h, p0/m, z0.b
-4485a000 168000 uadalp z0.s, p0/m, z0.h
-45d00800 2000 uaddlb z0.d, z0.s, z16.s
-45500800 2000 uaddlb z0.h, z0.b, z16.b
-45800800 2000 uaddlb z0.s, z0.h, z0.h
-45d00c00 3000 uaddlt z0.d, z0.s, z16.s
-45500c00 3000 uaddlt z0.h, z0.b, z16.b
-45800c00 3000 uaddlt z0.s, z0.h, z0.h
-45d04800 12000 uaddwb z0.d, z0.d, z16.s
-45504800 12000 uaddwb z0.h, z0.h, z16.b
-45804800 12000 uaddwb z0.s, z0.s, z0.h
-45d04c00 13000 uaddwt z0.d, z0.d, z16.s
-45504c00 13000 uaddwt z0.h, z0.h, z16.b
-45804c00 13000 uaddwt z0.s, z0.s, z0.h
-4410c400 31000 uclamp z0.b, z0.b, z16.b
-4450c400 31000 uclamp z0.h, z0.h, z16.h
-4480c400 31000 uclamp z0.s, z0.s, z0.s
-44c00400 1000 udot z0.d, z0.h, z0.h
-44e00400 1000 udot z0.d, z0.h, z0.h[0]
-44800400 1000 udot z0.s, z0.b, z0.b
-44a00400 1000 udot z0.s, z0.b, z0.b[0]
-4410cc00 33000 udot z0.s, z0.h, z16.h
-4480cc00 33000 udot z0.s, z0.h, z0.h[0]
-44118000 60000 uhadd z0.b, p0/m, z0.b, z0.b
-44518000 60000 uhadd z0.h, p0/m, z0.h, z0.h
-44918000 60000 uhadd z0.s, p0/m, z0.s, z0.s
-44138000 e0000 uhsub z0.b, p0/m, z0.b, z0.b
-44538000 e0000 uhsub z0.h, p0/m, z0.h, z0.h
-44938000 e0000 uhsub z0.s, p0/m, z0.s, z0.s
-44178000 1e0000 uhsubr z0.b, p0/m, z0.b, z0.b
-44578000 1e0000 uhsubr z0.h, p0/m, z0.h, z0.h
-44978000 1e0000 uhsubr z0.s, p0/m, z0.s, z0.s
-4415a000 168000 umaxp z0.b, p0/m, z0.b, z0.b
-4455a000 168000 umaxp z0.h, p0/m, z0.h, z0.h
-4495a000 168000 umaxp z0.s, p0/m, z0.s, z0.s
-4417a000 1e8000 uminp z0.b, p0/m, z0.b, z0.b
-4457a000 1e8000 uminp z0.h, p0/m, z0.h, z0.h
-4497a000 1e8000 uminp z0.s, p0/m, z0.s, z0.s
-44c04800 12000 umlalb z0.d, z0.s, z0.s
-44e09000 24000 umlalb z0.d, z0.s, z0.s[0]
-44504800 12000 umlalb z0.h, z0.b, z16.b
-44804800 12000 umlalb z0.s, z0.h, z0.h
-44a09000 24000 umlalb z0.s, z0.h, z0.h[0]
-44c04c00 13000 umlalt z0.d, z0.s, z0.s
-44e09400 25000 umlalt z0.d, z0.s, z0.s[0]
-44504c00 13000 umlalt z0.h, z0.b, z16.b
-44804c00 13000 umlalt z0.s, z0.h, z0.h
-44a09400 25000 umlalt z0.s, z0.h, z0.h[0]
-44c05800 16000 umlslb z0.d, z0.s, z0.s
-44e0b000 2c000 umlslb z0.d, z0.s, z0.s[0]
-44505800 16000 umlslb z0.h, z0.b, z16.b
-44805800 16000 umlslb z0.s, z0.h, z0.h
-44a0b000 2c000 umlslb z0.s, z0.h, z0.h[0]
-44c05c00 17000 umlslt z0.d, z0.s, z0.s
-44e0b400 2d000 umlslt z0.d, z0.s, z0.s[0]
-44505c00 17000 umlslt z0.h, z0.b, z16.b
-44805c00 17000 umlslt z0.s, z0.h, z0.h
-44a0b400 2d000 umlslt z0.s, z0.h, z0.h[0]
-45d09800 26000 ummla z0.s, z0.b, z16.b
-45d07800 1e000 umullb z0.d, z0.s, z16.s
-44e0d000 34000 umullb z0.d, z0.s, z0.s[0]
-45507800 1e000 umullb z0.h, z0.b, z16.b
-45807800 1e000 umullb z0.s, z0.h, z0.h
-44a0d000 34000 umullb z0.s, z0.h, z0.h[0]
-45d07c00 1f000 umullt z0.d, z0.s, z16.s
-44e0d400 35000 umullt z0.d, z0.s, z0.s[0]
-45507c00 1f000 umullt z0.h, z0.b, z16.b
-45807c00 1f000 umullt z0.s, z0.h, z0.h
-44a0d400 35000 umullt z0.s, z0.h, z0.h[0]
-44198000 260000 uqadd z0.b, p0/m, z0.b, z0.b
-44598000 260000 uqadd z0.h, p0/m, z0.h, z0.h
-44998000 260000 uqadd z0.s, p0/m, z0.s, z0.s
-45314800 52000 uqcvtn z0.h, { z0.s, z1.s }
-440b8000 2e0000 uqrshl z0.b, p0/m, z0.b, z0.b
-444b8000 2e0000 uqrshl z0.h, p0/m, z0.h, z0.h
-448b8000 2e0000 uqrshl z0.s, p0/m, z0.s, z0.s
-440f8000 3e0000 uqrshlr z0.b, p0/m, z0.b, z0.b
-444f8000 3e0000 uqrshlr z0.h, p0/m, z0.h, z0.h
-448f8000 3e0000 uqrshlr z0.s, p0/m, z0.s, z0.s
-45b03800 e000 uqrshrn z0.h, { z0.s, z1.s }, #0x10
-45283800 20e000 uqrshrnb z0.b, z0.h, #0x8
-45303800 e000 uqrshrnb z0.h, z0.s, #0x10
-45603800 e000 uqrshrnb z0.s, z0.d, #0x20
-45283c00 20f000 uqrshrnt z0.b, z0.h, #0x8
-45303c00 f000 uqrshrnt z0.h, z0.s, #0x10
-45603c00 f000 uqrshrnt z0.s, z0.d, #0x20
-44098000 260000 uqshl z0.b, p0/m, z0.b, z0.b
-44498000 260000 uqshl z0.h, p0/m, z0.h, z0.h
-44898000 260000 uqshl z0.s, p0/m, z0.s, z0.s
-440d8000 360000 uqshlr z0.b, p0/m, z0.b, z0.b
-444d8000 360000 uqshlr z0.h, p0/m, z0.h, z0.h
-448d8000 360000 uqshlr z0.s, p0/m, z0.s, z0.s
-45283000 20c000 uqshrnb z0.b, z0.h, #0x8
-45303000 c000 uqshrnb z0.h, z0.s, #0x10
-45603000 c000 uqshrnb z0.s, z0.d, #0x20
-45283400 20d000 uqshrnt z0.b, z0.h, #0x8
-45303400 d000 uqshrnt z0.h, z0.s, #0x10
-45603400 d000 uqshrnt z0.s, z0.d, #0x20
-441b8000 2e0000 uqsub z0.b, p0/m, z0.b, z0.b
-445b8000 2e0000 uqsub z0.h, p0/m, z0.h, z0.h
-449b8000 2e0000 uqsub z0.s, p0/m, z0.s, z0.s
-441f8000 3e0000 uqsubr z0.b, p0/m, z0.b, z0.b
-445f8000 3e0000 uqsubr z0.h, p0/m, z0.h, z0.h
-449f8000 3e0000 uqsubr z0.s, p0/m, z0.s, z0.s
-45284800 212000 uqxtnb z0.b, z0.h
-45304800 12000 uqxtnb z0.h, z0.s
-45604800 12000 uqxtnb z0.s, z0.d
-45284c00 213000 uqxtnt z0.b, z0.h
-45304c00 13000 uqxtnt z0.h, z0.s
-45604c00 13000 uqxtnt z0.s, z0.d
-4480a000 28000 urecpe z0.s, p0/m, z0.s
-44158000 160000 urhadd z0.b, p0/m, z0.b, z0.b
-44558000 160000 urhadd z0.h, p0/m, z0.h, z0.h
-44958000 160000 urhadd z0.s, p0/m, z0.s, z0.s
-44038000 e0000 urshl z0.b, p0/m, z0.b, z0.b
-44438000 e0000 urshl z0.h, p0/m, z0.h, z0.h
-44838000 e0000 urshl z0.s, p0/m, z0.s, z0.s
-44078000 1e0000 urshlr z0.b, p0/m, z0.b, z0.b
-44478000 1e0000 urshlr z0.h, p0/m, z0.h, z0.h
-44878000 1e0000 urshlr z0.s, p0/m, z0.s, z0.s
-4481a000 68000 ursqrte z0.s, p0/m, z0.s
-4580ec00 3b000 ursra z0.d, z0.d, #0x40
-4510ec00 3b000 ursra z0.h, z0.h, #0x10
-4550ec00 3b000 ursra z0.s, z0.s, #0x10
-44807800 1e000 usdot z0.s, z0.b, z0.b
-44a01800 6000 usdot z0.s, z0.b, z0.b[0]
-4550a800 2a000 ushllb z0.d, z0.s, #0x10
-4508a800 22a000 ushllb z0.h, z0.b, #0x0
-4510a800 2a000 ushllb z0.s, z0.h, #0x0
-4550ac00 2b000 ushllt z0.d, z0.s, #0x10
-4508ac00 22b000 ushllt z0.h, z0.b, #0x0
-4510ac00 2b000 ushllt z0.s, z0.h, #0x0
-45809800 26000 usmmla z0.s, z0.b, z0.b
-441d8000 360000 usqadd z0.b, p0/m, z0.b, z0.b
-445d8000 360000 usqadd z0.h, p0/m, z0.h, z0.h
-449d8000 360000 usqadd z0.s, p0/m, z0.s, z0.s
-4580e400 39000 usra z0.d, z0.d, #0x40
-4510e400 39000 usra z0.h, z0.h, #0x10
-4550e400 39000 usra z0.s, z0.s, #0x10
-45d01800 6000 usublb z0.d, z0.s, z16.s
-45501800 6000 usublb z0.h, z0.b, z16.b
-45801800 6000 usublb z0.s, z0.h, z0.h
-45d01c00 7000 usublt z0.d, z0.s, z16.s
-45501c00 7000 usublt z0.h, z0.b, z16.b
-45801c00 7000 usublt z0.s, z0.h, z0.h
-45d05800 16000 usubwb z0.d, z0.d, z16.s
-45505800 16000 usubwb z0.h, z0.h, z16.b
-45805800 16000 usubwb z0.s, z0.s, z0.h
-45d05c00 17000 usubwt z0.d, z0.d, z16.s
-45505c00 17000 usubwt z0.h, z0.h, z16.b
-45805c00 17000 usubwt z0.s, z0.s, z0.h
-4410e800 3a000 uzpq1 z0.b, z0.b, z16.b
-4450e800 3a000 uzpq1 z0.h, z0.h, z16.h
-4480e800 3a000 uzpq1 z0.s, z0.s, z0.s
-4410ec00 3b000 uzpq2 z0.b, z0.b, z16.b
-4450ec00 3b000 uzpq2 z0.h, z0.h, z16.h
-4480ec00 3b000 uzpq2 z0.s, z0.s, z0.s
-4410e000 38000 zipq1 z0.b, z0.b, z16.b
-4450e000 38000 zipq1 z0.h, z0.h, z16.h
-4480e000 38000 zipq1 z0.s, z0.s, z0.s
-4410e400 39000 zipq2 z0.b, z0.b, z16.b
-4450e400 39000 zipq2 z0.h, z0.h, z16.h
-4480e400 39000 zipq2 z0.s, z0.s, z0.s
+455fd37b 3f4dec adclb z27.d, z27.d, z31.d
+4502d286 b4a18 adclb z6.s, z20.s, z2.s
+454fd522 3f5488 adclt z2.d, z9.d, z15.d
+450bd75a 2f5d68 adclt z26.s, z26.s, z11.s
+457060b4 182d0 addhnb z20.b, z5.h, z16.h
+45be6241 398904 addhnb z1.h, z18.s, z30.s
+45ff63c1 3d8f04 addhnb z1.s, z30.d, z31.d
+456264d4 99350 addhnt z20.b, z6.h, z2.h
+45a064db 1936c addhnt z27.h, z6.s, z0.s
+45fc66a2 319a88 addhnt z2.s, z21.d, z28.d
+4411a073 681cc addp z19.b, p0/m, z19.b, z3.b
+44d1aad6 6ab58 addp z22.d, p2/m, z22.d, z22.d
+4451a3b4 68ed0 addp z20.h, p0/m, z20.h, z29.h
+4491ad83 6b60c addp z3.s, p3/m, z3.s, z12.s
+4522e54f b953c aesd z15.b, z15.b, z10.b
+4522e146 b8518 aese z6.b, z6.b, z10.b
+4520e41f 3907c aesimc z31.b, z31.b
+4520e007 3801c aesmc z7.b, z7.b
+4500b426 2d098 bdep z6.b, z1.b, z0.b
+45c8b7b4 22ded0 bdep z20.d, z29.d, z8.d
+4547b713 1edc4c bdep z19.h, z24.h, z7.h
+459db689 36da24 bdep z9.s, z20.s, z29.s
+4511b283 6ca0c bext z3.b, z20.b, z17.b
+45ddb281 36ca04 bext z1.d, z20.d, z29.d
+4551b081 6c204 bext z1.h, z4.h, z17.h
+458cb0f7 32c3dc bext z23.s, z7.s, z12.s
+4514bb22 12ec88 bgrp z2.b, z25.b, z20.b
+45cab872 2ae1c8 bgrp z18.d, z3.d, z10.d
+4547b84a 1ee128 bgrp z10.h, z2.h, z7.h
+4582bb57 aed5c bgrp z23.s, z26.s, z2.s
+4500df7f 37dfc cadd z31.b, z31.b, z27.b, #270
+45c0db80 36e00 cadd z0.d, z0.d, z28.d, #90
+4540df90 37e40 cadd z16.h, z16.h, z28.h, #270
+4580dd62 37588 cadd z2.s, z2.s, z11.s, #270
+44d013bd 4ef4 cdot z29.d, z29.h, z16.h, #0
+44f841ac 2106b0 cdot z12.d, z13.h, z8.h[1], #0
+448d1c43 34710c cdot z3.s, z2.b, z13.b, #270
+44b34dd3 d374c cdot z19.s, z14.b, z3.b[2], #270
+44082ab0 20aac0 cmla z16.b, z21.b, z8.b, #180
+44c92e4d 24b934 cmla z13.d, z18.d, z9.d, #270
+44532bd0 caf40 cmla z16.h, z30.h, z19.h, #180
+44a66c1d 19b074 cmla z29.h, z0.h, z6.h[0], #270
+449322ab c8aac cmla z11.s, z21.s, z19.s, #0
+44fb68bd 2da2f4 cmla z29.s, z5.s, z11.s[1], #180
+451691a6 1a4698 eorbt z6.b, z13.b, z22.b
+45d89345 224d14 eorbt z5.d, z26.d, z24.d
+454290b7 a42dc eorbt z23.h, z5.h, z2.h
+459e9063 3a418c eorbt z3.s, z3.s, z30.s
+451c96ae 325ab8 eortb z14.b, z21.b, z28.b
+45db9653 2e594c eortb z19.d, z18.d, z27.d
+455896aa 225aa8 eortb z10.h, z21.h, z24.h
+459996fa 265be8 eortb z26.s, z23.s, z25.s
+45f3d1ab f46ac histcnt z11.d, p4/z, z13.d, z19.d
+45b2dafd b6bf4 histcnt z29.s, p6/z, z23.s, z18.s
+4535a111 168444 histseg z17.b, z8.b, z21.b
+45358149 160524 match p9.b, p0/z, z10.b, z21.b
+4569886f 2621bc match p15.h, p2/z, z3.h, z9.h
+44e408d0 102340 mla z16.d, z6.d, z4.d[0]
+44250909 142424 mla z9.h, z8.h, z5.h[0]
+44bc08a6 302298 mla z6.s, z5.s, z4.s[3]
+44f10cea 433a8 mls z10.d, z7.d, z1.d[1]
+447e0e59 383964 mls z25.h, z18.h, z6.h[7]
+44a10c37 430dc mls z23.s, z1.s, z1.s[0]
+44e8f9c9 23e724 mul z9.d, z14.d, z8.d[0]
+442cfa14 33e850 mul z20.h, z16.h, z4.h[1]
+44b6fa20 1be880 mul z0.s, z17.s, z6.s[2]
+45308391 20e44 nmatch p1.b, p0/z, z28.b, z16.b
+45739511 e5444 nmatch p1.h, p5/z, z8.h, z19.h
+45c468ce 11a338 pmullb z14.d, z6.s, z4.s
+45456843 15a10c pmullb z3.h, z2.b, z5.b
+45146a01 11a804 pmullb z1.q, z16.d, z20.d
+45de6e54 39b950 pmullt z20.d, z18.s, z30.s
+45586fe0 21bf80 pmullt z0.h, z31.b, z24.b
+45036ca8 db2a0 pmullt z8.q, z5.d, z3.d
+457869d0 21a740 raddhnb z16.b, z14.h, z24.h
+45bc6b61 31ad84 raddhnb z1.h, z27.s, z28.s
+45ec68c2 31a308 raddhnb z2.s, z6.d, z12.d
+456d6fa2 35be88 raddhnt z2.b, z29.h, z13.h
+45b76e00 1db800 raddhnt z0.h, z16.s, z23.s
+45e86edd 21bb74 raddhnt z29.s, z22.d, z8.d
+452af75e 2bdd78 rax1 z30.d, z26.d, z10.d
+452d1abb 346aec rshrnb z27.b, z21.h, #0x3
+45341b88 106e20 rshrnb z8.h, z28.s, #0xc
+456c1acb 306b2c rshrnb z11.s, z22.d, #0x14
+452e1c3f 3870fc rshrnt z31.b, z1.h, #0x2
+45351cc2 147308 rshrnt z2.h, z6.s, #0xb
+45741e0b 10782c rshrnt z11.s, z16.d, #0xc
+45777abe 1deaf8 rsubhnb z30.b, z21.h, z23.h
+45b27897 9e25c rsubhnb z23.h, z4.s, z18.s
+45e078c5 1e314 rsubhnb z5.s, z6.d, z0.d
+456a7f0a 29fc28 rsubhnt z10.b, z24.h, z10.h
+45a37f2b dfcac rsubhnt z11.h, z25.s, z3.s
+45f27e00 9f800 rsubhnt z0.s, z16.d, z18.d
+4501fae3 7eb8c saba z3.b, z23.b, z1.b
+45c0f91a 3e468 saba z26.d, z8.d, z0.d
+454af968 2be5a0 saba z8.h, z11.h, z10.h
+4596f861 1be184 saba z1.s, z3.s, z22.s
+45d3c2cc f0b30 sabalb z12.d, z22.s, z19.s
+4545c22c 1708b0 sabalb z12.h, z17.b, z5.b
+459cc1f5 3307d4 sabalb z21.s, z15.h, z28.h
+45c5c46a 1711a8 sabalt z10.d, z3.s, z5.s
+4557c746 1f1d18 sabalt z6.h, z26.b, z23.b
+4593c5bb f16ec sabalt z27.s, z13.h, z19.h
+45ce31e1 38c784 sabdlb z1.d, z15.s, z14.s
+4543329e cca78 sabdlb z30.h, z20.b, z3.b
+458f302a 3cc0a8 sabdlb z10.s, z1.h, z15.h
+45ca353c 28d4f0 sabdlt z28.d, z9.s, z10.s
+45403615 d854 sabdlt z21.h, z16.b, z0.b
+458034f6 d3d8 sabdlt z22.s, z7.h, z0.h
+44c4bfbc 12fef0 sadalp z28.d, p7/m, z29.s
+4444b618 12d860 sadalp z24.h, p5/m, z16.b
+4484b898 12e260 sadalp z24.s, p6/m, z4.h
+45da03af 280ebc saddlb z15.d, z29.s, z26.s
+455c02af 300abc saddlb z15.h, z21.b, z28.b
+458001b1 6c4 saddlb z17.s, z13.h, z0.h
+45c581b4 1606d0 saddlbt z20.d, z13.s, z5.s
+455980fb 2603ec saddlbt z27.h, z7.b, z25.b
+458c83b3 320ecc saddlbt z19.s, z29.h, z12.h
+45d904f3 2413cc saddlt z19.d, z7.s, z25.s
+455f0409 3c1024 saddlt z9.h, z0.b, z31.b
+45980676 2019d8 saddlt z22.s, z19.h, z24.h
+45c0420e 10838 saddwb z14.d, z16.d, z0.s
+455443ab 110eac saddwb z11.h, z29.h, z20.b
+458740e5 1d0394 saddwb z5.s, z7.s, z7.h
+45cf462a 3d18a8 saddwt z10.d, z17.d, z15.s
+4543464e d1938 saddwt z14.h, z18.h, z3.b
+4585456e 1515b8 saddwt z14.s, z11.s, z5.h
+45dbd2da 2f4b68 sbclb z26.d, z22.d, z27.d
+4588d1fa 2347e8 sbclb z26.s, z15.s, z8.s
+45ccd473 3351cc sbclt z19.d, z3.d, z12.d
+4585d5eb 1757ac sbclt z11.s, z15.s, z5.s
+4412c0b6 b02d8 sclamp z22.b, z5.b, z18.b
+44dcc1cb 33072c sclamp z11.d, z14.d, z28.d
+4456c2f1 1b0bc4 sclamp z17.h, z23.h, z22.h
+4484c012 130048 sclamp z18.s, z0.s, z4.s
+44d6029b 180a6c sdot z27.d, z20.h, z22.h
+44f2011d 80474 sdot z29.d, z8.h, z2.h[1]
+44810294 40a50 sdot z20.s, z20.b, z1.b
+44b60379 180de4 sdot z25.s, z27.b, z6.b[2]
+4414ca13 13284c sdot z19.s, z16.h, z20.h
+449bc88c 2f2230 sdot z12.s, z4.h, z3.h[3]
+44109949 26524 shadd z9.b, p6/m, z9.b, z10.b
+44d08bf2 22fc8 shadd z18.d, p2/m, z18.d, z31.d
+445084ca 21328 shadd z10.h, p1/m, z10.h, z6.h
+44908a5c 22970 shadd z28.s, p2/m, z28.s, z18.s
+452c101e 304078 shrnb z30.b, z0.h, #0x4
+45371330 1c4cc0 shrnb z16.h, z25.s, #0x9
+456010c3 430c shrnb z3.s, z6.d, #0x20
+452d16a5 345a94 shrnt z5.b, z21.h, #0x3
+45351621 145884 shrnt z1.h, z17.s, #0xb
+45601461 5184 shrnt z1.s, z3.d, #0x20
+4412907d a41f4 shsub z29.b, p4/m, z29.b, z3.b
+44d29363 a4d8c shsub z3.d, p4/m, z3.d, z27.d
+44529009 a4024 shsub z9.h, p4/m, z9.h, z0.h
+44928a25 a2894 shsub z5.s, p2/m, z5.s, z17.s
+44168ff8 1a3fe0 shsubr z24.b, p3/m, z24.b, z31.b
+44d68271 1a09c4 shsubr z17.d, p0/m, z17.d, z19.d
+44568af6 1a2bd8 shsubr z22.h, p2/m, z22.h, z23.h
+44968e35 1a38d4 shsubr z21.s, p3/m, z21.s, z17.s
+450af792 2bde48 sli z18.b, z28.b, #0x2
+458cf60f 33d83c sli z15.d, z16.d, #0xc
+4511f7ea 7dfa8 sli z10.h, z31.h, #0x1
+454af5f2 2bd7c8 sli z18.s, z15.s, #0xa
+4523e3b5 f8ed4 sm4e z21.s, z21.s, z29.s
+452ff1f6 3fc7d8 sm4ekey z22.s, z15.s, z15.s
+4414b58d 12d634 smaxp z13.b, p5/m, z13.b, z12.b
+44d4bd2e 12f4b8 smaxp z14.d, p7/m, z14.d, z9.d
+4454ab21 12ac84 smaxp z1.h, p2/m, z1.h, z25.h
+4494b23f 12c8fc smaxp z31.s, p4/m, z31.s, z17.s
+4416a005 1a8014 sminp z5.b, p0/m, z5.b, z0.b
+44d6a4fa 1a93e8 sminp z26.d, p1/m, z26.d, z7.d
+4456b254 1ac950 sminp z20.h, p4/m, z20.h, z18.h
+4496bdb0 1af6c0 sminp z16.s, p7/m, z16.s, z13.s
+44c3425d d0974 smlalb z29.d, z18.s, z3.s
+44fa8834 2a20d0 smlalb z20.d, z1.s, z10.s[3]
+44424066 90198 smlalb z6.h, z3.b, z2.b
+449641d3 19074c smlalb z19.s, z14.h, z22.h
+44b5898a 162628 smlalb z10.s, z12.h, z5.h[5]
+44cd4719 351c64 smlalt z25.d, z24.s, z13.s
+44f18f4f 63d3c smlalt z15.d, z26.s, z1.s[3]
+444c471e 311c78 smlalt z30.h, z24.b, z12.b
+4493455f d157c smlalt z31.s, z10.h, z19.h
+44ba8e8e 2a3a38 smlalt z14.s, z20.h, z2.h[7]
+44d65192 194648 smlslb z18.d, z12.s, z22.s
+44f0a324 28c90 smlslb z4.d, z25.s, z0.s[2]
+44435340 d4d00 smlslb z0.h, z26.b, z3.b
+448753e5 1d4f94 smlslb z5.s, z31.h, z7.h
+44bda1d2 368748 smlslb z18.s, z14.h, z5.h[6]
+44da544e 295138 smlslt z14.d, z2.s, z26.s
+44e0af77 2bddc smlslt z23.d, z27.s, z0.s[1]
+444b56ea 2d5ba8 smlslt z10.h, z23.b, z11.b
+449754a0 1d5280 smlslt z0.s, z5.h, z23.h
+44abac1a 2eb068 smlslt z26.s, z0.h, z3.h[3]
+45199b44 266d10 smmla z4.s, z26.b, z25.b
+45d472f8 11cbe0 smullb z24.d, z23.s, z20.s
+44f7cbb4 1f2ed0 smullb z20.d, z29.s, z7.s[3]
+455572e2 15cb88 smullb z2.h, z23.b, z21.b
+45807024 1c090 smullb z4.s, z1.h, z0.h
+44a6ca1f 1b287c smullb z31.s, z16.h, z6.h[1]
+45d47422 11d088 smullt z2.d, z1.s, z20.s
+44e6c5bf 1b16fc smullt z31.d, z13.s, z6.s[0]
+45467693 19da4c smullt z19.h, z20.b, z6.b
+45907522 1d488 smullt z2.s, z9.h, z16.h
+44a5cedf 173b7c smullt z31.s, z22.h, z5.h[1]
+4408a859 22a164 sqabs z25.b, p2/m, z2.b
+44c8be36 22f8d8 sqabs z22.d, p7/m, z17.d
+4448ac51 22b144 sqabs z17.h, p3/m, z2.h
+4488a850 22a140 sqabs z16.s, p2/m, z2.s
+44188186 220618 sqadd z6.b, p0/m, z6.b, z12.b
+44d887bc 221ef0 sqadd z28.d, p1/m, z28.d, z29.d
+44588418 221060 sqadd z24.h, p1/m, z24.h, z0.h
+449887cf 221f3c sqadd z15.s, p1/m, z15.s, z30.s
+4501d9d5 76754 sqcadd z21.b, z21.b, z14.b, #90
+45c1dc60 77180 sqcadd z0.d, z0.d, z3.d, #270
+4541d8d0 76340 sqcadd z16.h, z16.h, z6.h, #90
+4581de3f 778fc sqcadd z31.s, z31.s, z17.s, #270
+45314310 50c40 sqcvtn z16.h, { z24.s, z25.s }
+45315301 54c04 sqcvtun z1.h, { z24.s, z25.s }
+44db6283 2d8a0c sqdmlalb z3.d, z20.s, z27.s
+44e02141 8504 sqdmlalb z1.d, z10.s, z0.s[0]
+445a6215 298854 sqdmlalb z21.h, z16.b, z26.b
+448460eb 1183ac sqdmlalb z11.s, z7.h, z4.h
+44bb2bca 2caf28 sqdmlalb z10.s, z30.h, z3.h[7]
+44c40a25 102894 sqdmlalbt z5.d, z17.s, z4.s
+445c0876 3021d8 sqdmlalbt z22.h, z3.b, z28.b
+449d0ac0 342b00 sqdmlalbt z0.s, z22.h, z29.h
+44cb641d 2d9074 sqdmlalt z29.d, z0.s, z11.s
+44ed2f5d 34bd74 sqdmlalt z29.d, z26.s, z13.s[1]
+44406481 19204 sqdmlalt z1.h, z4.b, z0.b
+44806519 19464 sqdmlalt z25.s, z8.h, z0.h
+44a62e15 18b854 sqdmlalt z21.s, z16.h, z6.h[1]
+44c76b25 1dac94 sqdmlslb z5.d, z25.s, z7.s
+44fb3094 2cc250 sqdmlslb z20.d, z4.s, z11.s[2]
+445e680b 39a02c sqdmlslb z11.h, z0.b, z30.b
+448569d2 15a748 sqdmlslb z18.s, z14.h, z5.h
+44ad3911 34e444 sqdmlslb z17.s, z8.h, z5.h[3]
+44dd0d2e 3434b8 sqdmlslbt z14.d, z9.s, z29.s
+44470fdf 1c3f7c sqdmlslbt z31.h, z30.b, z7.b
+448e0fa1 383e84 sqdmlslbt z1.s, z29.h, z14.h
+44c96c15 25b054 sqdmlslt z21.d, z0.s, z9.s
+44e63d6e 18f5b8 sqdmlslt z14.d, z11.s, z6.s[1]
+444c6c3c 31b0f0 sqdmlslt z28.h, z1.b, z12.b
+44926c8f 9b23c sqdmlslt z15.s, z4.h, z18.h
+44ac34e6 30d398 sqdmlslt z6.s, z7.h, z4.h[2]
+44edf3d9 37cf64 sqdmulh z25.d, z30.d, z13.d[0]
+4475f1b0 17c6c0 sqdmulh z16.h, z13.h, z5.h[6]
+44a5f112 17c448 sqdmulh z18.s, z8.s, z5.s[0]
+45c0606b 181ac sqdmullb z11.d, z3.s, z0.s
+44efeb12 3fac48 sqdmullb z18.d, z24.s, z15.s[1]
+454460e1 118384 sqdmullb z1.h, z7.b, z4.b
+458b6057 2d815c sqdmullb z23.s, z2.h, z11.h
+44b8e0f2 2383c8 sqdmullb z18.s, z7.h, z0.h[6]
+45cc66dd 319b74 sqdmullt z29.d, z22.s, z12.s
+44f1e58a 79628 sqdmullt z10.d, z12.s, z1.s[2]
+45406687 19a1c sqdmullt z7.h, z20.b, z0.b
+45816653 5994c sqdmullt z19.s, z18.h, z1.h
+44a8ee5b 23b96c sqdmullt z27.s, z18.h, z0.h[3]
+4409aea3 26ba8c sqneg z3.b, p3/m, z21.b
+44c9afac 26beb0 sqneg z12.d, p3/m, z29.d
+4449aa63 26a98c sqneg z3.h, p2/m, z19.h
+4489afa9 26bea4 sqneg z9.s, p3/m, z29.s
+440833f6 20cfd8 sqrdcmlah z22.b, z31.b, z8.b, #0
+44d33934 ce4d0 sqrdcmlah z20.d, z9.d, z19.d, #180
+445e30c8 38c320 sqrdcmlah z8.h, z6.h, z30.h, #0
+44a3787f de1fc sqrdcmlah z31.h, z3.h, z3.h[0], #180
+448b3ebb 2cfaec sqrdcmlah z27.s, z21.s, z11.s, #270
+44fe740d 39d034 sqrdcmlah z13.s, z0.s, z14.s[1], #90
+440372e3 dcb8c sqrdmlah z3.b, z23.b, z3.b
+44d67180 19c600 sqrdmlah z0.d, z12.d, z22.d
+44e71165 1c4594 sqrdmlah z5.d, z11.d, z7.d[0]
+4440726e 1c9b8 sqrdmlah z14.h, z19.h, z0.h
+44221095 84254 sqrdmlah z21.h, z4.h, z2.h[0]
+449172e3 5cb8c sqrdmlah z3.s, z23.s, z17.s
+44a213cf 84f3c sqrdmlah z15.s, z30.s, z2.s[0]
+441076b1 1dac4 sqrdmlsh z17.b, z21.b, z16.b
+44c9746a 25d1a8 sqrdmlsh z10.d, z3.d, z9.d
+44fe17cd 385f34 sqrdmlsh z13.d, z30.d, z14.d[1]
+44427635 9d8d4 sqrdmlsh z21.h, z17.h, z2.h
+447b16bb 2c5aec sqrdmlsh z27.h, z21.h, z3.h[7]
+4485740f 15d03c sqrdmlsh z15.s, z0.s, z5.s
+44a114d9 45364 sqrdmlsh z25.s, z6.s, z1.s[0]
+44f0f5b8 3d6e0 sqrdmulh z24.d, z13.d, z0.d[1]
+4463f4f8 fd3e0 sqrdmulh z24.h, z7.h, z3.h[4]
+44a1f5a4 7d690 sqrdmulh z4.s, z13.s, z1.s[0]
+440a8871 2a21c4 sqrshl z17.b, p2/m, z17.b, z3.b
+44ca81fd 2a07f4 sqrshl z29.d, p0/m, z29.d, z15.d
+444a83ab 2a0eac sqrshl z11.h, p0/m, z11.h, z29.h
+448a8a33 2a28cc sqrshl z19.s, p2/m, z19.s, z17.s
+440e9b1f 3a6c7c sqrshlr z31.b, p6/m, z31.b, z24.b
+44ce9a24 3a6890 sqrshlr z4.d, p6/m, z4.d, z17.d
+444e9b5d 3a6d74 sqrshlr z29.h, p6/m, z29.h, z26.h
+448e877f 3a1dfc sqrshlr z31.s, p1/m, z31.s, z27.s
+45b62bc5 18af14 sqrshrn z5.h, { z30.s, z31.s }, #0xa
+452f2965 3ca594 sqrshrnb z5.b, z11.h, #0x1
+45302be1 af84 sqrshrnb z1.h, z31.s, #0x10
+457d2a9d 34aa74 sqrshrnb z29.s, z20.d, #0x3
+452a2e07 28b81c sqrshrnt z7.b, z16.h, #0x6
+453d2d29 34b4a4 sqrshrnt z9.h, z9.s, #0x3
+45722ee8 8bba0 sqrshrnt z8.s, z23.d, #0xe
+45b50a5a 142968 sqrshrun z26.h, { z18.s, z19.s }, #0xb
+452909bc 2426f0 sqrshrunb z28.b, z13.h, #0x7
+45330aa4 c2a90 sqrshrunb z4.h, z21.s, #0xd
+45700999 2664 sqrshrunb z25.s, z12.d, #0x10
+452e0f31 383cc4 sqrshrunt z17.b, z25.h, #0x2
+45380f56 203d58 sqrshrunt z22.h, z26.s, #0x8
+45790e8d 243a34 sqrshrunt z13.s, z20.d, #0x7
+44088f9f 223e7c sqshl z31.b, p3/m, z31.b, z28.b
+44c8842d 2210b4 sqshl z13.d, p1/m, z13.d, z1.d
+44488018 220060 sqshl z24.h, p0/m, z24.h, z0.h
+44889185 224614 sqshl z5.s, p4/m, z5.s, z12.s
+440c9931 3264c4 sqshlr z17.b, p6/m, z17.b, z9.b
+44cc9f71 327dc4 sqshlr z17.d, p7/m, z17.d, z27.d
+444c8653 32194c sqshlr z19.h, p1/m, z19.h, z18.h
+448c893d 3224f4 sqshlr z29.s, p2/m, z29.s, z9.s
+452a20f0 2883c0 sqshrnb z16.b, z7.h, #0x6
+4538233b 208cec sqshrnb z27.h, z25.s, #0x8
+456a2370 288dc0 sqshrnb z16.s, z27.d, #0x16
+452c26da 309b68 sqshrnt z26.b, z22.h, #0x4
+453c2721 309c84 sqshrnt z1.h, z25.s, #0x4
+457726a5 1c9a94 sqshrnt z5.s, z21.d, #0x9
+452d0119 340464 sqshrunb z25.b, z8.h, #0x3
+4532008a 80228 sqshrunb z10.h, z4.s, #0xe
+456d02a1 340a84 sqshrunb z1.s, z21.d, #0x13
+45280583 20160c sqshrunt z3.b, z12.h, #0x8
+453007f2 1fc8 sqshrunt z18.h, z31.s, #0x10
+45650732 141cc8 sqshrunt z18.s, z25.d, #0x1b
+441a9b2f 2a6cbc sqsub z15.b, p6/m, z15.b, z25.b
+44da8aee 2a2bb8 sqsub z14.d, p2/m, z14.d, z23.d
+445a8889 2a2224 sqsub z9.h, p2/m, z9.h, z4.h
+449a8ae2 2a2b88 sqsub z2.s, p2/m, z2.s, z23.s
+441e87f4 3a1fd0 sqsubr z20.b, p1/m, z20.b, z31.b
+44de833f 3a0cfc sqsubr z31.d, p0/m, z31.d, z25.d
+445e834a 3a0d28 sqsubr z10.h, p0/m, z10.h, z26.h
+449e8c43 3a310c sqsubr z3.s, p3/m, z3.s, z2.s
+452840e7 21039c sqxtnb z7.b, z7.h
+45304156 10558 sqxtnb z22.h, z10.s
+4560412e 104b8 sqxtnb z14.s, z9.d
+452846a6 211a98 sqxtnt z6.b, z21.h
+453047d7 11f5c sqxtnt z23.h, z30.s
+45604699 11a64 sqxtnt z25.s, z20.d
+452850c3 21430c sqxtunb z3.b, z6.h
+4530505e 14178 sqxtunb z30.h, z2.s
+456051a5 14694 sqxtunb z5.s, z13.d
+45285604 215810 sqxtunt z4.b, z16.h
+45305721 15c84 sqxtunt z1.h, z25.s
+45605685 15a14 sqxtunt z5.s, z20.d
+4414876c 121db0 srhadd z12.b, p1/m, z12.b, z27.b
+44d491ca 124728 srhadd z10.d, p4/m, z10.d, z14.d
+44548c99 123264 srhadd z25.h, p3/m, z25.h, z4.h
+449481f4 1207d0 srhadd z20.s, p0/m, z20.s, z15.s
+450bf06e 2fc1b8 sri z14.b, z3.b, #0x5
+45d4f038 13c0e0 sri z24.d, z1.d, #0xc
+4513f23c fc8f0 sri z28.h, z17.h, #0xd
+454af017 2bc05c sri z23.s, z0.s, #0x16
+44029e63 a798c srshl z3.b, p7/m, z3.b, z19.b
+44c28199 a0664 srshl z25.d, p0/m, z25.d, z12.d
+44428236 a08d8 srshl z22.h, p0/m, z22.h, z17.h
+448299af a66bc srshl z15.s, p6/m, z15.s, z13.s
+44068e72 1a39c8 srshlr z18.b, p3/m, z18.b, z19.b
+44c69880 1a6200 srshlr z0.d, p6/m, z0.d, z4.d
+44469467 1a519c srshlr z7.h, p5/m, z7.h, z3.h
+44869602 1a5808 srshlr z2.s, p5/m, z2.s, z16.s
+450cead2 33ab48 srsra z18.b, z22.b, #0x4
+459ee925 3ba494 srsra z5.d, z9.d, #0x22
+451fe9d2 3fa748 srsra z18.h, z14.h, #0x1
+454feba4 3fae90 srsra z4.s, z29.s, #0x11
+454da337 368cdc sshllb z23.d, z25.s, #0xd
+450ca00c 328030 sshllb z12.h, z0.b, #0x4
+4514a12e 1284b8 sshllb z14.s, z9.h, #0x4
+454ca7ac 329eb0 sshllt z12.d, z29.s, #0xc
+4509a672 2699c8 sshllt z18.h, z19.b, #0x1
+4513a6eb e9bac sshllt z11.s, z23.h, #0x3
+4508e149 238524 ssra z9.b, z10.b, #0x8
+45d4e28b 138a2c ssra z11.d, z20.d, #0xc
+4510e168 385a0 ssra z8.h, z11.h, #0x10
+455be096 2f8258 ssra z22.s, z4.s, #0x5
+45c11284 44a10 ssublb z4.d, z20.s, z1.s
+454813bb 204eec ssublb z27.h, z29.b, z8.b
+459d123b 3448ec ssublb z27.s, z17.h, z29.h
+45d78895 1e2254 ssublbt z21.d, z4.s, z23.s
+45588973 2225cc ssublbt z19.h, z11.b, z24.b
+45858992 162648 ssublbt z18.s, z12.h, z5.h
+45c715cd 1c5734 ssublt z13.d, z14.s, z7.s
+4548167b 2059ec ssublt z27.h, z19.b, z8.b
+4596145d 185174 ssublt z29.s, z2.h, z22.h
+45d78e6a 1e39a8 ssubltb z10.d, z19.s, z23.s
+455f8d62 3e3588 ssubltb z2.h, z11.b, z31.b
+45808f46 23d18 ssubltb z6.s, z26.h, z0.h
+45ce529c 394a70 ssubwb z28.d, z20.d, z14.s
+4552505a 94168 ssubwb z26.h, z2.h, z18.b
+458350b4 d42d0 ssubwb z20.s, z5.s, z3.h
+45d457e8 115fa0 ssubwt z8.d, z31.d, z20.s
+454d55a4 355690 ssubwt z4.h, z13.h, z13.b
+45935571 d55c4 ssubwt z17.s, z11.s, z19.h
+457b70ca 2dc328 subhnb z10.b, z6.h, z27.h
+45af71c6 3dc718 subhnb z6.h, z14.s, z15.s
+45ef719c 3dc670 subhnb z28.s, z12.d, z15.d
+4574776b 11ddac subhnt z11.b, z27.h, z20.h
+45b97441 25d104 subhnt z1.h, z2.s, z25.s
+45ff7465 3dd194 subhnt z5.s, z3.d, z31.d
+44a61c5f 18717c sudot z31.s, z2.b, z6.b[0]
+441c89a0 322680 suqadd z0.b, p2/m, z0.b, z13.b
+44dc861c 321870 suqadd z28.d, p1/m, z28.d, z16.d
+445c81d9 320764 suqadd z25.h, p0/m, z25.h, z14.h
+449c8404 321010 suqadd z4.s, p1/m, z4.s, z0.s
+440bfbe7 2fef9c tblq z7.b, { z31.b }, z11.b
+44d8fa82 23ea08 tblq z2.d, { z20.d }, z24.d
+4458fb2d 23ecb4 tblq z13.h, { z25.h }, z24.h
+4482f8b3 be2cc tblq z19.s, { z5.s }, z2.s
+450efccd 3bf334 uaba z13.b, z6.b, z14.b
+45dffc8c 3ff230 uaba z12.d, z4.d, z31.d
+454bff49 2ffd24 uaba z9.h, z26.h, z11.h
+4595feb0 17fac0 uaba z16.s, z21.s, z21.s
+45d7c98d 1f2634 uabalb z13.d, z12.s, z23.s
+454ac9c7 2b271c uabalb z7.h, z14.b, z10.b
+4580c8c2 32308 uabalb z2.s, z6.h, z0.h
+45d7cd6b 1f35ac uabalt z11.d, z11.s, z23.s
+4549cdb7 2736dc uabalt z23.h, z13.b, z9.b
+4582cd6c b35b0 uabalt z12.s, z11.h, z2.h
+45c13bdc 4ef70 uabdlb z28.d, z30.s, z1.s
+4558391b 20e46c uabdlb z27.h, z8.b, z24.b
+459f3895 3ce254 uabdlb z21.s, z4.h, z31.h
+45d73e19 1cf864 uabdlt z25.d, z16.s, z23.s
+45463f1a 18fc68 uabdlt z26.h, z24.b, z6.b
+45873e1d 1cf874 uabdlt z29.s, z16.h, z7.h
+44c5bb4b 16ed2c uadalp z11.d, p6/m, z26.s
+4445a54c 169530 uadalp z12.h, p1/m, z10.b
+4485abc2 16af08 uadalp z2.s, p2/m, z30.h
+45c809e8 2027a0 uaddlb z8.d, z15.s, z8.s
+45560869 1821a4 uaddlb z9.h, z3.b, z22.b
+459309c5 c2714 uaddlb z5.s, z14.h, z19.h
+45db0d17 2c345c uaddlt z23.d, z8.s, z27.s
+45470f25 1c3c94 uaddlt z5.h, z25.b, z7.b
+459d0d69 3435a4 uaddlt z9.s, z11.h, z29.h
+45ca4b41 292d04 uaddwb z1.d, z26.d, z10.s
+45514872 521c8 uaddwb z18.h, z3.h, z17.b
+459c4a72 3129c8 uaddwb z18.s, z19.s, z28.h
+45db4ca2 2d3288 uaddwt z2.d, z5.d, z27.s
+45414d02 53408 uaddwt z2.h, z8.h, z1.b
+45844dc6 113718 uaddwt z6.s, z14.s, z4.h
+4408c4c5 231314 uclamp z5.b, z6.b, z8.b
+44d6c6ca 1b1b28 uclamp z10.d, z22.d, z22.d
+4452c75d b1d74 uclamp z29.h, z26.h, z18.h
+449ec551 3b1544 uclamp z17.s, z10.s, z30.s
+44d10751 41d44 udot z17.d, z26.h, z17.h
+44f107c9 41f24 udot z9.d, z30.h, z1.h[1]
+44910546 41518 udot z6.s, z10.b, z17.b
+44bf0485 3c1214 udot z5.s, z4.b, z7.b[3]
+4403cdfc f37f0 udot z28.s, z15.h, z3.h
+448dcee1 373b84 udot z1.s, z23.h, z5.h[1]
+4411864a 61928 uhadd z10.b, p1/m, z10.b, z18.b
+44d189da 62768 uhadd z26.d, p2/m, z26.d, z14.d
+44519354 64d50 uhadd z20.h, p4/m, z20.h, z26.h
+44918438 610e0 uhadd z24.s, p1/m, z24.s, z1.s
+441398bb e62ec uhsub z27.b, p6/m, z27.b, z5.b
+44d39bbd e6ef4 uhsub z29.d, p6/m, z29.d, z29.d
+44539f08 e7c20 uhsub z8.h, p7/m, z8.h, z24.h
+449387f1 e1fc4 uhsub z17.s, p1/m, z17.s, z31.s
+44179960 1e6580 uhsubr z0.b, p6/m, z0.b, z11.b
+44d79f68 1e7da0 uhsubr z8.d, p7/m, z8.d, z27.d
+44579040 1e4100 uhsubr z0.h, p4/m, z0.h, z2.h
+4497843a 1e10e8 uhsubr z26.s, p1/m, z26.s, z1.s
+4415a2fc 168bf0 umaxp z28.b, p0/m, z28.b, z23.b
+44d5a28c 168a30 umaxp z12.d, p0/m, z12.d, z20.d
+4455ae6e 16b9b8 umaxp z14.h, p3/m, z14.h, z19.h
+4495a83b 16a0ec umaxp z27.s, p2/m, z27.s, z1.s
+4417a9ef 1ea7bc uminp z15.b, p2/m, z15.b, z15.b
+44d7b569 1ed5a4 uminp z9.d, p5/m, z9.d, z11.d
+4457ba6a 1ee9a8 uminp z10.h, p6/m, z10.h, z19.h
+4497a4e8 1e93a0 uminp z8.s, p1/m, z8.s, z7.s
+44de48ea 3923a8 umlalb z10.d, z7.s, z30.s
+44f7985f 1e617c umlalb z31.d, z2.s, z7.s[3]
+444c4ade 312b78 umlalb z30.h, z22.b, z12.b
+44984b6b 212dac umlalb z11.s, z27.h, z24.h
+44a6984f 1a613c umlalb z15.s, z2.h, z6.h[1]
+44c04cf8 133e0 umlalt z24.d, z7.s, z0.s
+44e99dfe 2677f8 umlalt z30.d, z15.s, z9.s[1]
+44504e26 13898 umlalt z6.h, z17.b, z16.b
+44964c2d 1930b4 umlalt z13.s, z1.h, z22.h
+44ae9e0a 3a7828 umlalt z10.s, z16.h, z6.h[3]
+44c059a1 16684 umlslb z1.d, z13.s, z0.s
+44e1b0e3 6c38c umlslb z3.d, z7.s, z1.s[0]
+44495a5f 25697c umlslb z31.h, z18.b, z9.b
+44945957 11655c umlslb z23.s, z10.h, z20.h
+44beb88d 3ae234 umlslb z13.s, z4.h, z6.h[7]
+44d25f01 97c04 umlslt z1.d, z24.s, z18.s
+44fabd77 2af5dc umlslt z23.d, z11.s, z10.s[3]
+44475c91 1d7244 umlslt z17.h, z4.b, z7.b
+448a5ea7 297a9c umlslt z7.s, z21.h, z10.h
+44b7bc19 1ef064 umlslt z25.s, z0.h, z7.h[5]
+45de9ac8 3a6b20 ummla z8.s, z22.b, z30.b
+45d77937 1de4dc umullb z23.d, z9.s, z23.s
+44ecd863 33618c umullb z3.d, z3.s, z12.s[1]
+4557788e 1de238 umullb z14.h, z4.b, z23.b
+458f7986 3de618 umullb z6.s, z12.h, z15.h
+44b2daeb b6bac umullb z11.s, z23.h, z2.h[5]
+45da7edb 29fb6c umullt z27.d, z22.s, z26.s
+44e3d74f f5d3c umullt z15.d, z26.s, z3.s[0]
+455f7ee9 3dfba4 umullt z9.h, z23.b, z31.b
+45817c89 5f224 umullt z9.s, z4.h, z1.h
+44add576 3755d8 umullt z22.s, z11.h, z5.h[2]
+44198e28 2638a0 uqadd z8.b, p3/m, z8.b, z17.b
+44d996f5 265bd4 uqadd z21.d, p5/m, z21.d, z23.d
+4459856c 2615b0 uqadd z12.h, p1/m, z12.h, z11.h
+44998d12 263448 uqadd z18.s, p3/m, z18.s, z8.s
+45314912 52448 uqcvtn z18.h, { z8.s, z9.s }
+440b871f 2e1c7c uqrshl z31.b, p1/m, z31.b, z24.b
+44cb9067 2e419c uqrshl z7.d, p4/m, z7.d, z3.d
+444b9ba8 2e6ea0 uqrshl z8.h, p6/m, z8.h, z29.h
+448b811a 2e0468 uqrshl z26.s, p0/m, z26.s, z8.s
+440f8f3f 3e3cfc uqrshlr z31.b, p3/m, z31.b, z25.b
+44cf8760 3e1d80 uqrshlr z0.d, p1/m, z0.d, z27.d
+444f9b26 3e6c98 uqrshlr z6.h, p6/m, z6.h, z25.h
+448f9705 3e5c14 uqrshlr z5.s, p5/m, z5.s, z24.s
+45bc384d 30e134 uqrshrn z13.h, { z2.s, z3.s }, #0x4
+452c3bce 30ef38 uqrshrnb z14.b, z30.h, #0x4
+45303a9e ea78 uqrshrnb z30.h, z20.s, #0x10
+45723a50 8e940 uqrshrnb z16.s, z18.d, #0xe
+45283ed4 20fb50 uqrshrnt z20.b, z22.h, #0x8
+45373f90 1cfe40 uqrshrnt z16.h, z28.s, #0x9
+45703cb9 f2e4 uqrshrnt z25.s, z5.d, #0x10
+440988f9 2623e4 uqshl z25.b, p2/m, z25.b, z7.b
+44c99a9a 266a68 uqshl z26.d, p6/m, z26.d, z20.d
+4449849b 26126c uqshl z27.h, p1/m, z27.h, z4.h
+4489973b 265cec uqshl z27.s, p5/m, z27.s, z25.s
+440d80b8 3602e0 uqshlr z24.b, p0/m, z24.b, z5.b
+44cd9d87 36761c uqshlr z7.d, p7/m, z7.d, z12.d
+444d84cd 361334 uqshlr z13.h, p1/m, z13.h, z6.h
+448d948e 365238 uqshlr z14.s, p5/m, z14.s, z4.s
+452e32f8 38cbe0 uqshrnb z24.b, z23.h, #0x2
+453930ad 24c2b4 uqshrnb z13.h, z5.s, #0x7
+45783226 20c898 uqshrnb z6.s, z17.d, #0x8
+452a3483 28d20c uqshrnt z3.b, z4.h, #0x6
+45383614 20d850 uqshrnt z20.h, z16.s, #0x8
+456d3500 34d400 uqshrnt z0.s, z8.d, #0x13
+441b9f33 2e7ccc uqsub z19.b, p7/m, z19.b, z25.b
+44db989f 2e627c uqsub z31.d, p6/m, z31.d, z4.d
+445b8432 2e10c8 uqsub z18.h, p1/m, z18.h, z1.h
+449b8e7a 2e39e8 uqsub z26.s, p3/m, z26.s, z19.s
+441f925a 3e4968 uqsubr z26.b, p4/m, z26.b, z18.b
+44df82fc 3e0bf0 uqsubr z28.d, p0/m, z28.d, z23.d
+445f9bfe 3e6ff8 uqsubr z30.h, p6/m, z30.h, z31.h
+449f9290 3e4a40 uqsubr z16.s, p4/m, z16.s, z20.s
+45284938 2124e0 uqxtnb z24.b, z9.h
+45304b59 12d64 uqxtnb z25.h, z26.s
+4560497b 125ec uqxtnb z27.s, z11.d
+45284c4a 213128 uqxtnt z10.b, z2.h
+45304cba 132e8 uqxtnt z26.h, z5.s
+45604e16 13858 uqxtnt z22.s, z16.d
+4480acf8 2b3e0 urecpe z24.s, p3/m, z7.s
+44158ed0 163b40 urhadd z16.b, p3/m, z16.b, z22.b
+44d5881a 162068 urhadd z26.d, p2/m, z26.d, z0.d
+4455983c 1660f0 urhadd z28.h, p6/m, z28.h, z1.h
+4495947a 1651e8 urhadd z26.s, p5/m, z26.s, z3.s
+4403869e e1a78 urshl z30.b, p1/m, z30.b, z20.b
+44c39da3 e768c urshl z3.d, p7/m, z3.d, z13.d
+444396cf e5b3c urshl z15.h, p5/m, z15.h, z22.h
+44838e41 e3904 urshl z1.s, p3/m, z1.s, z18.s
+440796e2 1e5b88 urshlr z2.b, p5/m, z2.b, z23.b
+44c789ce 1e2738 urshlr z14.d, p2/m, z14.d, z14.d
+44479439 1e50e4 urshlr z25.h, p5/m, z25.h, z1.h
+44879e8d 1e7a34 urshlr z13.s, p7/m, z13.s, z20.s
+4481a9e0 6a780 ursqrte z0.s, p2/m, z15.s
+450cee1b 33b86c ursra z27.b, z16.b, #0x4
+459dee01 37b804 ursra z1.d, z16.d, #0x23
+451dee8b 37ba2c ursra z11.h, z20.h, #0x3
+4546ee86 1bba18 ursra z6.s, z20.s, #0x1a
+448178e3 5e38c usdot z3.s, z7.b, z1.b
+44ba1bc1 286f04 usdot z1.s, z30.b, z2.b[3]
+4554ab06 12ac18 ushllb z6.d, z24.s, #0x14
+450aaa05 2aa814 ushllb z5.h, z16.b, #0x2
+451eab5b 3aad6c ushllb z27.s, z26.h, #0xe
+4540ae2b 2b8ac ushllt z11.d, z17.s, #0x0
+450caf38 32bce0 ushllt z24.h, z25.b, #0x4
+4516ac57 1ab15c ushllt z23.s, z2.h, #0x6
+458e9b6d 3a6db4 usmmla z13.s, z27.b, z14.b
+441d8f1d 363c74 usqadd z29.b, p3/m, z29.b, z24.b
+44dd9ca1 367284 usqadd z1.d, p7/m, z1.d, z5.d
+445d8ec5 363b14 usqadd z5.h, p3/m, z5.h, z22.h
+449d8e34 3638d0 usqadd z20.s, p3/m, z20.s, z17.s
+450de467 37919c usra z7.b, z3.b, #0x3
+4587e54e 1f9538 usra z14.d, z10.d, #0x39
+451be556 2f9558 usra z22.h, z10.h, #0x5
+454ee52a 3b94a8 usra z10.s, z9.s, #0x12
+45da190a 286428 usublb z10.d, z8.s, z26.s
+454a1aa9 286aa4 usublb z9.h, z21.b, z10.b
+45901a75 69d4 usublb z21.s, z19.h, z16.h
+45c81fb8 207ee0 usublt z24.d, z29.s, z8.s
+455c1de3 30778c usublt z3.h, z15.b, z28.b
+458e1f68 387da0 usublt z8.s, z27.h, z14.h
+45c759ff 1d67fc usubwb z31.d, z15.d, z7.s
+4546592b 1964ac usubwb z11.h, z9.h, z6.b
+458e5af5 396bd4 usubwb z21.s, z23.s, z14.h
+45c35e74 d79d0 usubwt z20.d, z19.d, z3.s
+454e5cb5 3972d4 usubwt z21.h, z5.h, z14.b
+45905e02 17808 usubwt z2.s, z16.s, z16.h
+4404eb98 13ae60 uzpq1 z24.b, z28.b, z4.b
+44d1ea24 7a890 uzpq1 z4.d, z17.d, z17.d
+4444e908 13a420 uzpq1 z8.h, z8.h, z4.h
+4482eb01 bac04 uzpq1 z1.s, z24.s, z2.s
+441eec25 3bb094 uzpq2 z5.b, z1.b, z30.b
+44deee98 3bba60 uzpq2 z24.d, z20.d, z30.d
+4444ee7c 13b9f0 uzpq2 z28.h, z19.h, z4.h
+4497efb3 1fbecc uzpq2 z19.s, z29.s, z23.s
+440fe2d1 3f8b44 zipq1 z17.b, z22.b, z15.b
+44d2e173 b85cc zipq1 z19.d, z11.d, z18.d
+4443e06d f81b4 zipq1 z13.h, z3.h, z3.h
+4486e338 1b8ce0 zipq1 z24.s, z25.s, z6.s
+4418e46f 2391bc zipq2 z15.b, z3.b, z24.b
+44d9e4e8 2793a0 zipq2 z8.d, z7.d, z25.d
+445ae6b1 2b9ac4 zipq2 z17.h, z21.h, z26.h
+4492e49c b9270 zipq2 z28.s, z4.s, z18.s
