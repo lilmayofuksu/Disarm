@@ -152,7 +152,12 @@ internal static class Arm64FloatingPoint
 
         var isToVector = roundingModeAndOpcode == 0b01_111;
         var vectorRegister = Arm64Register.V0 + (int)instruction.GetBits(isToVector ? 0 : 5, 5);
-        var topHalf = Arm64Operand.FromElement(vectorRegister, Arm64ArrangementSpecifier.D, 1);
+        var topHalf = new Arm64Operand
+        {
+            Kind = Arm64OperandKind.VectorRegisterElement,
+            Register = vectorRegister,
+            VectorElement = new(Arm64VectorElementWidth.D, 1),
+        };
         var generalRegister = Arm64Operand.FromRegister(instruction.GetX(isToVector ? 5 : 0));
 
         return new()

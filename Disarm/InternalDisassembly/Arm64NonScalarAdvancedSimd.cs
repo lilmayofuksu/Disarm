@@ -89,7 +89,7 @@ internal static class Arm64NonScalarAdvancedSimd
             Mnemonic = modifiesRegister
                 ? op ? Arm64Mnemonic.BIC : Arm64Mnemonic.ORR
                 : op ? Arm64Mnemonic.MVNI : Arm64Mnemonic.MOVI,
-            MnemonicCategory = Arm64MnemonicCategory.SimdConstantToRegister,
+            MnemonicCategory = modifiesRegister ? Arm64MnemonicCategory.SimdVectorMath : Arm64MnemonicCategory.SimdConstantToRegister,
             Op0 = GetVector(instruction, 0, GetArrangement(size, q)),
             Op1 = shiftAmount == 0 ? Arm64Operand.FromImmediate(imm8) : Arm64Operand.FromShiftedImmediate(imm8, shiftType, shiftAmount),
         };

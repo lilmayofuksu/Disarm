@@ -65,22 +65,22 @@ internal static class Arm64StructureLoadsStores
 
         //The index is Q:S:size, without the bits that larger elements have no use for
         var index = (instruction.GetBits(30, 1) << 3) | instruction.GetBits(10, 3);
-        Arm64ArrangementSpecifier arrangement;
+        Arm64VectorElementWidth width;
         switch (scale)
         {
             case 0b00:
-                arrangement = Arm64ArrangementSpecifier.B;
+                width = Arm64VectorElementWidth.B;
                 break;
             case 0b01 when !size.TestBit(0):
-                arrangement = Arm64ArrangementSpecifier.H;
+                width = Arm64VectorElementWidth.H;
                 index >>= 1;
                 break;
             case 0b10 when size == 0b00:
-                arrangement = Arm64ArrangementSpecifier.S;
+                width = Arm64VectorElementWidth.S;
                 index >>= 2;
                 break;
             case 0b10 when size == 0b01 && !instruction.TestBit(12):
-                arrangement = Arm64ArrangementSpecifier.D;
+                width = Arm64VectorElementWidth.D;
                 index >>= 3;
                 scale = 0b11;
                 break;
@@ -89,7 +89,7 @@ internal static class Arm64StructureLoadsStores
         }
 
         var mnemonics = IsLoad(instruction) ? LoadMnemonics : StoreMnemonics;
-        var registers = Arm64Operand.FromIndexedRegisterList(GetFirstRegister(instruction), registerCount, arrangement, (int)index);
+        var registers = GetIndexedRegisters(instruction, registerCount, width, (int)index);
         return CreateInstruction(instruction, mnemonics[registerCount - 1], registers, registerCount << (int)scale);
     }
 
@@ -102,7 +102,7 @@ internal static class Arm64StructureLoadsStores
             return Arm64Instruction.Undefined;
 
         var mnemonic = IsLoad(instruction) ? Arm64Mnemonic.LDAP1 : Arm64Mnemonic.STL1;
-        var register = Arm64Operand.FromIndexedRegisterList(GetFirstRegister(instruction), 1, Arm64ArrangementSpecifier.D, (int)instruction.GetBits(30, 1));
+        var register = GetIndexedRegisters(instruction, 1, Arm64VectorElementWidth.D, (int)instruction.GetBits(30, 1));
         return CreateInstruction(instruction, mnemonic, register, sizeof(ulong));
     }
 
@@ -135,6 +135,15 @@ internal static class Arm64StructureLoadsStores
     private static bool IsPostIndexed(uint instruction) => instruction.TestBit(23);
 
     private static bool IsLoad(uint instruction) => instruction.TestBit(22);
+
+    /// <summary>
+    /// The element's size is both its width, like that of any other element, and the arrangement the registers of the list are written with.
+    /// </summary>
+    private static Arm64Operand GetIndexedRegisters(uint instruction, int registerCount, Arm64VectorElementWidth width, int index) =>
+        Arm64Operand.FromIndexedRegisterList(GetFirstRegister(instruction), registerCount, Arm64ArrangementSpecifier.B + (int)width, index) with
+        {
+            VectorElement = new(width, index),
+        };
 
     private static Arm64Register GetFirstRegister(uint instruction) => Arm64Register.V0 + (int)instruction.GetBits(0, 5);
 
