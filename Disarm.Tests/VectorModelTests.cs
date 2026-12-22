@@ -45,6 +45,18 @@ public class VectorModelTests
     }
 
     [Theory]
+    [InlineData(0x0F80E000, Arm64VectorElementWidth.S, 0)] //sdot v0.2s, v0.8b, v0.4b[0]
+    [InlineData(0x0F6FF041, Arm64VectorElementWidth.S, 1)] //bfdot v1.2s, v2.4h, v15.2h[1]
+    [InlineData(0x64A22020, Arm64VectorElementWidth.S, 0)] //fmul z0.s, z1.s, z2.s[0]
+    public void SourceElementsHaveAWidth(uint encoding, Arm64VectorElementWidth width, int index)
+    {
+        var element = Disassembler.DisassembleSingleInstruction(encoding).Op2.VectorElement;
+
+        Assert.Equal(width, element.Width);
+        Assert.Equal(index, element.Index);
+    }
+
+    [Theory]
     [InlineData(0x4F001420, Arm64Mnemonic.ORR, Arm64MnemonicCategory.SimdVectorMath)] //orr v0.4s, #1
     [InlineData(0x6F001420, Arm64Mnemonic.BIC, Arm64MnemonicCategory.SimdVectorMath)] //bic v0.4s, #1
     [InlineData(0x4EA21C20, Arm64Mnemonic.ORR, Arm64MnemonicCategory.SimdVectorMath)] //orr v0.16b, v1.16b, v2.16b

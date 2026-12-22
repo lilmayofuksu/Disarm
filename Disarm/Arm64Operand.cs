@@ -46,10 +46,12 @@ public struct Arm64Operand
 
     /// <summary>
     /// The element that is accessed, for a <see cref="Arm64OperandKind.VectorRegisterElement"/> or an <see cref="Arm64OperandKind.IndexedRegisterList"/>.
+    /// <br/>
+    /// For a dot product (V0.4B[1]) this is the group of elements that is taken at a time, and for FCMLA the index counts pairs, the real and the imaginary part.
     /// </summary>
     public Arm64VectorElement VectorElement
     {
-        readonly get => new((Arm64VectorElementWidth)(_elementWidth ^ NoElementWidth), _elementIndex);
+        readonly get => new(_elementWidth == 0 ? GetElementWidthOfArrangement() : (Arm64VectorElementWidth)(_elementWidth ^ NoElementWidth), _elementIndex);
         internal set
         {
             _elementWidth = (byte)((byte)value.Width ^ NoElementWidth);
@@ -237,4 +239,23 @@ public struct Arm64Operand
     internal static Arm64Operand FromMemory() => new() { Kind = Arm64OperandKind.Memory };
 
     public override readonly string ToString() => Arm64InstructionFormatter.FormatOperand(this);
+
+    /// <summary>
+    /// Decoders give an element either its width or the arrangement it's written with, which has the same information.
+    /// </summary>
+    private readonly Arm64VectorElementWidth GetElementWidthOfArrangement()
+    {
+        if (Kind is not (Arm64OperandKind.VectorRegisterElement or Arm64OperandKind.IndexedRegisterList))
+            return Arm64VectorElementWidth.None;
+
+        return Arrangement switch
+        {
+            Arm64ArrangementSpecifier.B => Arm64VectorElementWidth.B,
+            Arm64ArrangementSpecifier.H or Arm64ArrangementSpecifier.TwoB => Arm64VectorElementWidth.H,
+            Arm64ArrangementSpecifier.S or Arm64ArrangementSpecifier.FourB or Arm64ArrangementSpecifier.TwoH => Arm64VectorElementWidth.S,
+            Arm64ArrangementSpecifier.D => Arm64VectorElementWidth.D,
+            Arm64ArrangementSpecifier.Q => Arm64VectorElementWidth.Q,
+            _ => Arm64VectorElementWidth.None,
+        };
+    }
 }
