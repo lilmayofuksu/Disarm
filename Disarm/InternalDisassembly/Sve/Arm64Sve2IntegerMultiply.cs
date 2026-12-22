@@ -98,7 +98,7 @@ internal static partial class Arm64Sve2Integer
                 return size switch
                 {
                     0 => CreateThreeVectors(instruction, mnemonic, 2, 1, 1),
-                    2 => CreateTwoVectors(instruction, mnemonic, 2, 1) with { Op2 = GetElement(instruction, 1) },
+                    2 => CreateTwoVectors(instruction, mnemonic, 2, 1) with { Op2 = GetDotProductGroup(instruction, 2, 1) },
                     _ => Arm64Instruction.Undefined,
                 };
             case 0b1000:
@@ -202,7 +202,7 @@ internal static partial class Arm64Sve2Integer
     private static Arm64Instruction CreateDotProductByElement(uint instruction, Arm64Mnemonic mnemonic)
     {
         var size = instruction.GetBits(22, 2);
-        return CreateTwoVectors(instruction, mnemonic, size, size - 2) with { Op2 = GetElement(instruction, size - 2) };
+        return CreateTwoVectors(instruction, mnemonic, size, size - 2) with { Op2 = GetDotProductGroup(instruction, size, size - 2) };
     }
 
     private static Arm64Instruction CreateLongMultiplyByElement(uint instruction, Arm64Mnemonic mnemonic)
@@ -218,6 +218,9 @@ internal static partial class Arm64Sve2Integer
 
     private static Arm64Operand GetElement(uint instruction, uint elementSize) =>
         Arm64Operand.FromElement(GetElementRegister(instruction), Arm64SveUtils.ToArrangement(elementSize), (int)GetElementIndex(instruction));
+
+    private static Arm64Operand GetDotProductGroup(uint instruction, uint resultSize, uint elementSize) =>
+        Arm64SveUtils.ToDotProductGroup(GetElement(instruction, elementSize), Arm64SveUtils.ToArrangement(resultSize));
 
     //Bits 20-16 hold the register and the index. The biggest elements need one bit less for the index, and leave it to the register.
     private static Arm64Register GetElementRegister(uint instruction) =>

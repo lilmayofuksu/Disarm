@@ -128,6 +128,7 @@ internal static class Arm64SmeMemory
                 Register = Arm64Register.ZA,
                 IndexRegister = Arm64SmeOperands.GetSliceIndexRegister(instruction),
                 Immediate = offset,
+                SliceCount = 1,
             },
             Op1 = Arm64Operand.FromMemory(),
             MemBase = instruction.GetXOrSp(5),

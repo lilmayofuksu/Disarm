@@ -79,7 +79,7 @@ internal static partial class Arm64SveFloatingPoint
 
         return opcode switch
         {
-            0b010000 => DotProduct(instruction, GetHalfwordElement(instruction, instruction.GetBits(19, 2))),
+            0b010000 => DotProduct(instruction, Arm64SveUtils.ToDotProductGroup(GetHalfwordElement(instruction, instruction.GetBits(19, 2)), Arm64ArrangementSpecifier.S)),
             0b100000 when !isLong => DotProduct(instruction, GetVector(instruction, 16, Arm64ArrangementSpecifier.H)),
             0b111001 => MatrixMultiplyAdd(instruction),
             _ => Arm64Instruction.Undefined,

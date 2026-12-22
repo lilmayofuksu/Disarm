@@ -28,6 +28,14 @@ internal static class Arm64SveUtils
     public static Arm64ArrangementSpecifier ToArrangement(uint size) => Arm64ArrangementSpecifier.B + (int)size;
 
     /// <summary>
+    /// The element that the index of a dot product selects: not one of those that are multiplied, but as many of them as add up to an element of the result.
+    /// </summary>
+    public static Arm64Operand ToDotProductGroup(Arm64Operand element, Arm64ArrangementSpecifier resultArrangement) => element with
+    {
+        VectorElement = new(Arm64VectorElementWidth.B + (resultArrangement - Arm64ArrangementSpecifier.B), element.VectorElement.Index),
+    };
+
+    /// <summary>
     /// The highest set bit of the 4-bit tsz field is the element size. The bits below it belong to the shift amount.
     /// </summary>
     public static bool TryGetShiftedElementSize(uint tsz, out uint size)

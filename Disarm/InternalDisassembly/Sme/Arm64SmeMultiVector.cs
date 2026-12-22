@@ -24,9 +24,6 @@ internal static class Arm64SmeMultiVector
     }
 
     /// <summary>
-    /// None of these instructions has an alias.
-    /// </summary>
-    /// <summary>
     /// The registers of a group are consecutive and the first one's number is a multiple of their count.
     /// </summary>
     public static bool IsAligned(uint firstRegister, int count) => (firstRegister & (uint)(count - 1)) == 0;
