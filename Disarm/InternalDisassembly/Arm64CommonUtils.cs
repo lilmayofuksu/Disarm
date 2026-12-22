@@ -1,113 +1,22 @@
-﻿using System.Collections;
-
-namespace Disarm.InternalDisassembly;
+﻿namespace Disarm.InternalDisassembly;
 
 /// <summary>
 /// Helper functions common to various arm64 instructions.
-/// The BitArray stuff in this class is Big-Endian - bit 0 is the most significant (leftmost) bit.
 /// </summary>
 internal static class Arm64CommonUtils
 {
     public const int LOG2_TAG_GRANULE = 4;
     public const int TAG_GRANULE = 1 << LOG2_TAG_GRANULE;
-    
+
     /// <summary>
-    /// Extends the given bit array to the given length by continuously adding the leftmost bit to the left until the length is reached. 
+    /// Finds the highest bit that is set in the lowest <paramref name="numBits"/> bits, or 0 when none is.
     /// </summary>
-    private static BitArray SignExtend(BitArray value, int size)
-    {
-        var result = new BitArray(size);
-
-        //Get top bit of value
-        var topBit = value[0];
-
-        var startOffset = size - value.Length;
-        //Copy bottom n bits of value to result
-        for (var i = startOffset; i < size; i++)
-        {
-            result[i] = value[i - startOffset];
-        }
-
-        //Populate remaining bits with top bit
-        for (var i = 0; i < startOffset; i++)
-        {
-            result[i] = topBit;
-        }
-
-        return result;
-    }
-
-    private static BitArray Replicate(BitArray original, int desiredLength)
-    {
-        if (desiredLength % original.Length != 0)
-            throw new("Desired length is not a multiple of the original length");
-
-        var result = new BitArray(desiredLength);
-
-        for (var i = 0; i < desiredLength; i += original.Length)
-        {
-            for (var j = 0; j < original.Length; j++)
-            {
-                result[i + j] = original[j];
-            }
-        }
-
-        return result;
-    }
-
-    private static long BitsToLong(BitArray bits)
-    {
-        var result = 0L;
-        for (var i = 0; i < bits.Count; i++)
-        {
-            if (bits[i])
-            {
-                result |= 1L << (bits.Count - 1 - i); //Bit shifting in c# sucks so we have to recalculate this for each i instead of just shifting it right per iteration
-            }
-        }
-
-        return result;
-    }
-
-    private static ulong RotateRight(ulong original, int numBits, int shift)
-    {
-        var m = shift % numBits;
-
-        var right = original >> m;
-        var left = original << (numBits - m);
-
-        var mask = numBits == 64 ? ulong.MaxValue : (1UL << numBits) - 1;
-        return (right | left) & mask;
-    }
-
-    private static BitArray LongToBits(long value, int numBits)
-    {
-        var bits = new BitArray(numBits);
-        var mask = 1UL << (numBits - 1); //unsigned, a signed mask starting at bit 63 would smear on shift
-        for (var i = 0; i < numBits; i++)
-        {
-            var isBitSet = ((ulong)value & mask) != 0;
-            mask >>= 1;
-            bits[i] = isBitSet;
-        }
-
-        return bits;
-    }
-
     public static int HighestSetBit(long value, int numBits)
     {
-        return HighestSetBit(LongToBits(value, numBits));
-    } 
-    
-    private static int HighestSetBit(BitArray bits)
-    {
-        for (var i = 0; i < bits.Length; i++)
+        for (var bit = numBits - 1; bit > 0; bit--)
         {
-            if (bits.Get(i))
-            {
-                //Big endian -> little endian, then 0-indexed
-                return (bits.Length - i) - 1;
-            }
+            if ((value >> bit & 1) != 0)
+                return bit;
         }
 
         return 0;
@@ -115,274 +24,114 @@ internal static class Arm64CommonUtils
 
     public static long SignExtend(long original, int originalSizeBits, int newSizeBits)
     {
-        var originalBits = LongToBits(original, originalSizeBits);
-        var extendedBits = SignExtend(originalBits, newSizeBits);
-
-        return BitsToLong(extendedBits);
+        var extended = original << (64 - originalSizeBits) >> (64 - originalSizeBits);
+        return newSizeBits == 64 ? extended : extended & ((1L << newSizeBits) - 1);
     }
 
-    public static int CorrectSignBit(uint original, int originalSizeBits)
+    public static int CorrectSignBit(uint original, int originalSizeBits) => (int)(original << (32 - originalSizeBits)) >> (32 - originalSizeBits);
+
+    /// <summary>
+    /// Decodes the bit mask that logical instructions have as their immediate: a run of ones, rotated right and repeated over the whole register.
+    /// </summary>
+    /// <param name="encodedMask">The 13 bits of N:immr:imms</param>
+    /// <param name="registerSize">The size of the result, 32 or 64 bits</param>
+    /// <param name="mask">The decoded mask</param>
+    /// <returns>False when the mask isn't allocated</returns>
+    public static bool TryDecodeBitMask(uint encodedMask, int registerSize, out ulong mask)
     {
-        var topBitMask = 1 << (originalSizeBits - 1);
+        mask = 0;
 
-        //Get top bit of value
-        var topBit = (original & topBitMask) != 0;
+        var n = encodedMask.TestBit(12);
+        var immr = (int)encodedMask.GetBits(6, 6);
+        var imms = (int)encodedMask.GetBits(0, 6);
 
-        if (!topBit)
-            return (int)original;
+        if (n && registerSize != 64)
+            return false;
 
-        //Negative - get remainder, and flip all bits, then subtract from -1
-        //This means all bits set => -1 - 0 = -1
-        //All bits clear (except sign bit) => -1 - ((2^originalSizeBits)-1) = -(2^originalSizeBits)
-        var remainder = (int)original & (topBitMask - 1);
-
-        return -1 - (~remainder & (topBitMask - 1));
-    }
-
-    public static ulong ApplyShift(ulong original, Arm64ShiftType type, int numBits, int amount)
-    {
-        return type switch
+        //N is set for elements of 64 bits. Otherwise the leading ones of imms give the size: 0xxxxx is 32, 10xxxx is 16, down to 11110x for 2.
+        var elementSize = 64;
+        if (!n)
         {
-            Arm64ShiftType.LSL => original << amount,
-            Arm64ShiftType.LSR => original >> amount,
-            Arm64ShiftType.ASR => (uint)((int)original >> amount),
-            Arm64ShiftType.ROR => RotateRight(original, numBits, amount),
-            _ => throw new ArgumentException("Unknown shift type")
-        };
-    }
+            elementSize = 32;
+            while (elementSize > 1 && (imms & elementSize) != 0)
+                elementSize >>= 1;
+        }
 
-    public static (long, long) DecodeBitMasks(bool nFlag, int desiredSize, byte imms, byte immr, bool immediate)
-    {
-        //imms and immr are actually 6 bits not 8.
+        //An element can't be all ones, which leaves nothing for a size of 1
+        var oneCount = (imms & (elementSize - 1)) + 1;
+        if (oneCount == elementSize)
+            return false;
 
-        var combined = (short)((nFlag ? 1 << 6 : 0) | (~imms & 0b11_1111));
-        var bits = LongToBits(combined, 12);
-        var len = HighestSetBit(bits);
+        mask = (1UL << oneCount) - 1;
 
-        if (len < 1)
-            throw new Arm64UndefinedInstructionException("DecodeBitMasks: highestBit < 1");
+        var rotation = immr & (elementSize - 1);
+        if (rotation != 0)
+            mask = (mask >> rotation | mask << (elementSize - rotation)) & (ulong.MaxValue >> (64 - elementSize));
 
-        if ((1 << len) > desiredSize)
-            throw new Arm64UndefinedInstructionException("DecodeBitMasks: (1 << highestBit) > desiredSize");
+        for (var size = elementSize; size < registerSize; size *= 2)
+            mask |= mask << size;
 
-        var levels = (1 << len) - 1;
-
-        if (immediate && (imms & levels) == levels)
-            throw new Arm64UndefinedInstructionException("DecodeBitMasks: imms & levels == levels not allowed in immediate mode");
-
-        var s = imms & levels;
-        var r = immr & levels;
-        var diff = s - r;
-        var esize = 1 << len;
-
-        var d = diff & ((1 << len) - 1); //UInt(diff<len-1:0>)
-        var wElem = s == 63 ? -1L : (1L << (s + 1)) - 1;
-        var tElem = d == 63 ? -1L : (1L << (d + 1)) - 1;
-
-        var wMask = Replicate(LongToBits((long)RotateRight((ulong)wElem, esize, r), esize), desiredSize);
-        var tMask = Replicate(LongToBits(tElem, esize), desiredSize);
-
-        return (BitsToLong(wMask), BitsToLong(tMask));
+        return true;
     }
 
     /// <summary>
-    /// Expands the immediate value used in Advanced SIMD instructions.
+    /// Expands the immediate value used in Advanced SIMD instructions to the 64 bits that every half of the vector gets.
     /// </summary>
     /// <param name="op">The op flag from the instruction</param>
     /// <param name="cmode">The 4-bit cmode field from the instruction</param>
     /// <param name="imm">The 8-bit immediate value as encoded in the instruction as a:b:c:d:e:f:g:h</param>
     public static ulong AdvancedSimdExpandImmediate(bool op, byte cmode, byte imm)
     {
+        var lowBit = (cmode & 1) != 0;
+
         switch (cmode >> 1)
         {
-            case 0b000:
-            {
-                // (Zeroes(24):imm8) twice
-                var tmp = (uint)imm;
-                return tmp & (ulong)tmp << 32;
-            }
-            case 0b001:
-            {
-                // (Zeroes(16):imm8:Zeroes(8)) twice
-                var tmp = (uint)imm << 8;
-                return tmp & (ulong)tmp << 32;
-            }
-            case 0b010:
-            {
-                // (Zeroes(8):imm8:Zeroes(16)) twice
-                var tmp = (uint)imm << 16;
-                return tmp & (ulong)tmp << 32;
-            }
-            case 0b011:
-            {
-                // (imm8:Zeroes(24)) twice
-                var tmp = (uint)imm << 24;
-                return tmp & (ulong)tmp << 32;
-            }
-            case 0b100:
-            {
-                // (Zeroes(8):imm8) four times
-                var tmp = (ushort)imm;
-                return tmp & (ulong)tmp << 16 & (ulong)tmp << 32 & (ulong)tmp << 48;
-            }
-            case 0b101:
-            {
-                // (imm8:Zeroes(8)) four times
-                var tmp = (ushort)(imm << 8);
-                return tmp & (ulong)tmp << 16 & (ulong)tmp << 32 & (ulong)tmp << 48;
-            }
+            case 0b000 or 0b001 or 0b010 or 0b011:
+                //One of the bytes of each word
+                return RepeatWord((ulong)imm << (cmode >> 1) * 8);
+            case 0b100 or 0b101:
+                //One of the bytes of each halfword
+                return RepeatWord((ulong)(imm | imm << 16) << (cmode >> 1 & 1) * 8);
             case 0b110:
+                //One of the middle bytes of each word, with ones below it
+                return RepeatWord(lowBit ? (ulong)imm << 16 | 0xFFFF : (ulong)imm << 8 | 0xFF);
+            case 0b111 when !lowBit && !op:
+                //Every byte
+                return imm * 0x0101_0101_0101_0101UL;
+            case 0b111 when !lowBit:
             {
-                //Check low bit of cmode
-                if ((cmode & 1) == 0)
+                //Every bit stands for a whole byte
+                var result = 0UL;
+                for (var i = 0; i < 8; i++)
                 {
-                    // (Zeroes(16):imm8:Ones(8)) twice
-                    var tmp = (uint)imm << 8 | 0xFF;
-                    return tmp & (ulong)tmp << 32;
+                    if ((imm >> i & 1) != 0)
+                        result |= 0xFFUL << i * 8;
                 }
 
-                // (Zeroes(8):imm8:Ones(16)) twice
-                var tmp2 = (uint)imm << 16 | 0xFFFF;
-                return tmp2 & (ulong)tmp2 << 32;
+                return result;
             }
-            case 0b111:
-            {
-                var cmodeLow = (cmode & 1) == 1;
-                if (!cmodeLow && !op)
-                {
-                    // (imm8) eight times
-                    return imm & (ulong)imm << 8 & (ulong)imm << 16 & (ulong)imm << 24 & (ulong)imm << 32 & (ulong)imm << 40 & (ulong)imm << 48 & (ulong)imm << 56;
-                }
-
-                if (!cmodeLow && op)
-                {
-                    // for each of the 8 bits in the imm, repeat that bit 8 times, then concatenate the results
-                    var tmp = 0ul;
-                    for (var i = 0; i < 8; i++)
-                    {
-                        var bit = ((imm >> i) & 1) == 1;
-                        tmp |= (ulong)(bit ? 0xFF : 0) << (i * 8);
-                    }
-
-                    return tmp;
-                }
-
-                // given that imm8 is abcdefgh, and uppercasing a letter inverts it, create aBbbbbbcdefgh (13 bits)
-                var b = (imm & 0b0100_0000U) >> 6;
-                var a = (imm & 0b1000_0000U) >> 7;
-                var notB = b == 0 ? 1U : 0U;
-                var cdefgh = imm & 0b0011_1111U;
-                var bbbbb = b << 4 | b << 3 | b << 2 | b << 1 | b;
-                var bitString = (a << 12) | (notB << 11) | (bbbbb << 6) | cdefgh; //aBbbbbbcdefgh
-
-                if (cmodeLow && !op)
-                {
-                    //add 19 0s, then repeat it twice
-                    bitString <<= 19; //append 19 0s
-                    return bitString & (ulong)bitString << 32; //repeat twice
-                }
-
-                //last mode (cmodeLow && op): modify bitString a bit by inserting 3*b between b and c to make it 16-bit, then append 48 0s
-                bitString = bitString >> 6 //discard cdefgh
-                            << 3 //make room for 3*b
-                            | (b << 2) | (b << 1) | b //insert 3*b
-                            << 6 //make room for cdefgh
-                            | cdefgh; //append cdefgh
-
-                return (ulong)bitString << 48; //append 48 0s
-            }
+            case 0b111 when !op:
+                //A single precision number: a:NOT(b):bbbbb:cdefgh, followed by 19 zeroes
+                return RepeatWord((imm & 0x80UL) << 24 | (ulong)((imm & 0x40) != 0 ? 0b01_1111 : 0b10_0000) << 25 | (imm & 0x3FUL) << 19);
             default:
-                throw new ArgumentException(nameof(cmode));
+                //A double precision number: a:NOT(b):bbbbbbbb:cdefgh, followed by 48 zeroes
+                return (imm & 0x80UL) << 56 | (ulong)((imm & 0x40) != 0 ? 0b0_1111_1111 : 0b1_0000_0000) << 54 | (imm & 0x3FUL) << 48;
         }
     }
 
+    private static ulong RepeatWord(ulong word) => word | word << 32;
+
+    /// <summary>
+    /// Expands an 8-bit floating point immediate.
+    /// </summary>
+    /// <param name="pType">The precision, which makes no difference to the value: each of them can hold all of these exactly</param>
+    /// <param name="imm8">The immediate as encoded in the instruction</param>
     public static double DecodeFPImm(uint pType, uint imm8)
     {
-        //pType: 00 = 32-bit, 01 = 64-bit, 10 = 16-bit
-
-        var n = pType switch
-        {
-            0b00 => 32,
-            0b01 => 64,
-            0b10 => 16,
-            _ => throw new("Invalid pType")
-        };
-
-        var e = pType switch
-        {
-            0b00 => 8,
-            0b01 => 11,
-            0b10 => 5,
-            _ => throw new("Invalid pType")
-        };
-
-        var f = n - e - 1;
-        var signBit = imm8.TestBit(7);
-        var exp = (imm8.TestBit(6) ? 0UL : 1UL);
-        exp <<= e - 1;
-        //Repeat bit 6 (e - 3) times
-        var bit = imm8 >> 6 & 1;
-        for (var i = 0; i < e - 3; i++)
-        {
-            exp |= bit << (e - 2 - i);
-        }
-
-        //Finally add bits 5 and 4
-        exp |= (imm8 & 0b0011_0000U) >> 4;
-
-        var frac = imm8 & 0b0000_1111U;
-        frac <<= f - 4; //Append f - 4 0s
-
-        var resultBits = (signBit ? 1UL : 0UL) << (n - 1);
-        resultBits |= (ulong)exp << f;
-        resultBits |= frac;
-
-        var bytes = BitConverter.GetBytes(resultBits);
-
-        return n switch
-        {
-            16 => ToFloat16(bytes),
-            32 => BitConverter.ToSingle(bytes, 0),
-            64 => BitConverter.ToDouble(bytes, 0),
-            _ => throw new("Impossible")
-        };
-    }
-
-    private static double ToFloat16(byte[] bytes)
-    {
-        //TODO Validate - ARM apparently might have a non-standard fp16 format
-#if NET6_0
-        return (double)BitConverter.ToHalf(bytes);
-#else
-        var sign = bytes[0] >> 7;
-        var exp = (bytes[0] >> 3) & 0b1111;
-        var frac = (bytes[0] & 0b111) << 8 | bytes[1];
-
-        if (exp == 0b1111)
-        {
-            if (frac == 0)
-            {
-                return sign == 1 ? double.NegativeInfinity : double.PositiveInfinity;
-            }
-
-            return double.NaN;
-        }
-
-        if (exp == 0)
-        {
-            if (frac == 0)
-            {
-                return sign == 1 ? -0.0 : 0.0;
-            }
-
-            //Denormalized
-            var tmp = frac * Math.Pow(2, -14);
-            return sign == 1 ? -tmp : tmp;
-        }
-
-        //Normalized
-        var result = (1 + frac * Math.Pow(2, -10)) * Math.Pow(2, exp - 15);
-        return sign == 1 ? -result : result;
-#endif
+        //A sign, an exponent from -3 to 4 stored with its top bit inverted, and 4 bits of fraction below an implied one
+        var fraction = 16 + imm8.GetBits(0, 4);
+        var exponentPlus3 = (int)(imm8.GetBits(4, 3) ^ 0b100);
+        var magnitude = (fraction << exponentPlus3) / 128.0;
+        return imm8.TestBit(7) ? -magnitude : magnitude;
     }
 }

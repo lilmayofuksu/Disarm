@@ -10,7 +10,7 @@ internal static class Arm64InstructionFormatter
 {
     private static readonly string[] MnemonicNames = CreateLowerCaseNames<Arm64Mnemonic>();
     private static readonly string[] RegisterNames = CreateLowerCaseNames<Arm64Register>();
-    private static readonly string[] ConditionNames = CreateLowerCaseNames<Arm64ConditionCode>();
+    private static readonly string[] ConditionNames = CreateConditionNames();
     private static readonly string[] ShiftNames = CreateLowerCaseNames<Arm64ShiftType>();
     private static readonly string[] ExtendNames = CreateLowerCaseNames<Arm64ExtendType>();
 
@@ -298,6 +298,15 @@ internal static class Arm64InstructionFormatter
         text.Append('#').Append(number);
         if (number.IndexOfAny(new[] { '.', 'E', 'N', 'I' }) < 0)
             text.Append(".0");
+    }
+
+    private static string[] CreateConditionNames()
+    {
+        //CS and CC have a second name each, and those are the ones that are printed
+        var names = CreateLowerCaseNames<Arm64ConditionCode>();
+        names[(int)Arm64ConditionCode.CS] = "hs";
+        names[(int)Arm64ConditionCode.CC] = "lo";
+        return names;
     }
 
     private static string[] CreateLowerCaseNames<T>() where T : struct, Enum
