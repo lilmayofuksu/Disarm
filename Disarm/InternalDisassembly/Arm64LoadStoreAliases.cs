@@ -20,15 +20,29 @@ internal static class Arm64LoadStoreAliases
         Arm64Mnemonic.STUMINB, Arm64Mnemonic.STUMINLB, Arm64Mnemonic.STUMINH, Arm64Mnemonic.STUMINLH, Arm64Mnemonic.STUMIN, Arm64Mnemonic.STUMINL,
     };
 
+    //By operation, without and with release semantics. There is none for an exclusive or.
+    private static readonly Arm64Mnemonic[] UnprivilegedAtomicStoreMnemonics =
+    {
+        Arm64Mnemonic.STTADD, Arm64Mnemonic.STTADDL,
+        Arm64Mnemonic.STTCLR, Arm64Mnemonic.STTCLRL,
+        Arm64Mnemonic.INVALID, Arm64Mnemonic.INVALID,
+        Arm64Mnemonic.STTSET, Arm64Mnemonic.STTSETL,
+    };
+
     public static void RemapAlias(ref Arm64Instruction instruction, uint encoding)
     {
         //An atomic operation without acquire semantics that discards the old value (Rt is the zero register) is a store
         var isAtomicStore = (encoding & 0x3FA08C1F) == 0x3820001F;
-        if (!isAtomicStore)
+        var isUnprivilegedAtomicStore = (encoding & 0xBFA08C1F) == 0x1920041F;
+        if (!isAtomicStore && !isUnprivilegedAtomicStore)
             return;
 
+        var operation = encoding.GetBits(12, 3);
+        var isRelease = encoding.GetBits(22, 1);
         var size = Math.Min(encoding.GetBits(30, 2), 2);
-        instruction.Mnemonic = AtomicStoreMnemonics[encoding.GetBits(12, 3) * MnemonicsPerOperation + size * 2 + encoding.GetBits(22, 1)];
+        instruction.Mnemonic = isAtomicStore
+            ? AtomicStoreMnemonics[operation * MnemonicsPerOperation + size * 2 + isRelease]
+            : UnprivilegedAtomicStoreMnemonics[operation * 2 + isRelease];
         instruction.Op1 = instruction.Op2;
         instruction.Op2 = default;
     }

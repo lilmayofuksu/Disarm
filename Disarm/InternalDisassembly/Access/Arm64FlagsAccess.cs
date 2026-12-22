@@ -37,6 +37,8 @@ internal static class Arm64FlagsAccess
             case >= Arm64Mnemonic.SETM and <= Arm64Mnemonic.SETMTN:
             case >= Arm64Mnemonic.SETGE and <= Arm64Mnemonic.SETGETN:
             case >= Arm64Mnemonic.SETGM and <= Arm64Mnemonic.SETGMTN:
+            case >= Arm64Mnemonic.SETGOE and <= Arm64Mnemonic.SETGOETN:
+            case >= Arm64Mnemonic.SETGOM and <= Arm64Mnemonic.SETGOMTN:
                 return Arm64OperandAccess.Read;
 
             case Arm64Mnemonic.ADDS or Arm64Mnemonic.SUBS or Arm64Mnemonic.NEGS or Arm64Mnemonic.CMP or Arm64Mnemonic.CMN or Arm64Mnemonic.SUBPS or Arm64Mnemonic.CMPP:
@@ -56,6 +58,7 @@ internal static class Arm64FlagsAccess
             case >= Arm64Mnemonic.CPYFP and <= Arm64Mnemonic.CPYFPWTWN:
             case >= Arm64Mnemonic.SETP and <= Arm64Mnemonic.SETPTN:
             case >= Arm64Mnemonic.SETGP and <= Arm64Mnemonic.SETGPTN:
+            case >= Arm64Mnemonic.SETGOP and <= Arm64Mnemonic.SETGOPTN:
             //All of the checked atomic operations, which report the outcome
             case >= Arm64Mnemonic.RCWCAS and <= Arm64Mnemonic.RCWSWPPL:
             //These restore PSTATE

@@ -92,11 +92,38 @@ internal static partial class Arm64LoadsStores
         Arm64Mnemonic.SWPP, Arm64Mnemonic.SWPPL, Arm64Mnemonic.SWPPA, Arm64Mnemonic.SWPPAL,
     };
 
+    //By operation, for brain floating-point numbers and for all others
+    private static readonly Arm64Mnemonic[] FloatingPointAtomicMnemonics =
+    {
+        Arm64Mnemonic.LDBFADD, Arm64Mnemonic.LDBFADDL, Arm64Mnemonic.LDBFADDA, Arm64Mnemonic.LDBFADDAL,
+        Arm64Mnemonic.LDFADD, Arm64Mnemonic.LDFADDL, Arm64Mnemonic.LDFADDA, Arm64Mnemonic.LDFADDAL,
+        Arm64Mnemonic.LDBFMAX, Arm64Mnemonic.LDBFMAXL, Arm64Mnemonic.LDBFMAXA, Arm64Mnemonic.LDBFMAXAL,
+        Arm64Mnemonic.LDFMAX, Arm64Mnemonic.LDFMAXL, Arm64Mnemonic.LDFMAXA, Arm64Mnemonic.LDFMAXAL,
+        Arm64Mnemonic.LDBFMIN, Arm64Mnemonic.LDBFMINL, Arm64Mnemonic.LDBFMINA, Arm64Mnemonic.LDBFMINAL,
+        Arm64Mnemonic.LDFMIN, Arm64Mnemonic.LDFMINL, Arm64Mnemonic.LDFMINA, Arm64Mnemonic.LDFMINAL,
+        Arm64Mnemonic.LDBFMAXNM, Arm64Mnemonic.LDBFMAXNML, Arm64Mnemonic.LDBFMAXNMA, Arm64Mnemonic.LDBFMAXNMAL,
+        Arm64Mnemonic.LDFMAXNM, Arm64Mnemonic.LDFMAXNML, Arm64Mnemonic.LDFMAXNMA, Arm64Mnemonic.LDFMAXNMAL,
+        Arm64Mnemonic.LDBFMINNM, Arm64Mnemonic.LDBFMINNML, Arm64Mnemonic.LDBFMINNMA, Arm64Mnemonic.LDBFMINNMAL,
+        Arm64Mnemonic.LDFMINNM, Arm64Mnemonic.LDFMINNML, Arm64Mnemonic.LDFMINNMA, Arm64Mnemonic.LDFMINNMAL,
+    };
+
+    //The same without a result. These are never ordered as an acquire.
+    private static readonly Arm64Mnemonic[] FloatingPointAtomicStoreMnemonics =
+    {
+        Arm64Mnemonic.STBFADD, Arm64Mnemonic.STBFADDL,
+        Arm64Mnemonic.STFADD, Arm64Mnemonic.STFADDL,
+        Arm64Mnemonic.STBFMAX, Arm64Mnemonic.STBFMAXL,
+        Arm64Mnemonic.STFMAX, Arm64Mnemonic.STFMAXL,
+        Arm64Mnemonic.STBFMIN, Arm64Mnemonic.STBFMINL,
+        Arm64Mnemonic.STFMIN, Arm64Mnemonic.STFMINL,
+        Arm64Mnemonic.STBFMAXNM, Arm64Mnemonic.STBFMAXNML,
+        Arm64Mnemonic.STFMAXNM, Arm64Mnemonic.STFMAXNML,
+        Arm64Mnemonic.STBFMINNM, Arm64Mnemonic.STBFMINNML,
+        Arm64Mnemonic.STFMINNM, Arm64Mnemonic.STFMINNML,
+    };
+
     private static Arm64Instruction AtomicMemoryOperation(uint instruction)
     {
-        if (instruction.TestBit(26))
-            return Arm64Instruction.Undefined;
-
         var operation = instruction.GetBits(12, 4);
         if (operation > 0b1000)
             return CheckedOrSpecialAtomicOperation(instruction, operation);
@@ -111,7 +138,7 @@ internal static partial class Arm64LoadsStores
         var order = instruction.GetBits(22, 2);
         var isSecondRegisterUnused = instruction.GetBits(16, 5) == 0b11111;
 
-        if (operation == 0b1100 && order == 0b10 && isSecondRegisterUnused)
+        if (operation == 0b1100 && order == 0b10)
         {
             var mnemonic = size switch
             {
@@ -145,6 +172,35 @@ internal static partial class Arm64LoadsStores
             return Arm64Instruction.Undefined;
 
         return CreateTransfer(CheckedMnemonics[GetCheckedIndex(size, operation, order)], instruction.GetX(16), instruction.GetX(0), instruction);
+    }
+
+    private static Arm64Instruction FloatingPointAtomicOperation(uint instruction)
+    {
+        var size = instruction.GetBits(30, 2);
+        var order = instruction.GetBits(22, 2);
+        var operation = instruction.GetBits(12, 3);
+
+        if (operation is 0b001 or 0b010 or 0b011)
+            return Arm64Instruction.Undefined;
+
+        //Brain floating-point numbers have the size a byte would have
+        var firstRegister = size switch
+        {
+            0b10 => Arm64Register.S0,
+            0b11 => Arm64Register.D0,
+            _ => Arm64Register.H0,
+        };
+        var operationIndex = operation == 0 ? 0 : operation - 3;
+        var row = 2 * operationIndex + Math.Min(size, 1);
+        var operand = firstRegister + (int)instruction.GetBits(16, 5);
+
+        if (!instruction.TestBit(15))
+            return CreateTransfer(FloatingPointAtomicMnemonics[row * AtomicOrderCount + order], operand, firstRegister + (int)instruction.GetBits(0, 5), instruction);
+
+        if (order.TestBit(1) || instruction.GetBits(0, 5) != 0b11111)
+            return Arm64Instruction.Undefined;
+
+        return CreateTransfer(FloatingPointAtomicStoreMnemonics[row * 2 + order], Arm64Operand.FromRegister(operand), instruction);
     }
 
     private static Arm64Instruction AtomicPair(uint instruction)

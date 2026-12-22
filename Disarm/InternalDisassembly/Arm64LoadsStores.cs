@@ -44,9 +44,12 @@ internal static partial class Arm64LoadsStores
 
     private static Arm64Instruction DisassembleExclusiveOrderedOrCompareAndSwap(uint instruction)
     {
-        //Neither vector registers nor bit 24 are used here
-        if (instruction.TestBit(26) || instruction.TestBit(24))
+        //Vector registers aren't used here
+        if (instruction.TestBit(26))
             return Arm64Instruction.Undefined;
+
+        if (instruction.TestBit(24))
+            return DisassembleUnprivilegedExclusiveOrCompareAndSwap(instruction);
 
         var isPairOrCompare = instruction.TestBit(21);
         if (instruction.TestBit(23))
@@ -75,9 +78,9 @@ internal static partial class Arm64LoadsStores
                 _ => kind switch
                 {
                     0b00 => AtomicPair(instruction),
+                    0b01 => UnprivilegedAtomicOperation(instruction),
                     0b10 => CheckedCompareAndSwap(instruction),
-                    0b11 => CheckedCompareAndSwapPair(instruction),
-                    _ => Arm64Instruction.Undefined,
+                    _ => CheckedCompareAndSwapPair(instruction),
                 },
             };
         }
@@ -86,7 +89,14 @@ internal static partial class Arm64LoadsStores
             return size == 0 ? MemoryCopyOrSet(instruction) : Arm64Instruction.Undefined;
 
         if (instruction.TestBit(26))
-            return kind == 0b10 ? LoadStoreOrderedUnscaled(instruction) : Arm64Instruction.Undefined;
+        {
+            return kind switch
+            {
+                0b00 when size == 0 => MemoryTagSet(instruction),
+                0b10 => LoadStoreOrderedUnscaled(instruction),
+                _ => Arm64Instruction.Undefined,
+            };
+        }
 
         return kind switch
         {
@@ -108,6 +118,7 @@ internal static partial class Arm64LoadsStores
         {
             return kind switch
             {
+                0b00 when instruction.TestBit(26) => FloatingPointAtomicOperation(instruction),
                 0b00 => AtomicMemoryOperation(instruction),
                 0b10 => LoadStoreRegisterOffset(instruction),
                 _ => LoadAuthenticated(instruction),
@@ -162,13 +173,7 @@ internal static partial class Arm64LoadsStores
         var isLoad = instruction.TestBit(22);
         var mode = instruction.GetBits(23, 2);
         var isNonTemporal = mode == 0b00;
-
-        if (opc == 0b11)
-            return Arm64Instruction.Undefined;
-
-        var mnemonic = isNonTemporal
-            ? isLoad ? Arm64Mnemonic.LDNP : Arm64Mnemonic.STNP
-            : isLoad ? Arm64Mnemonic.LDP : Arm64Mnemonic.STP;
+        var mnemonic = GetPairMnemonic(opc == 0b11, isNonTemporal, isLoad);
         Arm64Register firstRegister;
         int scale;
 
@@ -180,7 +185,7 @@ internal static partial class Arm64LoadsStores
                 0b01 => Arm64Register.D0,
                 _ => Arm64Register.V0,
             };
-            scale = 2 + (int)opc;
+            scale = Math.Min(2 + (int)opc, 4);
         }
         else if (opc == 0b01)
         {
@@ -208,6 +213,20 @@ internal static partial class Arm64LoadsStores
         };
 
         return CreateTransfer(mnemonic, first, second, instruction, (long)instruction.GetSignedBits(15, 7) << scale, indexMode);
+    }
+
+    private static Arm64Mnemonic GetPairMnemonic(bool isUnprivileged, bool isNonTemporal, bool isLoad)
+    {
+        if (isUnprivileged)
+        {
+            return isNonTemporal
+                ? isLoad ? Arm64Mnemonic.LDTNP : Arm64Mnemonic.STTNP
+                : isLoad ? Arm64Mnemonic.LDTP : Arm64Mnemonic.STTP;
+        }
+
+        return isNonTemporal
+            ? isLoad ? Arm64Mnemonic.LDNP : Arm64Mnemonic.STNP
+            : isLoad ? Arm64Mnemonic.LDP : Arm64Mnemonic.STP;
     }
 
     private static Arm64Instruction LoadStoreUnsignedOffset(uint instruction)
