@@ -71,15 +71,11 @@ internal static class Arm64SvePermute
 
     private static Arm64Instruction DisassembleBitwiseImmediate(uint instruction)
     {
-        var is64Bit = instruction.TestBit(17);
-        var immr = instruction.GetBits(11, 6);
-        var imms = instruction.GetBits(5, 6);
-
-        //The highest set bit of N:NOT(imms) is the size of the element that repeats. Nothing below it means an element of all ones, which is reserved.
-        var elementSizeField = (is64Bit ? 0x40u : 0) | ~imms & 0x3F;
-        if ((elementSizeField & (elementSizeField - 1)) == 0)
+        if (!Arm64CommonUtils.TryDecodeBitMask(instruction.GetBits(5, 13), 64, out var mask))
             return Arm64Instruction.Undefined;
 
+        //The highest set bit of N:NOT(imms) is the size of the element that repeats, down to 2 bits. The smallest vector element has 8.
+        var elementSizeField = (instruction.TestBit(17) ? 0x40u : 0) | ~instruction.GetBits(5, 6) & 0x3F;
         var size = elementSizeField switch
         {
             >= 0x40 => DoublewordSize,
@@ -88,8 +84,7 @@ internal static class Arm64SvePermute
             _ => ByteSize,
         };
 
-        var (mask, _) = Arm64CommonUtils.DecodeBitMasks(is64Bit, 64, (byte)imms, (byte)immr, true);
-        var immediate = Arm64Operand.FromImmediate(TruncateToElement(mask, size));
+        var immediate = Arm64Operand.FromImmediate(TruncateToElement((long)mask, size));
         var destination = GetVector(instruction, 0, size);
 
         return instruction.GetBits(22, 2) switch

@@ -1,113 +1,22 @@
-﻿using System.Collections;
-
-namespace Disarm.InternalDisassembly;
+﻿namespace Disarm.InternalDisassembly;
 
 /// <summary>
 /// Helper functions common to various arm64 instructions.
-/// The BitArray stuff in this class is Big-Endian - bit 0 is the most significant (leftmost) bit.
 /// </summary>
 internal static class Arm64CommonUtils
 {
     public const int LOG2_TAG_GRANULE = 4;
     public const int TAG_GRANULE = 1 << LOG2_TAG_GRANULE;
-    
+
     /// <summary>
-    /// Extends the given bit array to the given length by continuously adding the leftmost bit to the left until the length is reached. 
+    /// Finds the highest bit that is set in the lowest <paramref name="numBits"/> bits, or 0 when none is.
     /// </summary>
-    private static BitArray SignExtend(BitArray value, int size)
-    {
-        var result = new BitArray(size);
-
-        //Get top bit of value
-        var topBit = value[0];
-
-        var startOffset = size - value.Length;
-        //Copy bottom n bits of value to result
-        for (var i = startOffset; i < size; i++)
-        {
-            result[i] = value[i - startOffset];
-        }
-
-        //Populate remaining bits with top bit
-        for (var i = 0; i < startOffset; i++)
-        {
-            result[i] = topBit;
-        }
-
-        return result;
-    }
-
-    private static BitArray Replicate(BitArray original, int desiredLength)
-    {
-        if (desiredLength % original.Length != 0)
-            throw new("Desired length is not a multiple of the original length");
-
-        var result = new BitArray(desiredLength);
-
-        for (var i = 0; i < desiredLength; i += original.Length)
-        {
-            for (var j = 0; j < original.Length; j++)
-            {
-                result[i + j] = original[j];
-            }
-        }
-
-        return result;
-    }
-
-    private static long BitsToLong(BitArray bits)
-    {
-        var result = 0L;
-        for (var i = 0; i < bits.Count; i++)
-        {
-            if (bits[i])
-            {
-                result |= 1L << (bits.Count - 1 - i); //Bit shifting in c# sucks so we have to recalculate this for each i instead of just shifting it right per iteration
-            }
-        }
-
-        return result;
-    }
-
-    private static ulong RotateRight(ulong original, int numBits, int shift)
-    {
-        var m = shift % numBits;
-
-        var right = original >> m;
-        var left = original << (numBits - m);
-
-        var mask = numBits == 64 ? ulong.MaxValue : (1UL << numBits) - 1;
-        return (right | left) & mask;
-    }
-
-    private static BitArray LongToBits(long value, int numBits)
-    {
-        var bits = new BitArray(numBits);
-        var mask = 1UL << (numBits - 1); //unsigned, a signed mask starting at bit 63 would smear on shift
-        for (var i = 0; i < numBits; i++)
-        {
-            var isBitSet = ((ulong)value & mask) != 0;
-            mask >>= 1;
-            bits[i] = isBitSet;
-        }
-
-        return bits;
-    }
-
     public static int HighestSetBit(long value, int numBits)
     {
-        return HighestSetBit(LongToBits(value, numBits));
-    } 
-    
-    private static int HighestSetBit(BitArray bits)
-    {
-        for (var i = 0; i < bits.Length; i++)
+        for (var bit = numBits - 1; bit > 0; bit--)
         {
-            if (bits.Get(i))
-            {
-                //Big endian -> little endian, then 0-indexed
-                return (bits.Length - i) - 1;
-            }
+            if ((value >> bit & 1) != 0)
+                return bit;
         }
 
         return 0;
@@ -115,74 +24,54 @@ internal static class Arm64CommonUtils
 
     public static long SignExtend(long original, int originalSizeBits, int newSizeBits)
     {
-        var originalBits = LongToBits(original, originalSizeBits);
-        var extendedBits = SignExtend(originalBits, newSizeBits);
-
-        return BitsToLong(extendedBits);
+        var extended = original << (64 - originalSizeBits) >> (64 - originalSizeBits);
+        return newSizeBits == 64 ? extended : extended & ((1L << newSizeBits) - 1);
     }
 
-    public static int CorrectSignBit(uint original, int originalSizeBits)
+    public static int CorrectSignBit(uint original, int originalSizeBits) => (int)(original << (32 - originalSizeBits)) >> (32 - originalSizeBits);
+
+    /// <summary>
+    /// Decodes the bit mask that logical instructions have as their immediate: a run of ones, rotated right and repeated over the whole register.
+    /// </summary>
+    /// <param name="encodedMask">The 13 bits of N:immr:imms</param>
+    /// <param name="registerSize">The size of the result, 32 or 64 bits</param>
+    /// <param name="mask">The decoded mask</param>
+    /// <returns>False when the mask isn't allocated</returns>
+    public static bool TryDecodeBitMask(uint encodedMask, int registerSize, out ulong mask)
     {
-        var topBitMask = 1 << (originalSizeBits - 1);
+        mask = 0;
 
-        //Get top bit of value
-        var topBit = (original & topBitMask) != 0;
+        var n = encodedMask.TestBit(12);
+        var immr = (int)encodedMask.GetBits(6, 6);
+        var imms = (int)encodedMask.GetBits(0, 6);
 
-        if (!topBit)
-            return (int)original;
+        if (n && registerSize != 64)
+            return false;
 
-        //Negative - get remainder, and flip all bits, then subtract from -1
-        //This means all bits set => -1 - 0 = -1
-        //All bits clear (except sign bit) => -1 - ((2^originalSizeBits)-1) = -(2^originalSizeBits)
-        var remainder = (int)original & (topBitMask - 1);
-
-        return -1 - (~remainder & (topBitMask - 1));
-    }
-
-    public static ulong ApplyShift(ulong original, Arm64ShiftType type, int numBits, int amount)
-    {
-        return type switch
+        //N is set for elements of 64 bits. Otherwise the leading ones of imms give the size: 0xxxxx is 32, 10xxxx is 16, down to 11110x for 2.
+        var elementSize = 64;
+        if (!n)
         {
-            Arm64ShiftType.LSL => original << amount,
-            Arm64ShiftType.LSR => original >> amount,
-            Arm64ShiftType.ASR => (uint)((int)original >> amount),
-            Arm64ShiftType.ROR => RotateRight(original, numBits, amount),
-            _ => throw new ArgumentException("Unknown shift type")
-        };
-    }
+            elementSize = 32;
+            while (elementSize > 1 && (imms & elementSize) != 0)
+                elementSize >>= 1;
+        }
 
-    public static (long, long) DecodeBitMasks(bool nFlag, int desiredSize, byte imms, byte immr, bool immediate)
-    {
-        //imms and immr are actually 6 bits not 8.
+        //An element can't be all ones, which leaves nothing for a size of 1
+        var oneCount = (imms & (elementSize - 1)) + 1;
+        if (oneCount == elementSize)
+            return false;
 
-        var combined = (short)((nFlag ? 1 << 6 : 0) | (~imms & 0b11_1111));
-        var bits = LongToBits(combined, 12);
-        var len = HighestSetBit(bits);
+        mask = (1UL << oneCount) - 1;
 
-        if (len < 1)
-            throw new Arm64UndefinedInstructionException("DecodeBitMasks: highestBit < 1");
+        var rotation = immr & (elementSize - 1);
+        if (rotation != 0)
+            mask = (mask >> rotation | mask << (elementSize - rotation)) & (ulong.MaxValue >> (64 - elementSize));
 
-        if ((1 << len) > desiredSize)
-            throw new Arm64UndefinedInstructionException("DecodeBitMasks: (1 << highestBit) > desiredSize");
+        for (var size = elementSize; size < registerSize; size *= 2)
+            mask |= mask << size;
 
-        var levels = (1 << len) - 1;
-
-        if (immediate && (imms & levels) == levels)
-            throw new Arm64UndefinedInstructionException("DecodeBitMasks: imms & levels == levels not allowed in immediate mode");
-
-        var s = imms & levels;
-        var r = immr & levels;
-        var diff = s - r;
-        var esize = 1 << len;
-
-        var d = diff & ((1 << len) - 1); //UInt(diff<len-1:0>)
-        var wElem = s == 63 ? -1L : (1L << (s + 1)) - 1;
-        var tElem = d == 63 ? -1L : (1L << (d + 1)) - 1;
-
-        var wMask = Replicate(LongToBits((long)RotateRight((ulong)wElem, esize, r), esize), desiredSize);
-        var tMask = Replicate(LongToBits(tElem, esize), desiredSize);
-
-        return (BitsToLong(wMask), BitsToLong(tMask));
+        return true;
     }
 
     public static double DecodeFPImm(uint pType, uint imm8)

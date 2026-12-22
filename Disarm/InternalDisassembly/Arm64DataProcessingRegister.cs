@@ -4,585 +4,485 @@ internal static class Arm64DataProcessingRegister
 {
     public static Arm64Instruction Disassemble(uint instruction)
     {
-        var op0 = instruction.TestBit(30); //Bit 30
-        var op1 = instruction.TestBit(28); //Bit 28
-        //25-27 must be 101
-        var op2 = (instruction >> 21) & 0b1111; //Bits 21-24
-        var op3 = (instruction >> 10) & 0b11_1111; //Bits 10-15
-
-        if (op2 == 0b0110 && op1)
-            return op0
-                ? DataProcessing1Source(instruction)
-                : DataProcessing2Source(instruction);
+        var op0 = instruction.TestBit(30);
+        var op1 = instruction.TestBit(28);
+        var op2 = instruction.GetBits(21, 4);
+        var op3 = instruction.GetBits(10, 6);
 
         if (!op1)
         {
-            if (op2 >> 3 == 0)
+            if (!op2.TestBit(3))
                 return LogicalShiftedRegister(instruction);
-            
-            if((op2 & 0b1001) == 0b1000)
-                return AddSubtractShiftedRegister(instruction);
-            
-            return AddSubtractExtendedRegister(instruction);
+
+            return op2.TestBit(0)
+                ? AddSubtractExtendedRegister(instruction)
+                : AddSubtractShiftedRegister(instruction);
         }
 
         return op2 switch
         {
             0b0000 when op3 == 0 => AddSubtractWithCarry(instruction),
-            0b0000 when op3 is 0b100001 or 0b000001 => RotateRightIntoFlags(instruction),
-            0b0000 when (op3 & 0b1111) == 0b0010 => EvaluateIntoFlags(instruction),
-            0b0010 when op3.TestBit(1) => ConditionalCompare(instruction, false),
-            0b0010 => ConditionalCompare(instruction, true),
+            0b0000 when (op3 & 0b01_1111) == 0b00_0001 => RotateRightIntoFlags(instruction),
+            0b0000 when (op3 & 0b00_1111) == 0b00_0010 => EvaluateIntoFlags(instruction),
+            0b0010 => ConditionalCompare(instruction),
             0b0100 => ConditionalSelect(instruction),
-            _ => DataProcessing3Source(instruction)
+            0b0110 when op0 => DataProcessing1Source(instruction),
+            0b0110 => DataProcessing2Source(instruction),
+            >= 0b1000 => DataProcessing3Source(instruction),
+            _ => Arm64Instruction.Undefined,
         };
     }
 
     private static Arm64Instruction DataProcessing1Source(uint instruction)
     {
-        var sf = instruction.TestBit(31);
+        var is64Bit = instruction.TestBit(31);
         var sFlag = instruction.TestBit(29);
-        var opcode = (instruction >> 10) & 0b11_1111;
-        var opcode2 = (instruction >> 16) & 0b1_1111;
-        var rn = (int)(instruction >> 5) & 0b1_1111;
-        var rd = (int)instruction & 0b1_1111;
-        
-        if(sFlag)
-            throw new Arm64UndefinedInstructionException("DataProcessing1Source: S flag set");
-        
-        if(opcode.TestBit(6))
-            throw new Arm64UndefinedInstructionException("DataProcessing1Source: top bit of opcode set");
-        
-        if(opcode2 > 1)
-            throw new Arm64UndefinedInstructionException("DataProcessing1Source: opcode2 > 1");
+        var opcode2 = instruction.GetBits(16, 5);
+        var opcode = instruction.GetBits(10, 6);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
 
-        if (opcode2 == 1)
-        {
-            //FEAT_PAUTH stuff. Not implemented in disarm, yet.
-            //But also literally not defined if sf == 0
-            
-            if(!sf)
-                throw new Arm64UndefinedInstructionException("DataProcessing1Source: opcode2 == 1 and sf == 0");
-            
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.UNIMPLEMENTED,
-                MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication,
-            };
-        }
-        
-        if(opcode > 0b00_0101)
-            //Anything above this is FEAT_PAUTH stuff, so not defined if that's not set.
-            throw new Arm64UndefinedInstructionException($"DataProcessing1Source: opcode > 0b00_0101: {opcode:X} when opcode2 == 0");
-        
-        var baseReg = sf ? Arm64Register.X0 : Arm64Register.W0; //sf == 1 means 64-bit variant
+        if (sFlag)
+            return Arm64Instruction.Undefined;
+
+        if (opcode2 == 1 && is64Bit)
+            return PointerAuthentication1Source(instruction);
+
+        if (opcode2 != 0)
+            return Arm64Instruction.Undefined;
 
         var mnemonic = opcode switch
         {
             0b00_0000 => Arm64Mnemonic.RBIT,
             0b00_0001 => Arm64Mnemonic.REV16,
-            0b00_0010 when !sf => Arm64Mnemonic.REV,
-            0b00_0010 => Arm64Mnemonic.REV32,
-            //This would be REV64 but on a 32-bit register, which is invalid
-            0b00_0011 when !sf => throw new Arm64UndefinedInstructionException("DataProcessing1Source: opcode == 0b00_0011 and sf == 0"),
-            0b00_0011 => Arm64Mnemonic.REV,
+            0b00_0010 => is64Bit ? Arm64Mnemonic.REV32 : Arm64Mnemonic.REV,
+            0b00_0011 when is64Bit => Arm64Mnemonic.REV,
             0b00_0100 => Arm64Mnemonic.CLZ,
             0b00_0101 => Arm64Mnemonic.CLS,
-            _ => throw new("Impossible opcode")
+            0b00_0110 => Arm64Mnemonic.CTZ,
+            0b00_0111 => Arm64Mnemonic.CNT,
+            0b00_1000 => Arm64Mnemonic.ABS,
+            _ => Arm64Mnemonic.INVALID,
         };
-        
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
+
         return new()
         {
             Mnemonic = mnemonic,
             MnemonicCategory = Arm64MnemonicCategory.GeneralDataProcessing,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op0Reg = baseReg + rd,
-            Op1Reg = baseReg + rn,
+            Op0 = Arm64Operand.FromRegister(baseReg + rd),
+            Op1 = Arm64Operand.FromRegister(baseReg + rn),
+        };
+    }
+
+    private static Arm64Instruction PointerAuthentication1Source(uint instruction)
+    {
+        var opcode = instruction.GetBits(10, 6);
+        var rn = instruction.GetBits(5, 5);
+
+        var mnemonic = opcode switch
+        {
+            0b00_0000 => Arm64Mnemonic.PACIA,
+            0b00_0001 => Arm64Mnemonic.PACIB,
+            0b00_0010 => Arm64Mnemonic.PACDA,
+            0b00_0011 => Arm64Mnemonic.PACDB,
+            0b00_0100 => Arm64Mnemonic.AUTIA,
+            0b00_0101 => Arm64Mnemonic.AUTIB,
+            0b00_0110 => Arm64Mnemonic.AUTDA,
+            0b00_0111 => Arm64Mnemonic.AUTDB,
+            0b00_1000 => Arm64Mnemonic.PACIZA,
+            0b00_1001 => Arm64Mnemonic.PACIZB,
+            0b00_1010 => Arm64Mnemonic.PACDZA,
+            0b00_1011 => Arm64Mnemonic.PACDZB,
+            0b00_1100 => Arm64Mnemonic.AUTIZA,
+            0b00_1101 => Arm64Mnemonic.AUTIZB,
+            0b00_1110 => Arm64Mnemonic.AUTDZA,
+            0b00_1111 => Arm64Mnemonic.AUTDZB,
+            0b01_0000 => Arm64Mnemonic.XPACI,
+            0b01_0001 => Arm64Mnemonic.XPACD,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        //The first 8 take a modifier, the others only have the pointer and need Rn to be all ones
+        var hasModifier = opcode < 0b00_1000;
+        if (!hasModifier && rn != 31)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication,
+            Op0 = Arm64Operand.FromRegister(instruction.GetX(0)),
+            Op1 = hasModifier ? Arm64Operand.FromRegister(instruction.GetXOrSp(5)) : default,
         };
     }
 
     private static Arm64Instruction DataProcessing2Source(uint instruction)
     {
-        var sf = instruction.TestBit(31);
+        var is64Bit = instruction.TestBit(31);
         var sFlag = instruction.TestBit(29);
-        var rm = (int)(instruction >> 16) & 0b1_1111;
-        var opcode = (int)(instruction >> 10) & 0b11_1111;
-        var rn = (int)(instruction >> 5) & 0b1_1111;
-        var rd = (int)instruction & 0b1_1111;
-        
-        if(opcode == 1 || (opcode >> 5) == 1 || (opcode >> 3) == 0b011)
-            throw new Arm64UndefinedInstructionException($"Invalid opcode for DataProcessing2Source: {opcode:X}");
-        
-        if(!sf && opcode == 0)
-            throw new Arm64UndefinedInstructionException($"Invalid opcode for DataProcessing2Source: {opcode:X} when sf = 0");
-        
-        //Just going to implement what exists and fall-through to the undefined exception
+        var opcode = instruction.GetBits(10, 6);
+        var rm = (int)instruction.GetBits(16, 5);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
 
-        if (!sf && !sFlag)
+        if (sFlag && (!is64Bit || opcode != 0))
+            return Arm64Instruction.Undefined;
+
+        //The tag and pointer authentication instructions only have a 64-bit form, and use the stack pointer in different places
+        if (is64Bit)
         {
-            var mnemonic = opcode switch
+            switch (opcode)
             {
-                0b000010 => Arm64Mnemonic.UDIV,
-                0b000011 => Arm64Mnemonic.SDIV,
-                0b001000 => Arm64Mnemonic.LSLV,
-                0b001001 => Arm64Mnemonic.LSRV,
-                0b001010 => Arm64Mnemonic.ASRV,
-                0b001011 => Arm64Mnemonic.RORV,
-                0b010000 => Arm64Mnemonic.CRC32B,
-                0b010001 => Arm64Mnemonic.CRC32H,
-                0b010010 => Arm64Mnemonic.CRC32W,
-                0b010100 => Arm64Mnemonic.CRC32CB,
-                0b010101 => Arm64Mnemonic.CRC32CH,
-                0b010110 => Arm64Mnemonic.CRC32CW,
-                _ => throw new Arm64UndefinedInstructionException($"DataProcessing2Source: opcode {opcode:X} with sf == S == 0")
-            };
-
-            return new()
-            {
-                Mnemonic = mnemonic,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.W0 + rd,
-                Op1Reg = Arm64Register.W0 + rn,
-                Op2Reg = Arm64Register.W0 + rm,
-                MnemonicCategory = Arm64MnemonicCategory.Math,
-            };
+                case 0b00_0000:
+                    return CreateTagOrPointerInstruction(sFlag ? Arm64Mnemonic.SUBPS : Arm64Mnemonic.SUBP, Arm64MnemonicCategory.MemoryTagging,
+                        instruction.GetX(0), instruction.GetXOrSp(5), instruction.GetXOrSp(16));
+                case 0b00_0100:
+                    return CreateTagOrPointerInstruction(Arm64Mnemonic.IRG, Arm64MnemonicCategory.MemoryTagging,
+                        instruction.GetXOrSp(0), instruction.GetXOrSp(5), instruction.GetX(16));
+                case 0b00_0101:
+                    return CreateTagOrPointerInstruction(Arm64Mnemonic.GMI, Arm64MnemonicCategory.MemoryTagging,
+                        instruction.GetX(0), instruction.GetXOrSp(5), instruction.GetX(16));
+                case 0b00_1100:
+                    return CreateTagOrPointerInstruction(Arm64Mnemonic.PACGA, Arm64MnemonicCategory.PointerAuthentication,
+                        instruction.GetX(0), instruction.GetX(5), instruction.GetXOrSp(16));
+            }
         }
 
-        if (sf && sFlag)
+        var mnemonic = opcode switch
         {
-            if(opcode != 0)
-                throw new Arm64UndefinedInstructionException("DataProcessing2Source: opcode != 0 when sf == S == 1");
-
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.SUBPS,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op2Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rd,
-                Op1Reg = Arm64Register.X0 + rn,
-                Op2Reg = Arm64Register.X0 + rm,
-                MnemonicCategory = Arm64MnemonicCategory.MemoryTagging,
-            };
-        }
-        
-        //sf but no S
-
-        var mnemonic2 = opcode switch
-        {
-            0b000000 => Arm64Mnemonic.SUBP,
-            0b000010 => Arm64Mnemonic.UDIV,
-            0b000011 => Arm64Mnemonic.SDIV,
-            0b000100 => Arm64Mnemonic.IRG,
-            0b000101 => Arm64Mnemonic.GMI,
-            0b001000 => Arm64Mnemonic.LSLV,
-            0b001001 => Arm64Mnemonic.LSRV,
-            0b001010 => Arm64Mnemonic.ASRV,
-            0b001011 => Arm64Mnemonic.RORV,
-            0b001100 => Arm64Mnemonic.PACGA,
-            0b010011 => Arm64Mnemonic.CRC32X,
-            0b010111 => Arm64Mnemonic.CRC32CX,
-            _ => throw new Arm64UndefinedInstructionException($"DataProcessing2Source: opcode {opcode:X} with sf == 1 and S == 0")
+            0b00_0010 => Arm64Mnemonic.UDIV,
+            0b00_0011 => Arm64Mnemonic.SDIV,
+            0b00_1000 => Arm64Mnemonic.LSLV,
+            0b00_1001 => Arm64Mnemonic.LSRV,
+            0b00_1010 => Arm64Mnemonic.ASRV,
+            0b00_1011 => Arm64Mnemonic.RORV,
+            0b01_0000 when !is64Bit => Arm64Mnemonic.CRC32B,
+            0b01_0001 when !is64Bit => Arm64Mnemonic.CRC32H,
+            0b01_0010 when !is64Bit => Arm64Mnemonic.CRC32W,
+            0b01_0011 when is64Bit => Arm64Mnemonic.CRC32X,
+            0b01_0100 when !is64Bit => Arm64Mnemonic.CRC32CB,
+            0b01_0101 when !is64Bit => Arm64Mnemonic.CRC32CH,
+            0b01_0110 when !is64Bit => Arm64Mnemonic.CRC32CW,
+            0b01_0111 when is64Bit => Arm64Mnemonic.CRC32CX,
+            0b01_1000 => Arm64Mnemonic.SMAX,
+            0b01_1001 => Arm64Mnemonic.UMAX,
+            0b01_1010 => Arm64Mnemonic.SMIN,
+            0b01_1011 => Arm64Mnemonic.UMIN,
+            _ => Arm64Mnemonic.INVALID,
         };
 
-        var category = mnemonic2 switch
-        {
-            Arm64Mnemonic.IRG or Arm64Mnemonic.GMI or Arm64Mnemonic.SUBP => Arm64MnemonicCategory.MemoryTagging,
-            Arm64Mnemonic.PACGA => Arm64MnemonicCategory.PointerAuthentication,
-            _ => Arm64MnemonicCategory.Math,
-        };
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
+
+        //The checksum itself is always 32 bits wide, only the data that's added to it can be 64
+        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
+        var checksumBaseReg = mnemonic is Arm64Mnemonic.CRC32X or Arm64Mnemonic.CRC32CX ? Arm64Register.W0 : baseReg;
 
         return new()
         {
-            Mnemonic = mnemonic2,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.X0 + rd,
-            Op1Reg = Arm64Register.X0 + rn,
-            Op2Reg = Arm64Register.X0 + rm,
-            MnemonicCategory = category,
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.Math,
+            Op0 = Arm64Operand.FromRegister(checksumBaseReg + rd),
+            Op1 = Arm64Operand.FromRegister(checksumBaseReg + rn),
+            Op2 = Arm64Operand.FromRegister(baseReg + rm),
         };
     }
+
+    private static Arm64Instruction CreateTagOrPointerInstruction(Arm64Mnemonic mnemonic, Arm64MnemonicCategory category, Arm64Register regD, Arm64Register regN, Arm64Register regM) => new()
+    {
+        Mnemonic = mnemonic,
+        MnemonicCategory = category,
+        Op0 = Arm64Operand.FromRegister(regD),
+        Op1 = Arm64Operand.FromRegister(regN),
+        Op2 = Arm64Operand.FromRegister(regM),
+    };
 
     private static Arm64Instruction LogicalShiftedRegister(uint instruction)
     {
-        var is64Bit = instruction.TestBit(31); //sf flag
-        var opc = (instruction >> 29) & 0b11;
-        var shift = (instruction >> 22) & 0b11;
-        var negateFlag = instruction.TestBit(21); //N flag - defines if the result is negated
-        var rm = (int) (instruction >> 16) & 0b1_1111;
-        var imm6 = (instruction >> 10) & 0b11_1111;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var rd = (int) instruction & 0b1_1111;
-        
-        if(!is64Bit && imm6.TestBit(5))
-            throw new Arm64UndefinedInstructionException("LogicalShiftedRegister: imm6 bit 5 set and sf = 0");
+        var is64Bit = instruction.TestBit(31);
+        var opc = instruction.GetBits(29, 2);
+        var isNegated = instruction.TestBit(21);
+        var rm = (int)instruction.GetBits(16, 5);
+        var imm6 = instruction.GetBits(10, 6);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
 
-        var opcode = opc switch
-        {
-            0b00 when negateFlag => Arm64Mnemonic.BIC,
-            0b00 => Arm64Mnemonic.AND,
-            0b01 when negateFlag => Arm64Mnemonic.ORN,
-            0b01 => Arm64Mnemonic.ORR,
-            0b10 when negateFlag => Arm64Mnemonic.EON,
-            0b10 => Arm64Mnemonic.EOR,
-            0b11 when negateFlag => Arm64Mnemonic.BICS,
-            0b11 => Arm64Mnemonic.ANDS,
-            _ => throw new("LogicalShiftedRegister: impossible opc")
-        };
+        if (!is64Bit && imm6 > 31)
+            return Arm64Instruction.Undefined;
 
         var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
-        var regD = baseReg + rd;
-        var regN = baseReg + rn;
-        var regM = baseReg + rm;
-
 
         return new()
         {
-            Mnemonic = opcode,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = regD,
-            Op1Reg = regN,
-            Op2Reg = regM,
-            Op2ShiftAmount = (int) imm6,
-            Op2ShiftType = imm6 == 0 ? Arm64ShiftType.NONE : (Arm64ShiftType) shift,
-            MnemonicCategory = Arm64MnemonicCategory.Math
+            Mnemonic = opc switch
+            {
+                0b00 => isNegated ? Arm64Mnemonic.BIC : Arm64Mnemonic.AND,
+                0b01 => isNegated ? Arm64Mnemonic.ORN : Arm64Mnemonic.ORR,
+                0b10 => isNegated ? Arm64Mnemonic.EON : Arm64Mnemonic.EOR,
+                _ => isNegated ? Arm64Mnemonic.BICS : Arm64Mnemonic.ANDS,
+            },
+            MnemonicCategory = Arm64MnemonicCategory.Math,
+            Op0 = Arm64Operand.FromRegister(baseReg + rd),
+            Op1 = Arm64Operand.FromRegister(baseReg + rn),
+            Op2 = CreateShiftedRegister(baseReg + rm, instruction),
         };
     }
-    
+
     private static Arm64Instruction AddSubtractShiftedRegister(uint instruction)
     {
         var is64Bit = instruction.TestBit(31);
         var isSubtract = instruction.TestBit(30);
-        var setFlags = instruction.TestBit(29);
-        var shift = (Arm64ShiftType) ((instruction >> 22) & 0b11);
-        var rm = (int) (instruction >> 16) & 0b1_1111;
-        var shiftAmount = (instruction >> 10) & 0b11_1111;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var rd = (int) instruction & 0b1_1111;
-        
-        var mnemonic = isSubtract
-            ? setFlags ? Arm64Mnemonic.SUBS : Arm64Mnemonic.SUB
-            : setFlags ? Arm64Mnemonic.ADDS : Arm64Mnemonic.ADD;
-        
-        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
-        var regD = baseReg + rd;
-        var regN = baseReg + rn;
-        var regM = baseReg + rm;
+        var setsFlags = instruction.TestBit(29);
+        var shift = instruction.GetBits(22, 2);
+        var rm = (int)instruction.GetBits(16, 5);
+        var imm6 = instruction.GetBits(10, 6);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
 
-        if (shift == Arm64ShiftType.ROR)
-            throw new Arm64UndefinedInstructionException("Add/Subtract Shifted Register: Shift type ROR is reserved");
+        //Unlike the logical instructions these can't rotate
+        if (shift == 0b11 || !is64Bit && imm6 > 31)
+            return Arm64Instruction.Undefined;
+
+        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
 
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = regD,
-            Op1Reg = regN,
-            Op2Reg = regM,
-            Op2ShiftAmount = (int) shiftAmount,
-            Op2ShiftType = shiftAmount == 0 ? Arm64ShiftType.NONE : shift,
-            MnemonicCategory = Arm64MnemonicCategory.Math
+            Mnemonic = Arm64DataProcessingImmediate.GetAddSubtractMnemonic(isSubtract, setsFlags),
+            MnemonicCategory = Arm64MnemonicCategory.Math,
+            Op0 = Arm64Operand.FromRegister(baseReg + rd),
+            Op1 = Arm64Operand.FromRegister(baseReg + rn),
+            Op2 = CreateShiftedRegister(baseReg + rm, instruction),
         };
     }
-    
+
+    private static Arm64Operand CreateShiftedRegister(Arm64Register register, uint instruction)
+    {
+        var shiftType = (Arm64ShiftType)instruction.GetBits(22, 2);
+        var amount = (int)instruction.GetBits(10, 6);
+
+        //LSL #0 is how the plain register is encoded. The other shifts by 0 are encodings of their own.
+        return shiftType == Arm64ShiftType.LSL && amount == 0
+            ? Arm64Operand.FromRegister(register)
+            : Arm64Operand.FromShiftedRegister(register, shiftType, amount);
+    }
+
     private static Arm64Instruction AddSubtractExtendedRegister(uint instruction)
     {
         var is64Bit = instruction.TestBit(31);
         var isSubtract = instruction.TestBit(30);
-        var setFlags = instruction.TestBit(29);
-        var opt = (instruction >> 22) & 0b11;
-        var rm = (int) (instruction >> 16) & 0b1_1111;
-        var extendType = (Arm64ExtendType) ((instruction >> 13) & 0b111);
-        var shift = (instruction >> 10) & 0b111;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var rd = (int) instruction & 0b1_1111;
-        
-        if(opt != 0)
-            throw new Arm64UndefinedInstructionException("AddSubtractExtendedRegister: opt != 0");
-        
-        if(shift > 4)
-            throw new Arm64UndefinedInstructionException($"AddSubtractExtendedRegister: Shift > 4");
-        
-        var mnemonic = isSubtract
-            ? setFlags ? Arm64Mnemonic.SUBS : Arm64Mnemonic.SUB
-            : setFlags ? Arm64Mnemonic.ADDS : Arm64Mnemonic.ADD;
-        
-        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
-        var secondBaseReg = is64Bit
-            ? extendType is Arm64ExtendType.UXTX or Arm64ExtendType.SXTX ? Arm64Register.X0 : Arm64Register.W0
-            : Arm64Register.W0;
+        var setsFlags = instruction.TestBit(29);
+        var opt = instruction.GetBits(22, 2);
+        var rm = (int)instruction.GetBits(16, 5);
+        var extendType = (Arm64ExtendType)instruction.GetBits(13, 3);
+        var shiftAmount = (int)instruction.GetBits(10, 3);
+        var rn = instruction.GetBits(5, 5);
+        var rd = instruction.GetBits(0, 5);
 
-        var regD = baseReg + rd;
-        var regN = baseReg + rn;
-        var regM = secondBaseReg + rm;
+        if (opt != 0 || shiftAmount > 4)
+            return Arm64Instruction.Undefined;
+
+        //As with an immediate, only the forms that set the flags have the zero register as their destination
+        var regD = setsFlags
+            ? (is64Bit ? Arm64Register.X0 : Arm64Register.W0) + (int)rd
+            : DisassembleExtensions.ToRegisterOrSp(rd, is64Bit);
+        var regN = DisassembleExtensions.ToRegisterOrSp(rn, is64Bit);
+        var regM = (is64Bit && extendType is Arm64ExtendType.UXTX or Arm64ExtendType.SXTX ? Arm64Register.X0 : Arm64Register.W0) + rm;
 
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = regD,
-            Op1Reg = regN,
-            Op2Reg = regM,
-            Op2ShiftAmount = (int) shift,
-            Op2ExtendType = extendType,
-            MnemonicCategory = Arm64MnemonicCategory.Math
+            Mnemonic = Arm64DataProcessingImmediate.GetAddSubtractMnemonic(isSubtract, setsFlags),
+            MnemonicCategory = Arm64MnemonicCategory.Math,
+            Op0 = Arm64Operand.FromRegister(regD),
+            Op1 = Arm64Operand.FromRegister(regN),
+            Op2 = CreateExtendedRegister(regM, extendType, shiftAmount, is64Bit, regD.IsSp() || regN.IsSp()),
         };
     }
-    
+
+    private static Arm64Operand CreateExtendedRegister(Arm64Register register, Arm64ExtendType extendType, int amount, bool is64Bit, bool usesStackPointer)
+    {
+        //Extending a register to the size it already has does nothing. Next to the stack pointer, which the shifted register
+        //form can't have, that's how a plain or left shifted register is encoded.
+        var isPlainRegister = usesStackPointer && extendType == (is64Bit ? Arm64ExtendType.UXTX : Arm64ExtendType.UXTW);
+        if (!isPlainRegister)
+            return Arm64Operand.FromExtendedRegister(register, extendType, amount);
+
+        return amount == 0
+            ? Arm64Operand.FromRegister(register)
+            : Arm64Operand.FromShiftedRegister(register, Arm64ShiftType.LSL, amount);
+    }
+
     private static Arm64Instruction AddSubtractWithCarry(uint instruction)
     {
-        var sf = instruction.TestBit(31);
-        var op = instruction.TestBit(30);
-        var sFlag = instruction.TestBit(29);
-        var rm = (int) (instruction >> 16) & 0b1_1111;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var rd = (int) instruction & 0b1_1111;
-        
-        var mnemonic = op 
-            ? sFlag ? Arm64Mnemonic.SBCS : Arm64Mnemonic.SBC
-            : sFlag ? Arm64Mnemonic.ADCS : Arm64Mnemonic.ADC;
-        
-        var baseReg = sf ? Arm64Register.X0 : Arm64Register.W0;
-        
-        var regM = baseReg + rm;
-        var regN = baseReg + rn;
-        var regD = baseReg + rd;
+        var is64Bit = instruction.TestBit(31);
+        var isSubtract = instruction.TestBit(30);
+        var setsFlags = instruction.TestBit(29);
+        var rm = (int)instruction.GetBits(16, 5);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
+
+        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
 
         return new()
         {
-            Mnemonic = mnemonic,
+            Mnemonic = isSubtract
+                ? setsFlags ? Arm64Mnemonic.SBCS : Arm64Mnemonic.SBC
+                : setsFlags ? Arm64Mnemonic.ADCS : Arm64Mnemonic.ADC,
             MnemonicCategory = Arm64MnemonicCategory.Math,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op0Reg = regD,
-            Op1Reg = regN,
-            Op2Reg = regM,
+            Op0 = Arm64Operand.FromRegister(baseReg + rd),
+            Op1 = Arm64Operand.FromRegister(baseReg + rn),
+            Op2 = Arm64Operand.FromRegister(baseReg + rm),
         };
     }
-    
+
     private static Arm64Instruction RotateRightIntoFlags(uint instruction)
     {
-        var sf = instruction.TestBit(31);
-        var op = instruction.TestBit(30);
-        var sFlag = instruction.TestBit(29);
-        var imm6 = (instruction >> 15) & 0b11_1111;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
+        var sfOpS = instruction.GetBits(29, 3);
+        var imm6 = instruction.GetBits(15, 6);
         var o2 = instruction.TestBit(4);
-        var mask = instruction & 0b1111;
-        
-        if(!sf)
-            throw new Arm64UndefinedInstructionException("RotateRightIntoFlags: sf == 0");
-        
-        if(op)
-            throw new Arm64UndefinedInstructionException("RotateRightIntoFlags: op == 1");
-        
-        if(!sFlag)
-            throw new Arm64UndefinedInstructionException("RotateRightIntoFlags: S == 0");
-        
-        if(o2)
-            throw new Arm64UndefinedInstructionException("RotateRightIntoFlags: o2 == 1");
-        
-        //The ONLY valid encoding is sf, no op, S, no o2, which is RMIF
-        //This entire block is FEAT_FlagM stuff but it's trivial to implement so.
-        
-        var regN = Arm64Register.X0 + rn;
-        
+        var mask = instruction.GetBits(0, 4);
+
+        if (sfOpS != 0b101 || o2)
+            return Arm64Instruction.Undefined;
+
         return new()
         {
             Mnemonic = Arm64Mnemonic.RMIF,
-            MnemonicCategory = Arm64MnemonicCategory.FlagMath, 
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Immediate,
-            Op2Kind = Arm64OperandKind.Immediate,
-            Op0Reg = regN,
-            Op1Imm = imm6,
-            Op2Imm = mask,
-        };
-    }
-    
-    private static Arm64Instruction EvaluateIntoFlags(uint instruction)
-    {
-        var sf = instruction.TestBit(31);
-        var op = instruction.TestBit(30);
-        var sFlag = instruction.TestBit(29);
-        var opcode2 = (instruction >> 15) & 0b11_1111;
-        var sz = instruction.TestBit(14);
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var o3 = instruction.TestBit(4);
-        var mask = instruction & 0b1111;
-        
-        //Only valid encoding is no sf, no op, S set, opcode2 == 0, o3 clear, mask == 0b1101
-        //Again this is FEAT_FlagM stuff but trivial to implement
-        if(sf)
-            throw new Arm64UndefinedInstructionException("EvaluateIntoFlags: sf == 1");
-        
-        if(op)
-            throw new Arm64UndefinedInstructionException("EvaluateIntoFlags: op == 1");
-        
-        if(!sFlag)
-            throw new Arm64UndefinedInstructionException("EvaluateIntoFlags: S == 0");
-        
-        if(opcode2 != 0)
-            throw new Arm64UndefinedInstructionException("EvaluateIntoFlags: opcode2 != 0");
-        
-        if(o3)
-            throw new Arm64UndefinedInstructionException("EvaluateIntoFlags: o3 == 1");
-        
-        if(mask != 0b1101)
-            throw new Arm64UndefinedInstructionException("EvaluateIntoFlags: mask != 0b1101");
-        
-        var regN = Arm64Register.W0 + rn;
-        var mnemonic = sz ? Arm64Mnemonic.SETF16 : Arm64Mnemonic.SETF8;
-        
-        return new()
-        {
-            Mnemonic = mnemonic,
             MnemonicCategory = Arm64MnemonicCategory.FlagMath,
-            Op0Kind = Arm64OperandKind.Register,
-            Op0Reg = regN,
+            Op0 = Arm64Operand.FromRegister(instruction.GetX(5)),
+            Op1 = Arm64Operand.FromImmediate(imm6),
+            Op2 = Arm64Operand.FromImmediate(mask),
         };
     }
 
-    private static Arm64Instruction ConditionalCompare(uint instruction, bool secondOpIsReg)
+    private static Arm64Instruction EvaluateIntoFlags(uint instruction)
     {
-        var is64Bit = instruction.TestBit(31);
-        var op = instruction.TestBit(30);
-        var sFlag = instruction.TestBit(29);
-        var imm5 = (instruction >> 16) & 0b1_1111;
-        var cond = (Arm64ConditionCode) ((instruction >> 12) & 0b1111);
-        var o2 = instruction.TestBit(10);
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var o3 = instruction.TestBit(4);
-        var nzcv = instruction & 0b1111;
-        
-        if(!sFlag)
-            throw new Arm64UndefinedInstructionException("ConditionalCompareImmediate: sFlag == 0");
-        
-        if(o2 || o3)
-            throw new Arm64UndefinedInstructionException("ConditionalCompareImmediate: o2 or o3 is set");
-        
-        var mnemonic = op ? Arm64Mnemonic.CCMP : Arm64Mnemonic.CCMN;
-        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
-        
+        var sfOpS = instruction.GetBits(29, 3);
+        var opcode2 = instruction.GetBits(15, 6);
+        var isHalfword = instruction.TestBit(14);
+        var o3AndMask = instruction.GetBits(0, 5);
+
+        if (sfOpS != 0b001 || opcode2 != 0 || o3AndMask != 0b0_1101)
+            return Arm64Instruction.Undefined;
+
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = secondOpIsReg ? Arm64OperandKind.Register : Arm64OperandKind.Immediate,
-            Op2Kind = Arm64OperandKind.Immediate,
-            Op0Reg = baseReg + rn,
-            Op1Imm = secondOpIsReg ? 0 : imm5,
-            Op1Reg = secondOpIsReg ? baseReg + (int)imm5 : Arm64Register.INVALID,
-            Op2Imm = nzcv,
-            FinalOpConditionCode = cond,
-            MnemonicCategory = Arm64MnemonicCategory.Comparison
+            Mnemonic = isHalfword ? Arm64Mnemonic.SETF16 : Arm64Mnemonic.SETF8,
+            MnemonicCategory = Arm64MnemonicCategory.FlagMath,
+            Op0 = Arm64Operand.FromRegister(instruction.GetW(5)),
         };
     }
-    
+
+    private static Arm64Instruction ConditionalCompare(uint instruction)
+    {
+        var is64Bit = instruction.TestBit(31);
+        var isSubtract = instruction.TestBit(30);
+        var sFlag = instruction.TestBit(29);
+        var rmOrImm5 = instruction.GetBits(16, 5);
+        var condition = (Arm64ConditionCode)instruction.GetBits(12, 4);
+        var isImmediate = instruction.TestBit(11);
+        var o2 = instruction.TestBit(10);
+        var rn = (int)instruction.GetBits(5, 5);
+        var o3 = instruction.TestBit(4);
+        var nzcv = instruction.GetBits(0, 4);
+
+        if (!sFlag || o2 || o3)
+            return Arm64Instruction.Undefined;
+
+        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
+
+        return new()
+        {
+            Mnemonic = isSubtract ? Arm64Mnemonic.CCMP : Arm64Mnemonic.CCMN,
+            MnemonicCategory = Arm64MnemonicCategory.Comparison,
+            Op0 = Arm64Operand.FromRegister(baseReg + rn),
+            Op1 = isImmediate
+                ? Arm64Operand.FromImmediate(rmOrImm5)
+                : Arm64Operand.FromRegister(baseReg + (int)rmOrImm5),
+            Op2 = Arm64Operand.FromImmediate(nzcv),
+            FinalOpConditionCode = condition,
+        };
+    }
+
     private static Arm64Instruction ConditionalSelect(uint instruction)
     {
         var is64Bit = instruction.TestBit(31);
-        var isInvert = instruction.TestBit(30);
-        var setFlags = instruction.TestBit(29);
-        var rm = (int) (instruction >> 16) & 0b1_1111;
-        var cond = (Arm64ConditionCode) ((instruction >> 12) & 0b1111);
-        var op2 = (instruction >> 10) & 0b11;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var rd = (int) instruction & 0b1_1111;
-        
-        if(setFlags)
-            throw new Arm64UndefinedInstructionException("ConditionalSelect: S flag set");
-        
-        if(op2 > 1)
-            throw new Arm64UndefinedInstructionException("ConditionalSelect: op2 > 1");
+        var isInverted = instruction.TestBit(30);
+        var sFlag = instruction.TestBit(29);
+        var rm = (int)instruction.GetBits(16, 5);
+        var condition = (Arm64ConditionCode)instruction.GetBits(12, 4);
+        var op2 = instruction.GetBits(10, 2);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
 
-        var mnemonic = isInvert switch
-        {
-            false when op2 == 0 => Arm64Mnemonic.CSEL,
-            false => Arm64Mnemonic.CSINC,
-            true when op2 == 0 => Arm64Mnemonic.CSINV,
-            true => Arm64Mnemonic.CSNEG,
-        };
-        
+        if (sFlag || op2 > 1)
+            return Arm64Instruction.Undefined;
+
+        var isIncremented = op2 == 1;
         var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
-        
-        var regD = baseReg + rd;
-        var regN = baseReg + rn;
-        var regM = baseReg + rm;
-        
+
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op3Kind = Arm64OperandKind.None,
-            Op0Reg = regD,
-            Op1Reg = regN,
-            Op2Reg = regM,
-            FinalOpConditionCode = cond,
+            Mnemonic = isInverted
+                ? isIncremented ? Arm64Mnemonic.CSNEG : Arm64Mnemonic.CSINV
+                : isIncremented ? Arm64Mnemonic.CSINC : Arm64Mnemonic.CSEL,
             MnemonicCategory = Arm64MnemonicCategory.Comparison,
+            Op0 = Arm64Operand.FromRegister(baseReg + rd),
+            Op1 = Arm64Operand.FromRegister(baseReg + rn),
+            Op2 = Arm64Operand.FromRegister(baseReg + rm),
+            FinalOpConditionCode = condition,
         };
     }
-    
+
     private static Arm64Instruction DataProcessing3Source(uint instruction)
     {
         var is64Bit = instruction.TestBit(31);
-        var op54 = (instruction >> 29) & 0b11;
-        var op31 = (instruction >> 21) & 0b111;
-        var rm = (int) (instruction >> 16) & 0b1_1111;
+        var op54 = instruction.GetBits(29, 2);
+        var op31 = instruction.GetBits(21, 3);
+        var rm = (int)instruction.GetBits(16, 5);
         var o0 = instruction.TestBit(15);
-        var ra = (int) (instruction >> 10) & 0b1_1111;
-        var rn = (int) (instruction >> 5) & 0b1_1111;
-        var rd = (int) instruction & 0b1_1111;
-        
-        if(op54 != 0)
-            throw new Arm64UndefinedInstructionException("DataProcessing3Source: op54 != 0");
+        var ra = (int)instruction.GetBits(10, 5);
+        var rn = (int)instruction.GetBits(5, 5);
+        var rd = (int)instruction.GetBits(0, 5);
+
+        //Only the plain multiply-accumulates have a 32-bit form
+        if (op54 != 0 || !is64Bit && op31 != 0)
+            return Arm64Instruction.Undefined;
 
         var mnemonic = op31 switch
         {
-            0b000 when o0 => Arm64Mnemonic.MSUB,
-            0b000 => Arm64Mnemonic.MADD,
-            0b001 when !is64Bit => throw new Arm64UndefinedInstructionException("DataProcessing3Source: op31 == 0b001 && sf == 0"),
-            0b001 when o0 =>  Arm64Mnemonic.SMSUBL,
-            0b001 => Arm64Mnemonic.SMADDL,
-            0b010 when !o0 && is64Bit => Arm64Mnemonic.SMULH,
-            0b101 when o0 && is64Bit => Arm64Mnemonic.UMSUBL,
-            0b101 when !o0 && is64Bit => Arm64Mnemonic.UMADDL,
-            0b110 when !o0 && is64Bit => Arm64Mnemonic.UMULH,
-            _ => throw new Arm64UndefinedInstructionException($"DataProcessing3Source: unallocated operand combination: op31 = {op31} o0 = {o0} sf = {(is64Bit ? 1 : 0)}")
+            0b000 => o0 ? Arm64Mnemonic.MSUB : Arm64Mnemonic.MADD,
+            0b001 => o0 ? Arm64Mnemonic.SMSUBL : Arm64Mnemonic.SMADDL,
+            0b010 when !o0 => Arm64Mnemonic.SMULH,
+            0b101 => o0 ? Arm64Mnemonic.UMSUBL : Arm64Mnemonic.UMADDL,
+            0b110 when !o0 => Arm64Mnemonic.UMULH,
+            _ => Arm64Mnemonic.INVALID,
         };
+
+        if (mnemonic == Arm64Mnemonic.INVALID)
+            return Arm64Instruction.Undefined;
 
         var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
 
-        //the widening multiplies read 32-bit sources but write a 64-bit result
+        //The widening multiplies read 32-bit sources but write a 64-bit result
         var sourceBaseReg = op31 is 0b001 or 0b101 ? Arm64Register.W0 : baseReg;
-        var hasRa = mnemonic is not (Arm64Mnemonic.SMULH or Arm64Mnemonic.UMULH);
+        var hasAccumulator = mnemonic is not (Arm64Mnemonic.SMULH or Arm64Mnemonic.UMULH);
 
         return new()
         {
             Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op2Kind = Arm64OperandKind.Register,
-            Op3Kind = hasRa ? Arm64OperandKind.Register : Arm64OperandKind.None,
-            Op0Reg = baseReg + rd,
-            Op1Reg = sourceBaseReg + rn,
-            Op2Reg = sourceBaseReg + rm,
-            Op3Reg = hasRa ? baseReg + ra : Arm64Register.INVALID,
             MnemonicCategory = Arm64MnemonicCategory.Math,
+            Op0 = Arm64Operand.FromRegister(baseReg + rd),
+            Op1 = Arm64Operand.FromRegister(sourceBaseReg + rn),
+            Op2 = Arm64Operand.FromRegister(sourceBaseReg + rm),
+            Op3 = hasAccumulator ? Arm64Operand.FromRegister(baseReg + ra) : default,
         };
     }
 }

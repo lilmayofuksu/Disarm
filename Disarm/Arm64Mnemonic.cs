@@ -927,6 +927,7 @@ public enum Arm64Mnemonic
     CPYPWTWN,
     CTERMEQ,
     CTERMNE,
+    CTZ,
     DECB,
     DECD,
     DECH,
