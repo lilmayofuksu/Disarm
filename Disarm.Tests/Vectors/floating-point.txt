@@ -167,6 +167,10 @@
 1e23c04e f0138 fcvt h14, s2
 1e62415e 90578 fcvt s30, d10
 1ee240ff 903fc fcvt s31, h7
+9efa0316 280c58 fcvtas d22, h24
+9e3a038e 280e38 fcvtas d14, s28
+1e7a012c 2804b0 fcvtas s12, d9
+1efa00e0 280380 fcvtas s0, h7
 1e640208 100820 fcvtas w8, d16
 1ee40222 100888 fcvtas w2, h17
 1e2403f6 100fd8 fcvtas w22, s31
@@ -179,6 +183,10 @@
 9e6400bf 1002fc fcvtas xzr, d5
 9ee4035f 100d7c fcvtas xzr, h26
 9e2402bf 100afc fcvtas xzr, s21
+9efb02ea 2c0ba8 fcvtau d10, h23
+9e3b01d3 2c074c fcvtau d19, s14
+1e7b0201 2c0804 fcvtau s1, d16
+1efb01f7 2c07dc fcvtau s23, h15
 1e650009 140024 fcvtau w9, d0
 1ee5009c 140270 fcvtau w28, h4
 1e2501c4 140710 fcvtau w4, s14
@@ -191,6 +199,10 @@
 9e6502df 140b7c fcvtau xzr, d22
 9ee5017f 1405fc fcvtau xzr, h11
 9e25003f 1400fc fcvtau xzr, s1
+9ef401ae 1006b8 fcvtms d14, h13
+9e3400fd 1003f4 fcvtms d29, s7
+1e7400d3 10034c fcvtms s19, d6
+1ef400c0 100300 fcvtms s0, h6
 1e70008d 234 fcvtms w13, d4
 1ef003de f78 fcvtms w30, h30
 1e300243 90c fcvtms w3, s18
@@ -203,6 +215,10 @@
 9e70019f 67c fcvtms xzr, d12
 9ef003df f7c fcvtms xzr, h30
 9e30017f 5fc fcvtms xzr, s11
+9ef50334 140cd0 fcvtmu d20, h25
+9e350362 140d88 fcvtmu d2, s27
+1e7502cc 140b30 fcvtmu s12, d22
+1ef5027b 1409ec fcvtmu s27, h19
 1e7101e3 4078c fcvtmu w3, d15
 1ef102c4 40b10 fcvtmu w4, h22
 1e3103c7 40f1c fcvtmu w7, s30
@@ -215,6 +231,10 @@
 9e7100ff 403fc fcvtmu xzr, d7
 9ef100bf 402fc fcvtmu xzr, h5
 9e31033f 40cfc fcvtmu xzr, s25
+9eea000d 280034 fcvtns d13, h0
+9e2a027f 2809fc fcvtns d31, s19
+1e6a02d0 280b40 fcvtns s16, d22
+1eea03ae 280eb8 fcvtns s14, h29
 1e600364 d90 fcvtns w4, d27
 1ee00358 d60 fcvtns w24, h26
 1e200027 9c fcvtns w7, s1
@@ -227,6 +247,10 @@
 9e60007f 1fc fcvtns xzr, d3
 9ee0011f 47c fcvtns xzr, h8
 9e2002bf afc fcvtns xzr, s21
+9eeb0190 2c0640 fcvtnu d16, h12
+9e2b0014 2c0050 fcvtnu d20, s0
+1e6b031b 2c0c6c fcvtnu s27, d24
+1eeb0329 2c0ca4 fcvtnu s9, h25
 1e610092 40248 fcvtnu w18, d4
 1ee1036f 40dbc fcvtnu w15, h27
 1e21035c 40d70 fcvtnu w28, s26
@@ -239,6 +263,10 @@
 9e61027f 409fc fcvtnu xzr, d19
 9ee1017f 405fc fcvtnu xzr, h11
 9e21019f 4067c fcvtnu xzr, s12
+9ef20031 800c4 fcvtps d17, h1
+9e3202fb 80bec fcvtps d27, s23
+1e72023a 808e8 fcvtps s26, d17
+1ef20090 80240 fcvtps s16, h4
 1e68023a 2008e8 fcvtps w26, d17
 1ee803e0 200f80 fcvtps w0, h31
 1e28008a 200228 fcvtps w10, s4
@@ -251,6 +279,10 @@
 9e68029f 200a7c fcvtps xzr, d20
 9ee8037f 200dfc fcvtps xzr, h27
 9e28027f 2009fc fcvtps xzr, s19
+9ef30391 c0e44 fcvtpu d17, h28
+9e3300cb c032c fcvtpu d11, s6
+1e730082 c0208 fcvtpu s2, d4
+1ef3012e c04b8 fcvtpu s14, h9
 1e690055 240154 fcvtpu w21, d2
 1ee903f3 240fcc fcvtpu w19, h31
 1e290296 240a58 fcvtpu w22, s20
@@ -263,6 +295,10 @@
 9e6902df 240b7c fcvtpu xzr, d22
 9ee9037f 240dfc fcvtpu xzr, h27
 9e29029f 240a7c fcvtpu xzr, s20
+9ef601b2 1806c8 fcvtzs d18, h13
+9e360093 18024c fcvtzs d19, s4
+1e760131 1804c4 fcvtzs s17, d9
+1ef6017e 1805f8 fcvtzs s30, h11
 1e780198 200660 fcvtzs w24, d12
 1e58f108 23c420 fcvtzs w8, d8, #0x4
 1ef80104 200410 fcvtzs w4, h8
@@ -287,6 +323,10 @@
 9ed8d33f 234cfc fcvtzs xzr, h25, #0xc
 9e3802bf 200afc fcvtzs xzr, s21
 9e186ddf 21b77c fcvtzs xzr, s14, #0x25
+9ef70349 1c0d24 fcvtzu d9, h26
+9e3703b8 1c0ee0 fcvtzu d24, s29
+1e770071 1c01c4 fcvtzu s17, d3
+1ef703fe 1c0ff8 fcvtzu s30, h31
 1e7901f7 2407dc fcvtzu w23, d15
 1e599e8e 267a38 fcvtzu w14, d20, #0x19
 1ef901e6 240798 fcvtzu w6, h15
@@ -560,6 +600,7 @@
 1e7f3acb 3ceb2c fsub d11, d22, d31
 1ee13a06 4e818 fsub h6, h16, h1
 1e3b39cb 2ce72c fsub s11, s14, s27
+1e7c027a 3009e8 scvtf d26, s19
 1e62024e 80938 scvtf d14, w18
 1e42dedb b7b6c scvtf d27, w22, #0x9
 1e6203f3 80fcc scvtf d19, wzr
@@ -568,6 +609,8 @@
 9e421999 86664 scvtf d25, x12, #0x3a
 9e6203e4 80f90 scvtf d4, xzr
 9e425bec 96fb0 scvtf d12, xzr, #0x2a
+9efc03bc 300ef0 scvtf h28, d29
+1efc00e2 300388 scvtf h2, s7
 1ee20309 80c24 scvtf h9, w24
 1ec2be3b af8ec scvtf h27, w17, #0x11
 1ee203f0 80fc0 scvtf h16, wzr
@@ -576,6 +619,7 @@
 9ec265ca 99728 scvtf h10, x14, #0x27
 9ee203e7 80f9c scvtf h7, xzr
 9ec2bfee affb8 scvtf h14, xzr, #0x11
+9e3c0189 300624 scvtf s9, d12
 1e220172 805c8 scvtf s18, w11
 1e02f8f7 be3dc scvtf s23, w7, #0x2
 1e2203e8 80fa0 scvtf s8, wzr
@@ -584,6 +628,7 @@
 9e02fd90 bf640 scvtf s16, x12, #0x1
 9e2203f3 80fcc scvtf s19, xzr
 9e02cbeb b2fac scvtf s11, xzr, #0xe
+1e7d0094 340250 ucvtf d20, s4
 1e6301be c06f8 ucvtf d30, w13
 1e43cfa7 f3e9c ucvtf d7, w29, #0xd
 1e6303f4 c0fd0 ucvtf d20, wzr
@@ -592,6 +637,8 @@
 9e43a0b7 e82dc ucvtf d23, x5, #0x18
 9e6303ef c0fbc ucvtf d15, xzr
 9e43d3e5 f4f94 ucvtf d5, xzr, #0xc
+9efd03b0 340ec0 ucvtf h16, d29
+1efd0213 34084c ucvtf h19, s16
 1ee30389 c0e24 ucvtf h9, w28
 1ec3ef83 fbe0c ucvtf h3, w28, #0x5
 1ee303fc c0ff0 ucvtf h28, wzr
@@ -600,6 +647,7 @@
 9ec382c7 e0b1c ucvtf h7, x22, #0x20
 9ee303e3 c0f8c ucvtf h3, xzr
 9ec33bfc ceff0 ucvtf h28, xzr, #0x32
+9e3d029e 340a78 ucvtf s30, d20
 1e2302ec c0bb0 ucvtf s12, w23
 1e03c943 f250c ucvtf s3, w10, #0xe
 1e2303f4 c0fd0 ucvtf s20, wzr

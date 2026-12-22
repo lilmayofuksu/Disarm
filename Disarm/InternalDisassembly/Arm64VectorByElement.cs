@@ -7,12 +7,14 @@ internal static class Arm64VectorByElement
 {
     public static Arm64Instruction Disassemble(uint instruction)
     {
+        var size = instruction.GetBits(22, 2);
         var opcode = instruction.GetBits(12, 4);
         if (instruction.TestBit(29))
         {
             return opcode switch
             {
                 0b0001 or 0b0011 or 0b0101 or 0b0111 => ComplexMultiplication(instruction),
+                0b1000 when size is 0b00 or 0b01 => WideningInterleaved(instruction),
                 0b1000 or 0b1100 => WideningFloatingPoint(instruction),
                 0b1001 => FloatingPoint(instruction),
                 0b1110 => DotProduct(instruction),
@@ -22,7 +24,10 @@ internal static class Arm64VectorByElement
 
         return opcode switch
         {
+            0b0000 or 0b1111 when size == 0b11 => WideningInterleaved(instruction),
+            0b0000 when size != 0b10 => DotProduct(instruction),
             0b0000 or 0b0100 => WideningFloatingPoint(instruction),
+            0b1001 when size == 0b01 => DotProduct(instruction),
             0b0001 or 0b0101 or 0b1001 => FloatingPoint(instruction),
             0b1110 or 0b1111 => DotProduct(instruction),
             _ => Integer(instruction),
@@ -131,41 +136,59 @@ internal static class Arm64VectorByElement
         return decoded;
     }
 
+    /// <summary>
+    /// The widening multiplications that take every second or fourth element of a full register. Q is part of which ones that are.
+    /// </summary>
+    private static Arm64Instruction WideningInterleaved(uint instruction)
+    {
+        var q = instruction.TestBit(30);
+
+        var (mnemonic, destinationSize, sourceSize) = instruction.GetBits(12, 4) switch
+        {
+            0b0000 => (q ? Arm64Mnemonic.FMLALT : Arm64Mnemonic.FMLALB, 0b01u, 0b00u),
+            0b1000 => (Arm64VectorArithmetic.GetLongWideningMnemonic(instruction), 0b10u, 0b00u),
+            _ => (q ? Arm64Mnemonic.BFMLALT : Arm64Mnemonic.BFMLALB, 0b10u, 0b01u),
+        };
+
+        var destination = Arm64VectorArithmetic.GetArrangement(destinationSize, true);
+        var source = Arm64VectorArithmetic.GetArrangement(sourceSize, true);
+        return Create(instruction, mnemonic, destination, source, GetElement(instruction, sourceSize));
+    }
+
     private static Arm64Instruction DotProduct(uint instruction)
     {
         var q = instruction.TestBit(30);
-        var size = instruction.GetBits(22, 2);
 
-        var mnemonic = size switch
+        //opcode:size
+        var (mnemonic, destinationSize, sourceSize) = (instruction.GetBits(12, 4) << 2 | instruction.GetBits(22, 2)) switch
         {
-            0b10 when !instruction.TestBit(12) => instruction.TestBit(29) ? Arm64Mnemonic.UDOT : Arm64Mnemonic.SDOT,
-            _ when !instruction.TestBit(12) => Arm64Mnemonic.INVALID,
-            0b00 => Arm64Mnemonic.SUDOT,
-            0b01 => Arm64Mnemonic.BFDOT,
-            0b10 => Arm64Mnemonic.USDOT,
-            _ => q ? Arm64Mnemonic.BFMLALT : Arm64Mnemonic.BFMLALB,
+            0b0000_00 => (Arm64Mnemonic.FDOT, 0b10u, 0b00u),
+            0b0000_01 => (Arm64Mnemonic.FDOT, 0b01u, 0b00u),
+            0b1001_01 => (Arm64Mnemonic.FDOT, 0b10u, 0b01u),
+            0b1110_10 => (instruction.TestBit(29) ? Arm64Mnemonic.UDOT : Arm64Mnemonic.SDOT, 0b10u, 0b00u),
+            0b1111_00 => (Arm64Mnemonic.SUDOT, 0b10u, 0b00u),
+            0b1111_01 => (Arm64Mnemonic.BFDOT, 0b10u, 0b01u),
+            0b1111_10 => (Arm64Mnemonic.USDOT, 0b10u, 0b00u),
+            _ => (Arm64Mnemonic.INVALID, 0u, 0u),
         };
 
         if (mnemonic == Arm64Mnemonic.INVALID)
             return Arm64Instruction.Undefined;
 
-        //BFMLALB and BFMLALT aren't dot products, but share their opcode. They use Q to choose between the even and odd elements.
-        if (size == 0b11)
-            return Create(instruction, mnemonic, Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.EightH, GetElement(instruction, 0b01));
+        //The index counts groups of elements that are together as large as one of the destination
+        var element = GetElement(instruction, destinationSize);
+        var groupArrangement = sourceSize == 0b01
+            ? Arm64ArrangementSpecifier.TwoH
+            : destinationSize == 0b01 ? Arm64ArrangementSpecifier.TwoB : Arm64ArrangementSpecifier.FourB;
+        var group = Arm64Operand.FromElement(element.Register, groupArrangement, element.VectorElement.Index);
 
-        //The index counts groups of elements that add up to 32 bits
-        var isBrainFloat = size == 0b01;
-        var source = Arm64VectorArithmetic.GetArrangement(isBrainFloat ? 0b01u : 0b00u, q);
-        var group = Arm64Operand.FromElement(
-            Arm64Register.V0 + (int)instruction.GetBits(16, 5),
-            isBrainFloat ? Arm64ArrangementSpecifier.TwoH : Arm64ArrangementSpecifier.FourB,
-            (int)(instruction.GetBits(11, 1) << 1 | instruction.GetBits(21, 1)));
-        return Create(instruction, mnemonic, Arm64VectorArithmetic.GetArrangement(0b10, q), source, group);
+        var destination = Arm64VectorArithmetic.GetArrangement(destinationSize, q);
+        return Create(instruction, mnemonic, destination, Arm64VectorArithmetic.GetArrangement(sourceSize, q), group);
     }
 
     /// <summary>
-    /// Reads the element for a size of halfwords, words or doublewords. The smaller they are, the more bits their index takes: H, then L,
-    /// then M, which otherwise belongs to the register.
+    /// Reads the element for a size. The smaller the elements are, the more bits their index takes: H, then L, then M and the bit below it,
+    /// which otherwise belong to the register.
     /// </summary>
     private static Arm64Operand GetElement(uint instruction, uint size)
     {
@@ -175,6 +198,7 @@ internal static class Arm64VectorByElement
 
         return size switch
         {
+            0b00 => CreateElement(instruction.GetBits(16, 3), Arm64VectorElementWidth.B, h << 3 | l << 2 | m << 1 | instruction.GetBits(19, 1)),
             0b01 => CreateElement(instruction.GetBits(16, 4), Arm64VectorElementWidth.H, h << 2 | l << 1 | m),
             0b10 => CreateElement(instruction.GetBits(16, 5), Arm64VectorElementWidth.S, h << 1 | l),
             _ => CreateElement(instruction.GetBits(16, 5), Arm64VectorElementWidth.D, h),

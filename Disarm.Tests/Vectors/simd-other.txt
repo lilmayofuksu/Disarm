@@ -14,6 +14,10 @@
 4e2848b3 842cc aese v19.16b, v5.16b
 4e28784f 8713c aesimc v15.16b, v2.16b
 4e286862 86188 aesmc v2.16b, v3.16b
+2ea17aeb 17bac bf1cvtl v11.8h, v23.8b
+6ea17a86 17a18 bf1cvtl2 v6.8h, v20.16b
+2ee1787f 2171fc bf2cvtl v31.8h, v3.8b
+6ee17899 217264 bf2cvtl2 v25.8h, v4.16b
 0ea16896 16258 bfcvtn v22.4h, v4.4s
 4ea16a9b 16a6c bfcvtn2 v27.8h, v20.4s
 2f06155b c256c bic v27.2s, #0xca
@@ -96,6 +100,10 @@
 4e020ff4 21fd0 dup v20.8h, wzr
 6e134be6 269f98 ext v6.16b, v31.16b, v19.16b, #0x9
 2e09188b 12322c ext v11.8b, v4.8b, v9.8b, #0x3
+2e217a0d 17834 f1cvtl v13.8h, v16.8b
+6e2178ea 173a8 f1cvtl2 v10.8h, v7.16b
+2e617a7f 2179fc f2cvtl v31.8h, v19.8b
+6e6179bd 2176f4 f2cvtl2 v29.8h, v13.16b
 4ee0fa15 20f854 fabs v21.2d, v16.2d
 0ea0fb76 fdd8 fabs v22.2s, v27.2s
 0ef8f9e3 38f78c fabs v3.4h, v15.4h
@@ -530,6 +538,10 @@
 2ef9fa07 39f81c fsqrt v7.4h, v16.4h
 6ea1fa4b 1f92c fsqrt v11.4s, v18.4s
 6ef9fa9b 39fa6c fsqrt v27.8h, v20.8h
+4e975266 2ea998 luti2 v6.16b, { v19.16b }, v23[2]
+4ec660e1 cc384 luti2 v1.8h, { v7.8h }, v6[6]
+4e4e6108 1cc420 luti4 v8.16b, { v8.16b }, v14[1]
+4e4833b3 106ecc luti4 v19.8h, { v29.8h, v30.8h }, v8[1]
 6e0b7515 2be454 mov v21.b[5], v8.b[14]
 4e0d1d57 d355c mov v23.b[6], w10
 4e0b1fe6 b3f98 mov v6.b[5], wzr
