@@ -70,6 +70,22 @@ public class ApiModelTests
     }
 
     [Theory]
+    [InlineData(0x14000002)] //b
+    [InlineData(0x94000002)] //bl
+    [InlineData(0x54000040)] //b.eq
+    [InlineData(0x54000050)] //bc.eq
+    [InlineData(0xB4000041)] //cbz x1
+    [InlineData(0x35000041)] //cbnz w1
+    [InlineData(0x36180041)] //tbz w1, #3
+    [InlineData(0xB7180041)] //tbnz x1, #0x23
+    public void EveryDirectBranchHasATarget(uint encoding)
+    {
+        var instruction = Assert.Single(Disassembler.Disassemble(ToBytes(encoding), 0x1000));
+
+        Assert.Equal(0x1008ul, instruction.BranchTarget);
+    }
+
+    [Theory]
     [InlineData(0x5E040420, Arm64VectorElementWidth.S, 0, "mov s0, v1.s[0]")]
     [InlineData(0x9EAE0020, Arm64VectorElementWidth.D, 1, "fmov x0, v1.d[1]")]
     [InlineData(0x64A12002, Arm64VectorElementWidth.S, 0, "fmul z2.s, z0.s, z1.s[0]")]

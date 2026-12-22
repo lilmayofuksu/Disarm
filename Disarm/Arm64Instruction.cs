@@ -166,9 +166,16 @@ public struct Arm64Instruction
         _ => throw new ArgumentOutOfRangeException(nameof(index), index, null),
     };
 
-    public readonly ulong BranchTarget => Mnemonic is Arm64Mnemonic.B or Arm64Mnemonic.BL
-        ? Op0PcRelImm
-        : throw new("Branch target not available for this instruction, must be a B or BL");
+    /// <summary>
+    /// The address a direct branch goes to when it's taken.
+    /// </summary>
+    public readonly ulong BranchTarget => Mnemonic switch
+    {
+        Arm64Mnemonic.B or Arm64Mnemonic.BL or Arm64Mnemonic.BC => Op0PcRelImm,
+        Arm64Mnemonic.CBZ or Arm64Mnemonic.CBNZ => Op1PcRelImm,
+        Arm64Mnemonic.TBZ or Arm64Mnemonic.TBNZ => Op2PcRelImm,
+        _ => throw new("Branch target not available for this instruction, must be a B, BL, BC, CBZ, CBNZ, TBZ or TBNZ"),
+    };
 
     public readonly ulong Op0PcRelImm => ResolvePcRelative(0);
     public readonly ulong Op1PcRelImm => ResolvePcRelative(1);
