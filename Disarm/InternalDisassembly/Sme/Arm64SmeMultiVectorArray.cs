@@ -405,8 +405,14 @@ internal static class Arm64SmeMultiVectorArray
         };
     }
 
-    private static Arm64Operand CreateElement(uint instruction, in ArrayOperation operation, uint index) =>
-        Arm64Operand.FromElement(Arm64Register.Z0 + (int)instruction.GetBits(16, 4), operation.VectorArrangement, (int)index);
+    private static Arm64Operand CreateElement(uint instruction, in ArrayOperation operation, uint index)
+    {
+        var element = Arm64Operand.FromElement(Arm64Register.Z0 + (int)instruction.GetBits(16, 4), operation.VectorArrangement, (int)index);
+
+        //Only the dot products have wider results that don't take several ZA array vectors
+        var isDotProduct = operation.SliceCount == 1 && operation.ArrayArrangement != operation.VectorArrangement;
+        return isDotProduct ? Arm64SveUtils.ToDotProductGroup(element, operation.ArrayArrangement) : element;
+    }
 
     private static Arm64Instruction Create(in ArrayOperation operation, in Arm64Operand slice, in Arm64Operand first, in Arm64Operand second) => new()
     {

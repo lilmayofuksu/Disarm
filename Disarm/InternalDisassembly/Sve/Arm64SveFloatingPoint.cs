@@ -15,7 +15,6 @@ internal static partial class Arm64SveFloatingPoint
         return hasThirdVector ? UnpredicatedMultiplyAdd(instruction) : ComplexAndPairwise(instruction);
     }
 
-    //None of these have a preferred alias
     /// <summary>
     /// The arrangement for the size field at bit 22. Elements can't be bytes, so where size 0 is allocated it stands for BF16.
     /// </summary>
