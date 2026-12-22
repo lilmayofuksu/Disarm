@@ -27,7 +27,7 @@ internal static class EncodingSource
                     var length = (int)Math.Min(ChunkSize, count - start);
                     yield return () =>
                     {
-                        var random = new Random(HashCode.Combine(seed, pattern.Value, first));
+                        var random = new Random(unchecked(seed * 31 + (int)pattern.Value + (int)(first / ChunkSize) * 7919));
                         var words = new uint[length];
                         var used = 0;
                         for (var i = 0; i < length; i++)
