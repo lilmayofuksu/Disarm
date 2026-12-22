@@ -1,0 +1,332 @@
+65008000 20000 bfadd z0.h, p0/m, z0.h, z0.h
+65000000 0 bfadd z0.h, z0.h, z0.h
+64202400 9000 bfclamp z0.h, z0.h, z0.h
+658aa000 2a8000 bfcvt z0.h, p0/m, z0.s
+648aa000 2a8000 bfcvtnt z0.h, p0/m, z0.s
+64608000 20000 bfdot z0.s, z0.h, z0.h
+64604000 10000 bfdot z0.s, z0.h, z0.h[0]
+65068000 1a0000 bfmax z0.h, p0/m, z0.h, z0.h
+65048000 120000 bfmaxnm z0.h, p0/m, z0.h, z0.h
+65078000 1e0000 bfmin z0.h, p0/m, z0.h, z0.h
+65058000 160000 bfminnm z0.h, p0/m, z0.h, z0.h
+65200000 0 bfmla z0.h, p0/m, z0.h, z0.h
+64200800 2000 bfmla z0.h, z0.h, z0.h[0]
+64e08000 20000 bfmlalb z0.s, z0.h, z0.h
+64e04000 10000 bfmlalb z0.s, z0.h, z0.h[0]
+64e08400 21000 bfmlalt z0.s, z0.h, z0.h
+64e04400 11000 bfmlalt z0.s, z0.h, z0.h[0]
+65202000 8000 bfmls z0.h, p0/m, z0.h, z0.h
+64200c00 3000 bfmls z0.h, z0.h, z0.h[0]
+64e0a000 28000 bfmlslb z0.s, z0.h, z0.h
+64e06000 18000 bfmlslb z0.s, z0.h, z0.h[0]
+64e0a400 29000 bfmlslt z0.s, z0.h, z0.h
+64e06400 19000 bfmlslt z0.s, z0.h, z0.h[0]
+6460e400 39000 bfmmla z0.s, z0.h, z0.h
+65028000 a0000 bfmul z0.h, p0/m, z0.h, z0.h
+65000800 2000 bfmul z0.h, z0.h, z0.h
+64202800 a000 bfmul z0.h, z0.h, z0.h[0]
+65018000 60000 bfsub z0.h, p0/m, z0.h, z0.h
+65000400 1000 bfsub z0.h, z0.h, z0.h
+65c88000 220000 fabd z0.d, p0/m, z0.d, z0.d
+65488000 220000 fabd z0.h, p0/m, z0.h, z0.h
+65888000 220000 fabd z0.s, p0/m, z0.s, z0.s
+65c0c010 30040 facge p0.d, p0/z, z0.d, z0.d
+6540c010 30040 facge p0.h, p0/z, z0.h, z0.h
+6590c010 30040 facge p0.s, p0/z, z0.s, z16.s
+65c0e010 38040 facgt p0.d, p0/z, z0.d, z0.d
+6540e010 38040 facgt p0.h, p0/z, z0.h, z0.h
+6590e010 38040 facgt p0.s, p0/z, z0.s, z16.s
+65d88000 220000 fadd z0.d, p0/m, z0.d, #0.5
+65c08000 20000 fadd z0.d, p0/m, z0.d, z0.d
+65c00000 0 fadd z0.d, z0.d, z0.d
+65588000 220000 fadd z0.h, p0/m, z0.h, #0.5
+65408000 20000 fadd z0.h, p0/m, z0.h, z0.h
+65400000 0 fadd z0.h, z0.h, z0.h
+65988000 220000 fadd z0.s, p0/m, z0.s, #0.5
+65808000 20000 fadd z0.s, p0/m, z0.s, z0.s
+65900000 0 fadd z0.s, z0.s, z16.s
+65d82000 208000 fadda d0, p0, d0, z0.d
+65582000 208000 fadda h0, p0, h0, z0.h
+65982000 208000 fadda s0, p0, s0, z0.s
+64d08000 20000 faddp z0.d, p0/m, z0.d, z0.d
+64508000 20000 faddp z0.h, p0/m, z0.h, z0.h
+64908000 20000 faddp z0.s, p0/m, z0.s, z0.s
+64d0a000 28000 faddqv v0.2d, p0, z0.d
+6450a000 28000 faddqv v0.8h, p0, z0.h
+6490a000 28000 faddqv v0.4s, p0, z0.s
+65c02000 8000 faddv d0, p0, z0.d
+65402000 8000 faddv h0, p0, z0.h
+65802000 8000 faddv s0, p0, z0.s
+64c08000 20000 fcadd z0.d, p0/m, z0.d, z0.d, #90
+64408000 20000 fcadd z0.h, p0/m, z0.h, z0.h, #90
+64808000 20000 fcadd z0.s, p0/m, z0.s, z0.s, #90
+64e02400 9000 fclamp z0.d, z0.d, z0.d
+64602400 9000 fclamp z0.h, z0.h, z0.h
+64a02400 9000 fclamp z0.s, z0.s, z0.s
+65d22000 88000 fcmeq p0.d, p0/z, z0.d, #0.0
+65c06000 18000 fcmeq p0.d, p0/z, z0.d, z0.d
+65522000 88000 fcmeq p0.h, p0/z, z0.h, #0.0
+65406000 18000 fcmeq p0.h, p0/z, z0.h, z0.h
+65922000 88000 fcmeq p0.s, p0/z, z0.s, #0.0
+65906000 18000 fcmeq p0.s, p0/z, z0.s, z16.s
+65d02000 8000 fcmge p0.d, p0/z, z0.d, #0.0
+65c04000 10000 fcmge p0.d, p0/z, z0.d, z0.d
+65502000 8000 fcmge p0.h, p0/z, z0.h, #0.0
+65404000 10000 fcmge p0.h, p0/z, z0.h, z0.h
+65902000 8000 fcmge p0.s, p0/z, z0.s, #0.0
+65904000 10000 fcmge p0.s, p0/z, z0.s, z16.s
+65d02010 8040 fcmgt p0.d, p0/z, z0.d, #0.0
+65c04010 10040 fcmgt p0.d, p0/z, z0.d, z0.d
+65502010 8040 fcmgt p0.h, p0/z, z0.h, #0.0
+65404010 10040 fcmgt p0.h, p0/z, z0.h, z0.h
+65902010 8040 fcmgt p0.s, p0/z, z0.s, #0.0
+65904010 10040 fcmgt p0.s, p0/z, z0.s, z16.s
+64d00000 0 fcmla z0.d, p0/m, z0.d, z16.d, #0
+64400000 0 fcmla z0.h, p0/m, z0.h, z0.h, #0
+64a01000 4000 fcmla z0.h, z0.h, z0.h[0], #0
+64800000 0 fcmla z0.s, p0/m, z0.s, z0.s, #0
+64e01000 4000 fcmla z0.s, z0.s, z0.s[0], #0
+65d12010 48040 fcmle p0.d, p0/z, z0.d, #0.0
+65512010 48040 fcmle p0.h, p0/z, z0.h, #0.0
+65912010 48040 fcmle p0.s, p0/z, z0.s, #0.0
+65d12000 48000 fcmlt p0.d, p0/z, z0.d, #0.0
+65512000 48000 fcmlt p0.h, p0/z, z0.h, #0.0
+65912000 48000 fcmlt p0.s, p0/z, z0.s, #0.0
+65d32000 c8000 fcmne p0.d, p0/z, z0.d, #0.0
+65c06010 18040 fcmne p0.d, p0/z, z0.d, z0.d
+65532000 c8000 fcmne p0.h, p0/z, z0.h, #0.0
+65406010 18040 fcmne p0.h, p0/z, z0.h, z0.h
+65932000 c8000 fcmne p0.s, p0/z, z0.s, #0.0
+65906010 18040 fcmne p0.s, p0/z, z0.s, z16.s
+65c0c000 30000 fcmuo p0.d, p0/z, z0.d, z0.d
+6540c000 30000 fcmuo p0.h, p0/z, z0.h, z0.h
+6590c000 30000 fcmuo p0.s, p0/z, z0.s, z16.s
+65c9a000 268000 fcvt z0.d, p0/m, z0.h
+65cba000 2e8000 fcvt z0.d, p0/m, z0.s
+65c8a000 228000 fcvt z0.h, p0/m, z0.d
+6588a000 228000 fcvt z0.h, p0/m, z0.s
+65caa000 2a8000 fcvt z0.s, p0/m, z0.d
+6589a000 268000 fcvt z0.s, p0/m, z0.h
+64cba000 2e8000 fcvtlt z0.d, p0/m, z0.s
+6489a000 268000 fcvtlt z0.s, p0/m, z0.h
+6488a000 228000 fcvtnt z0.h, p0/m, z0.s
+64caa000 2a8000 fcvtnt z0.s, p0/m, z0.d
+650aa000 2a8000 fcvtx z0.s, p0/m, z0.d
+640aa000 2a8000 fcvtxnt z0.s, p0/m, z0.d
+65dea000 3a8000 fcvtzs z0.d, p0/m, z0.d
+655ea000 3a8000 fcvtzs z0.d, p0/m, z0.h
+65dca000 328000 fcvtzs z0.d, p0/m, z0.s
+655aa000 2a8000 fcvtzs z0.h, p0/m, z0.h
+65d8a000 228000 fcvtzs z0.s, p0/m, z0.d
+655ca000 328000 fcvtzs z0.s, p0/m, z0.h
+659ca000 328000 fcvtzs z0.s, p0/m, z0.s
+65dfa000 3e8000 fcvtzu z0.d, p0/m, z0.d
+655fa000 3e8000 fcvtzu z0.d, p0/m, z0.h
+65dda000 368000 fcvtzu z0.d, p0/m, z0.s
+655ba000 2e8000 fcvtzu z0.h, p0/m, z0.h
+65d9a000 268000 fcvtzu z0.s, p0/m, z0.d
+655da000 368000 fcvtzu z0.s, p0/m, z0.h
+659da000 368000 fcvtzu z0.s, p0/m, z0.s
+65cd8000 360000 fdiv z0.d, p0/m, z0.d, z0.d
+654d8000 360000 fdiv z0.h, p0/m, z0.h, z0.h
+658d8000 360000 fdiv z0.s, p0/m, z0.s, z0.s
+65cc8000 320000 fdivr z0.d, p0/m, z0.d, z0.d
+654c8000 320000 fdivr z0.h, p0/m, z0.h, z0.h
+658c8000 320000 fdivr z0.s, p0/m, z0.s, z0.s
+64208000 20000 fdot z0.s, z0.h, z0.h
+64204000 10000 fdot z0.s, z0.h, z0.h[0]
+651ea000 3a8000 flogb z0.d, p0/m, z0.d
+651aa000 2a8000 flogb z0.h, p0/m, z0.h
+651ca000 328000 flogb z0.s, p0/m, z0.s
+65e08000 20000 fmad z0.d, p0/m, z0.d, z0.d
+65608000 20000 fmad z0.h, p0/m, z0.h, z0.h
+65a08000 20000 fmad z0.s, p0/m, z0.s, z0.s
+65de8000 3a0000 fmax z0.d, p0/m, z0.d, #0.0
+65c68000 1a0000 fmax z0.d, p0/m, z0.d, z0.d
+655e8000 3a0000 fmax z0.h, p0/m, z0.h, #0.0
+65468000 1a0000 fmax z0.h, p0/m, z0.h, z0.h
+659e8000 3a0000 fmax z0.s, p0/m, z0.s, #0.0
+65868000 1a0000 fmax z0.s, p0/m, z0.s, z0.s
+65dc8000 320000 fmaxnm z0.d, p0/m, z0.d, #0.0
+65c48000 120000 fmaxnm z0.d, p0/m, z0.d, z0.d
+655c8000 320000 fmaxnm z0.h, p0/m, z0.h, #0.0
+65448000 120000 fmaxnm z0.h, p0/m, z0.h, z0.h
+659c8000 320000 fmaxnm z0.s, p0/m, z0.s, #0.0
+65848000 120000 fmaxnm z0.s, p0/m, z0.s, z0.s
+64d48000 120000 fmaxnmp z0.d, p0/m, z0.d, z0.d
+64548000 120000 fmaxnmp z0.h, p0/m, z0.h, z0.h
+64948000 120000 fmaxnmp z0.s, p0/m, z0.s, z0.s
+64d4a000 128000 fmaxnmqv v0.2d, p0, z0.d
+6454a000 128000 fmaxnmqv v0.8h, p0, z0.h
+6494a000 128000 fmaxnmqv v0.4s, p0, z0.s
+65c42000 108000 fmaxnmv d0, p0, z0.d
+65442000 108000 fmaxnmv h0, p0, z0.h
+65842000 108000 fmaxnmv s0, p0, z0.s
+64d68000 1a0000 fmaxp z0.d, p0/m, z0.d, z0.d
+64568000 1a0000 fmaxp z0.h, p0/m, z0.h, z0.h
+64968000 1a0000 fmaxp z0.s, p0/m, z0.s, z0.s
+64d6a000 1a8000 fmaxqv v0.2d, p0, z0.d
+6456a000 1a8000 fmaxqv v0.8h, p0, z0.h
+6496a000 1a8000 fmaxqv v0.4s, p0, z0.s
+65c62000 188000 fmaxv d0, p0, z0.d
+65462000 188000 fmaxv h0, p0, z0.h
+65862000 188000 fmaxv s0, p0, z0.s
+65df8000 3e0000 fmin z0.d, p0/m, z0.d, #0.0
+65c78000 1e0000 fmin z0.d, p0/m, z0.d, z0.d
+655f8000 3e0000 fmin z0.h, p0/m, z0.h, #0.0
+65478000 1e0000 fmin z0.h, p0/m, z0.h, z0.h
+659f8000 3e0000 fmin z0.s, p0/m, z0.s, #0.0
+65878000 1e0000 fmin z0.s, p0/m, z0.s, z0.s
+65dd8000 360000 fminnm z0.d, p0/m, z0.d, #0.0
+65c58000 160000 fminnm z0.d, p0/m, z0.d, z0.d
+655d8000 360000 fminnm z0.h, p0/m, z0.h, #0.0
+65458000 160000 fminnm z0.h, p0/m, z0.h, z0.h
+659d8000 360000 fminnm z0.s, p0/m, z0.s, #0.0
+65858000 160000 fminnm z0.s, p0/m, z0.s, z0.s
+64d58000 160000 fminnmp z0.d, p0/m, z0.d, z0.d
+64558000 160000 fminnmp z0.h, p0/m, z0.h, z0.h
+64958000 160000 fminnmp z0.s, p0/m, z0.s, z0.s
+64d5a000 168000 fminnmqv v0.2d, p0, z0.d
+6455a000 168000 fminnmqv v0.8h, p0, z0.h
+6495a000 168000 fminnmqv v0.4s, p0, z0.s
+65c52000 148000 fminnmv d0, p0, z0.d
+65452000 148000 fminnmv h0, p0, z0.h
+65852000 148000 fminnmv s0, p0, z0.s
+64d78000 1e0000 fminp z0.d, p0/m, z0.d, z0.d
+64578000 1e0000 fminp z0.h, p0/m, z0.h, z0.h
+64978000 1e0000 fminp z0.s, p0/m, z0.s, z0.s
+64d7a000 1e8000 fminqv v0.2d, p0, z0.d
+6457a000 1e8000 fminqv v0.8h, p0, z0.h
+6497a000 1e8000 fminqv v0.4s, p0, z0.s
+65c72000 1c8000 fminv d0, p0, z0.d
+65472000 1c8000 fminv h0, p0, z0.h
+65872000 1c8000 fminv s0, p0, z0.s
+65e00000 0 fmla z0.d, p0/m, z0.d, z0.d
+64e00000 0 fmla z0.d, z0.d, z0.d[0]
+65600000 0 fmla z0.h, p0/m, z0.h, z0.h
+64200000 0 fmla z0.h, z0.h, z0.h[0]
+65a00000 0 fmla z0.s, p0/m, z0.s, z0.s
+64a00000 0 fmla z0.s, z0.s, z0.s[0]
+64a08000 20000 fmlalb z0.s, z0.h, z0.h
+64a04000 10000 fmlalb z0.s, z0.h, z0.h[0]
+64a08400 21000 fmlalt z0.s, z0.h, z0.h
+64a04400 11000 fmlalt z0.s, z0.h, z0.h[0]
+65e02000 8000 fmls z0.d, p0/m, z0.d, z0.d
+64e00400 1000 fmls z0.d, z0.d, z0.d[0]
+65602000 8000 fmls z0.h, p0/m, z0.h, z0.h
+64200400 1000 fmls z0.h, z0.h, z0.h[0]
+65a02000 8000 fmls z0.s, p0/m, z0.s, z0.s
+64a00400 1000 fmls z0.s, z0.s, z0.s[0]
+64a0a000 28000 fmlslb z0.s, z0.h, z0.h
+64a06000 18000 fmlslb z0.s, z0.h, z0.h[0]
+64a0a400 29000 fmlslt z0.s, z0.h, z0.h
+64a06400 19000 fmlslt z0.s, z0.h, z0.h[0]
+64e0e400 39000 fmmla z0.d, z0.d, z0.d
+64a0e400 39000 fmmla z0.s, z0.s, z0.s
+65e0a000 28000 fmsb z0.d, p0/m, z0.d, z0.d
+6560a000 28000 fmsb z0.h, p0/m, z0.h, z0.h
+65a0a000 28000 fmsb z0.s, p0/m, z0.s, z0.s
+65da8000 2a0000 fmul z0.d, p0/m, z0.d, #0.5
+65c28000 a0000 fmul z0.d, p0/m, z0.d, z0.d
+65c00800 2000 fmul z0.d, z0.d, z0.d
+64e02000 8000 fmul z0.d, z0.d, z0.d[0]
+655a8000 2a0000 fmul z0.h, p0/m, z0.h, #0.5
+65428000 a0000 fmul z0.h, p0/m, z0.h, z0.h
+65400800 2000 fmul z0.h, z0.h, z0.h
+64202000 8000 fmul z0.h, z0.h, z0.h[0]
+659a8000 2a0000 fmul z0.s, p0/m, z0.s, #0.5
+65828000 a0000 fmul z0.s, p0/m, z0.s, z0.s
+65900800 2000 fmul z0.s, z0.s, z16.s
+64a02000 8000 fmul z0.s, z0.s, z0.s[0]
+65ca8000 2a0000 fmulx z0.d, p0/m, z0.d, z0.d
+654a8000 2a0000 fmulx z0.h, p0/m, z0.h, z0.h
+658a8000 2a0000 fmulx z0.s, p0/m, z0.s, z0.s
+65e0c000 30000 fnmad z0.d, p0/m, z0.d, z0.d
+6560c000 30000 fnmad z0.h, p0/m, z0.h, z0.h
+65a0c000 30000 fnmad z0.s, p0/m, z0.s, z0.s
+65e04000 10000 fnmla z0.d, p0/m, z0.d, z0.d
+65604000 10000 fnmla z0.h, p0/m, z0.h, z0.h
+65a04000 10000 fnmla z0.s, p0/m, z0.s, z0.s
+65e06000 18000 fnmls z0.d, p0/m, z0.d, z0.d
+65606000 18000 fnmls z0.h, p0/m, z0.h, z0.h
+65a06000 18000 fnmls z0.s, p0/m, z0.s, z0.s
+65e0e000 38000 fnmsb z0.d, p0/m, z0.d, z0.d
+6560e000 38000 fnmsb z0.h, p0/m, z0.h, z0.h
+65a0e000 38000 fnmsb z0.s, p0/m, z0.s, z0.s
+65ce3000 38c000 frecpe z0.d, z0.d
+654e3000 38c000 frecpe z0.h, z0.h
+658e3000 38c000 frecpe z0.s, z0.s
+65c01800 6000 frecps z0.d, z0.d, z0.d
+65401800 6000 frecps z0.h, z0.h, z0.h
+65901800 6000 frecps z0.s, z0.s, z16.s
+65cca000 328000 frecpx z0.d, p0/m, z0.d
+654ca000 328000 frecpx z0.h, p0/m, z0.h
+658ca000 328000 frecpx z0.s, p0/m, z0.s
+65c4a000 128000 frinta z0.d, p0/m, z0.d
+6544a000 128000 frinta z0.h, p0/m, z0.h
+6584a000 128000 frinta z0.s, p0/m, z0.s
+65c7a000 1e8000 frinti z0.d, p0/m, z0.d
+6547a000 1e8000 frinti z0.h, p0/m, z0.h
+6587a000 1e8000 frinti z0.s, p0/m, z0.s
+65c2a000 a8000 frintm z0.d, p0/m, z0.d
+6542a000 a8000 frintm z0.h, p0/m, z0.h
+6582a000 a8000 frintm z0.s, p0/m, z0.s
+65c0a000 28000 frintn z0.d, p0/m, z0.d
+6540a000 28000 frintn z0.h, p0/m, z0.h
+6580a000 28000 frintn z0.s, p0/m, z0.s
+65c1a000 68000 frintp z0.d, p0/m, z0.d
+6541a000 68000 frintp z0.h, p0/m, z0.h
+6581a000 68000 frintp z0.s, p0/m, z0.s
+65c6a000 1a8000 frintx z0.d, p0/m, z0.d
+6546a000 1a8000 frintx z0.h, p0/m, z0.h
+6586a000 1a8000 frintx z0.s, p0/m, z0.s
+65c3a000 e8000 frintz z0.d, p0/m, z0.d
+6543a000 e8000 frintz z0.h, p0/m, z0.h
+6583a000 e8000 frintz z0.s, p0/m, z0.s
+65cf3000 3cc000 frsqrte z0.d, z0.d
+654f3000 3cc000 frsqrte z0.h, z0.h
+658f3000 3cc000 frsqrte z0.s, z0.s
+65c01c00 7000 frsqrts z0.d, z0.d, z0.d
+65401c00 7000 frsqrts z0.h, z0.h, z0.h
+65901c00 7000 frsqrts z0.s, z0.s, z16.s
+65c98000 260000 fscale z0.d, p0/m, z0.d, z0.d
+65498000 260000 fscale z0.h, p0/m, z0.h, z0.h
+65898000 260000 fscale z0.s, p0/m, z0.s, z0.s
+65cda000 368000 fsqrt z0.d, p0/m, z0.d
+654da000 368000 fsqrt z0.h, p0/m, z0.h
+658da000 368000 fsqrt z0.s, p0/m, z0.s
+65d98000 260000 fsub z0.d, p0/m, z0.d, #0.5
+65c18000 60000 fsub z0.d, p0/m, z0.d, z0.d
+65c00400 1000 fsub z0.d, z0.d, z0.d
+65598000 260000 fsub z0.h, p0/m, z0.h, #0.5
+65418000 60000 fsub z0.h, p0/m, z0.h, z0.h
+65400400 1000 fsub z0.h, z0.h, z0.h
+65998000 260000 fsub z0.s, p0/m, z0.s, #0.5
+65818000 60000 fsub z0.s, p0/m, z0.s, z0.s
+65900400 1000 fsub z0.s, z0.s, z16.s
+65db8000 2e0000 fsubr z0.d, p0/m, z0.d, #0.5
+65c38000 e0000 fsubr z0.d, p0/m, z0.d, z0.d
+655b8000 2e0000 fsubr z0.h, p0/m, z0.h, #0.5
+65438000 e0000 fsubr z0.h, p0/m, z0.h, z0.h
+659b8000 2e0000 fsubr z0.s, p0/m, z0.s, #0.5
+65838000 e0000 fsubr z0.s, p0/m, z0.s, z0.s
+65d08000 20000 ftmad z0.d, z0.d, z0.d, #0x0
+65508000 20000 ftmad z0.h, z0.h, z0.h, #0x0
+65908000 20000 ftmad z0.s, z0.s, z0.s, #0x0
+65c00c00 3000 ftsmul z0.d, z0.d, z0.d
+65400c00 3000 ftsmul z0.h, z0.h, z0.h
+65900c00 3000 ftsmul z0.s, z0.s, z16.s
+65d6a000 1a8000 scvtf z0.d, p0/m, z0.d
+65d0a000 28000 scvtf z0.d, p0/m, z0.s
+6556a000 1a8000 scvtf z0.h, p0/m, z0.d
+6552a000 a8000 scvtf z0.h, p0/m, z0.h
+6554a000 128000 scvtf z0.h, p0/m, z0.s
+65d4a000 128000 scvtf z0.s, p0/m, z0.d
+6594a000 128000 scvtf z0.s, p0/m, z0.s
+65d7a000 1e8000 ucvtf z0.d, p0/m, z0.d
+65d1a000 68000 ucvtf z0.d, p0/m, z0.s
+6557a000 1e8000 ucvtf z0.h, p0/m, z0.d
+6553a000 e8000 ucvtf z0.h, p0/m, z0.h
+6555a000 168000 ucvtf z0.h, p0/m, z0.s
+65d5a000 168000 ucvtf z0.s, p0/m, z0.d
+6595a000 168000 ucvtf z0.s, p0/m, z0.s
