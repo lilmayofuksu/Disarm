@@ -1,0 +1,551 @@
+4550d000 34000 adclb z0.d, z0.d, z16.d
+4510d000 34000 adclb z0.s, z0.s, z16.s
+4550d400 35000 adclt z0.d, z0.d, z16.d
+4510d400 35000 adclt z0.s, z0.s, z16.s
+45606000 18000 addhnb z0.b, z0.h, z0.h
+45a06000 18000 addhnb z0.h, z0.s, z0.s
+45e06000 18000 addhnb z0.s, z0.d, z0.d
+45606400 19000 addhnt z0.b, z0.h, z0.h
+45a06400 19000 addhnt z0.h, z0.s, z0.s
+45e06400 19000 addhnt z0.s, z0.d, z0.d
+4411a000 68000 addp z0.b, p0/m, z0.b, z0.b
+4451a000 68000 addp z0.h, p0/m, z0.h, z0.h
+4491a000 68000 addp z0.s, p0/m, z0.s, z0.s
+4522e400 b9000 aesd z0.b, z0.b, z0.b
+4522e000 b8000 aese z0.b, z0.b, z0.b
+4520e400 39000 aesimc z0.b, z0.b
+4520e000 38000 aesmc z0.b, z0.b
+4510b400 2d000 bdep z0.b, z0.b, z16.b
+4550b400 2d000 bdep z0.h, z0.h, z16.h
+4580b400 2d000 bdep z0.s, z0.s, z0.s
+4510b000 2c000 bext z0.b, z0.b, z16.b
+4550b000 2c000 bext z0.h, z0.h, z16.h
+4580b000 2c000 bext z0.s, z0.s, z0.s
+4510b800 2e000 bgrp z0.b, z0.b, z16.b
+4550b800 2e000 bgrp z0.h, z0.h, z16.h
+4580b800 2e000 bgrp z0.s, z0.s, z0.s
+4500d800 36000 cadd z0.b, z0.b, z0.b, #90
+4540d800 36000 cadd z0.h, z0.h, z0.h, #90
+4580d800 36000 cadd z0.s, z0.s, z0.s, #90
+44c01000 4000 cdot z0.d, z0.h, z0.h, #0
+44e04000 10000 cdot z0.d, z0.h, z0.h[0], #0
+44801000 4000 cdot z0.s, z0.b, z0.b, #0
+44a04000 10000 cdot z0.s, z0.b, z0.b[0], #0
+44102000 8000 cmla z0.b, z0.b, z16.b, #0
+44502000 8000 cmla z0.h, z0.h, z16.h, #0
+44a06000 18000 cmla z0.h, z0.h, z0.h[0], #0
+44802000 8000 cmla z0.s, z0.s, z0.s, #0
+44e06000 18000 cmla z0.s, z0.s, z0.s[0], #0
+45109000 24000 eorbt z0.b, z0.b, z16.b
+45509000 24000 eorbt z0.h, z0.h, z16.h
+45809000 24000 eorbt z0.s, z0.s, z0.s
+45109400 25000 eortb z0.b, z0.b, z16.b
+45509400 25000 eortb z0.h, z0.h, z16.h
+45809400 25000 eortb z0.s, z0.s, z0.s
+45e0c000 30000 histcnt z0.d, p0/z, z0.d, z0.d
+45a0c000 30000 histcnt z0.s, p0/z, z0.s, z0.s
+4520a000 28000 histseg z0.b, z0.b, z0.b
+45208000 20000 match p0.b, p0/z, z0.b, z0.b
+45608000 20000 match p0.h, p0/z, z0.h, z0.h
+44e00800 2000 mla z0.d, z0.d, z0.d[0]
+44200800 2000 mla z0.h, z0.h, z0.h[0]
+44a00800 2000 mla z0.s, z0.s, z0.s[0]
+44e00c00 3000 mls z0.d, z0.d, z0.d[0]
+44200c00 3000 mls z0.h, z0.h, z0.h[0]
+44a00c00 3000 mls z0.s, z0.s, z0.s[0]
+44e0f800 3e000 mul z0.d, z0.d, z0.d[0]
+4420f800 3e000 mul z0.h, z0.h, z0.h[0]
+44a0f800 3e000 mul z0.s, z0.s, z0.s[0]
+45208010 20040 nmatch p0.b, p0/z, z0.b, z0.b
+45608010 20040 nmatch p0.h, p0/z, z0.h, z0.h
+45d06800 1a000 pmullb z0.d, z0.s, z16.s
+45506800 1a000 pmullb z0.h, z0.b, z16.b
+45106800 1a000 pmullb z0.q, z0.d, z16.d
+45d06c00 1b000 pmullt z0.d, z0.s, z16.s
+45506c00 1b000 pmullt z0.h, z0.b, z16.b
+45106c00 1b000 pmullt z0.q, z0.d, z16.d
+45606800 1a000 raddhnb z0.b, z0.h, z0.h
+45a06800 1a000 raddhnb z0.h, z0.s, z0.s
+45e06800 1a000 raddhnb z0.s, z0.d, z0.d
+45606c00 1b000 raddhnt z0.b, z0.h, z0.h
+45a06c00 1b000 raddhnt z0.h, z0.s, z0.s
+45e06c00 1b000 raddhnt z0.s, z0.d, z0.d
+4520f400 3d000 rax1 z0.d, z0.d, z0.d
+45281800 206000 rshrnb z0.b, z0.h, #0x8
+45301800 6000 rshrnb z0.h, z0.s, #0x10
+45601800 6000 rshrnb z0.s, z0.d, #0x20
+45281c00 207000 rshrnt z0.b, z0.h, #0x8
+45301c00 7000 rshrnt z0.h, z0.s, #0x10
+45601c00 7000 rshrnt z0.s, z0.d, #0x20
+45607800 1e000 rsubhnb z0.b, z0.h, z0.h
+45a07800 1e000 rsubhnb z0.h, z0.s, z0.s
+45e07800 1e000 rsubhnb z0.s, z0.d, z0.d
+45607c00 1f000 rsubhnt z0.b, z0.h, z0.h
+45a07c00 1f000 rsubhnt z0.h, z0.s, z0.s
+45e07c00 1f000 rsubhnt z0.s, z0.d, z0.d
+4510f800 3e000 saba z0.b, z0.b, z16.b
+4550f800 3e000 saba z0.h, z0.h, z16.h
+4580f800 3e000 saba z0.s, z0.s, z0.s
+45d0c000 30000 sabalb z0.d, z0.s, z16.s
+4550c000 30000 sabalb z0.h, z0.b, z16.b
+4580c000 30000 sabalb z0.s, z0.h, z0.h
+45d0c400 31000 sabalt z0.d, z0.s, z16.s
+4550c400 31000 sabalt z0.h, z0.b, z16.b
+4580c400 31000 sabalt z0.s, z0.h, z0.h
+45d03000 c000 sabdlb z0.d, z0.s, z16.s
+45503000 c000 sabdlb z0.h, z0.b, z16.b
+45803000 c000 sabdlb z0.s, z0.h, z0.h
+45d03400 d000 sabdlt z0.d, z0.s, z16.s
+45503400 d000 sabdlt z0.h, z0.b, z16.b
+45803400 d000 sabdlt z0.s, z0.h, z0.h
+44c4a000 128000 sadalp z0.d, p0/m, z0.s
+4444a000 128000 sadalp z0.h, p0/m, z0.b
+4484a000 128000 sadalp z0.s, p0/m, z0.h
+45d00000 0 saddlb z0.d, z0.s, z16.s
+45500000 0 saddlb z0.h, z0.b, z16.b
+45800000 0 saddlb z0.s, z0.h, z0.h
+45d08000 20000 saddlbt z0.d, z0.s, z16.s
+45508000 20000 saddlbt z0.h, z0.b, z16.b
+45808000 20000 saddlbt z0.s, z0.h, z0.h
+45d00400 1000 saddlt z0.d, z0.s, z16.s
+45500400 1000 saddlt z0.h, z0.b, z16.b
+45800400 1000 saddlt z0.s, z0.h, z0.h
+45d04000 10000 saddwb z0.d, z0.d, z16.s
+45504000 10000 saddwb z0.h, z0.h, z16.b
+45804000 10000 saddwb z0.s, z0.s, z0.h
+45d04400 11000 saddwt z0.d, z0.d, z16.s
+45504400 11000 saddwt z0.h, z0.h, z16.b
+45804400 11000 saddwt z0.s, z0.s, z0.h
+45d0d000 34000 sbclb z0.d, z0.d, z16.d
+4580d000 34000 sbclb z0.s, z0.s, z0.s
+45d0d400 35000 sbclt z0.d, z0.d, z16.d
+4580d400 35000 sbclt z0.s, z0.s, z0.s
+4410c000 30000 sclamp z0.b, z0.b, z16.b
+4450c000 30000 sclamp z0.h, z0.h, z16.h
+4480c000 30000 sclamp z0.s, z0.s, z0.s
+44c00000 0 sdot z0.d, z0.h, z0.h
+44e00000 0 sdot z0.d, z0.h, z0.h[0]
+44800000 0 sdot z0.s, z0.b, z0.b
+44a00000 0 sdot z0.s, z0.b, z0.b[0]
+4410c800 32000 sdot z0.s, z0.h, z16.h
+4480c800 32000 sdot z0.s, z0.h, z0.h[0]
+44108000 20000 shadd z0.b, p0/m, z0.b, z0.b
+44508000 20000 shadd z0.h, p0/m, z0.h, z0.h
+44908000 20000 shadd z0.s, p0/m, z0.s, z0.s
+45281000 204000 shrnb z0.b, z0.h, #0x8
+45301000 4000 shrnb z0.h, z0.s, #0x10
+45601000 4000 shrnb z0.s, z0.d, #0x20
+45281400 205000 shrnt z0.b, z0.h, #0x8
+45301400 5000 shrnt z0.h, z0.s, #0x10
+45601400 5000 shrnt z0.s, z0.d, #0x20
+44128000 a0000 shsub z0.b, p0/m, z0.b, z0.b
+44528000 a0000 shsub z0.h, p0/m, z0.h, z0.h
+44928000 a0000 shsub z0.s, p0/m, z0.s, z0.s
+44168000 1a0000 shsubr z0.b, p0/m, z0.b, z0.b
+44568000 1a0000 shsubr z0.h, p0/m, z0.h, z0.h
+44968000 1a0000 shsubr z0.s, p0/m, z0.s, z0.s
+4580f400 3d000 sli z0.d, z0.d, #0x0
+4510f400 3d000 sli z0.h, z0.h, #0x0
+4550f400 3d000 sli z0.s, z0.s, #0x10
+4523e000 f8000 sm4e z0.s, z0.s, z0.s
+4520f000 3c000 sm4ekey z0.s, z0.s, z0.s
+4414a000 128000 smaxp z0.b, p0/m, z0.b, z0.b
+4454a000 128000 smaxp z0.h, p0/m, z0.h, z0.h
+4494a000 128000 smaxp z0.s, p0/m, z0.s, z0.s
+4416a000 1a8000 sminp z0.b, p0/m, z0.b, z0.b
+4456a000 1a8000 sminp z0.h, p0/m, z0.h, z0.h
+4496a000 1a8000 sminp z0.s, p0/m, z0.s, z0.s
+44c04000 10000 smlalb z0.d, z0.s, z0.s
+44e08000 20000 smlalb z0.d, z0.s, z0.s[0]
+44504000 10000 smlalb z0.h, z0.b, z16.b
+44804000 10000 smlalb z0.s, z0.h, z0.h
+44a08000 20000 smlalb z0.s, z0.h, z0.h[0]
+44c04400 11000 smlalt z0.d, z0.s, z0.s
+44e08400 21000 smlalt z0.d, z0.s, z0.s[0]
+44504400 11000 smlalt z0.h, z0.b, z16.b
+44804400 11000 smlalt z0.s, z0.h, z0.h
+44a08400 21000 smlalt z0.s, z0.h, z0.h[0]
+44c05000 14000 smlslb z0.d, z0.s, z0.s
+44e0a000 28000 smlslb z0.d, z0.s, z0.s[0]
+44505000 14000 smlslb z0.h, z0.b, z16.b
+44805000 14000 smlslb z0.s, z0.h, z0.h
+44a0a000 28000 smlslb z0.s, z0.h, z0.h[0]
+44c05400 15000 smlslt z0.d, z0.s, z0.s
+44e0a400 29000 smlslt z0.d, z0.s, z0.s[0]
+44505400 15000 smlslt z0.h, z0.b, z16.b
+44805400 15000 smlslt z0.s, z0.h, z0.h
+44a0a400 29000 smlslt z0.s, z0.h, z0.h[0]
+45109800 26000 smmla z0.s, z0.b, z16.b
+45d07000 1c000 smullb z0.d, z0.s, z16.s
+44e0c000 30000 smullb z0.d, z0.s, z0.s[0]
+45507000 1c000 smullb z0.h, z0.b, z16.b
+45807000 1c000 smullb z0.s, z0.h, z0.h
+44a0c000 30000 smullb z0.s, z0.h, z0.h[0]
+45d07400 1d000 smullt z0.d, z0.s, z16.s
+44e0c400 31000 smullt z0.d, z0.s, z0.s[0]
+45507400 1d000 smullt z0.h, z0.b, z16.b
+45807400 1d000 smullt z0.s, z0.h, z0.h
+44a0c400 31000 smullt z0.s, z0.h, z0.h[0]
+4408a000 228000 sqabs z0.b, p0/m, z0.b
+4448a000 228000 sqabs z0.h, p0/m, z0.h
+4488a000 228000 sqabs z0.s, p0/m, z0.s
+44188000 220000 sqadd z0.b, p0/m, z0.b, z0.b
+44588000 220000 sqadd z0.h, p0/m, z0.h, z0.h
+44988000 220000 sqadd z0.s, p0/m, z0.s, z0.s
+4501d800 76000 sqcadd z0.b, z0.b, z0.b, #90
+4541d800 76000 sqcadd z0.h, z0.h, z0.h, #90
+4581d800 76000 sqcadd z0.s, z0.s, z0.s, #90
+45314000 50000 sqcvtn z0.h, { z0.s, z1.s }
+45315000 54000 sqcvtun z0.h, { z0.s, z1.s }
+44c06000 18000 sqdmlalb z0.d, z0.s, z0.s
+44e02000 8000 sqdmlalb z0.d, z0.s, z0.s[0]
+44506000 18000 sqdmlalb z0.h, z0.b, z16.b
+44806000 18000 sqdmlalb z0.s, z0.h, z0.h
+44a02000 8000 sqdmlalb z0.s, z0.h, z0.h[0]
+44c00800 2000 sqdmlalbt z0.d, z0.s, z0.s
+44500800 2000 sqdmlalbt z0.h, z0.b, z16.b
+44800800 2000 sqdmlalbt z0.s, z0.h, z0.h
+44c06400 19000 sqdmlalt z0.d, z0.s, z0.s
+44e02400 9000 sqdmlalt z0.d, z0.s, z0.s[0]
+44506400 19000 sqdmlalt z0.h, z0.b, z16.b
+44806400 19000 sqdmlalt z0.s, z0.h, z0.h
+44a02400 9000 sqdmlalt z0.s, z0.h, z0.h[0]
+44c06800 1a000 sqdmlslb z0.d, z0.s, z0.s
+44e03000 c000 sqdmlslb z0.d, z0.s, z0.s[0]
+44506800 1a000 sqdmlslb z0.h, z0.b, z16.b
+44806800 1a000 sqdmlslb z0.s, z0.h, z0.h
+44a03000 c000 sqdmlslb z0.s, z0.h, z0.h[0]
+44c00c00 3000 sqdmlslbt z0.d, z0.s, z0.s
+44500c00 3000 sqdmlslbt z0.h, z0.b, z16.b
+44800c00 3000 sqdmlslbt z0.s, z0.h, z0.h
+44c06c00 1b000 sqdmlslt z0.d, z0.s, z0.s
+44e03400 d000 sqdmlslt z0.d, z0.s, z0.s[0]
+44506c00 1b000 sqdmlslt z0.h, z0.b, z16.b
+44806c00 1b000 sqdmlslt z0.s, z0.h, z0.h
+44a03400 d000 sqdmlslt z0.s, z0.h, z0.h[0]
+44e0f000 3c000 sqdmulh z0.d, z0.d, z0.d[0]
+4420f000 3c000 sqdmulh z0.h, z0.h, z0.h[0]
+44a0f000 3c000 sqdmulh z0.s, z0.s, z0.s[0]
+45d06000 18000 sqdmullb z0.d, z0.s, z16.s
+44e0e000 38000 sqdmullb z0.d, z0.s, z0.s[0]
+45506000 18000 sqdmullb z0.h, z0.b, z16.b
+45806000 18000 sqdmullb z0.s, z0.h, z0.h
+44a0e000 38000 sqdmullb z0.s, z0.h, z0.h[0]
+45d06400 19000 sqdmullt z0.d, z0.s, z16.s
+44e0e400 39000 sqdmullt z0.d, z0.s, z0.s[0]
+45506400 19000 sqdmullt z0.h, z0.b, z16.b
+45806400 19000 sqdmullt z0.s, z0.h, z0.h
+44a0e400 39000 sqdmullt z0.s, z0.h, z0.h[0]
+4409a000 268000 sqneg z0.b, p0/m, z0.b
+4449a000 268000 sqneg z0.h, p0/m, z0.h
+4489a000 268000 sqneg z0.s, p0/m, z0.s
+44103000 c000 sqrdcmlah z0.b, z0.b, z16.b, #0
+44503000 c000 sqrdcmlah z0.h, z0.h, z16.h, #0
+44a07000 1c000 sqrdcmlah z0.h, z0.h, z0.h[0], #0
+44803000 c000 sqrdcmlah z0.s, z0.s, z0.s, #0
+44e07000 1c000 sqrdcmlah z0.s, z0.s, z0.s[0], #0
+44107000 1c000 sqrdmlah z0.b, z0.b, z16.b
+44e01000 4000 sqrdmlah z0.d, z0.d, z0.d[0]
+44507000 1c000 sqrdmlah z0.h, z0.h, z16.h
+44201000 4000 sqrdmlah z0.h, z0.h, z0.h[0]
+44807000 1c000 sqrdmlah z0.s, z0.s, z0.s
+44a01000 4000 sqrdmlah z0.s, z0.s, z0.s[0]
+44107400 1d000 sqrdmlsh z0.b, z0.b, z16.b
+44e01400 5000 sqrdmlsh z0.d, z0.d, z0.d[0]
+44507400 1d000 sqrdmlsh z0.h, z0.h, z16.h
+44201400 5000 sqrdmlsh z0.h, z0.h, z0.h[0]
+44807400 1d000 sqrdmlsh z0.s, z0.s, z0.s
+44a01400 5000 sqrdmlsh z0.s, z0.s, z0.s[0]
+44e0f400 3d000 sqrdmulh z0.d, z0.d, z0.d[0]
+4420f400 3d000 sqrdmulh z0.h, z0.h, z0.h[0]
+44a0f400 3d000 sqrdmulh z0.s, z0.s, z0.s[0]
+440a8000 2a0000 sqrshl z0.b, p0/m, z0.b, z0.b
+444a8000 2a0000 sqrshl z0.h, p0/m, z0.h, z0.h
+448a8000 2a0000 sqrshl z0.s, p0/m, z0.s, z0.s
+440e8000 3a0000 sqrshlr z0.b, p0/m, z0.b, z0.b
+444e8000 3a0000 sqrshlr z0.h, p0/m, z0.h, z0.h
+448e8000 3a0000 sqrshlr z0.s, p0/m, z0.s, z0.s
+45b02800 a000 sqrshrn z0.h, { z0.s, z1.s }, #0x10
+45282800 20a000 sqrshrnb z0.b, z0.h, #0x8
+45302800 a000 sqrshrnb z0.h, z0.s, #0x10
+45602800 a000 sqrshrnb z0.s, z0.d, #0x20
+45282c00 20b000 sqrshrnt z0.b, z0.h, #0x8
+45302c00 b000 sqrshrnt z0.h, z0.s, #0x10
+45602c00 b000 sqrshrnt z0.s, z0.d, #0x20
+45b00800 2000 sqrshrun z0.h, { z0.s, z1.s }, #0x10
+45280800 202000 sqrshrunb z0.b, z0.h, #0x8
+45300800 2000 sqrshrunb z0.h, z0.s, #0x10
+45600800 2000 sqrshrunb z0.s, z0.d, #0x20
+45280c00 203000 sqrshrunt z0.b, z0.h, #0x8
+45300c00 3000 sqrshrunt z0.h, z0.s, #0x10
+45600c00 3000 sqrshrunt z0.s, z0.d, #0x20
+44088000 220000 sqshl z0.b, p0/m, z0.b, z0.b
+44488000 220000 sqshl z0.h, p0/m, z0.h, z0.h
+44888000 220000 sqshl z0.s, p0/m, z0.s, z0.s
+440c8000 320000 sqshlr z0.b, p0/m, z0.b, z0.b
+444c8000 320000 sqshlr z0.h, p0/m, z0.h, z0.h
+448c8000 320000 sqshlr z0.s, p0/m, z0.s, z0.s
+45282000 208000 sqshrnb z0.b, z0.h, #0x8
+45302000 8000 sqshrnb z0.h, z0.s, #0x10
+45602000 8000 sqshrnb z0.s, z0.d, #0x20
+45282400 209000 sqshrnt z0.b, z0.h, #0x8
+45302400 9000 sqshrnt z0.h, z0.s, #0x10
+45602400 9000 sqshrnt z0.s, z0.d, #0x20
+45280000 200000 sqshrunb z0.b, z0.h, #0x8
+45300000 0 sqshrunb z0.h, z0.s, #0x10
+45600000 0 sqshrunb z0.s, z0.d, #0x20
+45280400 201000 sqshrunt z0.b, z0.h, #0x8
+45300400 1000 sqshrunt z0.h, z0.s, #0x10
+45600400 1000 sqshrunt z0.s, z0.d, #0x20
+441a8000 2a0000 sqsub z0.b, p0/m, z0.b, z0.b
+445a8000 2a0000 sqsub z0.h, p0/m, z0.h, z0.h
+449a8000 2a0000 sqsub z0.s, p0/m, z0.s, z0.s
+441e8000 3a0000 sqsubr z0.b, p0/m, z0.b, z0.b
+445e8000 3a0000 sqsubr z0.h, p0/m, z0.h, z0.h
+449e8000 3a0000 sqsubr z0.s, p0/m, z0.s, z0.s
+45284000 210000 sqxtnb z0.b, z0.h
+45304000 10000 sqxtnb z0.h, z0.s
+45604000 10000 sqxtnb z0.s, z0.d
+45284400 211000 sqxtnt z0.b, z0.h
+45304400 11000 sqxtnt z0.h, z0.s
+45604400 11000 sqxtnt z0.s, z0.d
+45285000 214000 sqxtunb z0.b, z0.h
+45305000 14000 sqxtunb z0.h, z0.s
+45605000 14000 sqxtunb z0.s, z0.d
+45285400 215000 sqxtunt z0.b, z0.h
+45305400 15000 sqxtunt z0.h, z0.s
+45605400 15000 sqxtunt z0.s, z0.d
+44148000 120000 srhadd z0.b, p0/m, z0.b, z0.b
+44548000 120000 srhadd z0.h, p0/m, z0.h, z0.h
+44948000 120000 srhadd z0.s, p0/m, z0.s, z0.s
+4580f000 3c000 sri z0.d, z0.d, #0x40
+4510f000 3c000 sri z0.h, z0.h, #0x10
+4550f000 3c000 sri z0.s, z0.s, #0x10
+44028000 a0000 srshl z0.b, p0/m, z0.b, z0.b
+44428000 a0000 srshl z0.h, p0/m, z0.h, z0.h
+44828000 a0000 srshl z0.s, p0/m, z0.s, z0.s
+44068000 1a0000 srshlr z0.b, p0/m, z0.b, z0.b
+44468000 1a0000 srshlr z0.h, p0/m, z0.h, z0.h
+44868000 1a0000 srshlr z0.s, p0/m, z0.s, z0.s
+4580e800 3a000 srsra z0.d, z0.d, #0x40
+4510e800 3a000 srsra z0.h, z0.h, #0x10
+4550e800 3a000 srsra z0.s, z0.s, #0x10
+4550a000 28000 sshllb z0.d, z0.s, #0x10
+4508a000 228000 sshllb z0.h, z0.b, #0x0
+4510a000 28000 sshllb z0.s, z0.h, #0x0
+4550a400 29000 sshllt z0.d, z0.s, #0x10
+4508a400 229000 sshllt z0.h, z0.b, #0x0
+4510a400 29000 sshllt z0.s, z0.h, #0x0
+4580e000 38000 ssra z0.d, z0.d, #0x40
+4510e000 38000 ssra z0.h, z0.h, #0x10
+4550e000 38000 ssra z0.s, z0.s, #0x10
+45d01000 4000 ssublb z0.d, z0.s, z16.s
+45501000 4000 ssublb z0.h, z0.b, z16.b
+45801000 4000 ssublb z0.s, z0.h, z0.h
+45d08800 22000 ssublbt z0.d, z0.s, z16.s
+45508800 22000 ssublbt z0.h, z0.b, z16.b
+45808800 22000 ssublbt z0.s, z0.h, z0.h
+45d01400 5000 ssublt z0.d, z0.s, z16.s
+45501400 5000 ssublt z0.h, z0.b, z16.b
+45801400 5000 ssublt z0.s, z0.h, z0.h
+45d08c00 23000 ssubltb z0.d, z0.s, z16.s
+45508c00 23000 ssubltb z0.h, z0.b, z16.b
+45808c00 23000 ssubltb z0.s, z0.h, z0.h
+45d05000 14000 ssubwb z0.d, z0.d, z16.s
+45505000 14000 ssubwb z0.h, z0.h, z16.b
+45805000 14000 ssubwb z0.s, z0.s, z0.h
+45d05400 15000 ssubwt z0.d, z0.d, z16.s
+45505400 15000 ssubwt z0.h, z0.h, z16.b
+45805400 15000 ssubwt z0.s, z0.s, z0.h
+45607000 1c000 subhnb z0.b, z0.h, z0.h
+45a07000 1c000 subhnb z0.h, z0.s, z0.s
+45e07000 1c000 subhnb z0.s, z0.d, z0.d
+45607400 1d000 subhnt z0.b, z0.h, z0.h
+45a07400 1d000 subhnt z0.h, z0.s, z0.s
+45e07400 1d000 subhnt z0.s, z0.d, z0.d
+44a01c00 7000 sudot z0.s, z0.b, z0.b[0]
+441c8000 320000 suqadd z0.b, p0/m, z0.b, z0.b
+445c8000 320000 suqadd z0.h, p0/m, z0.h, z0.h
+449c8000 320000 suqadd z0.s, p0/m, z0.s, z0.s
+4410f800 3e000 tblq z0.b, { z0.b }, z16.b
+4450f800 3e000 tblq z0.h, { z0.h }, z16.h
+4480f800 3e000 tblq z0.s, { z0.s }, z0.s
+4510fc00 3f000 uaba z0.b, z0.b, z16.b
+4550fc00 3f000 uaba z0.h, z0.h, z16.h
+4580fc00 3f000 uaba z0.s, z0.s, z0.s
+45d0c800 32000 uabalb z0.d, z0.s, z16.s
+4550c800 32000 uabalb z0.h, z0.b, z16.b
+4580c800 32000 uabalb z0.s, z0.h, z0.h
+45d0cc00 33000 uabalt z0.d, z0.s, z16.s
+4550cc00 33000 uabalt z0.h, z0.b, z16.b
+4580cc00 33000 uabalt z0.s, z0.h, z0.h
+45d03800 e000 uabdlb z0.d, z0.s, z16.s
+45503800 e000 uabdlb z0.h, z0.b, z16.b
+45803800 e000 uabdlb z0.s, z0.h, z0.h
+45d03c00 f000 uabdlt z0.d, z0.s, z16.s
+45503c00 f000 uabdlt z0.h, z0.b, z16.b
+45803c00 f000 uabdlt z0.s, z0.h, z0.h
+44c5a000 168000 uadalp z0.d, p0/m, z0.s
+4445a000 168000 uadalp z0.h, p0/m, z0.b
+4485a000 168000 uadalp z0.s, p0/m, z0.h
+45d00800 2000 uaddlb z0.d, z0.s, z16.s
+45500800 2000 uaddlb z0.h, z0.b, z16.b
+45800800 2000 uaddlb z0.s, z0.h, z0.h
+45d00c00 3000 uaddlt z0.d, z0.s, z16.s
+45500c00 3000 uaddlt z0.h, z0.b, z16.b
+45800c00 3000 uaddlt z0.s, z0.h, z0.h
+45d04800 12000 uaddwb z0.d, z0.d, z16.s
+45504800 12000 uaddwb z0.h, z0.h, z16.b
+45804800 12000 uaddwb z0.s, z0.s, z0.h
+45d04c00 13000 uaddwt z0.d, z0.d, z16.s
+45504c00 13000 uaddwt z0.h, z0.h, z16.b
+45804c00 13000 uaddwt z0.s, z0.s, z0.h
+4410c400 31000 uclamp z0.b, z0.b, z16.b
+4450c400 31000 uclamp z0.h, z0.h, z16.h
+4480c400 31000 uclamp z0.s, z0.s, z0.s
+44c00400 1000 udot z0.d, z0.h, z0.h
+44e00400 1000 udot z0.d, z0.h, z0.h[0]
+44800400 1000 udot z0.s, z0.b, z0.b
+44a00400 1000 udot z0.s, z0.b, z0.b[0]
+4410cc00 33000 udot z0.s, z0.h, z16.h
+4480cc00 33000 udot z0.s, z0.h, z0.h[0]
+44118000 60000 uhadd z0.b, p0/m, z0.b, z0.b
+44518000 60000 uhadd z0.h, p0/m, z0.h, z0.h
+44918000 60000 uhadd z0.s, p0/m, z0.s, z0.s
+44138000 e0000 uhsub z0.b, p0/m, z0.b, z0.b
+44538000 e0000 uhsub z0.h, p0/m, z0.h, z0.h
+44938000 e0000 uhsub z0.s, p0/m, z0.s, z0.s
+44178000 1e0000 uhsubr z0.b, p0/m, z0.b, z0.b
+44578000 1e0000 uhsubr z0.h, p0/m, z0.h, z0.h
+44978000 1e0000 uhsubr z0.s, p0/m, z0.s, z0.s
+4415a000 168000 umaxp z0.b, p0/m, z0.b, z0.b
+4455a000 168000 umaxp z0.h, p0/m, z0.h, z0.h
+4495a000 168000 umaxp z0.s, p0/m, z0.s, z0.s
+4417a000 1e8000 uminp z0.b, p0/m, z0.b, z0.b
+4457a000 1e8000 uminp z0.h, p0/m, z0.h, z0.h
+4497a000 1e8000 uminp z0.s, p0/m, z0.s, z0.s
+44c04800 12000 umlalb z0.d, z0.s, z0.s
+44e09000 24000 umlalb z0.d, z0.s, z0.s[0]
+44504800 12000 umlalb z0.h, z0.b, z16.b
+44804800 12000 umlalb z0.s, z0.h, z0.h
+44a09000 24000 umlalb z0.s, z0.h, z0.h[0]
+44c04c00 13000 umlalt z0.d, z0.s, z0.s
+44e09400 25000 umlalt z0.d, z0.s, z0.s[0]
+44504c00 13000 umlalt z0.h, z0.b, z16.b
+44804c00 13000 umlalt z0.s, z0.h, z0.h
+44a09400 25000 umlalt z0.s, z0.h, z0.h[0]
+44c05800 16000 umlslb z0.d, z0.s, z0.s
+44e0b000 2c000 umlslb z0.d, z0.s, z0.s[0]
+44505800 16000 umlslb z0.h, z0.b, z16.b
+44805800 16000 umlslb z0.s, z0.h, z0.h
+44a0b000 2c000 umlslb z0.s, z0.h, z0.h[0]
+44c05c00 17000 umlslt z0.d, z0.s, z0.s
+44e0b400 2d000 umlslt z0.d, z0.s, z0.s[0]
+44505c00 17000 umlslt z0.h, z0.b, z16.b
+44805c00 17000 umlslt z0.s, z0.h, z0.h
+44a0b400 2d000 umlslt z0.s, z0.h, z0.h[0]
+45d09800 26000 ummla z0.s, z0.b, z16.b
+45d07800 1e000 umullb z0.d, z0.s, z16.s
+44e0d000 34000 umullb z0.d, z0.s, z0.s[0]
+45507800 1e000 umullb z0.h, z0.b, z16.b
+45807800 1e000 umullb z0.s, z0.h, z0.h
+44a0d000 34000 umullb z0.s, z0.h, z0.h[0]
+45d07c00 1f000 umullt z0.d, z0.s, z16.s
+44e0d400 35000 umullt z0.d, z0.s, z0.s[0]
+45507c00 1f000 umullt z0.h, z0.b, z16.b
+45807c00 1f000 umullt z0.s, z0.h, z0.h
+44a0d400 35000 umullt z0.s, z0.h, z0.h[0]
+44198000 260000 uqadd z0.b, p0/m, z0.b, z0.b
+44598000 260000 uqadd z0.h, p0/m, z0.h, z0.h
+44998000 260000 uqadd z0.s, p0/m, z0.s, z0.s
+45314800 52000 uqcvtn z0.h, { z0.s, z1.s }
+440b8000 2e0000 uqrshl z0.b, p0/m, z0.b, z0.b
+444b8000 2e0000 uqrshl z0.h, p0/m, z0.h, z0.h
+448b8000 2e0000 uqrshl z0.s, p0/m, z0.s, z0.s
+440f8000 3e0000 uqrshlr z0.b, p0/m, z0.b, z0.b
+444f8000 3e0000 uqrshlr z0.h, p0/m, z0.h, z0.h
+448f8000 3e0000 uqrshlr z0.s, p0/m, z0.s, z0.s
+45b03800 e000 uqrshrn z0.h, { z0.s, z1.s }, #0x10
+45283800 20e000 uqrshrnb z0.b, z0.h, #0x8
+45303800 e000 uqrshrnb z0.h, z0.s, #0x10
+45603800 e000 uqrshrnb z0.s, z0.d, #0x20
+45283c00 20f000 uqrshrnt z0.b, z0.h, #0x8
+45303c00 f000 uqrshrnt z0.h, z0.s, #0x10
+45603c00 f000 uqrshrnt z0.s, z0.d, #0x20
+44098000 260000 uqshl z0.b, p0/m, z0.b, z0.b
+44498000 260000 uqshl z0.h, p0/m, z0.h, z0.h
+44898000 260000 uqshl z0.s, p0/m, z0.s, z0.s
+440d8000 360000 uqshlr z0.b, p0/m, z0.b, z0.b
+444d8000 360000 uqshlr z0.h, p0/m, z0.h, z0.h
+448d8000 360000 uqshlr z0.s, p0/m, z0.s, z0.s
+45283000 20c000 uqshrnb z0.b, z0.h, #0x8
+45303000 c000 uqshrnb z0.h, z0.s, #0x10
+45603000 c000 uqshrnb z0.s, z0.d, #0x20
+45283400 20d000 uqshrnt z0.b, z0.h, #0x8
+45303400 d000 uqshrnt z0.h, z0.s, #0x10
+45603400 d000 uqshrnt z0.s, z0.d, #0x20
+441b8000 2e0000 uqsub z0.b, p0/m, z0.b, z0.b
+445b8000 2e0000 uqsub z0.h, p0/m, z0.h, z0.h
+449b8000 2e0000 uqsub z0.s, p0/m, z0.s, z0.s
+441f8000 3e0000 uqsubr z0.b, p0/m, z0.b, z0.b
+445f8000 3e0000 uqsubr z0.h, p0/m, z0.h, z0.h
+449f8000 3e0000 uqsubr z0.s, p0/m, z0.s, z0.s
+45284800 212000 uqxtnb z0.b, z0.h
+45304800 12000 uqxtnb z0.h, z0.s
+45604800 12000 uqxtnb z0.s, z0.d
+45284c00 213000 uqxtnt z0.b, z0.h
+45304c00 13000 uqxtnt z0.h, z0.s
+45604c00 13000 uqxtnt z0.s, z0.d
+4480a000 28000 urecpe z0.s, p0/m, z0.s
+44158000 160000 urhadd z0.b, p0/m, z0.b, z0.b
+44558000 160000 urhadd z0.h, p0/m, z0.h, z0.h
+44958000 160000 urhadd z0.s, p0/m, z0.s, z0.s
+44038000 e0000 urshl z0.b, p0/m, z0.b, z0.b
+44438000 e0000 urshl z0.h, p0/m, z0.h, z0.h
+44838000 e0000 urshl z0.s, p0/m, z0.s, z0.s
+44078000 1e0000 urshlr z0.b, p0/m, z0.b, z0.b
+44478000 1e0000 urshlr z0.h, p0/m, z0.h, z0.h
+44878000 1e0000 urshlr z0.s, p0/m, z0.s, z0.s
+4481a000 68000 ursqrte z0.s, p0/m, z0.s
+4580ec00 3b000 ursra z0.d, z0.d, #0x40
+4510ec00 3b000 ursra z0.h, z0.h, #0x10
+4550ec00 3b000 ursra z0.s, z0.s, #0x10
+44807800 1e000 usdot z0.s, z0.b, z0.b
+44a01800 6000 usdot z0.s, z0.b, z0.b[0]
+4550a800 2a000 ushllb z0.d, z0.s, #0x10
+4508a800 22a000 ushllb z0.h, z0.b, #0x0
+4510a800 2a000 ushllb z0.s, z0.h, #0x0
+4550ac00 2b000 ushllt z0.d, z0.s, #0x10
+4508ac00 22b000 ushllt z0.h, z0.b, #0x0
+4510ac00 2b000 ushllt z0.s, z0.h, #0x0
+45809800 26000 usmmla z0.s, z0.b, z0.b
+441d8000 360000 usqadd z0.b, p0/m, z0.b, z0.b
+445d8000 360000 usqadd z0.h, p0/m, z0.h, z0.h
+449d8000 360000 usqadd z0.s, p0/m, z0.s, z0.s
+4580e400 39000 usra z0.d, z0.d, #0x40
+4510e400 39000 usra z0.h, z0.h, #0x10
+4550e400 39000 usra z0.s, z0.s, #0x10
+45d01800 6000 usublb z0.d, z0.s, z16.s
+45501800 6000 usublb z0.h, z0.b, z16.b
+45801800 6000 usublb z0.s, z0.h, z0.h
+45d01c00 7000 usublt z0.d, z0.s, z16.s
+45501c00 7000 usublt z0.h, z0.b, z16.b
+45801c00 7000 usublt z0.s, z0.h, z0.h
+45d05800 16000 usubwb z0.d, z0.d, z16.s
+45505800 16000 usubwb z0.h, z0.h, z16.b
+45805800 16000 usubwb z0.s, z0.s, z0.h
+45d05c00 17000 usubwt z0.d, z0.d, z16.s
+45505c00 17000 usubwt z0.h, z0.h, z16.b
+45805c00 17000 usubwt z0.s, z0.s, z0.h
+4410e800 3a000 uzpq1 z0.b, z0.b, z16.b
+4450e800 3a000 uzpq1 z0.h, z0.h, z16.h
+4480e800 3a000 uzpq1 z0.s, z0.s, z0.s
+4410ec00 3b000 uzpq2 z0.b, z0.b, z16.b
+4450ec00 3b000 uzpq2 z0.h, z0.h, z16.h
+4480ec00 3b000 uzpq2 z0.s, z0.s, z0.s
+4410e000 38000 zipq1 z0.b, z0.b, z16.b
+4450e000 38000 zipq1 z0.h, z0.h, z16.h
+4480e000 38000 zipq1 z0.s, z0.s, z0.s
+4410e400 39000 zipq2 z0.b, z0.b, z16.b
+4450e400 39000 zipq2 z0.h, z0.h, z16.h
+4480e400 39000 zipq2 z0.s, z0.s, z0.s
