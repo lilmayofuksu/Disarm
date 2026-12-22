@@ -17,8 +17,6 @@ internal static class Arm64Simd
         //Concrete values or one-masked-bit for op0
         switch (op0)
         {
-            case 0b0100 when op1Hi == 0 && op2.TestPattern(0b111, 0b101) && op3.TestPattern(0b110000011, 0b10):
-                return CryptoAes(instruction);
             case 0b0101 when op1Hi == 0 && op2.TestPattern(0b111, 0b101) && op3.TestPattern(0b110000011, 0b10):
                 return CryptoTwoRegSha(instruction);
             case 0b0101 when op1Hi == 0 && op2.TestPattern(0b0100, 0) && op3.TestPattern(0b100011, 0):
@@ -113,40 +111,6 @@ internal static class Arm64Simd
         //Three registers, FP16 and extensions. The copies share this space.
         var isCopy = instruction.GetBits(22, 2) == 0 && !instruction.TestBit(15);
         return instruction.TestBit(10) && !isCopy;
-    }
-
-
-    private static Arm64Instruction CryptoAes(uint instruction)
-    {
-        var size = (instruction >> 22) & 0b11; // Bits 22-23
-        var opcode = (instruction >> 12) & 0b1_1111; // Bits 12-16
-        var rn = (int) (instruction >> 5) & 0b11111; // Bits 5-9
-        var rd = (int) instruction & 0b11111; // Bits 0-4
-        
-        if(size != 0)
-            throw new Arm64UndefinedInstructionException("AES instruction with size != 0");
-
-        if (opcode.TestBit(3) || instruction.TestBit(4) || (instruction >> 2) == 0)
-            throw new Arm64UndefinedInstructionException($"AES: Reserved opcode 0x{opcode:X}");
-
-        return new()
-        {
-            Mnemonic = opcode switch
-            {
-                0b00100 => Arm64Mnemonic.AESE,
-                0b00101 => Arm64Mnemonic.AESD,
-                0b00110 => Arm64Mnemonic.AESMC,
-                0b00111 => Arm64Mnemonic.AESIMC,
-                _ => throw new Arm64UndefinedInstructionException($"AES: bad opcode {opcode}")
-            },
-            MnemonicCategory = Arm64MnemonicCategory.SimdCryptographic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Register,
-            Op0Reg = Arm64Register.V0 + rd,
-            Op1Reg = Arm64Register.V0 + rn,
-            Op0Arrangement = Arm64ArrangementSpecifier.SixteenB,
-            Op1Arrangement = Arm64ArrangementSpecifier.SixteenB,
-        };
     }
 
     private static Arm64Instruction CryptoTwoRegSha(uint instruction)

@@ -1,0 +1,3 @@
+0x9ffffc00 0x0f08a400 SXTL and UXTL are the preferred disassembly of SSHLL and USHLL by 0 (immb == 000 and one bit set in immh), LLVM only parses them
+0x9ffffc00 0x0f10a400 the same with halfwords as the source
+0x9ffffc00 0x0f20a400 the same with words as the source
