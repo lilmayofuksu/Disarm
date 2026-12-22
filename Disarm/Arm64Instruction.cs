@@ -178,6 +178,30 @@ public struct Arm64Instruction
     internal static Arm64Instruction Undefined => default;
 
     /// <summary>
+    /// The registers whose values the instruction uses, including those that aren't operands: the flags for a conditional branch, SP for PACIASP, X30 for RET.
+    /// <br/>
+    /// A register that is only partly written keeps the rest of its value, so it counts as read too. Smaller views of a register don't:
+    /// writing W0 or S0 sets the rest of X0 or V0 to zero.
+    /// </summary>
+    public readonly Arm64RegisterSet GetReadRegisters() => Arm64RegisterAccess.GetRegisters(this, Arm64OperandAccess.Read);
+
+    /// <summary>
+    /// The registers the instruction changes, including those that aren't operands: the flags for a comparison, X30 for BL, the base of an address with writeback.
+    /// <br/>
+    /// Calls and exceptions only have what the instruction itself does. Side effects of system instructions on other registers aren't included,
+    /// such as entering streaming mode, which clears the vector and predicate registers.
+    /// </summary>
+    public readonly Arm64RegisterSet GetWrittenRegisters() => Arm64RegisterAccess.GetRegisters(this, Arm64OperandAccess.Write);
+
+    /// <summary>
+    /// What the instruction does with an operand, <see cref="Arm64OperandAccess.None"/> for constants and empty slots.
+    /// <br/>
+    /// For a <see cref="Arm64OperandKind.Memory"/> or <see cref="Arm64OperandKind.RegisterIndirect"/> operand this is about the memory.
+    /// The registers in its address are in <see cref="GetReadRegisters"/>, and with writeback also in <see cref="GetWrittenRegisters"/>.
+    /// </summary>
+    public readonly Arm64OperandAccess GetOperandAccess(int index) => Arm64RegisterAccess.GetOperandAccess(this, index);
+
+    /// <summary>
     /// The instruction in standard ARM syntax, without its address.
     /// </summary>
     public readonly string ToAssemblyString() => Arm64InstructionFormatter.Format(this);

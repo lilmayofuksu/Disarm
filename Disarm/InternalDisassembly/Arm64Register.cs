@@ -305,4 +305,8 @@ public enum Arm64Register
     PN15,
     ZA,
     ZT0,
+    /// <summary>The first fault register of SVE. It's never an operand, only part of an <see cref="Arm64RegisterSet"/>.</summary>
+    FFR,
+    /// <summary>The condition flags. They're never an operand, only part of an <see cref="Arm64RegisterSet"/>.</summary>
+    NZCV,
 }
