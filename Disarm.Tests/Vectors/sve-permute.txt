@@ -1,0 +1,240 @@
+05800600 1800 and z0.b, z0.b, #0x1
+05800400 1000 and z0.h, z0.h, #0x1
+05800000 0 and z0.s, z0.s, #0x1
+052a8000 2a0000 clasta b0, p0, b0, z0.b
+05ea8000 2a0000 clasta d0, p0, d0, z0.d
+056a8000 2a0000 clasta h0, p0, h0, z0.h
+05aa8000 2a0000 clasta s0, p0, s0, z0.s
+0530a000 28000 clasta w0, p0, w0, z0.b
+0570a000 28000 clasta w0, p0, w0, z0.h
+05b0a000 28000 clasta w0, p0, w0, z0.s
+0530a01f 2807c clasta wzr, p0, wzr, z0.b
+0570a01f 2807c clasta wzr, p0, wzr, z0.h
+05b0a01f 2807c clasta wzr, p0, wzr, z0.s
+05f0a000 28000 clasta x0, p0, x0, z0.d
+05f0a01f 2807c clasta xzr, p0, xzr, z0.d
+05288000 220000 clasta z0.b, p0, z0.b, z0.b
+05688000 220000 clasta z0.h, p0, z0.h, z0.h
+05a88000 220000 clasta z0.s, p0, z0.s, z0.s
+052b8000 2e0000 clastb b0, p0, b0, z0.b
+05eb8000 2e0000 clastb d0, p0, d0, z0.d
+056b8000 2e0000 clastb h0, p0, h0, z0.h
+05ab8000 2e0000 clastb s0, p0, s0, z0.s
+0531a000 68000 clastb w0, p0, w0, z0.b
+0571a000 68000 clastb w0, p0, w0, z0.h
+05b1a000 68000 clastb w0, p0, w0, z0.s
+0531a01f 6807c clastb wzr, p0, wzr, z0.b
+0571a01f 6807c clastb wzr, p0, wzr, z0.h
+05b1a01f 6807c clastb wzr, p0, wzr, z0.s
+05f1a000 68000 clastb x0, p0, x0, z0.d
+05f1a01f 6807c clastb xzr, p0, xzr, z0.d
+05298000 260000 clastb z0.b, p0, z0.b, z0.b
+05698000 260000 clastb z0.h, p0, z0.h, z0.h
+05a98000 260000 clastb z0.s, p0, z0.s, z0.s
+05e18000 60000 compact z0.d, p0, z0.d
+05a18000 60000 compact z0.s, p0, z0.s
+05c00600 1800 dupm z0.b, #0x1
+05c00400 1000 dupm z0.h, #0x1
+05c00000 0 dupm z0.s, #0x1
+05312400 49000 dupq z0.b, z0.b[8]
+05322400 89000 dupq z0.h, z0.h[4]
+05342400 109000 dupq z0.s, z0.s[2]
+05400600 1800 eor z0.b, z0.b, #0x1
+05400400 1000 eor z0.h, z0.h, #0x1
+05400000 0 eor z0.s, z0.s, #0x1
+05300000 0 ext z0.b, z0.b, z0.b, #0x80
+05600000 0 ext z0.b, { z0.b, z1.b }, #0x0
+05602400 9000 extq z0.b, z0.b, z0.b, #0x0
+05d0d000 34000 fmov z0.d, p0/m, #-2.00000000
+05d0c000 30000 fmov z0.d, p0/m, #2.00000000
+0550d000 34000 fmov z0.h, p0/m, #-2.00000000
+0550c000 30000 fmov z0.h, p0/m, #2.00000000
+0590d000 34000 fmov z0.s, p0/m, #-2.00000000
+0590c000 30000 fmov z0.s, p0/m, #2.00000000
+05343800 10e000 insr z0.b, b0
+05f43800 10e000 insr z0.d, d0
+05243800 10e000 insr z0.b, w0
+05243be0 10ef80 insr z0.b, wzr
+05e43800 10e000 insr z0.d, x0
+05e43be0 10ef80 insr z0.d, xzr
+05743800 10e000 insr z0.h, h0
+05643800 10e000 insr z0.h, w0
+05643be0 10ef80 insr z0.h, wzr
+05b43800 10e000 insr z0.s, s0
+05a43800 10e000 insr z0.s, w0
+05a43be0 10ef80 insr z0.s, wzr
+05228000 a0000 lasta b0, p0, z0.b
+05e28000 a0000 lasta d0, p0, z0.d
+05628000 a0000 lasta h0, p0, z0.h
+05a28000 a0000 lasta s0, p0, z0.s
+0520a000 28000 lasta w0, p0, z0.b
+0560a000 28000 lasta w0, p0, z0.h
+05a0a000 28000 lasta w0, p0, z0.s
+0520a01f 2807c lasta wzr, p0, z0.b
+0560a01f 2807c lasta wzr, p0, z0.h
+05a0a01f 2807c lasta wzr, p0, z0.s
+05e0a000 28000 lasta x0, p0, z0.d
+05e0a01f 2807c lasta xzr, p0, z0.d
+05238000 e0000 lastb b0, p0, z0.b
+05e38000 e0000 lastb d0, p0, z0.d
+05638000 e0000 lastb h0, p0, z0.h
+05a38000 e0000 lastb s0, p0, z0.s
+0521a000 68000 lastb w0, p0, z0.b
+0561a000 68000 lastb w0, p0, z0.h
+05a1a000 68000 lastb w0, p0, z0.s
+0521a01f 6807c lastb wzr, p0, z0.b
+0561a01f 6807c lastb wzr, p0, z0.h
+05a1a01f 6807c lastb wzr, p0, z0.s
+05e1a000 68000 lastb x0, p0, z0.d
+05e1a01f 6807c lastb xzr, p0, z0.d
+05c200e0 80380 mov z0.d, #0xff
+05212000 48000 mov z0.b, b0
+05282000 208000 mov z0.d, d0
+05104000 10000 mov z0.b, p0/m, #0x0
+05d06000 18000 mov z0.d, p0/m, #0x0, lsl #8
+05208000 20000 mov z0.b, p0/m, b0
+05e08000 20000 mov z0.d, p0/m, d0
+05e8a3e0 228f80 mov z0.d, p0/m, sp
+0528a000 228000 mov z0.b, p0/m, w0
+0528a3e0 228f80 mov z0.b, p0/m, wsp
+05e8a000 228000 mov z0.d, p0/m, x0
+0530c010 30040 mov z16.b, p0/m, z0.b
+05100000 0 mov z0.b, p0/z, #0x0
+05d02000 8000 mov z0.d, p0/z, #0x0, lsl #8
+05e03be0 ef80 mov z0.d, sp
+05203800 e000 mov z0.b, w0
+05203be0 ef80 mov z0.b, wsp
+05e03800 e000 mov z0.d, x0
+05312000 48000 mov z0.b, z0.b[8]
+05c004e0 1380 mov z0.h, #0xff
+05222000 88000 mov z0.h, h0
+05504000 10000 mov z0.h, p0/m, #0x0
+05506000 18000 mov z0.h, p0/m, #0x0, lsl #8
+05608000 20000 mov z0.h, p0/m, h0
+0568a000 228000 mov z0.h, p0/m, w0
+0568a3e0 228f80 mov z0.h, p0/m, wsp
+0560c000 30000 mov z0.h, p0/m, z0.h
+05500000 0 mov z0.h, p0/z, #0x0
+05502000 8000 mov z0.h, p0/z, #0x0, lsl #8
+05603800 e000 mov z0.h, w0
+05603be0 ef80 mov z0.h, wsp
+05322000 88000 mov z0.h, z0.h[4]
+05302000 8000 mov z0.q, q0
+05702000 8000 mov z0.q, z0.q[1]
+05c000e0 380 mov z0.s, #0xff
+05904000 10000 mov z0.s, p0/m, #0x0
+05906000 18000 mov z0.s, p0/m, #0x0, lsl #8
+05a08000 20000 mov z0.s, p0/m, s0
+05a8a000 228000 mov z0.s, p0/m, w0
+05a8a3e0 228f80 mov z0.s, p0/m, wsp
+05a0c000 30000 mov z0.s, p0/m, z0.s
+05900000 0 mov z0.s, p0/z, #0x0
+05902000 8000 mov z0.s, p0/z, #0x0, lsl #8
+05242000 108000 mov z0.s, s0
+05a03800 e000 mov z0.s, w0
+05a03be0 ef80 mov z0.s, wsp
+05342000 108000 mov z0.s, z0.s[2]
+05000600 1800 orr z0.b, z0.b, #0x1
+05000400 1000 orr z0.h, z0.h, #0x1
+05000000 0 orr z0.s, z0.s, #0x1
+052a3800 28e000 pmov p0.b, z0
+05a83800 20e000 pmov p0.d, z0[0]
+052c3800 30e000 pmov p0.h, z0[0]
+05683800 20e000 pmov p0.s, z0[0]
+052b3800 2ce000 pmov z0, p0.b
+05a93800 24e000 pmov z0[0], p0.d
+052d3800 34e000 pmov z0[0], p0.h
+05693800 24e000 pmov z0[0], p0.s
+05314000 50000 punpkhi p0.h, p0.b
+05304000 10000 punpklo p0.h, p0.b
+05278000 1e0000 rbit z0.b, p0/m, z0.b
+05678000 1e0000 rbit z0.h, p0/m, z0.h
+05a78000 1e0000 rbit z0.s, p0/m, z0.s
+05344000 110000 rev p0.b, p0.b
+05744000 110000 rev p0.h, p0.h
+05b44000 110000 rev p0.s, p0.s
+05383800 20e000 rev z0.b, z0.b
+05783800 20e000 rev z0.h, z0.h
+05b83800 20e000 rev z0.s, z0.s
+05e48000 120000 revb z0.d, p0/m, z0.d
+05648000 120000 revb z0.h, p0/m, z0.h
+05a48000 120000 revb z0.s, p0/m, z0.s
+052e8000 3a0000 revd z0.q, p0/m, z0.q
+05e58000 160000 revh z0.d, p0/m, z0.d
+05a58000 160000 revh z0.s, p0/m, z0.s
+05e68000 1a0000 revw z0.d, p0/m, z0.d
+0530c000 30000 sel z0.b, p0, z0.b, z16.b
+0560c001 30004 sel z1.h, p0, z0.h, z0.h
+05a0c001 30004 sel z1.s, p0, z0.s, z0.s
+052c8000 320000 splice z0.b, p0, z0.b, z0.b
+052d8000 360000 splice z0.b, p0, { z0.b, z1.b }
+056c8000 320000 splice z0.h, p0, z0.h, z0.h
+056d8000 360000 splice z0.h, p0, { z0.h, z1.h }
+05ac8000 320000 splice z0.s, p0, z0.s, z0.s
+05ad8000 360000 splice z0.s, p0, { z0.s, z1.s }
+05f13800 4e000 sunpkhi z0.d, z0.s
+05713800 4e000 sunpkhi z0.h, z0.b
+05b13800 4e000 sunpkhi z0.s, z0.h
+05f03800 e000 sunpklo z0.d, z0.s
+05703800 e000 sunpklo z0.h, z0.b
+05b03800 e000 sunpklo z0.s, z0.h
+05303000 c000 tbl z0.b, { z0.b }, z16.b
+05302800 a000 tbl z0.b, { z0.b, z1.b }, z16.b
+05603000 c000 tbl z0.h, { z0.h }, z0.h
+05602800 a000 tbl z0.h, { z0.h, z1.h }, z0.h
+05a03000 c000 tbl z0.s, { z0.s }, z0.s
+05a02800 a000 tbl z0.s, { z0.s, z1.s }, z0.s
+05302c00 b000 tbx z0.b, z0.b, z16.b
+05602c00 b000 tbx z0.h, z0.h, z0.h
+05a02c00 b000 tbx z0.s, z0.s, z0.s
+05303400 d000 tbxq z0.b, z0.b, z16.b
+05603400 d000 tbxq z0.h, z0.h, z0.h
+05a03400 d000 tbxq z0.s, z0.s, z0.s
+05205000 14000 trn1 p0.b, p0.b, p0.b
+05605000 14000 trn1 p0.h, p0.h, p0.h
+05a05000 14000 trn1 p0.s, p0.s, p0.s
+05307000 1c000 trn1 z0.b, z0.b, z16.b
+05607000 1c000 trn1 z0.h, z0.h, z0.h
+05a01800 6000 trn1 z0.q, z0.q, z0.q
+05a07000 1c000 trn1 z0.s, z0.s, z0.s
+05205400 15000 trn2 p0.b, p0.b, p0.b
+05605400 15000 trn2 p0.h, p0.h, p0.h
+05a05400 15000 trn2 p0.s, p0.s, p0.s
+05307400 1d000 trn2 z0.b, z0.b, z16.b
+05607400 1d000 trn2 z0.h, z0.h, z0.h
+05a01c00 7000 trn2 z0.q, z0.q, z0.q
+05a07400 1d000 trn2 z0.s, z0.s, z0.s
+05f33800 ce000 uunpkhi z0.d, z0.s
+05733800 ce000 uunpkhi z0.h, z0.b
+05b33800 ce000 uunpkhi z0.s, z0.h
+05f23800 8e000 uunpklo z0.d, z0.s
+05723800 8e000 uunpklo z0.h, z0.b
+05b23800 8e000 uunpklo z0.s, z0.h
+05204800 12000 uzp1 p0.b, p0.b, p0.b
+05604800 12000 uzp1 p0.h, p0.h, p0.h
+05a04800 12000 uzp1 p0.s, p0.s, p0.s
+05306800 1a000 uzp1 z0.b, z0.b, z16.b
+05606800 1a000 uzp1 z0.h, z0.h, z0.h
+05a00800 2000 uzp1 z0.q, z0.q, z0.q
+05a06800 1a000 uzp1 z0.s, z0.s, z0.s
+05204c00 13000 uzp2 p0.b, p0.b, p0.b
+05604c00 13000 uzp2 p0.h, p0.h, p0.h
+05a04c00 13000 uzp2 p0.s, p0.s, p0.s
+05306c00 1b000 uzp2 z0.b, z0.b, z16.b
+05606c00 1b000 uzp2 z0.h, z0.h, z0.h
+05a00c00 3000 uzp2 z0.q, z0.q, z0.q
+05a06c00 1b000 uzp2 z0.s, z0.s, z0.s
+05204000 10000 zip1 p0.b, p0.b, p0.b
+05604000 10000 zip1 p0.h, p0.h, p0.h
+05a04000 10000 zip1 p0.s, p0.s, p0.s
+05306000 18000 zip1 z0.b, z0.b, z16.b
+05606000 18000 zip1 z0.h, z0.h, z0.h
+05a00000 0 zip1 z0.q, z0.q, z0.q
+05a06000 18000 zip1 z0.s, z0.s, z0.s
+05204400 11000 zip2 p0.b, p0.b, p0.b
+05604400 11000 zip2 p0.h, p0.h, p0.h
+05a04400 11000 zip2 p0.s, p0.s, p0.s
+05306400 19000 zip2 z0.b, z0.b, z16.b
+05606400 19000 zip2 z0.h, z0.h, z0.h
+05a00400 1000 zip2 z0.q, z0.q, z0.q
+05a06400 19000 zip2 z0.s, z0.s, z0.s
