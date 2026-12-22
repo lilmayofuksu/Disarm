@@ -7,7 +7,7 @@ internal static class Arm64SmeMatrix
 {
     public static Arm64Instruction Disassemble(uint instruction) => (instruction >> 24) switch
     {
-        0x80 or 0x81 => Arm64SmeOuterProducts.DisassembleFloatingPoint(instruction),
+        0x80 or 0x81 => Arm64SmeOuterProducts.Disassemble(instruction),
         0xA0 or 0xA1 when instruction.TestBit(23) => Arm64SmeOuterProducts.DisassembleInteger(instruction),
         0xA0 or 0xA1 => Arm64SmeMemory.DisassembleMultiVector(instruction),
         0xC0 => DisassembleTileOperation(instruction),
@@ -33,8 +33,10 @@ internal static class Arm64SmeMatrix
             0b000110 => Arm64SmeMoves.DisassembleArrayToVectorGroup(instruction),
             0b001000 when size == 0 => DisassembleZeroTiles(instruction),
             0b001000 when instruction == 0xC0480001 => DisassembleZeroLookupTable(),
+            0b001000 when size == 3 => Arm64SmeLookupTables.DisassembleSixBitLookup(instruction),
             >= 0b001100 and <= 0b001111 when size == 0 => DisassembleZeroVectorGroups(instruction),
             0b001100 or 0b001110 when size == 1 => Arm64SmeLookupTables.DisassembleMove(instruction),
+            0b001111 when size == 1 => Arm64SmeLookupTables.DisassembleVectorMove(instruction),
             0b010000 or 0b010001 when size >= 2 => DisassembleAddToTile(instruction),
             >= 0b001010 and <= 0b001111 when size >= 2 => Arm64SmeLookupTables.DisassembleLookup(instruction),
             >= 0b011010 and <= 0b011111 when size == 2 => Arm64SmeLookupTables.DisassembleLookup(instruction),

@@ -172,6 +172,17 @@ public class RegisterAccessTests
     [InlineData(0xC0CC0000, "luti2 z0.b, zt0, z0[0]", "V0, ZT0", "V0")]
     [InlineData(0xC09C8000, "luti2 { z0.b, z4.b, z8.b, z12.b }, zt0, z0[0]", "V0, ZT0", "V0, V4, V8, V12")]
     [InlineData(0xC04C03E0, "movt x0, zt0[0]", "ZT0", "X0")]
+    [InlineData(0xC04F33F0, "movt zt0[3, mul vl], z16", "V16, ZT0", "ZT0")]
+    [InlineData(0xC04F03FB, "movt zt0, z27", "V27, ZT0", "ZT0")]
+    [InlineData(0xC09A0213, "luti6 { z19.b, z23.b, z27.b, z31.b }, zt0, { z4 - z6 }", "V4, V5, V6, ZT0", "V19, V23, V27, V31")]
+    [InlineData(0xC16AF7F0, "luti6 { z16.h - z19.h }, { z31.h, z0.h }, { z10, z11 }[1]", "V0, V10, V11, V31", "V16, V17, V18, V19")]
+    [InlineData(0x81148288, "umop4a za0.s, { z4.h, z5.h }, { z20.h, z21.h }", "V4, V5, V20, V21, ZA", "ZA")]
+    [InlineData(0x805A0BB3, "ftmopa za3.s, { z28.s, z29.s }, z26.s, z22[3]", "V22, V26, V28, V29, ZA", "ZA")]
+    [InlineData(0xC19B0FE3, "fmlall za.s[w8, 4:7, vgx2], { z30.b, z31.b }, z11.b[13]", "X8, V11, V30, V31, ZA", "ZA")]
+    [InlineData(0xC1D90A88, "fvdotb za.s[w8, 0, vgx4], { z20.b, z21.b }, z9.b[1]", "X8, V9, V20, V21, ZA", "ZA")]
+    [InlineData(0xC124A19C, "bfscale { z28.h, z29.h }, { z28.h, z29.h }, z4.h", "V4, V28, V29", "V28, V29")]
+    [InlineData(0xC1AAE500, "fmul { z0.s, z1.s }, { z8.s, z9.s }, { z10.s, z11.s }", "V8, V9, V10, V11", "V0, V1")]
+    [InlineData(0xC1E6E18B, "bf2cvtl { z10.h, z11.h }, z12.b", "V12", "V10, V11")]
     [InlineData(0xA04183E0, "ld1b { z0.b - z3.b }, pn8/z, [sp, #0x4, mul vl]", "SP, P8", "V0, V1, V2, V3")]
     public void FindsRegisters(uint encoding, string assembly, string read, string written)
     {
