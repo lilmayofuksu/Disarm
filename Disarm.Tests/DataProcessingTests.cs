@@ -70,19 +70,19 @@ public class DataProcessingTests : BaseDisarmTest
     public void DataProcessing3Source()
     {
         var insn = DisassembleAndCheckMnemonic(0x9BC27C20, Arm64Mnemonic.UMULH);
-        Assert.Equal("0x00000000 UMULH X0, X1, X2", insn.ToString());
+        Assert.Equal("0x00000000 umulh x0, x1, x2", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9B457C83, Arm64Mnemonic.SMULH);
-        Assert.Equal("0x00000000 SMULH X3, X4, X5", insn.ToString());
+        Assert.Equal("0x00000000 smulh x3, x4, x5", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9B2824E6, Arm64Mnemonic.SMADDL);
-        Assert.Equal("0x00000000 SMADDL X6, W7, W8, X9", insn.ToString());
+        Assert.Equal("0x00000000 smaddl x6, w7, w8, x9", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9BACB56A, Arm64Mnemonic.UMSUBL);
-        Assert.Equal("0x00000000 UMSUBL X10, W11, W12, X13", insn.ToString());
+        Assert.Equal("0x00000000 umsubl x10, w11, w12, x13", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1B1045EE, Arm64Mnemonic.MADD);
-        Assert.Equal("0x00000000 MADD W14, W15, W16, W17", insn.ToString());
+        Assert.Equal("0x00000000 madd w14, w15, w16, w17", insn.ToString());
     }
 
     [Fact]
@@ -90,79 +90,79 @@ public class DataProcessingTests : BaseDisarmTest
     {
         var insn = DisassembleAndCheckMnemonic(0x927D0108, Arm64Mnemonic.AND);
 
-        Assert.Equal("0x00000000 AND X8, X8, 0x8", insn.ToString());
+        Assert.Equal("0x00000000 and x8, x8, #8", insn.ToString());
     }
 
     [Fact]
     public void LogicalImmediates()
     {
         var insn = DisassembleAndCheckMnemonic(0x92407C20, Arm64Mnemonic.AND);
-        Assert.Equal("0x00000000 AND X0, X1, 0xFFFFFFFF", insn.ToString());
+        Assert.Equal("0x00000000 and x0, x1, #0xffffffff", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0xB200CC62, Arm64Mnemonic.ORR);
-        Assert.Equal("0x00000000 ORR X2, X3, 0xF0F0F0F0F0F0F0F", insn.ToString());
+        Assert.Equal("0x00000000 orr x2, x3, #0xf0f0f0f0f0f0f0f", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x520100A4, Arm64Mnemonic.EOR);
-        Assert.Equal("0x00000000 EOR W4, W5, 0x80000000", insn.ToString());
+        Assert.Equal("0x00000000 eor w4, w5, #0x80000000", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0xF24004E6, Arm64Mnemonic.ANDS);
-        Assert.Equal("0x00000000 ANDS X6, X7, 0x3", insn.ToString());
+        Assert.Equal("0x00000000 ands x6, x7, #3", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x927FF949, Arm64Mnemonic.AND);
-        Assert.Equal("0x00000000 AND X9, X10, 0xFFFFFFFFFFFFFFFE", insn.ToString());
+        Assert.Equal("0x00000000 and x9, x10, #-2", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x3200018B, Arm64Mnemonic.ORR);
-        Assert.Equal("0x00000000 ORR W11, W12, 0x1", insn.ToString());
+        Assert.Equal("0x00000000 orr w11, w12, #1", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9240F9CD, Arm64Mnemonic.AND);
-        Assert.Equal("0x00000000 AND X13, X14, 0x7FFFFFFFFFFFFFFF", insn.ToString());
+        Assert.Equal("0x00000000 and x13, x14, #0x7fffffffffffffff", insn.ToString());
     }
 
     [Fact]
     public void BitfieldAliases()
     {
         var insn = DisassembleAndCheckMnemonic(0xD37CEC20, Arm64Mnemonic.LSL);
-        Assert.Equal("0x00000000 LSL X0, X1, 0x4", insn.ToString());
+        Assert.Equal("0x00000000 lsl x0, x1, #4", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x53144C62, Arm64Mnemonic.LSL);
-        Assert.Equal("0x00000000 LSL W2, W3, 0xC", insn.ToString());
+        Assert.Equal("0x00000000 lsl w2, w3, #0xc", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0xD351FCA4, Arm64Mnemonic.LSR);
-        Assert.Equal("0x00000000 LSR X4, X5, 0x11", insn.ToString());
+        Assert.Equal("0x00000000 lsr x4, x5, #0x11", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x53037CE6, Arm64Mnemonic.LSR);
-        Assert.Equal("0x00000000 LSR W6, W7, 0x3", insn.ToString());
+        Assert.Equal("0x00000000 lsr w6, w7, #3", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0xD37B1528, Arm64Mnemonic.UBFIZ);
-        Assert.Equal("0x00000000 UBFIZ X8, X9, 0x5, 0x6", insn.ToString());
+        Assert.Equal("0x00000000 ubfiz x8, x9, #5, #6", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x5307396A, Arm64Mnemonic.UBFX);
-        Assert.Equal("0x00000000 UBFX W10, W11, 0x7, 0x8", insn.ToString());
+        Assert.Equal("0x00000000 ubfx w10, w11, #7, #8", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x53001DAC, Arm64Mnemonic.UXTB);
-        Assert.Equal("0x00000000 UXTB W12, W13", insn.ToString());
+        Assert.Equal("0x00000000 uxtb w12, w13", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x53003DEE, Arm64Mnemonic.UXTH);
-        Assert.Equal("0x00000000 UXTH W14, W15", insn.ToString());
+        Assert.Equal("0x00000000 uxth w14, w15", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9349FE30, Arm64Mnemonic.ASR);
-        Assert.Equal("0x00000000 ASR X16, X17, 0x9", insn.ToString());
+        Assert.Equal("0x00000000 asr x16, x17, #9", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x13027E72, Arm64Mnemonic.ASR);
-        Assert.Equal("0x00000000 ASR W18, W19, 0x2", insn.ToString());
+        Assert.Equal("0x00000000 asr w18, w19, #2", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x937D0EB4, Arm64Mnemonic.SBFIZ);
-        Assert.Equal("0x00000000 SBFIZ X20, X21, 0x3, 0x4", insn.ToString());
+        Assert.Equal("0x00000000 sbfiz x20, x21, #3, #4", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x934022F6, Arm64Mnemonic.SBFX);
-        Assert.Equal("0x00000000 SBFX X22, X23, 0x0, 0x9", insn.ToString());
+        Assert.Equal("0x00000000 sbfx x22, x23, #0, #9", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x93401F38, Arm64Mnemonic.SXTB);
-        Assert.Equal("0x00000000 SXTB X24, W25", insn.ToString());
+        Assert.Equal("0x00000000 sxtb x24, w25", insn.ToString());
 
         //32-bit with imms 31 is asr, not sxtw (sxtw only exists for x destinations)
         insn = DisassembleAndCheckMnemonic(0x13007C20, Arm64Mnemonic.ASR);
-        Assert.Equal("0x00000000 ASR W0, W1, 0x0", insn.ToString());
+        Assert.Equal("0x00000000 asr w0, w1, #0", insn.ToString());
     }
 
     [Fact]
@@ -171,24 +171,24 @@ public class DataProcessingTests : BaseDisarmTest
         var insn = DisassembleAndCheckMnemonic(0x8A823020, Arm64Mnemonic.AND);
         Assert.Equal(Arm64ShiftType.ASR, insn.Op3ShiftType);
         Assert.Equal(12, insn.Op3Imm);
-        Assert.Equal("0x00000000 AND X0, X1, X2, ASR 0xC", insn.ToString());
+        Assert.Equal("0x00000000 and x0, x1, x2, asr #12", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x0AA87D08, Arm64Mnemonic.BIC);
-        Assert.Equal("0x00000000 BIC W8, W8, W8, ASR 0x1F", insn.ToString());
+        Assert.Equal("0x00000000 bic w8, w8, w8, asr #31", insn.ToString());
 
         //a shifted zr source is not a plain mov
         insn = DisassembleAndCheckMnemonic(0xAA060FE5, Arm64Mnemonic.ORR);
-        Assert.Equal("0x00000000 ORR X5, X31, X6, LSL 0x3", insn.ToString());
+        Assert.Equal("0x00000000 orr x5, xzr, x6, lsl #3", insn.ToString());
     }
 
     [Fact]
     public void MoveWideAliases()
     {
         var insn = DisassembleAndCheckMnemonic(0xD28000A1, Arm64Mnemonic.MOV);
-        Assert.Equal("0x00000000 MOV X1, 0x5", insn.ToString());
+        Assert.Equal("0x00000000 mov x1, #5", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0xD2A000A1, Arm64Mnemonic.MOV);
-        Assert.Equal("0x00000000 MOV X1, 0x50000", insn.ToString());
+        Assert.Equal("0x00000000 mov x1, #0x50000", insn.ToString());
 
         //movn resolves to the inverted value
         insn = DisassembleAndCheckMnemonic(0x928003F8, Arm64Mnemonic.MOV);
@@ -197,7 +197,7 @@ public class DataProcessingTests : BaseDisarmTest
 
         insn = DisassembleAndCheckMnemonic(0x12800000, Arm64Mnemonic.MOV);
         Assert.Equal(0xFFFFFFFFL, insn.Op1Imm);
-        Assert.Equal("0x00000000 MOV W0, 0xFFFFFFFF", insn.ToString());
+        Assert.Equal("0x00000000 mov w0, #-1", insn.ToString());
 
         //movk keeps its identity, with the immediate shifted into place
         insn = DisassembleAndCheckMnemonic(0xF2C24683, Arm64Mnemonic.MOVK);
@@ -209,64 +209,64 @@ public class DataProcessingTests : BaseDisarmTest
     {
         //a bitmask immediate no movz/movn could encode displays as mov
         var insn = DisassembleAndCheckMnemonic(0xB2009FE2, Arm64Mnemonic.MOV);
-        Assert.Equal("0x00000000 MOV X2, 0xFF00FF00FF00FF", insn.ToString());
+        Assert.Equal("0x00000000 mov x2, #0xff00ff00ff00ff", insn.ToString());
 
         //but a movz-able immediate keeps the orr form
         insn = DisassembleAndCheckMnemonic(0x320003E0, Arm64Mnemonic.ORR);
-        Assert.Equal("0x00000000 ORR W0, W31, 0x1", insn.ToString());
+        Assert.Equal("0x00000000 orr w0, wzr, #1", insn.ToString());
     }
 
     [Fact]
     public void VariableShiftAliases()
     {
         var insn = DisassembleAndCheckMnemonic(0x9AC22020, Arm64Mnemonic.LSL);
-        Assert.Equal("0x00000000 LSL X0, X1, X2", insn.ToString());
+        Assert.Equal("0x00000000 lsl x0, x1, x2", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1AC52483, Arm64Mnemonic.LSR);
-        Assert.Equal("0x00000000 LSR W3, W4, W5", insn.ToString());
+        Assert.Equal("0x00000000 lsr w3, w4, w5", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9AC828E6, Arm64Mnemonic.ASR);
-        Assert.Equal("0x00000000 ASR X6, X7, X8", insn.ToString());
+        Assert.Equal("0x00000000 asr x6, x7, x8", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1ACB2D49, Arm64Mnemonic.ROR);
-        Assert.Equal("0x00000000 ROR W9, W10, W11", insn.ToString());
+        Assert.Equal("0x00000000 ror w9, w10, w11", insn.ToString());
     }
 
     [Fact]
     public void CnegAlias()
     {
         var insn = DisassembleAndCheckMnemonic(0x5A811420, Arm64Mnemonic.CNEG);
-        Assert.Equal("0x00000000 CNEG W0, W1, EQ", insn.ToString());
+        Assert.Equal("0x00000000 cneg w0, w1, eq", insn.ToString());
     }
 
     [Fact]
     public void MultiplyAliases()
     {
         var insn = DisassembleAndCheckMnemonic(0x9B287CE6, Arm64Mnemonic.SMULL);
-        Assert.Equal("0x00000000 SMULL X6, W7, W8", insn.ToString());
+        Assert.Equal("0x00000000 smull x6, w7, w8", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9BAB7D49, Arm64Mnemonic.UMULL);
-        Assert.Equal("0x00000000 UMULL X9, W10, W11", insn.ToString());
+        Assert.Equal("0x00000000 umull x9, w10, w11", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9B2EFDAC, Arm64Mnemonic.SMNEGL);
-        Assert.Equal("0x00000000 SMNEGL X12, W13, W14", insn.ToString());
+        Assert.Equal("0x00000000 smnegl x12, w13, w14", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x9BB1FE0F, Arm64Mnemonic.UMNEGL);
-        Assert.Equal("0x00000000 UMNEGL X15, W16, W17", insn.ToString());
+        Assert.Equal("0x00000000 umnegl x15, w16, w17", insn.ToString());
     }
 
     [Fact]
     public void BitfieldInsertAliases()
     {
         var insn = DisassembleAndCheckMnemonic(0xB3783C41, Arm64Mnemonic.BFI);
-        Assert.Equal("0x00000000 BFI X1, X2, 0x8, 0x10", insn.ToString());
+        Assert.Equal("0x00000000 bfi x1, x2, #8, #0x10", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x33043C83, Arm64Mnemonic.BFXIL);
-        Assert.Equal("0x00000000 BFXIL W3, W4, 0x4, 0xC", insn.ToString());
+        Assert.Equal("0x00000000 bfxil w3, w4, #4, #0xc", insn.ToString());
 
         //rn == zr would be bfc, but llvm prints it as bfi with the zr visible so we do too
         insn = DisassembleAndCheckMnemonic(0xB3701FE5, Arm64Mnemonic.BFI);
-        Assert.Equal("0x00000000 BFI X5, X31, 0x10, 0x8", insn.ToString());
+        Assert.Equal("0x00000000 bfc x5, #0x10, #8", insn.ToString());
     }
 
     [Fact]

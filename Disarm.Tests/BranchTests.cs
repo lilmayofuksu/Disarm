@@ -28,13 +28,13 @@ public class BranchTests : BaseDisarmTest
         Assert.Equal(Arm64OperandKind.Register, insn.Op0Kind);
         Assert.Equal(Arm64Register.X29, insn.Op0Reg);
         
-        Assert.Equal("0x00000000 RET X29", insn.ToString());
+        Assert.Equal("0x00000000 ret x29", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0xD65F0BFF, Arm64Mnemonic.RETAA);
-        Assert.Equal("0x00000000 RETAA", insn.ToString());
+        Assert.Equal("0x00000000 retaa", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0xD65F0FFF, Arm64Mnemonic.RETAB);
-        Assert.Equal("0x00000000 RETAB", insn.ToString());
+        Assert.Equal("0x00000000 retab", insn.ToString());
     }
 
     [Fact]
@@ -45,7 +45,7 @@ public class BranchTests : BaseDisarmTest
         Assert.Equal(Arm64OperandKind.Register, insn.Op0Kind);
         Assert.Equal(Arm64Register.X0, insn.Op0Reg);
         
-        Assert.Equal("0x00000000 BR X0", insn.ToString());
+        Assert.Equal("0x00000000 br x0", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0xD71F0001, Arm64Mnemonic.BRAA);
         
@@ -72,7 +72,7 @@ public class BranchTests : BaseDisarmTest
         Assert.Equal(Arm64OperandKind.Register, insn.Op0Kind);
         Assert.Equal(Arm64Register.X0, insn.Op0Reg);
         
-        Assert.Equal("0x00000000 BRAAZ X0", insn.ToString());
+        Assert.Equal("0x00000000 braaz x0", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0xD61F0C1F, Arm64Mnemonic.BRABZ);
         
@@ -80,7 +80,7 @@ public class BranchTests : BaseDisarmTest
         
         Assert.Equal(Arm64Register.X0, insn.Op0Reg);
         
-        Assert.Equal("0x00000000 BRABZ X0", insn.ToString());
+        Assert.Equal("0x00000000 brabz x0", insn.ToString());
     }
 
     [Fact]
@@ -90,7 +90,7 @@ public class BranchTests : BaseDisarmTest
 
         Assert.Equal(Arm64Register.W1, insn.Op0Reg);
         Assert.Equal(3, insn.Op1Imm);
-        Assert.Equal("0x00000000 TBZ W1, 0x3, 0x40", insn.ToString());
+        Assert.Equal("0x00000000 tbz w1, #3, 0x40", insn.ToString());
 
         //b5 set contributes bit 5 of the bit number and makes the register an x reg
         insn = DisassembleAndCheckMnemonic(0xB71FFF02, Arm64Mnemonic.TBNZ);

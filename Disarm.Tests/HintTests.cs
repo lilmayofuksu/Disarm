@@ -79,6 +79,6 @@ public class HintTests : BaseDisarmTest
     public void TestUnallocatedHint()
     {
         var insn = DisassembleAndCheckMnemonic(0xD50325BF, Arm64Mnemonic.HINT);
-        Assert.Equal("0x00000000 HINT 0x2D", insn.ToString());
+        Assert.Equal("0x00000000 hint #0x2d", insn.ToString());
     }
 }

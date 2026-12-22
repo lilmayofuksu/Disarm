@@ -22,7 +22,7 @@ public class FloatingPointTests : BaseDisarmTest
         Assert.Equal(Arm64Register.W3, insn.Op1Reg);
         Assert.Equal(16, insn.Op2Imm);
         
-        Assert.Equal("0x00000000 SCVTF S0, W3, 0x10", insn.ToString());
+        Assert.Equal("0x00000000 scvtf s0, w3, #0x10", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x1E18C060, Arm64Mnemonic.FCVTZS);
         
@@ -34,7 +34,7 @@ public class FloatingPointTests : BaseDisarmTest
         Assert.Equal(Arm64Register.S3, insn.Op1Reg);
         Assert.Equal(16, insn.Op2Imm);
         
-        Assert.Equal("0x00000000 FCVTZS W0, S3, 0x10", insn.ToString());
+        Assert.Equal("0x00000000 fcvtzs w0, s3, #0x10", insn.ToString());
     }
 
     [Fact]
@@ -52,7 +52,7 @@ public class FloatingPointTests : BaseDisarmTest
         Assert.Equal(Arm64Register.S3, insn.Op2Reg);
         Assert.Equal(Arm64Register.S4, insn.Op3Reg);
         
-        Assert.Equal("0x00000000 FMADD S1, S2, S3, S4", insn.ToString());
+        Assert.Equal("0x00000000 fmadd s1, s2, s3, s4", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x1F439041, Arm64Mnemonic.FMSUB);
         
@@ -86,7 +86,7 @@ public class FloatingPointTests : BaseDisarmTest
         
         Assert.Equal(Arm64ConditionCode.EQ, insn.FinalOpConditionCode);
         
-        Assert.Equal("0x00000000 FCCMP S0, S1, 0x1, EQ", insn.ToString());
+        Assert.Equal("0x00000000 fccmp s0, s1, #1, eq", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x1E614411, Arm64Mnemonic.FCCMPE);
         
@@ -96,7 +96,7 @@ public class FloatingPointTests : BaseDisarmTest
         
         Assert.Equal(Arm64ConditionCode.MI, insn.FinalOpConditionCode);
         
-        Assert.Equal("0x00000000 FCCMPE D0, D1, 0x1, MI", insn.ToString());
+        Assert.Equal("0x00000000 fccmpe d0, d1, #1, mi", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x1EE10401, Arm64Mnemonic.FCCMP);
 
@@ -108,21 +108,21 @@ public class FloatingPointTests : BaseDisarmTest
     public void TestFcvt()
     {
         var insn = DisassembleAndCheckMnemonic(0x1E624020, Arm64Mnemonic.FCVT);
-        Assert.Equal("0x00000000 FCVT S0, D1", insn.ToString());
+        Assert.Equal("0x00000000 fcvt s0, d1", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1E22C062, Arm64Mnemonic.FCVT);
-        Assert.Equal("0x00000000 FCVT D2, S3", insn.ToString());
+        Assert.Equal("0x00000000 fcvt d2, s3", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1E23C0A4, Arm64Mnemonic.FCVT);
-        Assert.Equal("0x00000000 FCVT H4, S5", insn.ToString());
+        Assert.Equal("0x00000000 fcvt h4, s5", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1EE2C0E6, Arm64Mnemonic.FCVT);
-        Assert.Equal("0x00000000 FCVT D6, H7", insn.ToString());
+        Assert.Equal("0x00000000 fcvt d6, h7", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1EE24128, Arm64Mnemonic.FCVT);
-        Assert.Equal("0x00000000 FCVT S8, H9", insn.ToString());
+        Assert.Equal("0x00000000 fcvt s8, h9", insn.ToString());
 
         insn = DisassembleAndCheckMnemonic(0x1E63C16A, Arm64Mnemonic.FCVT);
-        Assert.Equal("0x00000000 FCVT H10, D11", insn.ToString());
+        Assert.Equal("0x00000000 fcvt h10, d11", insn.ToString());
     }
 }

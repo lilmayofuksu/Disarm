@@ -111,7 +111,7 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64ArrangementSpecifier.SixteenB, insn.Op0Arrangement);
         Assert.Equal(Arm64ArrangementSpecifier.SixteenB, insn.Op1Arrangement);
         
-        Assert.Equal("0x00000000 AESE V0.16B, V1.16B", insn.ToString());
+        Assert.Equal("0x00000000 aese v0.16b, v1.16b", insn.ToString());
 
         DisassembleAndCheckMnemonic(0x4E285820, Arm64Mnemonic.AESD);
         DisassembleAndCheckMnemonic(0x4E286820, Arm64Mnemonic.AESMC);
@@ -129,7 +129,7 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64Register.S0, insn.Op0Reg);
         Assert.Equal(Arm64Register.S1, insn.Op1Reg);
         
-        Assert.Equal("0x00000000 SHA1H S0, S1", insn.ToString());
+        Assert.Equal("0x00000000 sha1h s0, s1", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E281820, Arm64Mnemonic.SHA1SU1);
         
@@ -139,7 +139,7 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op0Arrangement);
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op1Arrangement);
         
-        Assert.Equal("0x00000000 SHA1SU1 V0.4S, V1.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha1su1 v0.4s, v1.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E282820, Arm64Mnemonic.SHA256SU0);
         
@@ -149,7 +149,7 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op0Arrangement);
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op1Arrangement);
         
-        Assert.Equal("0x00000000 SHA256SU0 V0.4S, V1.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha256su0 v0.4s, v1.4s", insn.ToString());
     }
 
     [Fact]
@@ -167,15 +167,15 @@ public class SimdTest : BaseDisarmTest
         
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op2Arrangement);
         
-        Assert.Equal("0x00000000 SHA1C V0, S1, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha1c q0, s1, v2.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E021020, Arm64Mnemonic.SHA1P);
         
-        Assert.Equal("0x00000000 SHA1P V0, S1, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha1p q0, s1, v2.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E022020, Arm64Mnemonic.SHA1M);
         
-        Assert.Equal("0x00000000 SHA1M V0, S1, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha1m q0, s1, v2.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E023020, Arm64Mnemonic.SHA1SU0);
         
@@ -187,15 +187,15 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op1Arrangement);
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op2Arrangement);
         
-        Assert.Equal("0x00000000 SHA1SU0 V0.4S, V1.4S, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha1su0 v0.4s, v1.4s, v2.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E024020, Arm64Mnemonic.SHA256H);
         
-        Assert.Equal("0x00000000 SHA256H V0, V1, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha256h q0, q1, v2.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E025020, Arm64Mnemonic.SHA256H2);
         
-        Assert.Equal("0x00000000 SHA256H2 V0, V1, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha256h2 q0, q1, v2.4s", insn.ToString());
         
         insn = DisassembleAndCheckMnemonic(0x5E026020, Arm64Mnemonic.SHA256SU1);
         
@@ -207,7 +207,7 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op1Arrangement);
         Assert.Equal(Arm64ArrangementSpecifier.FourS, insn.Op2Arrangement);
         
-        Assert.Equal("0x00000000 SHA256SU1 V0.4S, V1.4S, V2.4S", insn.ToString());
+        Assert.Equal("0x00000000 sha256su1 v0.4s, v1.4s, v2.4s", insn.ToString());
     }
 
     [Fact]
@@ -223,7 +223,7 @@ public class SimdTest : BaseDisarmTest
         Assert.Equal(Arm64Register.V1, insn.Op1Reg);
         Assert.Equal(Arm64Register.V2, insn.Op2Reg);
         
-        Assert.Equal("0x00000000 ORR V0.8B, V1.8B, V2.8B", insn.ToString());
+        Assert.Equal("0x00000000 orr v0.8b, v1.8b, v2.8b", insn.ToString());
     }
 
     [Fact]
@@ -231,99 +231,99 @@ public class SimdTest : BaseDisarmTest
     {
         Arm64Instruction inst;
         inst = DisassembleAndCheckMnemonic(0x7F40060A, Arm64Mnemonic.USHR);
-        Assert.Equal("0x00000000 USHR D10, D16, 0x40", inst.ToString());        
+        Assert.Equal("0x00000000 ushr d10, d16, #0x40", inst.ToString());        
         inst = DisassembleAndCheckMnemonic(0x7F40171D, Arm64Mnemonic.USRA); 
-        Assert.Equal("0x00000000 USRA D29, D24, 0x40", inst.ToString());        
+        Assert.Equal("0x00000000 usra d29, d24, #0x40", inst.ToString());        
         inst = DisassembleAndCheckMnemonic(0x7F402491, Arm64Mnemonic.URSHR);
-        Assert.Equal("0x00000000 URSHR D17, D4, 0x40", inst.ToString());        
+        Assert.Equal("0x00000000 urshr d17, d4, #0x40", inst.ToString());        
         inst = DisassembleAndCheckMnemonic(0x7F4035AA, Arm64Mnemonic.URSRA);
-        Assert.Equal("0x00000000 URSRA D10, D13, 0x40", inst.ToString());       
+        Assert.Equal("0x00000000 ursra d10, d13, #0x40", inst.ToString());       
         inst = DisassembleAndCheckMnemonic(0x7F404693, Arm64Mnemonic.SRI);  
-        Assert.Equal("0x00000000 SRI D19, D20, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 sri d19, d20, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F405591, Arm64Mnemonic.SLI);
-        Assert.Equal("0x00000000 SLI D17, D12, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sli d17, d12, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F086526, Arm64Mnemonic.SQSHLU);
-        Assert.Equal("0x00000000 SQSHLU B6, B9, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshlu b6, b9, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F106526, Arm64Mnemonic.SQSHLU);
-        Assert.Equal("0x00000000 SQSHLU H6, H9, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshlu h6, h9, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F206526, Arm64Mnemonic.SQSHLU);
-        Assert.Equal("0x00000000 SQSHLU S6, S9, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshlu s6, s9, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F406526, Arm64Mnemonic.SQSHLU);
-        Assert.Equal("0x00000000 SQSHLU D6, D9, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshlu d6, d9, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F08766F, Arm64Mnemonic.UQSHL);
-        Assert.Equal("0x00000000 UQSHL B15, B19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 uqshl b15, b19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F10766F, Arm64Mnemonic.UQSHL);
-        Assert.Equal("0x00000000 UQSHL H15, H19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 uqshl h15, h19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F20766F, Arm64Mnemonic.UQSHL);
-        Assert.Equal("0x00000000 UQSHL S15, S19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 uqshl s15, s19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F40766F, Arm64Mnemonic.UQSHL);
-        Assert.Equal("0x00000000 UQSHL D15, D19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 uqshl d15, d19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F10867C, Arm64Mnemonic.SQSHRUN);
-        Assert.Equal("0x00000000 SQSHRUN H28, S19, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 sqshrun h28, s19, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F20867C, Arm64Mnemonic.SQSHRUN);
-        Assert.Equal("0x00000000 SQSHRUN S28, D19, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 sqshrun s28, d19, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F108C56, Arm64Mnemonic.SQRSHRUN);
-        Assert.Equal("0x00000000 SQRSHRUN H22, S2, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 sqrshrun h22, s2, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F208C56, Arm64Mnemonic.SQRSHRUN);
-        Assert.Equal("0x00000000 SQRSHRUN S22, D2, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 sqrshrun s22, d2, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F109429, Arm64Mnemonic.UQSHRN);
-        Assert.Equal("0x00000000 UQSHRN H9, S1, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 uqshrn h9, s1, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F3F9429, Arm64Mnemonic.UQSHRN);
-        Assert.Equal("0x00000000 UQSHRN S9, D1, 0x1", inst.ToString());
+        Assert.Equal("0x00000000 uqshrn s9, d1, #1", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F109DEE, Arm64Mnemonic.UQRSHRN);
-        Assert.Equal("0x00000000 UQRSHRN H14, S15, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 uqrshrn h14, s15, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F209DEE, Arm64Mnemonic.UQRSHRN);
-        Assert.Equal("0x00000000 UQRSHRN S14, D15, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 uqrshrn s14, d15, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F10E492, Arm64Mnemonic.UCVTF);
-        Assert.Equal("0x00000000 UCVTF H18, H4, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 ucvtf h18, h4, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F20E492, Arm64Mnemonic.UCVTF);
-        Assert.Equal("0x00000000 UCVTF S18, S4, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 ucvtf s18, s4, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F40E492, Arm64Mnemonic.UCVTF);
-        Assert.Equal("0x00000000 UCVTF D18, D4, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 ucvtf d18, d4, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F10FDCF, Arm64Mnemonic.FCVTZU);
-        Assert.Equal("0x00000000 FCVTZU H15, H14, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 fcvtzu h15, h14, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F20FDCF, Arm64Mnemonic.FCVTZU);
-        Assert.Equal("0x00000000 FCVTZU S15, S14, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 fcvtzu s15, s14, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x7F40FDCF, Arm64Mnemonic.FCVTZU);
-        Assert.Equal("0x00000000 FCVTZU D15, D14, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 fcvtzu d15, d14, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F400797, Arm64Mnemonic.SSHR);
-        Assert.Equal("0x00000000 SSHR D23, D28, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 sshr d23, d28, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F401559, Arm64Mnemonic.SSRA);
-        Assert.Equal("0x00000000 SSRA D25, D10, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 ssra d25, d10, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F402697, Arm64Mnemonic.SRSHR);
-        Assert.Equal("0x00000000 SRSHR D23, D20, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 srshr d23, d20, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F40357D, Arm64Mnemonic.SRSRA);
-        Assert.Equal("0x00000000 SRSRA D29, D11, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 srsra d29, d11, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F40569A, Arm64Mnemonic.SHL);
-        Assert.Equal("0x00000000 SHL D26, D20, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 shl d26, d20, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F087668, Arm64Mnemonic.SQSHL);
-        Assert.Equal("0x00000000 SQSHL B8, B19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshl b8, b19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F107668, Arm64Mnemonic.SQSHL);
-        Assert.Equal("0x00000000 SQSHL H8, H19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshl h8, h19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F207668, Arm64Mnemonic.SQSHL);
-        Assert.Equal("0x00000000 SQSHL S8, S19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshl s8, s19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F407668, Arm64Mnemonic.SQSHL);
-        Assert.Equal("0x00000000 SQSHL D8, D19, 0x0", inst.ToString());
+        Assert.Equal("0x00000000 sqshl d8, d19, #0", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F1095A0, Arm64Mnemonic.SQSHRN);
-        Assert.Equal("0x00000000 SQSHRN H0, S13, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 sqshrn h0, s13, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F2095A0, Arm64Mnemonic.SQSHRN);
-        Assert.Equal("0x00000000 SQSHRN S0, D13, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 sqshrn s0, d13, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F109F2B, Arm64Mnemonic.SQRSHRN);
-        Assert.Equal("0x00000000 SQRSHRN H11, S25, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 sqrshrn h11, s25, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F209F2B, Arm64Mnemonic.SQRSHRN);
-        Assert.Equal("0x00000000 SQRSHRN S11, D25, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 sqrshrn s11, d25, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F10E533, Arm64Mnemonic.SCVTF);
-        Assert.Equal("0x00000000 SCVTF H19, H9, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 scvtf h19, h9, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F20E533, Arm64Mnemonic.SCVTF);
-        Assert.Equal("0x00000000 SCVTF S19, S9, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 scvtf s19, s9, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F40E533, Arm64Mnemonic.SCVTF);
-        Assert.Equal("0x00000000 SCVTF D19, D9, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 scvtf d19, d9, #0x40", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F10FDBA, Arm64Mnemonic.FCVTZS);
-        Assert.Equal("0x00000000 FCVTZS H26, H13, 0x10", inst.ToString());
+        Assert.Equal("0x00000000 fcvtzs h26, h13, #0x10", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F20FDBA, Arm64Mnemonic.FCVTZS);
-        Assert.Equal("0x00000000 FCVTZS S26, S13, 0x20", inst.ToString());
+        Assert.Equal("0x00000000 fcvtzs s26, s13, #0x20", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F40FDBA, Arm64Mnemonic.FCVTZS);
-        Assert.Equal("0x00000000 FCVTZS D26, D13, 0x40", inst.ToString());
+        Assert.Equal("0x00000000 fcvtzs d26, d13, #0x40", inst.ToString());
     }
 
     [Fact]
@@ -331,25 +331,25 @@ public class SimdTest : BaseDisarmTest
     {
         Arm64Instruction inst;
         inst = DisassembleAndCheckMnemonic(0x5F553862, Arm64Mnemonic.SQDMLAL);
-        Assert.Equal("0x00000000 SQDMLAL S2, H3, V5.H[5]", inst.ToString());
+        Assert.Equal("0x00000000 sqdmlal s2, h3, v5.h[5]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F557021, Arm64Mnemonic.SQDMLSL);
-        Assert.Equal("0x00000000 SQDMLSL S1, H1, V5.H[1]", inst.ToString());
+        Assert.Equal("0x00000000 sqdmlsl s1, h1, v5.h[1]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F55B021, Arm64Mnemonic.SQDMULL);
-        Assert.Equal("0x00000000 SQDMULL S1, H1, V5.H[1]", inst.ToString());
+        Assert.Equal("0x00000000 sqdmull s1, h1, v5.h[1]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F55C021, Arm64Mnemonic.SQDMULH);
-        Assert.Equal("0x00000000 SQDMULH H1, H1, V5.H[1]", inst.ToString());
+        Assert.Equal("0x00000000 sqdmulh h1, h1, v5.h[1]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5F55D021, Arm64Mnemonic.SQRDMULH);
-        Assert.Equal("0x00000000 SQRDMULH H1, H1, V5.H[1]", inst.ToString());
+        Assert.Equal("0x00000000 sqrdmulh h1, h1, v5.h[1]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5FA01021, Arm64Mnemonic.FMLA);
-        Assert.Equal("0x00000000 FMLA S1, S1, V0.S[1]", inst.ToString());
+        Assert.Equal("0x00000000 fmla s1, s1, v0.s[1]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5FA05021, Arm64Mnemonic.FMLS);
-        Assert.Equal("0x00000000 FMLS S1, S1, V0.S[1]", inst.ToString());
+        Assert.Equal("0x00000000 fmls s1, s1, v0.s[1]", inst.ToString());
         inst = DisassembleAndCheckMnemonic(0x5FA09021, Arm64Mnemonic.FMUL);
-        Assert.Equal("0x00000000 FMUL S1, S1, V0.S[1]", inst.ToString());
+        Assert.Equal("0x00000000 fmul s1, s1, v0.s[1]", inst.ToString());
         DisassembleAndCheckMnemonic(0x7F55D021, Arm64Mnemonic.SQRDMLAH);
         DisassembleAndCheckMnemonic(0x7F55F021, Arm64Mnemonic.SQRDMLSH);
         inst = DisassembleAndCheckMnemonic(0x7FA09021, Arm64Mnemonic.FMULX);
-        Assert.Equal("0x00000000 FMULX S1, S1, V0.S[1]", inst.ToString());
+        Assert.Equal("0x00000000 fmulx s1, s1, v0.s[1]", inst.ToString());
     }
 
     [Fact]
@@ -495,87 +495,87 @@ public class SimdTest : BaseDisarmTest
     [Fact]
     public void TestAdvancedSimdPermute()
     {
-        Assert.Equal("0x00000000 UZP1 V0.16B, V1.16B, V2.16B", DisassembleAndCheckMnemonic(0x4E021820, Arm64Mnemonic.UZP1).ToString());
-        Assert.Equal("0x00000000 TRN1 V3.8H, V4.8H, V5.8H", DisassembleAndCheckMnemonic(0x4E452883, Arm64Mnemonic.TRN1).ToString());
-        Assert.Equal("0x00000000 ZIP1 V6.4S, V7.4S, V8.4S", DisassembleAndCheckMnemonic(0x4E8838E6, Arm64Mnemonic.ZIP1).ToString());
-        Assert.Equal("0x00000000 UZP2 V9.2S, V10.2S, V11.2S", DisassembleAndCheckMnemonic(0x0E8B5949, Arm64Mnemonic.UZP2).ToString());
-        Assert.Equal("0x00000000 TRN2 V12.2D, V13.2D, V14.2D", DisassembleAndCheckMnemonic(0x4ECE69AC, Arm64Mnemonic.TRN2).ToString());
-        Assert.Equal("0x00000000 ZIP2 V15.8B, V16.8B, V17.8B", DisassembleAndCheckMnemonic(0x0E117A0F, Arm64Mnemonic.ZIP2).ToString());
+        Assert.Equal("0x00000000 uzp1 v0.16b, v1.16b, v2.16b", DisassembleAndCheckMnemonic(0x4E021820, Arm64Mnemonic.UZP1).ToString());
+        Assert.Equal("0x00000000 trn1 v3.8h, v4.8h, v5.8h", DisassembleAndCheckMnemonic(0x4E452883, Arm64Mnemonic.TRN1).ToString());
+        Assert.Equal("0x00000000 zip1 v6.4s, v7.4s, v8.4s", DisassembleAndCheckMnemonic(0x4E8838E6, Arm64Mnemonic.ZIP1).ToString());
+        Assert.Equal("0x00000000 uzp2 v9.2s, v10.2s, v11.2s", DisassembleAndCheckMnemonic(0x0E8B5949, Arm64Mnemonic.UZP2).ToString());
+        Assert.Equal("0x00000000 trn2 v12.2d, v13.2d, v14.2d", DisassembleAndCheckMnemonic(0x4ECE69AC, Arm64Mnemonic.TRN2).ToString());
+        Assert.Equal("0x00000000 zip2 v15.8b, v16.8b, v17.8b", DisassembleAndCheckMnemonic(0x0E117A0F, Arm64Mnemonic.ZIP2).ToString());
     }
 
     [Fact]
     public void TestAdvancedSimdExtract()
     {
-        Assert.Equal("0x00000000 EXT V0.16B, V1.16B, V2.16B, 0xC", DisassembleAndCheckMnemonic(0x6E026020, Arm64Mnemonic.EXT).ToString());
-        Assert.Equal("0x00000000 EXT V3.8B, V4.8B, V5.8B, 0x3", DisassembleAndCheckMnemonic(0x2E051883, Arm64Mnemonic.EXT).ToString());
+        Assert.Equal("0x00000000 ext v0.16b, v1.16b, v2.16b, #0xc", DisassembleAndCheckMnemonic(0x6E026020, Arm64Mnemonic.EXT).ToString());
+        Assert.Equal("0x00000000 ext v3.8b, v4.8b, v5.8b, #3", DisassembleAndCheckMnemonic(0x2E051883, Arm64Mnemonic.EXT).ToString());
     }
 
     [Fact]
     public void TestAdvancedSimdCopyForms()
     {
-        Assert.Equal("0x00000000 DUP V0.16B, V1.B[5]", DisassembleAndCheckMnemonic(0x4E0B0420, Arm64Mnemonic.DUP).ToString());
-        Assert.Equal("0x00000000 DUP V2.4S, W3", DisassembleAndCheckMnemonic(0x4E040C62, Arm64Mnemonic.DUP).ToString());
-        Assert.Equal("0x00000000 DUP V4.2D, X5", DisassembleAndCheckMnemonic(0x4E080CA4, Arm64Mnemonic.DUP).ToString());
+        Assert.Equal("0x00000000 dup v0.16b, v1.b[5]", DisassembleAndCheckMnemonic(0x4E0B0420, Arm64Mnemonic.DUP).ToString());
+        Assert.Equal("0x00000000 dup v2.4s, w3", DisassembleAndCheckMnemonic(0x4E040C62, Arm64Mnemonic.DUP).ToString());
+        Assert.Equal("0x00000000 dup v4.2d, x5", DisassembleAndCheckMnemonic(0x4E080CA4, Arm64Mnemonic.DUP).ToString());
 
-        Assert.Equal("0x00000000 SMOV W4, V5.B[2]", DisassembleAndCheckMnemonic(0x0E052CA4, Arm64Mnemonic.SMOV).ToString());
-        Assert.Equal("0x00000000 SMOV X6, V7.H[3]", DisassembleAndCheckMnemonic(0x4E0E2CE6, Arm64Mnemonic.SMOV).ToString());
-        Assert.Equal("0x00000000 SMOV X0, V1.S[1]", DisassembleAndCheckMnemonic(0x4E0C2C20, Arm64Mnemonic.SMOV).ToString());
+        Assert.Equal("0x00000000 smov w4, v5.b[2]", DisassembleAndCheckMnemonic(0x0E052CA4, Arm64Mnemonic.SMOV).ToString());
+        Assert.Equal("0x00000000 smov x6, v7.h[3]", DisassembleAndCheckMnemonic(0x4E0E2CE6, Arm64Mnemonic.SMOV).ToString());
+        Assert.Equal("0x00000000 smov x0, v1.s[1]", DisassembleAndCheckMnemonic(0x4E0C2C20, Arm64Mnemonic.SMOV).ToString());
 
         //narrow umov keeps its name, word and doubleword forms are movs
-        Assert.Equal("0x00000000 UMOV W8, V9.B[4]", DisassembleAndCheckMnemonic(0x0E093D28, Arm64Mnemonic.UMOV).ToString());
-        Assert.Equal("0x00000000 MOV W0, V1.S[2]", DisassembleAndCheckMnemonic(0x0E143C20, Arm64Mnemonic.MOV).ToString());
-        Assert.Equal("0x00000000 MOV X10, V11.D[1]", DisassembleAndCheckMnemonic(0x4E183D6A, Arm64Mnemonic.MOV).ToString());
+        Assert.Equal("0x00000000 umov w8, v9.b[4]", DisassembleAndCheckMnemonic(0x0E093D28, Arm64Mnemonic.UMOV).ToString());
+        Assert.Equal("0x00000000 mov w0, v1.s[2]", DisassembleAndCheckMnemonic(0x0E143C20, Arm64Mnemonic.MOV).ToString());
+        Assert.Equal("0x00000000 mov x10, v11.d[1]", DisassembleAndCheckMnemonic(0x4E183D6A, Arm64Mnemonic.MOV).ToString());
 
         //ins (general) is displayed as mov
-        Assert.Equal("0x00000000 MOV V12.S[1], W13", DisassembleAndCheckMnemonic(0x4E0C1DAC, Arm64Mnemonic.MOV).ToString());
-        Assert.Equal("0x00000000 MOV V14.D[0], X15", DisassembleAndCheckMnemonic(0x4E081DEE, Arm64Mnemonic.MOV).ToString());
+        Assert.Equal("0x00000000 mov v12.s[1], w13", DisassembleAndCheckMnemonic(0x4E0C1DAC, Arm64Mnemonic.MOV).ToString());
+        Assert.Equal("0x00000000 mov v14.d[0], x15", DisassembleAndCheckMnemonic(0x4E081DEE, Arm64Mnemonic.MOV).ToString());
     }
 
     [Fact]
     public void TestAdvancedSimdThreeSameUnsigned()
     {
-        Assert.Equal("0x00000000 EOR V0.16B, V1.16B, V2.16B", DisassembleAndCheckMnemonic(0x6E221C20, Arm64Mnemonic.EOR).ToString());
-        Assert.Equal("0x00000000 BSL V3.8B, V4.8B, V5.8B", DisassembleAndCheckMnemonic(0x2E651C83, Arm64Mnemonic.BSL).ToString());
-        Assert.Equal("0x00000000 BIT V6.16B, V7.16B, V8.16B", DisassembleAndCheckMnemonic(0x6EA81CE6, Arm64Mnemonic.BIT).ToString());
-        Assert.Equal("0x00000000 BIF V9.16B, V10.16B, V11.16B", DisassembleAndCheckMnemonic(0x6EEB1D49, Arm64Mnemonic.BIF).ToString());
-        Assert.Equal("0x00000000 UQADD V0.8H, V1.8H, V2.8H", DisassembleAndCheckMnemonic(0x6E620C20, Arm64Mnemonic.UQADD).ToString());
-        Assert.Equal("0x00000000 CMHI V3.4S, V4.4S, V5.4S", DisassembleAndCheckMnemonic(0x6EA53483, Arm64Mnemonic.CMHI).ToString());
-        Assert.Equal("0x00000000 CMEQ V6.16B, V7.16B, V8.16B", DisassembleAndCheckMnemonic(0x6E288CE6, Arm64Mnemonic.CMEQ).ToString());
-        Assert.Equal("0x00000000 SUB V9.2D, V10.2D, V11.2D", DisassembleAndCheckMnemonic(0x6EEB8549, Arm64Mnemonic.SUB).ToString());
-        Assert.Equal("0x00000000 FDIV V12.4S, V13.4S, V14.4S", DisassembleAndCheckMnemonic(0x6E2EFDAC, Arm64Mnemonic.FDIV).ToString());
-        Assert.Equal("0x00000000 FADDP V15.2S, V16.2S, V17.2S", DisassembleAndCheckMnemonic(0x2E31D60F, Arm64Mnemonic.FADDP).ToString());
-        Assert.Equal("0x00000000 FABD V18.2D, V19.2D, V20.2D", DisassembleAndCheckMnemonic(0x6EF4D672, Arm64Mnemonic.FABD).ToString());
-        Assert.Equal("0x00000000 FACGE V21.4S, V22.4S, V23.4S", DisassembleAndCheckMnemonic(0x6E37EED5, Arm64Mnemonic.FACGE).ToString());
-        Assert.Equal("0x00000000 FACGT V24.2D, V25.2D, V26.2D", DisassembleAndCheckMnemonic(0x6EFAEF38, Arm64Mnemonic.FACGT).ToString());
-        Assert.Equal("0x00000000 FMAXNMP V27.4S, V28.4S, V29.4S", DisassembleAndCheckMnemonic(0x6E3DC79B, Arm64Mnemonic.FMAXNMP).ToString());
-        Assert.Equal("0x00000000 UABA V0.8B, V1.8B, V2.8B", DisassembleAndCheckMnemonic(0x2E227C20, Arm64Mnemonic.UABA).ToString());
-        Assert.Equal("0x00000000 PMUL V3.16B, V4.16B, V5.16B", DisassembleAndCheckMnemonic(0x6E259C83, Arm64Mnemonic.PMUL).ToString());
-        Assert.Equal("0x00000000 UMAXP V6.4H, V7.4H, V8.4H", DisassembleAndCheckMnemonic(0x2E68A4E6, Arm64Mnemonic.UMAXP).ToString());
+        Assert.Equal("0x00000000 eor v0.16b, v1.16b, v2.16b", DisassembleAndCheckMnemonic(0x6E221C20, Arm64Mnemonic.EOR).ToString());
+        Assert.Equal("0x00000000 bsl v3.8b, v4.8b, v5.8b", DisassembleAndCheckMnemonic(0x2E651C83, Arm64Mnemonic.BSL).ToString());
+        Assert.Equal("0x00000000 bit v6.16b, v7.16b, v8.16b", DisassembleAndCheckMnemonic(0x6EA81CE6, Arm64Mnemonic.BIT).ToString());
+        Assert.Equal("0x00000000 bif v9.16b, v10.16b, v11.16b", DisassembleAndCheckMnemonic(0x6EEB1D49, Arm64Mnemonic.BIF).ToString());
+        Assert.Equal("0x00000000 uqadd v0.8h, v1.8h, v2.8h", DisassembleAndCheckMnemonic(0x6E620C20, Arm64Mnemonic.UQADD).ToString());
+        Assert.Equal("0x00000000 cmhi v3.4s, v4.4s, v5.4s", DisassembleAndCheckMnemonic(0x6EA53483, Arm64Mnemonic.CMHI).ToString());
+        Assert.Equal("0x00000000 cmeq v6.16b, v7.16b, v8.16b", DisassembleAndCheckMnemonic(0x6E288CE6, Arm64Mnemonic.CMEQ).ToString());
+        Assert.Equal("0x00000000 sub v9.2d, v10.2d, v11.2d", DisassembleAndCheckMnemonic(0x6EEB8549, Arm64Mnemonic.SUB).ToString());
+        Assert.Equal("0x00000000 fdiv v12.4s, v13.4s, v14.4s", DisassembleAndCheckMnemonic(0x6E2EFDAC, Arm64Mnemonic.FDIV).ToString());
+        Assert.Equal("0x00000000 faddp v15.2s, v16.2s, v17.2s", DisassembleAndCheckMnemonic(0x2E31D60F, Arm64Mnemonic.FADDP).ToString());
+        Assert.Equal("0x00000000 fabd v18.2d, v19.2d, v20.2d", DisassembleAndCheckMnemonic(0x6EF4D672, Arm64Mnemonic.FABD).ToString());
+        Assert.Equal("0x00000000 facge v21.4s, v22.4s, v23.4s", DisassembleAndCheckMnemonic(0x6E37EED5, Arm64Mnemonic.FACGE).ToString());
+        Assert.Equal("0x00000000 facgt v24.2d, v25.2d, v26.2d", DisassembleAndCheckMnemonic(0x6EFAEF38, Arm64Mnemonic.FACGT).ToString());
+        Assert.Equal("0x00000000 fmaxnmp v27.4s, v28.4s, v29.4s", DisassembleAndCheckMnemonic(0x6E3DC79B, Arm64Mnemonic.FMAXNMP).ToString());
+        Assert.Equal("0x00000000 uaba v0.8b, v1.8b, v2.8b", DisassembleAndCheckMnemonic(0x2E227C20, Arm64Mnemonic.UABA).ToString());
+        Assert.Equal("0x00000000 pmul v3.16b, v4.16b, v5.16b", DisassembleAndCheckMnemonic(0x6E259C83, Arm64Mnemonic.PMUL).ToString());
+        Assert.Equal("0x00000000 umaxp v6.4h, v7.4h, v8.4h", DisassembleAndCheckMnemonic(0x2E68A4E6, Arm64Mnemonic.UMAXP).ToString());
     }
 
     [Fact]
     public void TestAdvancedSimdVectorByElement()
     {
-        Assert.Equal("0x00000000 FMUL V0.4S, V1.4S, V2.S[3]", DisassembleAndCheckMnemonic(0x4FA29820, Arm64Mnemonic.FMUL).ToString());
-        Assert.Equal("0x00000000 FMLA V3.2D, V4.2D, V5.D[1]", DisassembleAndCheckMnemonic(0x4FC51883, Arm64Mnemonic.FMLA).ToString());
-        Assert.Equal("0x00000000 FMLS V6.2S, V7.2S, V8.S[1]", DisassembleAndCheckMnemonic(0x0FA850E6, Arm64Mnemonic.FMLS).ToString());
-        Assert.Equal("0x00000000 FMULX V9.4S, V10.4S, V11.S[2]", DisassembleAndCheckMnemonic(0x6F8B9949, Arm64Mnemonic.FMULX).ToString());
+        Assert.Equal("0x00000000 fmul v0.4s, v1.4s, v2.s[3]", DisassembleAndCheckMnemonic(0x4FA29820, Arm64Mnemonic.FMUL).ToString());
+        Assert.Equal("0x00000000 fmla v3.2d, v4.2d, v5.d[1]", DisassembleAndCheckMnemonic(0x4FC51883, Arm64Mnemonic.FMLA).ToString());
+        Assert.Equal("0x00000000 fmls v6.2s, v7.2s, v8.s[1]", DisassembleAndCheckMnemonic(0x0FA850E6, Arm64Mnemonic.FMLS).ToString());
+        Assert.Equal("0x00000000 fmulx v9.4s, v10.4s, v11.s[2]", DisassembleAndCheckMnemonic(0x6F8B9949, Arm64Mnemonic.FMULX).ToString());
 
-        Assert.Equal("0x00000000 MLA V0.4H, V1.4H, V2.H[2]", DisassembleAndCheckMnemonic(0x2F620020, Arm64Mnemonic.MLA).ToString());
-        Assert.Equal("0x00000000 MLS V3.8H, V4.8H, V5.H[7]", DisassembleAndCheckMnemonic(0x6F754883, Arm64Mnemonic.MLS).ToString());
-        Assert.Equal("0x00000000 MUL V6.4S, V7.4S, V8.S[0]", DisassembleAndCheckMnemonic(0x4F8880E6, Arm64Mnemonic.MUL).ToString());
+        Assert.Equal("0x00000000 mla v0.4h, v1.4h, v2.h[2]", DisassembleAndCheckMnemonic(0x2F620020, Arm64Mnemonic.MLA).ToString());
+        Assert.Equal("0x00000000 mls v3.8h, v4.8h, v5.h[7]", DisassembleAndCheckMnemonic(0x6F754883, Arm64Mnemonic.MLS).ToString());
+        Assert.Equal("0x00000000 mul v6.4s, v7.4s, v8.s[0]", DisassembleAndCheckMnemonic(0x4F8880E6, Arm64Mnemonic.MUL).ToString());
 
-        Assert.Equal("0x00000000 SMULL V0.4S, V1.4H, V2.H[1]", DisassembleAndCheckMnemonic(0x0F52A020, Arm64Mnemonic.SMULL).ToString());
-        Assert.Equal("0x00000000 SMULL2 V3.2D, V4.4S, V5.S[3]", DisassembleAndCheckMnemonic(0x4FA5A883, Arm64Mnemonic.SMULL2).ToString());
-        Assert.Equal("0x00000000 UMULL V6.2D, V7.2S, V8.S[1]", DisassembleAndCheckMnemonic(0x2FA8A0E6, Arm64Mnemonic.UMULL).ToString());
-        Assert.Equal("0x00000000 UMLAL V9.4S, V10.4H, V11.H[5]", DisassembleAndCheckMnemonic(0x2F5B2949, Arm64Mnemonic.UMLAL).ToString());
-        Assert.Equal("0x00000000 UMLSL2 V12.2D, V13.4S, V14.S[2]", DisassembleAndCheckMnemonic(0x6F8E69AC, Arm64Mnemonic.UMLSL2).ToString());
-        Assert.Equal("0x00000000 SMLSL V18.2D, V19.2S, V20.S[3]", DisassembleAndCheckMnemonic(0x0FB46A72, Arm64Mnemonic.SMLSL).ToString());
+        Assert.Equal("0x00000000 smull v0.4s, v1.4h, v2.h[1]", DisassembleAndCheckMnemonic(0x0F52A020, Arm64Mnemonic.SMULL).ToString());
+        Assert.Equal("0x00000000 smull2 v3.2d, v4.4s, v5.s[3]", DisassembleAndCheckMnemonic(0x4FA5A883, Arm64Mnemonic.SMULL2).ToString());
+        Assert.Equal("0x00000000 umull v6.2d, v7.2s, v8.s[1]", DisassembleAndCheckMnemonic(0x2FA8A0E6, Arm64Mnemonic.UMULL).ToString());
+        Assert.Equal("0x00000000 umlal v9.4s, v10.4h, v11.h[5]", DisassembleAndCheckMnemonic(0x2F5B2949, Arm64Mnemonic.UMLAL).ToString());
+        Assert.Equal("0x00000000 umlsl2 v12.2d, v13.4s, v14.s[2]", DisassembleAndCheckMnemonic(0x6F8E69AC, Arm64Mnemonic.UMLSL2).ToString());
+        Assert.Equal("0x00000000 smlsl v18.2d, v19.2s, v20.s[3]", DisassembleAndCheckMnemonic(0x0FB46A72, Arm64Mnemonic.SMLSL).ToString());
 
-        Assert.Equal("0x00000000 SQDMULH V0.8H, V1.8H, V2.H[4]", DisassembleAndCheckMnemonic(0x4F42C820, Arm64Mnemonic.SQDMULH).ToString());
-        Assert.Equal("0x00000000 SQRDMULH V3.4S, V4.4S, V5.S[1]", DisassembleAndCheckMnemonic(0x4FA5D083, Arm64Mnemonic.SQRDMULH).ToString());
-        Assert.Equal("0x00000000 SQDMULL V6.4S, V7.4H, V8.H[2]", DisassembleAndCheckMnemonic(0x0F68B0E6, Arm64Mnemonic.SQDMULL).ToString());
-        Assert.Equal("0x00000000 SQDMLAL2 V9.2D, V10.4S, V11.S[0]", DisassembleAndCheckMnemonic(0x4F8B3149, Arm64Mnemonic.SQDMLAL2).ToString());
-        Assert.Equal("0x00000000 SQDMLSL V12.4S, V13.4H, V14.H[6]", DisassembleAndCheckMnemonic(0x0F6E79AC, Arm64Mnemonic.SQDMLSL).ToString());
+        Assert.Equal("0x00000000 sqdmulh v0.8h, v1.8h, v2.h[4]", DisassembleAndCheckMnemonic(0x4F42C820, Arm64Mnemonic.SQDMULH).ToString());
+        Assert.Equal("0x00000000 sqrdmulh v3.4s, v4.4s, v5.s[1]", DisassembleAndCheckMnemonic(0x4FA5D083, Arm64Mnemonic.SQRDMULH).ToString());
+        Assert.Equal("0x00000000 sqdmull v6.4s, v7.4h, v8.h[2]", DisassembleAndCheckMnemonic(0x0F68B0E6, Arm64Mnemonic.SQDMULL).ToString());
+        Assert.Equal("0x00000000 sqdmlal2 v9.2d, v10.4s, v11.s[0]", DisassembleAndCheckMnemonic(0x4F8B3149, Arm64Mnemonic.SQDMLAL2).ToString());
+        Assert.Equal("0x00000000 sqdmlsl v12.4s, v13.4h, v14.h[6]", DisassembleAndCheckMnemonic(0x0F6E79AC, Arm64Mnemonic.SQDMLSL).ToString());
     }
 }
