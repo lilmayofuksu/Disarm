@@ -18,11 +18,11 @@ internal static class Arm64DataProcessingImmediate
     {
         var isPage = instruction.TestBit(31);
         var immlo = instruction.GetBits(29, 2);
-        var immhi = instruction.GetBits(5, 19);
+        var immhi = instruction.GetSignedBits(5, 19);
 
         //Signed 21-bit immediate, which gives a range of +/- 1MB
         //ADRP counts in pages of 4KB, for a range of +/- 4GB
-        long offset = Arm64CommonUtils.CorrectSignBit(immhi << 2 | immlo, 21);
+        var offset = (long)immhi << 2 | immlo;
         if (isPage)
             offset <<= 12;
 

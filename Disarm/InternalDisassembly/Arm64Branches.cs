@@ -2,372 +2,121 @@
 
 internal static class Arm64Branches
 {
-    public static Arm64Instruction ConditionalBranchImmediate(uint instruction)
+    public static Arm64Instruction ConditionalBranchImmediate(uint instruction) => new()
     {
-        if (instruction.TestBit(24))
-            throw new Arm64UndefinedInstructionException("Conditional branch (immediate): o1 bit set");
+        Mnemonic = instruction.TestBit(4) ? Arm64Mnemonic.BC : Arm64Mnemonic.B,
+        MnemonicConditionCode = (Arm64ConditionCode)instruction.GetBits(0, 4),
+        MnemonicCategory = Arm64MnemonicCategory.ConditionalBranch,
+        Op0 = Arm64Operand.FromPcRelative(instruction.GetSignedBits(5, 19) * 4L),
+    };
 
-        var imm19 = (instruction >> 5) & 0b111_1111_1111_1111_1111;
-
-        var isConsistent = instruction.TestBit(4);
-        var cond = (Arm64ConditionCode)(instruction & 0b1111);
-
-        var imm = Arm64CommonUtils.SignExtend(imm19 << 2, 21, 64);
-
-        return new()
-        {
-            Mnemonic = isConsistent ? Arm64Mnemonic.BC : Arm64Mnemonic.B,
-            MnemonicConditionCode = cond,
-            Op0Kind = Arm64OperandKind.ImmediatePcRelative,
-            Op0Imm = imm,
-            MnemonicCategory = Arm64MnemonicCategory.ConditionalBranch,
-        };
-    }
-
-    public static Arm64Instruction UnconditionalBranchImmediate(uint instruction)
+    public static Arm64Instruction UnconditionalBranchImmediate(uint instruction) => new()
     {
-        var comingBack = instruction.TestBit(31);
-        var imm26 = instruction & ((1 << 26) - 1);
-
-        imm26 <<= 2; // Multiply by 4 because jump dest has to be aligned anyway
-
-        var relativeJump = Arm64CommonUtils.SignExtend(imm26, 28, 64);
-        
-        return new()
-        {
-            Mnemonic = comingBack ? Arm64Mnemonic.BL : Arm64Mnemonic.B,
-            Op0Kind = Arm64OperandKind.ImmediatePcRelative,
-            Op0Imm = relativeJump,
-            MnemonicCategory = Arm64MnemonicCategory.Branch,
-        };
-    }
+        Mnemonic = instruction.TestBit(31) ? Arm64Mnemonic.BL : Arm64Mnemonic.B,
+        MnemonicCategory = Arm64MnemonicCategory.Branch,
+        Op0 = Arm64Operand.FromPcRelative(instruction.GetSignedBits(0, 26) * 4L),
+    };
 
     public static Arm64Instruction TestAndBranch(uint instruction)
     {
-        var isNegated = instruction.TestBit(24);
-        var imm14 = (instruction >> 5) & 0b11_1111_1111_1111;
-        var rt = (int)(instruction & 0b1_1111);
-        var b5 = instruction.TestBit(31);
-        var b40 = (instruction >> 19) & 0b1_1111;
-
-        var mnemonic = isNegated ? Arm64Mnemonic.TBNZ : Arm64Mnemonic.TBZ;
-
-        var bitToTest = b40;
-        if (b5)
-            bitToTest |= 1 << 5;
-
-        var jumpTo = Arm64CommonUtils.CorrectSignBit(imm14, 14) * 4;
-        var regT = (b5 ? Arm64Register.X0 : Arm64Register.W0) + rt;
+        //The highest bit of the bit number also decides the size of the register
+        var is64Bit = instruction.TestBit(31);
+        var bitToTest = instruction.GetBits(19, 5) | (is64Bit ? 32u : 0);
 
         return new()
         {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.Immediate,
-            Op2Kind = Arm64OperandKind.ImmediatePcRelative,
-            Op0Reg = regT,
-            Op1Imm = bitToTest,
-            Op2Imm = jumpTo,
+            Mnemonic = instruction.TestBit(24) ? Arm64Mnemonic.TBNZ : Arm64Mnemonic.TBZ,
             MnemonicCategory = Arm64MnemonicCategory.ConditionalBranch,
+            Op0 = Arm64Operand.FromRegister(is64Bit ? instruction.GetX(0) : instruction.GetW(0)),
+            Op1 = Arm64Operand.FromImmediate(bitToTest),
+            Op2 = Arm64Operand.FromPcRelative(instruction.GetSignedBits(5, 14) * 4L),
         };
     }
 
-    public static Arm64Instruction CompareAndBranch(uint instruction)
+    public static Arm64Instruction CompareAndBranch(uint instruction) => new()
     {
-        var is64Bit = instruction.TestBit(31); //sf flag
-        var isNegated = instruction.TestBit(24);
-        var imm19 = (instruction >> 5) & ((1 << 19) - 1);
-        var rt = (int)(instruction & 0b1_1111);
-
-        var mnemonic = isNegated ? Arm64Mnemonic.CBNZ : Arm64Mnemonic.CBZ;
-        var baseReg = is64Bit ? Arm64Register.X0 : Arm64Register.W0;
-
-        var immediate = Arm64CommonUtils.CorrectSignBit(imm19, 19) * 4;
-        var regT = baseReg + rt;
-
-        return new()
-        {
-            Mnemonic = mnemonic,
-            Op0Kind = Arm64OperandKind.Register,
-            Op1Kind = Arm64OperandKind.ImmediatePcRelative,
-            Op0Reg = regT,
-            Op1Imm = immediate,
-            MnemonicCategory = Arm64MnemonicCategory.ConditionalBranch,
-        };
-    }
+        Mnemonic = instruction.TestBit(24) ? Arm64Mnemonic.CBNZ : Arm64Mnemonic.CBZ,
+        MnemonicCategory = Arm64MnemonicCategory.ConditionalBranch,
+        Op0 = Arm64Operand.FromRegister(instruction.TestBit(31) ? instruction.GetX(0) : instruction.GetW(0)),
+        Op1 = Arm64Operand.FromPcRelative(instruction.GetSignedBits(5, 19) * 4L),
+    };
 
     public static Arm64Instruction UnconditionalBranchRegister(uint instruction)
     {
-        //This is by far the most cursed instruction table in the specification. 90% of it is unallocated.
-        
-        var opc = (instruction >> 21) & 0b1111; //Bits 21-24
-        var op2 = (instruction >> 16) & 0b1_1111; //Bits 16-20
-        var op3 = (instruction >> 10) & 0b1_1111; //Bits 10-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var op4 = instruction & 0b1_1111; //Bits 0-4
-        
-        //opc:
-        //  0000 - some variant of BR - no modifier variant
-        //  0001 - some variant of BL - no modifier variant 
-        //  0010 - some variant of RET
-        //  0011 - unallocated
-        //  0100 - some variant of ERET
-        //  0101 - some variant of DRPS
-        //  011x - unallocated
-        //  1000 - some variant of BR - register modifier variant
-        //  1001 - some variant of BL - register modifier variant
-        //  11xx - unallocated
-        
-        if(op2 != 0b11111)
-            throw new Arm64UndefinedInstructionException($"Unconditional Branch: op2 != 0b11111: {op2:X}");
+        var opc = instruction.GetBits(21, 4);
+        var op2 = instruction.GetBits(16, 5);
+        var op3 = instruction.GetBits(10, 6);
+        var rn = instruction.GetBits(5, 5);
+        var op4 = instruction.GetBits(0, 5);
 
-        return opc switch
+        //op3 is either 0 or one of the two pointer authentication keys (FEAT_PAuth)
+        if (op2 != 0b11111 || op3 is not (0b000000 or 0b000010 or 0b000011))
+            return Arm64Instruction.Undefined;
+
+        var isAuthenticated = op3 != 0;
+        var usesKeyB = op3 == 0b000011;
+
+        //opc 100x authenticates with a modifier register in op4. The others have a fixed value there.
+        if (opc is 0b1000 or 0b1001)
         {
-            0b0011 or 0b0110 or 0b0111 or 0b1100 or 0b1101 or 0b1110 or 0b1111 => throw new Arm64UndefinedInstructionException($"Unconditional Branch: Unallocated opc: {opc}"),
-            0b0000 or 0b1000 => HandleBrFamily(instruction),
-            0b0001 or 0b1001 => HandleBlFamily(instruction),
-            0b0010 => HandleRetFamily(instruction),
-            0b0100 => HandleEretFamily(instruction),
-            0b0101 => HandleDrpsFamily(instruction),
-            _ => throw new($"Impossible opc: {opc}")
-        };
-    }
+            if (!isAuthenticated)
+                return Arm64Instruction.Undefined;
 
-    private static Arm64Instruction HandleRetFamily(uint instruction)
-    {
-        var op3 = (instruction >> 10) & 0b1_1111; //Bits 10-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var op4 = instruction & 0b1_1111; //Bits 0-4
-
-
-        switch (op3)
-        {
-            //ret. but sanity check op4
-            case 0:
+            var isCall = opc == 0b1001;
+            return new()
             {
-                if(op4 != 0)
-                    throw new Arm64UndefinedInstructionException($"RET with op4 != 0: {op4}");
-                
+                Mnemonic = isCall
+                    ? usesKeyB ? Arm64Mnemonic.BLRAB : Arm64Mnemonic.BLRAA
+                    : usesKeyB ? Arm64Mnemonic.BRAB : Arm64Mnemonic.BRAA,
+                MnemonicCategory = Arm64MnemonicCategory.Branch,
+                Op0 = Arm64Operand.FromRegister(instruction.GetX(5)),
+                Op1 = Arm64Operand.FromRegister(instruction.GetXOrSp(0)),
+            };
+        }
+
+        if (op4 != (isAuthenticated ? 0b11111u : 0))
+            return Arm64Instruction.Undefined;
+
+        switch (opc)
+        {
+            case 0b0000:
+                return new()
+                {
+                    Mnemonic = !isAuthenticated ? Arm64Mnemonic.BR : usesKeyB ? Arm64Mnemonic.BRABZ : Arm64Mnemonic.BRAAZ,
+                    MnemonicCategory = Arm64MnemonicCategory.Branch,
+                    Op0 = Arm64Operand.FromRegister(instruction.GetX(5)),
+                };
+            case 0b0001:
+                return new()
+                {
+                    Mnemonic = !isAuthenticated ? Arm64Mnemonic.BLR : usesKeyB ? Arm64Mnemonic.BLRABZ : Arm64Mnemonic.BLRAAZ,
+                    MnemonicCategory = Arm64MnemonicCategory.Branch,
+                    Op0 = Arm64Operand.FromRegister(instruction.GetX(5)),
+                };
+            case 0b0010 when !isAuthenticated:
                 //By default, ret returns to the caller, the address of which is in X30, however X30 can be overriden by providing a register in rn.
                 //As X30 is the default, we don't need to disassemble to it explicitly.
-                if (rn == 30)
-                    return new() { Mnemonic = Arm64Mnemonic.RET, MnemonicCategory = Arm64MnemonicCategory.Return };
-
                 return new()
                 {
                     Mnemonic = Arm64Mnemonic.RET,
-                    Op0Kind = Arm64OperandKind.Register,
-                    Op0Reg = Arm64Register.X0 + rn,
                     MnemonicCategory = Arm64MnemonicCategory.Return,
+                    Op0 = rn == 30 ? default : Arm64Operand.FromRegister(instruction.GetX(5)),
                 };
-            }
-            case 0b000010: //FEAT_PAUTH
-                if(rn != 0b11111)
-                    throw new Arm64UndefinedInstructionException($"RETAA with rn != 0b11111: {rn}");
-                
-                if(op4 != 0b11111)
-                    throw new Arm64UndefinedInstructionException($"RETAA with op4 != 0b11111: {op4}");
-                
-                return new()
-                {
-                    Mnemonic = Arm64Mnemonic.RETAA,
-                    MnemonicCategory = Arm64MnemonicCategory.Return, 
-                };
-            case 0b000011: //FEAT_PAUTH
-                if(rn != 0b11111)
-                    throw new Arm64UndefinedInstructionException($"RETAB with rn != 0b11111: {rn}");
-                
-                if(op4 != 0b11111)
-                    throw new Arm64UndefinedInstructionException($"RETAB with op4 != 0b11111: {op4}");
-                
-                return new()
-                {
-                    Mnemonic = Arm64Mnemonic.RETAB,
-                    MnemonicCategory = Arm64MnemonicCategory.Return, 
-                };
+            case 0b0010 when rn == 0b11111:
+                return CreateReturn(usesKeyB ? Arm64Mnemonic.RETAB : Arm64Mnemonic.RETAA);
+            case 0b0100 when rn == 0b11111:
+                return CreateReturn(!isAuthenticated ? Arm64Mnemonic.ERET : usesKeyB ? Arm64Mnemonic.ERETAB : Arm64Mnemonic.ERETAA);
+            case 0b0101 when rn == 0b11111 && !isAuthenticated:
+                //Debug restore process state: leaves debug state, so it only means something to a debugger
+                return CreateReturn(Arm64Mnemonic.DRPS);
             default:
-                throw new Arm64UndefinedInstructionException("Unallocated");
+                return Arm64Instruction.Undefined;
         }
     }
 
-    private static Arm64Instruction HandleBrFamily(uint instruction)
+    private static Arm64Instruction CreateReturn(Arm64Mnemonic mnemonic) => new()
     {
-        var opc = (instruction >> 21) & 0b1111; //Bits 21-24
-        var op3 = (instruction >> 10) & 0b1_1111; //Bits 10-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var op4 = instruction & 0b1_1111; //Bits 0-4
-
-        if (opc is not 0b0000)
-        {
-            var isKeyA = op3 == 0b10;
-            var isKeyB = op3 == 0b11;
-            var m = instruction.TestBit(10); //same as isKeyB
-            var rm = (int)op4; //Bits 0-4
-
-            return opc switch
-            {
-                0b1000 when !m => new()
-                {
-                    Mnemonic = Arm64Mnemonic.BRAA,
-                    MnemonicCategory = Arm64MnemonicCategory.Branch,
-                    Op0Kind = Arm64OperandKind.Register,
-                    Op1Kind = Arm64OperandKind.Register,
-                    Op0Reg = Arm64Register.X0 + rn,
-                    Op1Reg = Arm64Register.X0 + rm,
-                },
-                0b1000 when m => new()
-                {
-                    Mnemonic = Arm64Mnemonic.BRAB,
-                    MnemonicCategory = Arm64MnemonicCategory.Branch,
-                    Op0Kind = Arm64OperandKind.Register,
-                    Op1Kind = Arm64OperandKind.Register,
-                    Op0Reg = Arm64Register.X0 + rn,
-                    Op1Reg = Arm64Register.X0 + rm,
-                },
-                _ => throw new Arm64UndefinedInstructionException($"BR Family: bad opc {opc},")
-            };
-        }
-
-        if (op3 is 0 && op4 is 0)
-        {
-            //Simple BR
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.BR,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                MnemonicCategory = Arm64MnemonicCategory.Branch,
-            };
-        }
-
-        if (op3 is 0b000010 && op4 is 0b11111)
-        {
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.BRAAZ,
-                MnemonicCategory = Arm64MnemonicCategory.Branch,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-            };
-        }
-
-        if (op3 is 0b000011 && op4 is 0b11111)
-        {
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.BRABZ,
-                MnemonicCategory = Arm64MnemonicCategory.Branch,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-            };
-        }
-
-        throw new Arm64UndefinedInstructionException($"BR Family: op3 {op3}, op4 {op4}");
-    }
-    
-    private static Arm64Instruction HandleBlFamily(uint instruction)
-    {
-        var op3 = (instruction >> 10) & 0b1_1111; //Bits 10-15
-        var rn = (int) (instruction >> 5) & 0b1_1111; //Bits 5-9
-        var op4 = instruction & 0b1_1111; //Bits 0-4
-
-        if (op3 == 0)
-        {
-            //BLR - branch with link to register
-            if(op4 != 0)
-                throw new Arm64UndefinedInstructionException("BLR with op4 != 0");
-
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.BLR,
-                Op0Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn
-            };
-        }
-
-        if (op3 == 0b000010) // m == 0
-        {
-            if (op4 == 0b1_1111)
-                return new()
-                {
-                    Mnemonic = Arm64Mnemonic.BLRAAZ,
-                    MnemonicCategory = Arm64MnemonicCategory.Branch,
-                    Op0Kind = Arm64OperandKind.Register,
-                    Op0Reg = Arm64Register.X0 + rn,
-                };
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.BLRAA,
-                MnemonicCategory = Arm64MnemonicCategory.Branch,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                Op1Reg = Arm64Register.X0 + (int)op4, // rm
-            };
-        }
-        
-        if (op3 == 0b000011) // m == 1
-        {
-            if (op4 == 0b1_1111)
-                return new()
-                {
-                    Mnemonic = Arm64Mnemonic.BLRABZ,
-                    MnemonicCategory = Arm64MnemonicCategory.Branch,
-                    Op0Kind = Arm64OperandKind.Register,
-                    Op0Reg = Arm64Register.X0 + rn,
-                };
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.BLRAB,
-                MnemonicCategory = Arm64MnemonicCategory.Branch,
-                Op0Kind = Arm64OperandKind.Register,
-                Op1Kind = Arm64OperandKind.Register,
-                Op0Reg = Arm64Register.X0 + rn,
-                Op1Reg = Arm64Register.X0 + (int)op4, // rm
-            };
-        }
-        
-        throw new Arm64UndefinedInstructionException($"BL Family: op3 {op3}, op4 {op4}");
-    }
-    
-    private static Arm64Instruction HandleEretFamily(uint instruction)
-    {
-        var rn = (instruction >> 5) & 0b11111; // Bits 5-9
-        var op2 = (instruction >> 16) & 0b11111; // Bits 16-20
-        var op3 = (instruction >> 10) & 0b111111; // Bits 10-15
-        var op4 = instruction & 0b1_1111;
-
-        if (op2 != 0b1_1111)
-            throw new Arm64UndefinedInstructionException("op2 != 0b1_1111");
-        
-        return op3 switch
-        {
-            0b0 when op4 == 0 && rn == 0b1_1111 => new()
-            {
-                Mnemonic = Arm64Mnemonic.ERET,
-                MnemonicCategory = Arm64MnemonicCategory.Return 
-            },
-            0b10 when op4 == rn && rn == 0b1_1111 => new()
-            {
-                Mnemonic = Arm64Mnemonic.ERETAA,
-                MnemonicCategory = Arm64MnemonicCategory.Return 
-            },
-            0b11 when op4 == rn && rn == 0b1_1111 => new()
-            {
-                Mnemonic = Arm64Mnemonic.ERETAB,
-                MnemonicCategory = Arm64MnemonicCategory.Return 
-            },
-            _ => throw new Arm64UndefinedInstructionException("Unallocated")
-        };
-    }
-    
-    private static Arm64Instruction HandleDrpsFamily(uint instruction)
-    {
-        //Debug restore process state. No operands. Shouldn't really be in any real code
-        return new()
-        {
-            Mnemonic = Arm64Mnemonic.DRPS,
-            MnemonicCategory = Arm64MnemonicCategory.Unspecified,
-        };
-    }
+        Mnemonic = mnemonic,
+        MnemonicCategory = Arm64MnemonicCategory.Return,
+    };
 }

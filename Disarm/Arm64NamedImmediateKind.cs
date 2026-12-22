@@ -22,6 +22,8 @@ public enum Arm64NamedImmediateKind : byte
     InstructionBarrierOption,
     /// <summary>TSB and PSB</summary>
     TraceBarrierOption,
+    /// <summary>GCSB</summary>
+    GuardedControlStackBarrierOption,
     /// <summary>BTI</summary>
     BranchTargetKind,
     /// <summary>AT</summary>
@@ -34,6 +36,10 @@ public enum Arm64NamedImmediateKind : byte
     TlbInvalidation,
     /// <summary>CFP, CPP, COSP and DVP</summary>
     PredictionRestriction,
+    /// <summary>BRB</summary>
+    BranchRecordOperation,
+    /// <summary>The Cn and Cm operands of SYS, SYSL and SYSP</summary>
+    ControlRegister,
     /// <summary>PRFM and PRFUM</summary>
     PrefetchOperation,
     /// <summary>RPRFM</summary>

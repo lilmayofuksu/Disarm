@@ -1,0 +1,3671 @@
+d5087940 21e500 at s1e1a, x0
+d508795f 21e57c at s1e1a, xzr
+d5087800 21e000 at s1e1r, x0
+d508781f 21e07c at s1e1r, xzr
+d5087900 21e400 at s1e1rp, x0
+d508791f 21e47c at s1e1rp, xzr
+d5087820 21e080 at s1e1w, x0
+d508783f 21e0fc at s1e1w, xzr
+d5087920 21e480 at s1e1wp, x0
+d508793f 21e4fc at s1e1wp, xzr
+d503219f c867c autia1716
+d50323bf c8efc autiasp
+d503239f c8e7c autiaz
+d50321df c877c autib1716
+d50323ff c8ffc autibsp
+d50323df c8f7c autibz
+d500405f 1017c axflag
+14600000 0 b 0x1800000
+5400000e 38 b.al 0x38
+54000000 0 b.eq 0x0
+5400000a 28 b.ge 0x28
+5400000c 30 b.gt 0x30
+54000008 20 b.hi 0x20
+54000002 8 b.hs 0x8
+5400000d 34 b.le 0x34
+54000003 c b.lo 0xc
+54000009 24 b.ls 0x24
+5400000b 2c b.lt 0x2c
+54000004 10 b.mi 0x10
+54000001 4 b.ne 0x4
+5400000f 3c b.nv 0x3c
+54000005 14 b.pl 0x14
+54000007 1c b.vc 0x1c
+54000006 18 b.vs 0x18
+5400001e 78 bc.al 0x78
+54000010 40 bc.eq 0x40
+5400001a 68 bc.ge 0x68
+5400001c 70 bc.gt 0x70
+54000018 60 bc.hi 0x60
+54000012 48 bc.hs 0x48
+5400001d 74 bc.le 0x74
+54000013 4c bc.lo 0x4c
+54000019 64 bc.ls 0x64
+5400001b 6c bc.lt 0x6c
+54000014 50 bc.mi 0x50
+54000011 44 bc.ne 0x44
+5400001f 7c bc.nv 0x7c
+54000015 54 bc.pl 0x54
+54000017 5c bc.vc 0x5c
+54000016 58 bc.vs 0x58
+94000000 0 bl 0x0
+d63f0000 3c0000 blr x0
+d63f03e0 3c0f80 blr xzr
+d73f081f 3c207c blraa x0, sp
+d73f0800 3c2000 blraa x0, x0
+d73f0bff 3c2ffc blraa xzr, sp
+d73f0be0 3c2f80 blraa xzr, x0
+d63f081f 3c207c blraaz x0
+d63f0bff 3c2ffc blraaz xzr
+d73f0c1f 3c307c blrab x0, sp
+d73f0c00 3c3000 blrab x0, x0
+d73f0fff 3c3ffc blrab xzr, sp
+d73f0fe0 3c3f80 blrab xzr, x0
+d63f0c1f 3c307c blrabz x0
+d63f0fff 3c3ffc blrabz xzr
+d61f0000 3c0000 br x0
+d61f03e0 3c0f80 br xzr
+d71f081f 3c207c braa x0, sp
+d71f0800 3c2000 braa x0, x0
+d71f0bff 3c2ffc braa xzr, sp
+d71f0be0 3c2f80 braa xzr, x0
+d61f081f 3c207c braaz x0
+d61f0bff 3c2ffc braaz xzr
+d71f0c1f 3c307c brab x0, sp
+d71f0c00 3c3000 brab x0, x0
+d71f0fff 3c3ffc brab xzr, sp
+d71f0fe0 3c3f80 brab xzr, x0
+d61f0c1f 3c307c brabz x0
+d61f0fff 3c3ffc brabz xzr
+d509729f 25ca7c brb iall
+d50972bf 25cafc brb inj
+d4200000 0 brk #0
+d503241f c907c bti
+d503245f c917c bti c
+d503249f c927c bti j
+d50324df c937c bti jc
+35000000 0 cbnz w0, 0x0
+3500001f 7c cbnz wzr, 0x7c
+b5100000 0 cbnz x0, 0x20000
+b510001f 7c cbnz xzr, 0x2007c
+34000000 0 cbz w0, 0x0
+3400001f 7c cbz wzr, 0x7c
+b4000000 0 cbz x0, 0x0
+b400001f 7c cbz xzr, 0x7c
+d500401f 1007c cfinv
+d50b7380 2dce00 cfp rctx, x0
+d50b739f 2dce7c cfp rctx, xzr
+d503251f c947c chkfeat x16
+d50322df c8b7c clrbhb
+d5033f5f cfd7c clrex
+d503305f cc17c clrex #0x0
+d50b73c0 2dcf00 cosp rctx, x0
+d50b73df 2dcf7c cosp rctx, xzr
+d50b73e0 2dcf80 cpp rctx, x0
+d50b73ff 2dcffc cpp rctx, xzr
+d503229f c8a7c csdb
+d5087ac0 21eb00 dc cgdsw, x0
+d5087adf 21eb7c dc cgdsw, xzr
+d50b7aa0 2dea80 dc cgdvac, x0
+d50b7abf 2deafc dc cgdvac, xzr
+d50b7da0 2df680 dc cgdvadp, x0
+d50b7dbf 2df6fc dc cgdvadp, xzr
+d50b7ca0 2df280 dc cgdvap, x0
+d50b7cbf 2df2fc dc cgdvap, xzr
+d5087a80 21ea00 dc cgsw, x0
+d5087a9f 21ea7c dc cgsw, xzr
+d50b7a60 2de980 dc cgvac, x0
+d50b7a7f 2de9fc dc cgvac, xzr
+d50b7d60 2df580 dc cgvadp, x0
+d50b7d7f 2df5fc dc cgvadp, xzr
+d50b7c60 2df180 dc cgvap, x0
+d50b7c7f 2df1fc dc cgvap, xzr
+d50c7ee0 31fb80 dc cigdpae, x0
+d50c7eff 31fbfc dc cigdpae, xzr
+d5087ec0 21fb00 dc cigdsw, x0
+d5087edf 21fb7c dc cigdsw, xzr
+d50b7ea0 2dfa80 dc cigdvac, x0
+d50b7ebf 2dfafc dc cigdvac, xzr
+d5087e80 21fa00 dc cigsw, x0
+d5087e9f 21fa7c dc cigsw, xzr
+d50b7e60 2df980 dc cigvac, x0
+d50b7e7f 2df9fc dc cigvac, xzr
+d50c7e00 31f800 dc cipae, x0
+d50c7e1f 31f87c dc cipae, xzr
+d5087e40 21f900 dc cisw, x0
+d5087e5f 21f97c dc cisw, xzr
+d50b7e20 2df880 dc civac, x0
+d50b7e3f 2df8fc dc civac, xzr
+d5087a40 21e900 dc csw, x0
+d5087a5f 21e97c dc csw, xzr
+d50b7a20 2de880 dc cvac, x0
+d50b7a3f 2de8fc dc cvac, xzr
+d50b7d20 2df480 dc cvadp, x0
+d50b7d3f 2df4fc dc cvadp, xzr
+d50b7c20 2df080 dc cvap, x0
+d50b7c3f 2df0fc dc cvap, xzr
+d50b7b20 2dec80 dc cvau, x0
+d50b7b3f 2decfc dc cvau, xzr
+d50b7460 2dd180 dc gva, x0
+d50b747f 2dd1fc dc gva, xzr
+d50b7480 2dd200 dc gzva, x0
+d50b749f 2dd27c dc gzva, xzr
+d50876c0 21db00 dc igdsw, x0
+d50876df 21db7c dc igdsw, xzr
+d50876a0 21da80 dc igdvac, x0
+d50876bf 21dafc dc igdvac, xzr
+d5087680 21da00 dc igsw, x0
+d508769f 21da7c dc igsw, xzr
+d5087660 21d980 dc igvac, x0
+d508767f 21d9fc dc igvac, xzr
+d5087640 21d900 dc isw, x0
+d508765f 21d97c dc isw, xzr
+d5087620 21d880 dc ivac, x0
+d508763f 21d8fc dc ivac, xzr
+d50b7420 2dd080 dc zva, x0
+d50b743f 2dd0fc dc zva, xzr
+d4a00001 4 dcps1
+d4a00021 84 dcps1 #0x1
+d4a00002 8 dcps2
+d4a00022 88 dcps2 #0x1
+d4a00003 c dcps3
+d4a00023 8c dcps3 #0x1
+d5033c9f cf27c dfb
+d50320df c837c dgh
+d50330bf cc2fc dmb #0
+d5033bbf ceefc dmb ish
+d50339bf ce6fc dmb ishld
+d5033abf ceafc dmb ishst
+d5033dbf cf6fc dmb ld
+d50337bf cdefc dmb nsh
+d50335bf cd6fc dmb nshld
+d50336bf cdafc dmb nshst
+d50333bf ccefc dmb osh
+d50331bf cc6fc dmb oshld
+d50332bf ccafc dmb oshst
+d5033ebf cfafc dmb st
+d5033fbf cfefc dmb sy
+d6bf03e0 3c0f80 drps
+d503389f ce27c dsb #8
+d5033b9f cee7c dsb ish
+d503399f ce67c dsb ishld
+d5033a3f ce8fc dsb ishnxs
+d5033a9f cea7c dsb ishst
+d5033d9f cf67c dsb ld
+d503379f cde7c dsb nsh
+d503359f cd67c dsb nshld
+d503363f cd8fc dsb nshnxs
+d503369f cda7c dsb nshst
+d503339f cce7c dsb osh
+d503319f cc67c dsb oshld
+d503323f cc8fc dsb oshnxs
+d503329f cca7c dsb oshst
+d5033e9f cfa7c dsb st
+d5033f9f cfe7c dsb sy
+d5033e3f cf8fc dsb synxs
+d50b73a0 2dce80 dvp rctx, x0
+d50b73bf 2dcefc dvp rctx, xzr
+d69f03e0 3c0f80 eret
+d69f0bff 3c2ffc eretaa
+d69f0fff 3c3ffc eretab
+d503221f c887c esb
+d503227f c89fc gcsb dsync
+d50877bf 21defc gcspopcx
+d52b773f 2ddcfc gcspopm
+d52b7720 2ddc80 gcspopm x0
+d50877df 21df7c gcspopx
+d50b7700 2ddc00 gcspushm x0
+d50b771f 2ddc7c gcspushm xzr
+d508779f 21de7c gcspushx
+d50b7740 2ddd00 gcsss1 x0
+d50b775f 2ddd7c gcsss1 xzr
+d52b7760 2ddd80 gcsss2 x0
+d52b777f 2dddfc gcsss2 xzr
+d503213f c84fc hint #0x9
+d4400000 0 hlt #0
+d4000002 8 hvc #0
+d5087500 21d400 ic iallu
+d5087100 21c400 ic ialluis
+d50b7520 2dd480 ic ivau, x0
+d50b753f 2dd4fc ic ivau, xzr
+d5033fdf cff7c isb
+d50330df cc37c isb #0
+d578d0a0 234280 mrrs x0, x1, ACCDATA_EL1
+d5781020 204080 mrrs x0, x1, ACTLR_EL1
+d5785100 214400 mrrs x0, x1, AFSR0_EL1
+d57900e0 240380 mrrs x0, x1, AIDR_EL1
+d5784300 210c00 mrrs x0, x1, ALLINT
+d578a320 228c80 mrrs x0, x1, AMAIR2_EL1
+d578a300 228c00 mrrs x0, x1, AMAIR_EL1
+d57bd220 2f4880 mrrs x0, x1, AMCFGR_EL0
+d57bd2c0 2f4b00 mrrs x0, x1, AMCG1IDR_EL0
+d57bd240 2f4900 mrrs x0, x1, AMCGCR_EL0
+d57bd280 2f4a00 mrrs x0, x1, AMCNTENCLR0_EL0
+d57bd2a0 2f4a80 mrrs x0, x1, AMCNTENSET0_EL0
+d57bd200 2f4800 mrrs x0, x1, AMCR_EL0
+d57bd400 2f5000 mrrs x0, x1, AMEVCNTR00_EL0
+d57cd800 336000 mrrs x0, x1, AMEVCNTVOFF00_EL2
+d57bd600 2f5800 mrrs x0, x1, AMEVTYPER00_EL0
+d57bd260 2f4980 mrrs x0, x1, AMUSERENR_EL0
+d5782220 208880 mrrs x0, x1, APDAKeyHi_EL1
+d5782200 208800 mrrs x0, x1, APDAKeyLo_EL1
+d5782260 208980 mrrs x0, x1, APDBKeyHi_EL1
+d5782240 208900 mrrs x0, x1, APDBKeyLo_EL1
+d5782320 208c80 mrrs x0, x1, APGAKeyHi_EL1
+d5782300 208c00 mrrs x0, x1, APGAKeyLo_EL1
+d5782120 208480 mrrs x0, x1, APIAKeyHi_EL1
+d5782100 208400 mrrs x0, x1, APIAKeyLo_EL1
+d5782160 208580 mrrs x0, x1, APIBKeyHi_EL1
+d5782140 208500 mrrs x0, x1, APIBKeyLo_EL1
+d5719000 64000 mrrs x0, x1, BRBCR_EL1
+d5719020 64080 mrrs x0, x1, BRBFCR_EL1
+d5719200 64800 mrrs x0, x1, BRBIDR0_EL1
+d5718000 60000 mrrs x0, x1, BRBINF0_EL1
+d5719100 64400 mrrs x0, x1, BRBINFINJ_EL1
+d5718020 60080 mrrs x0, x1, BRBSRC0_EL1
+d5719120 64480 mrrs x0, x1, BRBSRCINJ_EL1
+d5718040 60100 mrrs x0, x1, BRBTGT0_EL1
+d5719140 64500 mrrs x0, x1, BRBTGTINJ_EL1
+d5719040 64100 mrrs x0, x1, BRBTS_EL1
+d5790040 240100 mrrs x0, x1, CCSIDR2_EL1
+d5790000 240000 mrrs x0, x1, CCSIDR_EL1
+d5790020 240080 mrrs x0, x1, CLIDR_EL1
+d57be000 2f8000 mrrs x0, x1, CNTFRQ_EL0
+d57ce100 338400 mrrs x0, x1, CNTHCTL_EL2
+d57ce520 339480 mrrs x0, x1, CNTHPS_CTL_EL2
+d57ce540 339500 mrrs x0, x1, CNTHPS_CVAL_EL2
+d57ce500 339400 mrrs x0, x1, CNTHPS_TVAL_EL2
+d57ce220 338880 mrrs x0, x1, CNTHP_CTL_EL2
+d57ce240 338900 mrrs x0, x1, CNTHP_CVAL_EL2
+d57ce200 338800 mrrs x0, x1, CNTHP_TVAL_EL2
+d57ce420 339080 mrrs x0, x1, CNTHVS_CTL_EL2
+d57ce440 339100 mrrs x0, x1, CNTHVS_CVAL_EL2
+d57ce400 339000 mrrs x0, x1, CNTHVS_TVAL_EL2
+d57ce320 338c80 mrrs x0, x1, CNTHV_CTL_EL2
+d57ce340 338d00 mrrs x0, x1, CNTHV_CVAL_EL2
+d57ce300 338c00 mrrs x0, x1, CNTHV_TVAL_EL2
+d57ce0a0 338280 mrrs x0, x1, CNTISCALE_EL2
+d578e100 238400 mrrs x0, x1, CNTKCTL_EL1
+d57be0a0 2f8280 mrrs x0, x1, CNTPCTSS_EL0
+d57be020 2f8080 mrrs x0, x1, CNTPCT_EL0
+d57ce0c0 338300 mrrs x0, x1, CNTPOFF_EL2
+d57fe220 3f8880 mrrs x0, x1, CNTPS_CTL_EL1
+d57fe240 3f8900 mrrs x0, x1, CNTPS_CVAL_EL1
+d57fe200 3f8800 mrrs x0, x1, CNTPS_TVAL_EL1
+d57be220 2f8880 mrrs x0, x1, CNTP_CTL_EL0
+d57be240 2f8900 mrrs x0, x1, CNTP_CVAL_EL0
+d57be200 2f8800 mrrs x0, x1, CNTP_TVAL_EL0
+d57ce080 338200 mrrs x0, x1, CNTSCALE_EL2
+d57be0c0 2f8300 mrrs x0, x1, CNTVCTSS_EL0
+d57be040 2f8100 mrrs x0, x1, CNTVCT_EL0
+d57ce0e0 338380 mrrs x0, x1, CNTVFRQ_EL2
+d57ce060 338180 mrrs x0, x1, CNTVOFF_EL2
+d57be320 2f8c80 mrrs x0, x1, CNTV_CTL_EL0
+d57be340 2f8d00 mrrs x0, x1, CNTV_CVAL_EL0
+d57be300 2f8c00 mrrs x0, x1, CNTV_TVAL_EL0
+d578d020 234080 mrrs x0, x1, CONTEXTIDR_EL1
+d5781040 204100 mrrs x0, x1, CPACR_EL1
+d57ff200 3fc800 mrrs x0, x1, CPM_IOACC_CTL_EL3
+d57c1140 304500 mrrs x0, x1, CPTR_EL2
+d57a0000 280000 mrrs x0, x1, CSSELR_EL1
+d57b0020 2c0080 mrrs x0, x1, CTR_EL0
+d5784240 210900 mrrs x0, x1, CurrentEL
+d57c3000 30c000 mrrs x0, x1, DACR32_EL2
+d57b4220 2d0880 mrrs x0, x1, DAIF
+d5707ec0 1fb00 mrrs x0, x1, DBGAUTHSTATUS_EL1
+d57000a0 280 mrrs x0, x1, DBGBCR0_EL1
+d5700080 200 mrrs x0, x1, DBGBVR0_EL1
+d57079c0 1e700 mrrs x0, x1, DBGCLAIMCLR_EL1
+d57078c0 1e300 mrrs x0, x1, DBGCLAIMSET_EL1
+d5730500 c1400 mrrs x0, x1, DBGDTRRX_EL0
+d5730400 c1000 mrrs x0, x1, DBGDTR_EL0
+d5701480 5200 mrrs x0, x1, DBGPRCR_EL1
+d5740700 101c00 mrrs x0, x1, DBGVCR32_EL2
+d57000e0 380 mrrs x0, x1, DBGWCR0_EL1
+d57000c0 300 mrrs x0, x1, DBGWVR0_EL1
+d57b00e0 2c0380 mrrs x0, x1, DCZID_EL0
+d578c120 230480 mrrs x0, x1, DISR_EL1
+d57b42a0 2d0a80 mrrs x0, x1, DIT
+d57b4520 2d1480 mrrs x0, x1, DLR_EL0
+d57b4500 2d1400 mrrs x0, x1, DSPSR_EL0
+d5784020 210080 mrrs x0, x1, ELR_EL1
+d5785300 214c00 mrrs x0, x1, ERRIDR_EL1
+d5785320 214c80 mrrs x0, x1, ERRSELR_EL1
+d5785460 215180 mrrs x0, x1, ERXADDR_EL1
+d5785420 215080 mrrs x0, x1, ERXCTLR_EL1
+d5785400 215000 mrrs x0, x1, ERXFR_EL1
+d5785340 214d00 mrrs x0, x1, ERXGSR_EL1
+d5785500 215400 mrrs x0, x1, ERXMISC0_EL1
+d57854c0 215300 mrrs x0, x1, ERXPFGCDN_EL1
+d57854a0 215280 mrrs x0, x1, ERXPFGCTL_EL1
+d5785480 215200 mrrs x0, x1, ERXPFGF_EL1
+d5785440 215100 mrrs x0, x1, ERXSTATUS_EL1
+d5785200 214800 mrrs x0, x1, ESR_EL1
+d5786000 218000 mrrs x0, x1, FAR_EL1
+d57b4400 2d1000 mrrs x0, x1, FPCR
+d57c5300 314c00 mrrs x0, x1, FPEXC32_EL2
+d57b4420 2d1080 mrrs x0, x1, FPSR
+d57810c0 204300 mrrs x0, x1, GCR_EL1
+d5782540 209500 mrrs x0, x1, GCSCRE0_EL1
+d5782500 209400 mrrs x0, x1, GCSCR_EL1
+d5782520 209480 mrrs x0, x1, GCSPR_EL1
+d5790080 240200 mrrs x0, x1, GMID_EL1
+d57e21c0 388700 mrrs x0, x1, GPCCR_EL3
+d57e2180 388600 mrrs x0, x1, GPTBR_EL3
+d57c11e0 304780 mrrs x0, x1, HACR_EL2
+d57c31c0 30c700 mrrs x0, x1, HAFGRTR_EL2
+d57c1240 304900 mrrs x0, x1, HCRX_EL2
+d57c1100 304400 mrrs x0, x1, HCR_EL2
+d57c3100 30c400 mrrs x0, x1, HDFGRTR2_EL2
+d57c3180 30c600 mrrs x0, x1, HDFGRTR_EL2
+d57c3120 30c480 mrrs x0, x1, HDFGWTR2_EL2
+d57c31a0 30c680 mrrs x0, x1, HDFGWTR_EL2
+d57c31e0 30c780 mrrs x0, x1, HFGITR2_EL2
+d57c11c0 304700 mrrs x0, x1, HFGITR_EL2
+d57c3140 30c500 mrrs x0, x1, HFGRTR2_EL2
+d57c1180 304600 mrrs x0, x1, HFGRTR_EL2
+d57c3160 30c580 mrrs x0, x1, HFGWTR2_EL2
+d57c11a0 304680 mrrs x0, x1, HFGWTR_EL2
+d57c6080 318200 mrrs x0, x1, HPFAR_EL2
+d57c1160 304580 mrrs x0, x1, HSTR_EL2
+d578c880 232200 mrrs x0, x1, ICC_AP0R0_EL1
+d578c860 232180 mrrs x0, x1, ICC_BPR0_EL1
+d578cc80 233200 mrrs x0, x1, ICC_CTLR_EL1
+d578c840 232100 mrrs x0, x1, ICC_HPPIR0_EL1
+d578c800 232000 mrrs x0, x1, ICC_IAR0_EL1
+d578ccc0 233300 mrrs x0, x1, ICC_IGRPEN0_EL1
+d578c9a0 232680 mrrs x0, x1, ICC_NMIAR1_EL1
+d5784600 211800 mrrs x0, x1, ICC_PMR_EL1
+d578cb60 232d80 mrrs x0, x1, ICC_RPR_EL1
+d578cca0 233280 mrrs x0, x1, ICC_SRE_EL1
+d57cc800 332000 mrrs x0, x1, ICH_AP0R0_EL2
+d57ccb60 332d80 mrrs x0, x1, ICH_EISR_EL2
+d57ccba0 332e80 mrrs x0, x1, ICH_ELRSR_EL2
+d57ccb00 332c00 mrrs x0, x1, ICH_HCR_EL2
+d57ccc00 333000 mrrs x0, x1, ICH_LR0_EL2
+d57ccb40 332d00 mrrs x0, x1, ICH_MISR_EL2
+d57ccbe0 332f80 mrrs x0, x1, ICH_VMCR_EL2
+d57ccb20 332c80 mrrs x0, x1, ICH_VTR_EL2
+d5780600 201800 mrrs x0, x1, ID_AA64ISAR0_EL1
+d5780700 201c00 mrrs x0, x1, ID_AA64MMFR0_EL1
+d5780400 201000 mrrs x0, x1, ID_AA64PFR0_EL1
+d5780500 201400 mrrs x0, x1, ID_AA64DFR0_EL1
+d57804a0 201280 mrrs x0, x1, ID_AA64SMFR0_EL1
+d5780480 201200 mrrs x0, x1, ID_AA64ZFR0_EL1
+d5780160 200580 mrrs x0, x1, ID_AFR0_EL1
+d5780140 200500 mrrs x0, x1, ID_DFR0_EL1
+d5780200 200800 mrrs x0, x1, ID_ISAR0_EL1
+d5780180 200600 mrrs x0, x1, ID_MMFR0_EL1
+d5780100 200400 mrrs x0, x1, ID_PFR0_EL1
+d57c5020 314080 mrrs x0, x1, IFSR32_EL2
+d578c100 230400 mrrs x0, x1, ISR_EL1
+d578a460 229180 mrrs x0, x1, LORC_EL1
+d578a420 229080 mrrs x0, x1, LOREA_EL1
+d578a4e0 229380 mrrs x0, x1, LORID_EL1
+d578a440 229100 mrrs x0, x1, LORN_EL1
+d578a400 229000 mrrs x0, x1, LORSA_EL1
+d578a220 228880 mrrs x0, x1, MAIR2_EL1
+d578a200 228800 mrrs x0, x1, MAIR_EL1
+d5700200 800 mrrs x0, x1, MDCCINT_EL1
+d5730100 c0400 mrrs x0, x1, MDCCSR_EL0
+d57c1120 304480 mrrs x0, x1, MDCR_EL2
+d5701000 4000 mrrs x0, x1, MDRAR_EL1
+d5700240 900 mrrs x0, x1, MDSCR_EL1
+d5700440 1100 mrrs x0, x1, MDSELR_EL1
+d57ca8e0 32a380 mrrs x0, x1, MECIDR_EL2
+d57ca820 32a080 mrrs x0, x1, MECID_A0_EL2
+d57ca800 32a000 mrrs x0, x1, MECID_P0_EL2
+d57eaa20 3aa880 mrrs x0, x1, MECID_RL_A_EL3
+d57e60a0 398280 mrrs x0, x1, MFAR_EL3
+d5780000 200000 mrrs x0, x1, MIDR_EL1
+d578a500 229400 mrrs x0, x1, MPAM1_EL1
+d57ca400 329000 mrrs x0, x1, MPAMHCR_EL2
+d578a480 229200 mrrs x0, x1, MPAMIDR_EL1
+d578a560 229580 mrrs x0, x1, MPAMSM_EL1
+d57ca600 329800 mrrs x0, x1, MPAMVPM0_EL2
+d57ca420 329080 mrrs x0, x1, MPAMVPMV_EL2
+d57800a0 200280 mrrs x0, x1, MPIDR_EL1
+d5780080 200200 mrrs x0, x1, MPUIR_EL1
+d5780300 200c00 mrrs x0, x1, MVFR0_EL1
+d57b4200 2d0800 mrrs x0, x1, NZCV
+d5701380 4e00 mrrs x0, x1, OSDLR_EL1
+d5700040 100 mrrs x0, x1, OSDTRRX_EL1
+d5700340 d00 mrrs x0, x1, OSDTRTX_EL1
+d5700640 1900 mrrs x0, x1, OSECCR_EL1
+d5701180 4600 mrrs x0, x1, OSLSR_EL1
+d5784260 210980 mrrs x0, x1, PAN
+d5787400 21d000 mrrs x0, x1, PAR_EL1
+d57860a0 218280 mrrs x0, x1, PFAR_EL1
+d578a240 228900 mrrs x0, x1, PIRE0_EL1
+d578a260 228980 mrrs x0, x1, PIR_EL1
+d5784320 210c80 mrrs x0, x1, PM
+d5789ae0 226b80 mrrs x0, x1, PMBIDR_EL1
+d5789a00 226800 mrrs x0, x1, PMBLIMITR_EL1
+d5789a20 226880 mrrs x0, x1, PMBPTR_EL1
+d5789a60 226980 mrrs x0, x1, PMBSR_EL1
+d57befe0 2fbf80 mrrs x0, x1, PMCCFILTR_EL0
+d57b9d00 2e7400 mrrs x0, x1, PMCCNTR_EL0
+d570ebe0 3af80 mrrs x0, x1, PMCCNTSVR_EL1
+d57b9cc0 2e7300 mrrs x0, x1, PMCEID0_EL0
+d57b9c40 2e7100 mrrs x0, x1, PMCNTENCLR_EL0
+d57b9c20 2e7080 mrrs x0, x1, PMCNTENSET_EL0
+d57b9c00 2e7000 mrrs x0, x1, PMCR_EL0
+d5789ea0 227a80 mrrs x0, x1, PMECR_EL1
+d57be800 2fa000 mrrs x0, x1, PMEVCNTR0_EL0
+d570e800 3a000 mrrs x0, x1, PMEVCNTSVR0_EL1
+d57bec00 2fb000 mrrs x0, x1, PMEVTYPER0_EL0
+d5789ee0 227b80 mrrs x0, x1, PMIAR_EL1
+d57b9600 2e5800 mrrs x0, x1, PMICFILTR_EL0
+d57b9400 2e5000 mrrs x0, x1, PMICNTR_EL0
+d570ec00 3b000 mrrs x0, x1, PMICNTSVR_EL1
+d5789e40 227900 mrrs x0, x1, PMINTENCLR_EL1
+d5789e20 227880 mrrs x0, x1, PMINTENSET_EL1
+d5789ec0 227b00 mrrs x0, x1, PMMIR_EL1
+d57b9c60 2e7180 mrrs x0, x1, PMOVSCLR_EL0
+d57b9e60 2e7980 mrrs x0, x1, PMOVSSET_EL0
+d5789900 226400 mrrs x0, x1, PMSCR_EL1
+d5789a80 226a00 mrrs x0, x1, PMSDSFR_EL1
+d57b9ca0 2e7280 mrrs x0, x1, PMSELR_EL0
+d57899a0 226680 mrrs x0, x1, PMSEVFR_EL1
+d5789980 226600 mrrs x0, x1, PMSFCR_EL1
+d5789940 226500 mrrs x0, x1, PMSICR_EL1
+d57899e0 226780 mrrs x0, x1, PMSIDR_EL1
+d5789960 226580 mrrs x0, x1, PMSIRR_EL1
+d57899c0 226700 mrrs x0, x1, PMSLATFR_EL1
+d5789920 226480 mrrs x0, x1, PMSNEVFR_EL1
+d5789d60 227580 mrrs x0, x1, PMSSCR_EL1
+d5789e80 227a00 mrrs x0, x1, PMUACR_EL1
+d57b9e00 2e7800 mrrs x0, x1, PMUSERENR_EL0
+d57b9d40 2e7500 mrrs x0, x1, PMXEVCNTR_EL0
+d57b9d20 2e7480 mrrs x0, x1, PMXEVTYPER_EL0
+d578a280 228a00 mrrs x0, x1, POR_EL1
+d5786880 21a200 mrrs x0, x1, PRBAR1_EL1
+d5786800 21a000 mrrs x0, x1, PRBAR_EL1
+d5786120 218480 mrrs x0, x1, PRENR_EL1
+d57868a0 21a280 mrrs x0, x1, PRLAR1_EL1
+d5786820 21a080 mrrs x0, x1, PRLAR_EL1
+d5786220 218880 mrrs x0, x1, PRSELR_EL1
+d578d0c0 234300 mrrs x0, x1, RCWMASK_EL1
+d578d060 234180 mrrs x0, x1, RCWSMASK_EL1
+d57800c0 200300 mrrs x0, x1, REVIDR_EL1
+d57810a0 204280 mrrs x0, x1, RGSR_EL1
+d578c040 230100 mrrs x0, x1, RMR_EL1
+d57b2400 2c9000 mrrs x0, x1, RNDR
+d57b2420 2c9080 mrrs x0, x1, RNDRRS
+d578c020 230080 mrrs x0, x1, RVBAR_EL1
+d57ca2a0 328a80 mrrs x0, x1, S2PIR_EL2
+d578a2a0 228a80 mrrs x0, x1, S2POR_EL1
+d5700000 0 mrrs x0, x1, S2_0_C0_C0_0
+d57e1100 384400 mrrs x0, x1, SCR_EL3
+d5781060 204180 mrrs x0, x1, SCTLR2_EL1
+d5781000 204000 mrrs x0, x1, SCTLR_EL1
+d578d0e0 234380 mrrs x0, x1, SCXTNUM_EL1
+d57c1320 304c80 mrrs x0, x1, SDER32_EL2
+d57812c0 204b00 mrrs x0, x1, SMCR_EL1
+d57900c0 240300 mrrs x0, x1, SMIDR_EL1
+d57c12a0 304a80 mrrs x0, x1, SMPRIMAP_EL2
+d5781280 204a00 mrrs x0, x1, SMPRI_EL1
+d5709d60 27580 mrrs x0, x1, SPMACCESSR_EL1
+d5709de0 27780 mrrs x0, x1, SPMCFGR_EL1
+d5709d00 27400 mrrs x0, x1, SPMCGCR0_EL1
+d5739c40 e7100 mrrs x0, x1, SPMCNTENCLR_EL0
+d5739c20 e7080 mrrs x0, x1, SPMCNTENSET_EL0
+d5739c00 e7000 mrrs x0, x1, SPMCR_EL0
+d5709dc0 27700 mrrs x0, x1, SPMDEVAFF_EL1
+d5709da0 27680 mrrs x0, x1, SPMDEVARCH_EL1
+d573e000 f8000 mrrs x0, x1, SPMEVCNTR0_EL0
+d573e600 f9800 mrrs x0, x1, SPMEVFILT2R0_EL0
+d573e400 f9000 mrrs x0, x1, SPMEVFILTR0_EL0
+d573e200 f8800 mrrs x0, x1, SPMEVTYPER0_EL0
+d5709d80 27600 mrrs x0, x1, SPMIIDR_EL1
+d5709e40 27900 mrrs x0, x1, SPMINTENCLR_EL1
+d5709e20 27880 mrrs x0, x1, SPMINTENSET_EL1
+d5739c60 e7180 mrrs x0, x1, SPMOVSCLR_EL0
+d5739e60 e7980 mrrs x0, x1, SPMOVSSET_EL0
+d5769ee0 1a7b80 mrrs x0, x1, SPMROOTCR_EL3
+d5779ee0 1e7b80 mrrs x0, x1, SPMSCR_EL1
+d5739ca0 e7280 mrrs x0, x1, SPMSELR_EL0
+d5784000 210000 mrrs x0, x1, SPSR_EL1
+d57c4320 310c80 mrrs x0, x1, SPSR_abt
+d57c4360 310d80 mrrs x0, x1, SPSR_fiq
+d57c4300 310c00 mrrs x0, x1, SPSR_irq
+d57c4340 310d00 mrrs x0, x1, SPSR_und
+d5784200 210800 mrrs x0, x1, SPSel
+d5784100 210400 mrrs x0, x1, SP_EL0
+d57b42c0 2d0b00 mrrs x0, x1, SSBS
+d57b4240 2d0900 mrrs x0, x1, SVCR
+d57b42e0 2d0b80 mrrs x0, x1, TCO
+d5782060 208180 mrrs x0, x1, TCR2_EL1
+d5782040 208100 mrrs x0, x1, TCR_EL1
+d5720000 80000 mrrs x0, x1, TEECR32_EL1
+d5721000 84000 mrrs x0, x1, TEEHBR32_EL1
+d5785620 215880 mrrs x0, x1, TFSRE0_EL1
+d5785600 215800 mrrs x0, x1, TFSR_EL1
+d57bd0a0 2f4280 mrrs x0, x1, TPIDR2_EL0
+d57bd060 2f4180 mrrs x0, x1, TPIDRRO_EL0
+d578d080 234200 mrrs x0, x1, TPIDR_EL1
+d5789b40 226d00 mrrs x0, x1, TRBBASER_EL1
+d5789be0 226f80 mrrs x0, x1, TRBIDR_EL1
+d5789b00 226c00 mrrs x0, x1, TRBLIMITR_EL1
+d5789b80 226e00 mrrs x0, x1, TRBMAR_EL1
+d5789b20 226c80 mrrs x0, x1, TRBPTR_EL1
+d5789b60 226d80 mrrs x0, x1, TRBSR_EL1
+d5789bc0 226f00 mrrs x0, x1, TRBTRG_EL1
+d5712040 48100 mrrs x0, x1, TRCACATR0
+d5712000 48000 mrrs x0, x1, TRCACVR0
+d5717ec0 5fb00 mrrs x0, x1, TRCAUTHSTATUS
+d5710600 41800 mrrs x0, x1, TRCAUXCTLR
+d5710f00 43c00 mrrs x0, x1, TRCBBCTLR
+d5710e00 43800 mrrs x0, x1, TRCCCCTLR
+d5713040 4c100 mrrs x0, x1, TRCCIDCCTLR0
+d5713000 4c000 mrrs x0, x1, TRCCIDCVR0
+d5717ce0 5f380 mrrs x0, x1, TRCCIDR0
+d57179c0 5e700 mrrs x0, x1, TRCCLAIMCLR
+d57178c0 5e300 mrrs x0, x1, TRCCLAIMSET
+d57104a0 41280 mrrs x0, x1, TRCCNTCTLR0
+d57100a0 40280 mrrs x0, x1, TRCCNTRLDVR0
+d57108a0 42280 mrrs x0, x1, TRCCNTVR0
+d5710400 41000 mrrs x0, x1, TRCCONFIGR
+d5717ac0 5eb00 mrrs x0, x1, TRCDEVAFF0
+d5717fc0 5ff00 mrrs x0, x1, TRCDEVARCH
+d57172e0 5cb80 mrrs x0, x1, TRCDEVID
+d57173e0 5cf80 mrrs x0, x1, TRCDEVTYPE
+d57120c0 48300 mrrs x0, x1, TRCDVCMR0
+d5712080 48200 mrrs x0, x1, TRCDVCVR0
+d5710800 42000 mrrs x0, x1, TRCEVENTCTL0R
+d5710880 42200 mrrs x0, x1, TRCEXTINSELR
+d5710980 42600 mrrs x0, x1, TRCEXTINSELR1
+d57100c0 40300 mrrs x0, x1, TRCIDR8
+d57100e0 40380 mrrs x0, x1, TRCIMSPEC0
+d5717080 5c200 mrrs x0, x1, TRCITCTRL
+d5781260 204980 mrrs x0, x1, TRCITECR_EL1
+d5710220 40880 mrrs x0, x1, TRCITEEDCR
+d5717dc0 5f700 mrrs x0, x1, TRCLSR
+d5711180 44600 mrrs x0, x1, TRCOSLSR
+d5711480 45200 mrrs x0, x1, TRCPDCR
+d5711580 45600 mrrs x0, x1, TRCPDSR
+d57174e0 5d380 mrrs x0, x1, TRCPIDR4
+d5710100 40400 mrrs x0, x1, TRCPRGCTLR
+d5710200 40800 mrrs x0, x1, TRCPROCSELR
+d5710120 40480 mrrs x0, x1, TRCQCTLR
+d5711020 44080 mrrs x0, x1, TRCRSCTLR16
+d5710a00 42800 mrrs x0, x1, TRCRSR
+d5710080 40200 mrrs x0, x1, TRCSEQEVR0
+d5710680 41a00 mrrs x0, x1, TRCSEQRSTEVR
+d5710780 41e00 mrrs x0, x1, TRCSEQSTR
+d5711040 44100 mrrs x0, x1, TRCSSCCR0
+d5711840 46100 mrrs x0, x1, TRCSSCSR0
+d5711060 44180 mrrs x0, x1, TRCSSPCICR0
+d5710b00 42c00 mrrs x0, x1, TRCSTALLCTLR
+d5710300 40c00 mrrs x0, x1, TRCSTATR
+d5710d00 43400 mrrs x0, x1, TRCSYNCPR
+d5710020 40080 mrrs x0, x1, TRCTRACEIDR
+d5710c00 43000 mrrs x0, x1, TRCTSCTLR
+d5710a40 42900 mrrs x0, x1, TRCVDARCCTLR
+d5710840 42100 mrrs x0, x1, TRCVDCTLR
+d5710940 42500 mrrs x0, x1, TRCVDSACCTLR
+d5710040 40100 mrrs x0, x1, TRCVICTLR
+d5710140 40500 mrrs x0, x1, TRCVIIECTLR
+d5710340 40d00 mrrs x0, x1, TRCVIPCSSCTLR
+d5710240 40900 mrrs x0, x1, TRCVISSCTLR
+d5713240 4c900 mrrs x0, x1, TRCVMIDCCTLR0
+d5713020 4c080 mrrs x0, x1, TRCVMIDCVR0
+d5781220 204880 mrrs x0, x1, TRFCR_EL1
+d5782000 208000 mrrs x0, x1, TTBR0_EL1
+d5784280 210a00 mrrs x0, x1, UAO
+d578c000 230000 mrrs x0, x1, VBAR_EL1
+d57cc120 330480 mrrs x0, x1, VDISR_EL2
+d57ca920 32a480 mrrs x0, x1, VMECID_A_EL2
+d57ca900 32a400 mrrs x0, x1, VMECID_P_EL2
+d57c00a0 300280 mrrs x0, x1, VMPIDR_EL2
+d57c2200 308800 mrrs x0, x1, VNCR_EL2
+d57c0000 300000 mrrs x0, x1, VPIDR_EL2
+d57c5260 314980 mrrs x0, x1, VSESR_EL2
+d57c2640 309900 mrrs x0, x1, VSTCR_EL2
+d57c2600 309800 mrrs x0, x1, VSTTBR_EL2
+d57c2140 308500 mrrs x0, x1, VTCR_EL2
+d57c2100 308400 mrrs x0, x1, VTTBR_EL2
+d5781200 204800 mrrs x0, x1, ZCR_EL1
+d578d0be 2342f8 mrrs x30, xzr, ACCDATA_EL1
+d578103e 2040f8 mrrs x30, xzr, ACTLR_EL1
+d578511e 214478 mrrs x30, xzr, AFSR0_EL1
+d57900fe 2403f8 mrrs x30, xzr, AIDR_EL1
+d578431e 210c78 mrrs x30, xzr, ALLINT
+d578a33e 228cf8 mrrs x30, xzr, AMAIR2_EL1
+d578a31e 228c78 mrrs x30, xzr, AMAIR_EL1
+d57bd23e 2f48f8 mrrs x30, xzr, AMCFGR_EL0
+d57bd2de 2f4b78 mrrs x30, xzr, AMCG1IDR_EL0
+d57bd25e 2f4978 mrrs x30, xzr, AMCGCR_EL0
+d57bd29e 2f4a78 mrrs x30, xzr, AMCNTENCLR0_EL0
+d57bd2be 2f4af8 mrrs x30, xzr, AMCNTENSET0_EL0
+d57bd21e 2f4878 mrrs x30, xzr, AMCR_EL0
+d57bd41e 2f5078 mrrs x30, xzr, AMEVCNTR00_EL0
+d57cd81e 336078 mrrs x30, xzr, AMEVCNTVOFF00_EL2
+d57bd61e 2f5878 mrrs x30, xzr, AMEVTYPER00_EL0
+d57bd27e 2f49f8 mrrs x30, xzr, AMUSERENR_EL0
+d578223e 2088f8 mrrs x30, xzr, APDAKeyHi_EL1
+d578221e 208878 mrrs x30, xzr, APDAKeyLo_EL1
+d578227e 2089f8 mrrs x30, xzr, APDBKeyHi_EL1
+d578225e 208978 mrrs x30, xzr, APDBKeyLo_EL1
+d578233e 208cf8 mrrs x30, xzr, APGAKeyHi_EL1
+d578231e 208c78 mrrs x30, xzr, APGAKeyLo_EL1
+d578213e 2084f8 mrrs x30, xzr, APIAKeyHi_EL1
+d578211e 208478 mrrs x30, xzr, APIAKeyLo_EL1
+d578217e 2085f8 mrrs x30, xzr, APIBKeyHi_EL1
+d578215e 208578 mrrs x30, xzr, APIBKeyLo_EL1
+d571901e 64078 mrrs x30, xzr, BRBCR_EL1
+d571903e 640f8 mrrs x30, xzr, BRBFCR_EL1
+d571921e 64878 mrrs x30, xzr, BRBIDR0_EL1
+d571801e 60078 mrrs x30, xzr, BRBINF0_EL1
+d571911e 64478 mrrs x30, xzr, BRBINFINJ_EL1
+d571803e 600f8 mrrs x30, xzr, BRBSRC0_EL1
+d571913e 644f8 mrrs x30, xzr, BRBSRCINJ_EL1
+d571805e 60178 mrrs x30, xzr, BRBTGT0_EL1
+d571915e 64578 mrrs x30, xzr, BRBTGTINJ_EL1
+d571905e 64178 mrrs x30, xzr, BRBTS_EL1
+d579005e 240178 mrrs x30, xzr, CCSIDR2_EL1
+d579001e 240078 mrrs x30, xzr, CCSIDR_EL1
+d579003e 2400f8 mrrs x30, xzr, CLIDR_EL1
+d57be01e 2f8078 mrrs x30, xzr, CNTFRQ_EL0
+d57ce11e 338478 mrrs x30, xzr, CNTHCTL_EL2
+d57ce53e 3394f8 mrrs x30, xzr, CNTHPS_CTL_EL2
+d57ce55e 339578 mrrs x30, xzr, CNTHPS_CVAL_EL2
+d57ce51e 339478 mrrs x30, xzr, CNTHPS_TVAL_EL2
+d57ce23e 3388f8 mrrs x30, xzr, CNTHP_CTL_EL2
+d57ce25e 338978 mrrs x30, xzr, CNTHP_CVAL_EL2
+d57ce21e 338878 mrrs x30, xzr, CNTHP_TVAL_EL2
+d57ce43e 3390f8 mrrs x30, xzr, CNTHVS_CTL_EL2
+d57ce45e 339178 mrrs x30, xzr, CNTHVS_CVAL_EL2
+d57ce41e 339078 mrrs x30, xzr, CNTHVS_TVAL_EL2
+d57ce33e 338cf8 mrrs x30, xzr, CNTHV_CTL_EL2
+d57ce35e 338d78 mrrs x30, xzr, CNTHV_CVAL_EL2
+d57ce31e 338c78 mrrs x30, xzr, CNTHV_TVAL_EL2
+d57ce0be 3382f8 mrrs x30, xzr, CNTISCALE_EL2
+d578e11e 238478 mrrs x30, xzr, CNTKCTL_EL1
+d57be0be 2f82f8 mrrs x30, xzr, CNTPCTSS_EL0
+d57be03e 2f80f8 mrrs x30, xzr, CNTPCT_EL0
+d57ce0de 338378 mrrs x30, xzr, CNTPOFF_EL2
+d57fe23e 3f88f8 mrrs x30, xzr, CNTPS_CTL_EL1
+d57fe25e 3f8978 mrrs x30, xzr, CNTPS_CVAL_EL1
+d57fe21e 3f8878 mrrs x30, xzr, CNTPS_TVAL_EL1
+d57be23e 2f88f8 mrrs x30, xzr, CNTP_CTL_EL0
+d57be25e 2f8978 mrrs x30, xzr, CNTP_CVAL_EL0
+d57be21e 2f8878 mrrs x30, xzr, CNTP_TVAL_EL0
+d57ce09e 338278 mrrs x30, xzr, CNTSCALE_EL2
+d57be0de 2f8378 mrrs x30, xzr, CNTVCTSS_EL0
+d57be05e 2f8178 mrrs x30, xzr, CNTVCT_EL0
+d57ce0fe 3383f8 mrrs x30, xzr, CNTVFRQ_EL2
+d57ce07e 3381f8 mrrs x30, xzr, CNTVOFF_EL2
+d57be33e 2f8cf8 mrrs x30, xzr, CNTV_CTL_EL0
+d57be35e 2f8d78 mrrs x30, xzr, CNTV_CVAL_EL0
+d57be31e 2f8c78 mrrs x30, xzr, CNTV_TVAL_EL0
+d578d03e 2340f8 mrrs x30, xzr, CONTEXTIDR_EL1
+d578105e 204178 mrrs x30, xzr, CPACR_EL1
+d57ff21e 3fc878 mrrs x30, xzr, CPM_IOACC_CTL_EL3
+d57c115e 304578 mrrs x30, xzr, CPTR_EL2
+d57a001e 280078 mrrs x30, xzr, CSSELR_EL1
+d57b003e 2c00f8 mrrs x30, xzr, CTR_EL0
+d578425e 210978 mrrs x30, xzr, CurrentEL
+d57c301e 30c078 mrrs x30, xzr, DACR32_EL2
+d57b423e 2d08f8 mrrs x30, xzr, DAIF
+d5707ede 1fb78 mrrs x30, xzr, DBGAUTHSTATUS_EL1
+d57000be 2f8 mrrs x30, xzr, DBGBCR0_EL1
+d570009e 278 mrrs x30, xzr, DBGBVR0_EL1
+d57079de 1e778 mrrs x30, xzr, DBGCLAIMCLR_EL1
+d57078de 1e378 mrrs x30, xzr, DBGCLAIMSET_EL1
+d573051e c1478 mrrs x30, xzr, DBGDTRRX_EL0
+d573041e c1078 mrrs x30, xzr, DBGDTR_EL0
+d570149e 5278 mrrs x30, xzr, DBGPRCR_EL1
+d574071e 101c78 mrrs x30, xzr, DBGVCR32_EL2
+d57000fe 3f8 mrrs x30, xzr, DBGWCR0_EL1
+d57000de 378 mrrs x30, xzr, DBGWVR0_EL1
+d57b00fe 2c03f8 mrrs x30, xzr, DCZID_EL0
+d578c13e 2304f8 mrrs x30, xzr, DISR_EL1
+d57b42be 2d0af8 mrrs x30, xzr, DIT
+d57b453e 2d14f8 mrrs x30, xzr, DLR_EL0
+d57b451e 2d1478 mrrs x30, xzr, DSPSR_EL0
+d578403e 2100f8 mrrs x30, xzr, ELR_EL1
+d578531e 214c78 mrrs x30, xzr, ERRIDR_EL1
+d578533e 214cf8 mrrs x30, xzr, ERRSELR_EL1
+d578547e 2151f8 mrrs x30, xzr, ERXADDR_EL1
+d578543e 2150f8 mrrs x30, xzr, ERXCTLR_EL1
+d578541e 215078 mrrs x30, xzr, ERXFR_EL1
+d578535e 214d78 mrrs x30, xzr, ERXGSR_EL1
+d578551e 215478 mrrs x30, xzr, ERXMISC0_EL1
+d57854de 215378 mrrs x30, xzr, ERXPFGCDN_EL1
+d57854be 2152f8 mrrs x30, xzr, ERXPFGCTL_EL1
+d578549e 215278 mrrs x30, xzr, ERXPFGF_EL1
+d578545e 215178 mrrs x30, xzr, ERXSTATUS_EL1
+d578521e 214878 mrrs x30, xzr, ESR_EL1
+d578601e 218078 mrrs x30, xzr, FAR_EL1
+d57b441e 2d1078 mrrs x30, xzr, FPCR
+d57c531e 314c78 mrrs x30, xzr, FPEXC32_EL2
+d57b443e 2d10f8 mrrs x30, xzr, FPSR
+d57810de 204378 mrrs x30, xzr, GCR_EL1
+d578255e 209578 mrrs x30, xzr, GCSCRE0_EL1
+d578251e 209478 mrrs x30, xzr, GCSCR_EL1
+d578253e 2094f8 mrrs x30, xzr, GCSPR_EL1
+d579009e 240278 mrrs x30, xzr, GMID_EL1
+d57e21de 388778 mrrs x30, xzr, GPCCR_EL3
+d57e219e 388678 mrrs x30, xzr, GPTBR_EL3
+d57c11fe 3047f8 mrrs x30, xzr, HACR_EL2
+d57c31de 30c778 mrrs x30, xzr, HAFGRTR_EL2
+d57c125e 304978 mrrs x30, xzr, HCRX_EL2
+d57c111e 304478 mrrs x30, xzr, HCR_EL2
+d57c311e 30c478 mrrs x30, xzr, HDFGRTR2_EL2
+d57c319e 30c678 mrrs x30, xzr, HDFGRTR_EL2
+d57c313e 30c4f8 mrrs x30, xzr, HDFGWTR2_EL2
+d57c31be 30c6f8 mrrs x30, xzr, HDFGWTR_EL2
+d57c31fe 30c7f8 mrrs x30, xzr, HFGITR2_EL2
+d57c11de 304778 mrrs x30, xzr, HFGITR_EL2
+d57c315e 30c578 mrrs x30, xzr, HFGRTR2_EL2
+d57c119e 304678 mrrs x30, xzr, HFGRTR_EL2
+d57c317e 30c5f8 mrrs x30, xzr, HFGWTR2_EL2
+d57c11be 3046f8 mrrs x30, xzr, HFGWTR_EL2
+d57c609e 318278 mrrs x30, xzr, HPFAR_EL2
+d57c117e 3045f8 mrrs x30, xzr, HSTR_EL2
+d578c89e 232278 mrrs x30, xzr, ICC_AP0R0_EL1
+d578c87e 2321f8 mrrs x30, xzr, ICC_BPR0_EL1
+d578cc9e 233278 mrrs x30, xzr, ICC_CTLR_EL1
+d578c85e 232178 mrrs x30, xzr, ICC_HPPIR0_EL1
+d578c81e 232078 mrrs x30, xzr, ICC_IAR0_EL1
+d578ccde 233378 mrrs x30, xzr, ICC_IGRPEN0_EL1
+d578c9be 2326f8 mrrs x30, xzr, ICC_NMIAR1_EL1
+d578461e 211878 mrrs x30, xzr, ICC_PMR_EL1
+d578cb7e 232df8 mrrs x30, xzr, ICC_RPR_EL1
+d578ccbe 2332f8 mrrs x30, xzr, ICC_SRE_EL1
+d57cc81e 332078 mrrs x30, xzr, ICH_AP0R0_EL2
+d57ccb7e 332df8 mrrs x30, xzr, ICH_EISR_EL2
+d57ccbbe 332ef8 mrrs x30, xzr, ICH_ELRSR_EL2
+d57ccb1e 332c78 mrrs x30, xzr, ICH_HCR_EL2
+d57ccc1e 333078 mrrs x30, xzr, ICH_LR0_EL2
+d57ccb5e 332d78 mrrs x30, xzr, ICH_MISR_EL2
+d57ccbfe 332ff8 mrrs x30, xzr, ICH_VMCR_EL2
+d57ccb3e 332cf8 mrrs x30, xzr, ICH_VTR_EL2
+d578061e 201878 mrrs x30, xzr, ID_AA64ISAR0_EL1
+d578071e 201c78 mrrs x30, xzr, ID_AA64MMFR0_EL1
+d578041e 201078 mrrs x30, xzr, ID_AA64PFR0_EL1
+d578051e 201478 mrrs x30, xzr, ID_AA64DFR0_EL1
+d57804be 2012f8 mrrs x30, xzr, ID_AA64SMFR0_EL1
+d578049e 201278 mrrs x30, xzr, ID_AA64ZFR0_EL1
+d578017e 2005f8 mrrs x30, xzr, ID_AFR0_EL1
+d578015e 200578 mrrs x30, xzr, ID_DFR0_EL1
+d578021e 200878 mrrs x30, xzr, ID_ISAR0_EL1
+d578019e 200678 mrrs x30, xzr, ID_MMFR0_EL1
+d578011e 200478 mrrs x30, xzr, ID_PFR0_EL1
+d57c503e 3140f8 mrrs x30, xzr, IFSR32_EL2
+d578c11e 230478 mrrs x30, xzr, ISR_EL1
+d578a47e 2291f8 mrrs x30, xzr, LORC_EL1
+d578a43e 2290f8 mrrs x30, xzr, LOREA_EL1
+d578a4fe 2293f8 mrrs x30, xzr, LORID_EL1
+d578a45e 229178 mrrs x30, xzr, LORN_EL1
+d578a41e 229078 mrrs x30, xzr, LORSA_EL1
+d578a23e 2288f8 mrrs x30, xzr, MAIR2_EL1
+d578a21e 228878 mrrs x30, xzr, MAIR_EL1
+d570021e 878 mrrs x30, xzr, MDCCINT_EL1
+d573011e c0478 mrrs x30, xzr, MDCCSR_EL0
+d57c113e 3044f8 mrrs x30, xzr, MDCR_EL2
+d570101e 4078 mrrs x30, xzr, MDRAR_EL1
+d570025e 978 mrrs x30, xzr, MDSCR_EL1
+d570045e 1178 mrrs x30, xzr, MDSELR_EL1
+d57ca8fe 32a3f8 mrrs x30, xzr, MECIDR_EL2
+d57ca83e 32a0f8 mrrs x30, xzr, MECID_A0_EL2
+d57ca81e 32a078 mrrs x30, xzr, MECID_P0_EL2
+d57eaa3e 3aa8f8 mrrs x30, xzr, MECID_RL_A_EL3
+d57e60be 3982f8 mrrs x30, xzr, MFAR_EL3
+d578001e 200078 mrrs x30, xzr, MIDR_EL1
+d578a51e 229478 mrrs x30, xzr, MPAM1_EL1
+d57ca41e 329078 mrrs x30, xzr, MPAMHCR_EL2
+d578a49e 229278 mrrs x30, xzr, MPAMIDR_EL1
+d578a57e 2295f8 mrrs x30, xzr, MPAMSM_EL1
+d57ca61e 329878 mrrs x30, xzr, MPAMVPM0_EL2
+d57ca43e 3290f8 mrrs x30, xzr, MPAMVPMV_EL2
+d57800be 2002f8 mrrs x30, xzr, MPIDR_EL1
+d578009e 200278 mrrs x30, xzr, MPUIR_EL1
+d578031e 200c78 mrrs x30, xzr, MVFR0_EL1
+d57b421e 2d0878 mrrs x30, xzr, NZCV
+d570139e 4e78 mrrs x30, xzr, OSDLR_EL1
+d570005e 178 mrrs x30, xzr, OSDTRRX_EL1
+d570035e d78 mrrs x30, xzr, OSDTRTX_EL1
+d570065e 1978 mrrs x30, xzr, OSECCR_EL1
+d570119e 4678 mrrs x30, xzr, OSLSR_EL1
+d578427e 2109f8 mrrs x30, xzr, PAN
+d578741e 21d078 mrrs x30, xzr, PAR_EL1
+d57860be 2182f8 mrrs x30, xzr, PFAR_EL1
+d578a25e 228978 mrrs x30, xzr, PIRE0_EL1
+d578a27e 2289f8 mrrs x30, xzr, PIR_EL1
+d578433e 210cf8 mrrs x30, xzr, PM
+d5789afe 226bf8 mrrs x30, xzr, PMBIDR_EL1
+d5789a1e 226878 mrrs x30, xzr, PMBLIMITR_EL1
+d5789a3e 2268f8 mrrs x30, xzr, PMBPTR_EL1
+d5789a7e 2269f8 mrrs x30, xzr, PMBSR_EL1
+d57beffe 2fbff8 mrrs x30, xzr, PMCCFILTR_EL0
+d57b9d1e 2e7478 mrrs x30, xzr, PMCCNTR_EL0
+d570ebfe 3aff8 mrrs x30, xzr, PMCCNTSVR_EL1
+d57b9cde 2e7378 mrrs x30, xzr, PMCEID0_EL0
+d57b9c5e 2e7178 mrrs x30, xzr, PMCNTENCLR_EL0
+d57b9c3e 2e70f8 mrrs x30, xzr, PMCNTENSET_EL0
+d57b9c1e 2e7078 mrrs x30, xzr, PMCR_EL0
+d5789ebe 227af8 mrrs x30, xzr, PMECR_EL1
+d57be81e 2fa078 mrrs x30, xzr, PMEVCNTR0_EL0
+d570e81e 3a078 mrrs x30, xzr, PMEVCNTSVR0_EL1
+d57bec1e 2fb078 mrrs x30, xzr, PMEVTYPER0_EL0
+d5789efe 227bf8 mrrs x30, xzr, PMIAR_EL1
+d57b961e 2e5878 mrrs x30, xzr, PMICFILTR_EL0
+d57b941e 2e5078 mrrs x30, xzr, PMICNTR_EL0
+d570ec1e 3b078 mrrs x30, xzr, PMICNTSVR_EL1
+d5789e5e 227978 mrrs x30, xzr, PMINTENCLR_EL1
+d5789e3e 2278f8 mrrs x30, xzr, PMINTENSET_EL1
+d5789ede 227b78 mrrs x30, xzr, PMMIR_EL1
+d57b9c7e 2e71f8 mrrs x30, xzr, PMOVSCLR_EL0
+d57b9e7e 2e79f8 mrrs x30, xzr, PMOVSSET_EL0
+d578991e 226478 mrrs x30, xzr, PMSCR_EL1
+d5789a9e 226a78 mrrs x30, xzr, PMSDSFR_EL1
+d57b9cbe 2e72f8 mrrs x30, xzr, PMSELR_EL0
+d57899be 2266f8 mrrs x30, xzr, PMSEVFR_EL1
+d578999e 226678 mrrs x30, xzr, PMSFCR_EL1
+d578995e 226578 mrrs x30, xzr, PMSICR_EL1
+d57899fe 2267f8 mrrs x30, xzr, PMSIDR_EL1
+d578997e 2265f8 mrrs x30, xzr, PMSIRR_EL1
+d57899de 226778 mrrs x30, xzr, PMSLATFR_EL1
+d578993e 2264f8 mrrs x30, xzr, PMSNEVFR_EL1
+d5789d7e 2275f8 mrrs x30, xzr, PMSSCR_EL1
+d5789e9e 227a78 mrrs x30, xzr, PMUACR_EL1
+d57b9e1e 2e7878 mrrs x30, xzr, PMUSERENR_EL0
+d57b9d5e 2e7578 mrrs x30, xzr, PMXEVCNTR_EL0
+d57b9d3e 2e74f8 mrrs x30, xzr, PMXEVTYPER_EL0
+d578a29e 228a78 mrrs x30, xzr, POR_EL1
+d578689e 21a278 mrrs x30, xzr, PRBAR1_EL1
+d578681e 21a078 mrrs x30, xzr, PRBAR_EL1
+d578613e 2184f8 mrrs x30, xzr, PRENR_EL1
+d57868be 21a2f8 mrrs x30, xzr, PRLAR1_EL1
+d578683e 21a0f8 mrrs x30, xzr, PRLAR_EL1
+d578623e 2188f8 mrrs x30, xzr, PRSELR_EL1
+d578d0de 234378 mrrs x30, xzr, RCWMASK_EL1
+d578d07e 2341f8 mrrs x30, xzr, RCWSMASK_EL1
+d57800de 200378 mrrs x30, xzr, REVIDR_EL1
+d57810be 2042f8 mrrs x30, xzr, RGSR_EL1
+d578c05e 230178 mrrs x30, xzr, RMR_EL1
+d57b241e 2c9078 mrrs x30, xzr, RNDR
+d57b243e 2c90f8 mrrs x30, xzr, RNDRRS
+d578c03e 2300f8 mrrs x30, xzr, RVBAR_EL1
+d57ca2be 328af8 mrrs x30, xzr, S2PIR_EL2
+d578a2be 228af8 mrrs x30, xzr, S2POR_EL1
+d570001e 78 mrrs x30, xzr, S2_0_C0_C0_0
+d57e111e 384478 mrrs x30, xzr, SCR_EL3
+d578107e 2041f8 mrrs x30, xzr, SCTLR2_EL1
+d578101e 204078 mrrs x30, xzr, SCTLR_EL1
+d578d0fe 2343f8 mrrs x30, xzr, SCXTNUM_EL1
+d57c133e 304cf8 mrrs x30, xzr, SDER32_EL2
+d57812de 204b78 mrrs x30, xzr, SMCR_EL1
+d57900de 240378 mrrs x30, xzr, SMIDR_EL1
+d57c12be 304af8 mrrs x30, xzr, SMPRIMAP_EL2
+d578129e 204a78 mrrs x30, xzr, SMPRI_EL1
+d5709d7e 275f8 mrrs x30, xzr, SPMACCESSR_EL1
+d5709dfe 277f8 mrrs x30, xzr, SPMCFGR_EL1
+d5709d1e 27478 mrrs x30, xzr, SPMCGCR0_EL1
+d5739c5e e7178 mrrs x30, xzr, SPMCNTENCLR_EL0
+d5739c3e e70f8 mrrs x30, xzr, SPMCNTENSET_EL0
+d5739c1e e7078 mrrs x30, xzr, SPMCR_EL0
+d5709dde 27778 mrrs x30, xzr, SPMDEVAFF_EL1
+d5709dbe 276f8 mrrs x30, xzr, SPMDEVARCH_EL1
+d573e01e f8078 mrrs x30, xzr, SPMEVCNTR0_EL0
+d573e61e f9878 mrrs x30, xzr, SPMEVFILT2R0_EL0
+d573e41e f9078 mrrs x30, xzr, SPMEVFILTR0_EL0
+d573e21e f8878 mrrs x30, xzr, SPMEVTYPER0_EL0
+d5709d9e 27678 mrrs x30, xzr, SPMIIDR_EL1
+d5709e5e 27978 mrrs x30, xzr, SPMINTENCLR_EL1
+d5709e3e 278f8 mrrs x30, xzr, SPMINTENSET_EL1
+d5739c7e e71f8 mrrs x30, xzr, SPMOVSCLR_EL0
+d5739e7e e79f8 mrrs x30, xzr, SPMOVSSET_EL0
+d5769efe 1a7bf8 mrrs x30, xzr, SPMROOTCR_EL3
+d5779efe 1e7bf8 mrrs x30, xzr, SPMSCR_EL1
+d5739cbe e72f8 mrrs x30, xzr, SPMSELR_EL0
+d578401e 210078 mrrs x30, xzr, SPSR_EL1
+d57c433e 310cf8 mrrs x30, xzr, SPSR_abt
+d57c437e 310df8 mrrs x30, xzr, SPSR_fiq
+d57c431e 310c78 mrrs x30, xzr, SPSR_irq
+d57c435e 310d78 mrrs x30, xzr, SPSR_und
+d578421e 210878 mrrs x30, xzr, SPSel
+d578411e 210478 mrrs x30, xzr, SP_EL0
+d57b42de 2d0b78 mrrs x30, xzr, SSBS
+d57b425e 2d0978 mrrs x30, xzr, SVCR
+d57b42fe 2d0bf8 mrrs x30, xzr, TCO
+d578207e 2081f8 mrrs x30, xzr, TCR2_EL1
+d578205e 208178 mrrs x30, xzr, TCR_EL1
+d572001e 80078 mrrs x30, xzr, TEECR32_EL1
+d572101e 84078 mrrs x30, xzr, TEEHBR32_EL1
+d578563e 2158f8 mrrs x30, xzr, TFSRE0_EL1
+d578561e 215878 mrrs x30, xzr, TFSR_EL1
+d57bd0be 2f42f8 mrrs x30, xzr, TPIDR2_EL0
+d57bd07e 2f41f8 mrrs x30, xzr, TPIDRRO_EL0
+d578d09e 234278 mrrs x30, xzr, TPIDR_EL1
+d5789b5e 226d78 mrrs x30, xzr, TRBBASER_EL1
+d5789bfe 226ff8 mrrs x30, xzr, TRBIDR_EL1
+d5789b1e 226c78 mrrs x30, xzr, TRBLIMITR_EL1
+d5789b9e 226e78 mrrs x30, xzr, TRBMAR_EL1
+d5789b3e 226cf8 mrrs x30, xzr, TRBPTR_EL1
+d5789b7e 226df8 mrrs x30, xzr, TRBSR_EL1
+d5789bde 226f78 mrrs x30, xzr, TRBTRG_EL1
+d571205e 48178 mrrs x30, xzr, TRCACATR0
+d571201e 48078 mrrs x30, xzr, TRCACVR0
+d5717ede 5fb78 mrrs x30, xzr, TRCAUTHSTATUS
+d571061e 41878 mrrs x30, xzr, TRCAUXCTLR
+d5710f1e 43c78 mrrs x30, xzr, TRCBBCTLR
+d5710e1e 43878 mrrs x30, xzr, TRCCCCTLR
+d571305e 4c178 mrrs x30, xzr, TRCCIDCCTLR0
+d571301e 4c078 mrrs x30, xzr, TRCCIDCVR0
+d5717cfe 5f3f8 mrrs x30, xzr, TRCCIDR0
+d57179de 5e778 mrrs x30, xzr, TRCCLAIMCLR
+d57178de 5e378 mrrs x30, xzr, TRCCLAIMSET
+d57104be 412f8 mrrs x30, xzr, TRCCNTCTLR0
+d57100be 402f8 mrrs x30, xzr, TRCCNTRLDVR0
+d57108be 422f8 mrrs x30, xzr, TRCCNTVR0
+d571041e 41078 mrrs x30, xzr, TRCCONFIGR
+d5717ade 5eb78 mrrs x30, xzr, TRCDEVAFF0
+d5717fde 5ff78 mrrs x30, xzr, TRCDEVARCH
+d57172fe 5cbf8 mrrs x30, xzr, TRCDEVID
+d57173fe 5cff8 mrrs x30, xzr, TRCDEVTYPE
+d57120de 48378 mrrs x30, xzr, TRCDVCMR0
+d571209e 48278 mrrs x30, xzr, TRCDVCVR0
+d571081e 42078 mrrs x30, xzr, TRCEVENTCTL0R
+d571089e 42278 mrrs x30, xzr, TRCEXTINSELR
+d571099e 42678 mrrs x30, xzr, TRCEXTINSELR1
+d57100de 40378 mrrs x30, xzr, TRCIDR8
+d57100fe 403f8 mrrs x30, xzr, TRCIMSPEC0
+d571709e 5c278 mrrs x30, xzr, TRCITCTRL
+d578127e 2049f8 mrrs x30, xzr, TRCITECR_EL1
+d571023e 408f8 mrrs x30, xzr, TRCITEEDCR
+d5717dde 5f778 mrrs x30, xzr, TRCLSR
+d571119e 44678 mrrs x30, xzr, TRCOSLSR
+d571149e 45278 mrrs x30, xzr, TRCPDCR
+d571159e 45678 mrrs x30, xzr, TRCPDSR
+d57174fe 5d3f8 mrrs x30, xzr, TRCPIDR4
+d571011e 40478 mrrs x30, xzr, TRCPRGCTLR
+d571021e 40878 mrrs x30, xzr, TRCPROCSELR
+d571013e 404f8 mrrs x30, xzr, TRCQCTLR
+d571103e 440f8 mrrs x30, xzr, TRCRSCTLR16
+d5710a1e 42878 mrrs x30, xzr, TRCRSR
+d571009e 40278 mrrs x30, xzr, TRCSEQEVR0
+d571069e 41a78 mrrs x30, xzr, TRCSEQRSTEVR
+d571079e 41e78 mrrs x30, xzr, TRCSEQSTR
+d571105e 44178 mrrs x30, xzr, TRCSSCCR0
+d571185e 46178 mrrs x30, xzr, TRCSSCSR0
+d571107e 441f8 mrrs x30, xzr, TRCSSPCICR0
+d5710b1e 42c78 mrrs x30, xzr, TRCSTALLCTLR
+d571031e 40c78 mrrs x30, xzr, TRCSTATR
+d5710d1e 43478 mrrs x30, xzr, TRCSYNCPR
+d571003e 400f8 mrrs x30, xzr, TRCTRACEIDR
+d5710c1e 43078 mrrs x30, xzr, TRCTSCTLR
+d5710a5e 42978 mrrs x30, xzr, TRCVDARCCTLR
+d571085e 42178 mrrs x30, xzr, TRCVDCTLR
+d571095e 42578 mrrs x30, xzr, TRCVDSACCTLR
+d571005e 40178 mrrs x30, xzr, TRCVICTLR
+d571015e 40578 mrrs x30, xzr, TRCVIIECTLR
+d571035e 40d78 mrrs x30, xzr, TRCVIPCSSCTLR
+d571025e 40978 mrrs x30, xzr, TRCVISSCTLR
+d571325e 4c978 mrrs x30, xzr, TRCVMIDCCTLR0
+d571303e 4c0f8 mrrs x30, xzr, TRCVMIDCVR0
+d578123e 2048f8 mrrs x30, xzr, TRFCR_EL1
+d578201e 208078 mrrs x30, xzr, TTBR0_EL1
+d578429e 210a78 mrrs x30, xzr, UAO
+d578c01e 230078 mrrs x30, xzr, VBAR_EL1
+d57cc13e 3304f8 mrrs x30, xzr, VDISR_EL2
+d57ca93e 32a4f8 mrrs x30, xzr, VMECID_A_EL2
+d57ca91e 32a478 mrrs x30, xzr, VMECID_P_EL2
+d57c00be 3002f8 mrrs x30, xzr, VMPIDR_EL2
+d57c221e 308878 mrrs x30, xzr, VNCR_EL2
+d57c001e 300078 mrrs x30, xzr, VPIDR_EL2
+d57c527e 3149f8 mrrs x30, xzr, VSESR_EL2
+d57c265e 309978 mrrs x30, xzr, VSTCR_EL2
+d57c261e 309878 mrrs x30, xzr, VSTTBR_EL2
+d57c215e 308578 mrrs x30, xzr, VTCR_EL2
+d57c211e 308478 mrrs x30, xzr, VTTBR_EL2
+d578121e 204878 mrrs x30, xzr, ZCR_EL1
+d538d0a0 234280 mrs x0, ACCDATA_EL1
+d5381020 204080 mrs x0, ACTLR_EL1
+d5385100 214400 mrs x0, AFSR0_EL1
+d53900e0 240380 mrs x0, AIDR_EL1
+d5384300 210c00 mrs x0, ALLINT
+d538a320 228c80 mrs x0, AMAIR2_EL1
+d538a300 228c00 mrs x0, AMAIR_EL1
+d53bd220 2f4880 mrs x0, AMCFGR_EL0
+d53bd2c0 2f4b00 mrs x0, AMCG1IDR_EL0
+d53bd240 2f4900 mrs x0, AMCGCR_EL0
+d53bd280 2f4a00 mrs x0, AMCNTENCLR0_EL0
+d53bd2a0 2f4a80 mrs x0, AMCNTENSET0_EL0
+d53bd200 2f4800 mrs x0, AMCR_EL0
+d53bd400 2f5000 mrs x0, AMEVCNTR00_EL0
+d53cd800 336000 mrs x0, AMEVCNTVOFF00_EL2
+d53bd600 2f5800 mrs x0, AMEVTYPER00_EL0
+d53bd260 2f4980 mrs x0, AMUSERENR_EL0
+d5382220 208880 mrs x0, APDAKeyHi_EL1
+d5382200 208800 mrs x0, APDAKeyLo_EL1
+d5382260 208980 mrs x0, APDBKeyHi_EL1
+d5382240 208900 mrs x0, APDBKeyLo_EL1
+d5382320 208c80 mrs x0, APGAKeyHi_EL1
+d5382300 208c00 mrs x0, APGAKeyLo_EL1
+d5382120 208480 mrs x0, APIAKeyHi_EL1
+d5382100 208400 mrs x0, APIAKeyLo_EL1
+d5382160 208580 mrs x0, APIBKeyHi_EL1
+d5382140 208500 mrs x0, APIBKeyLo_EL1
+d5319000 64000 mrs x0, BRBCR_EL1
+d5319020 64080 mrs x0, BRBFCR_EL1
+d5319200 64800 mrs x0, BRBIDR0_EL1
+d5318000 60000 mrs x0, BRBINF0_EL1
+d5319100 64400 mrs x0, BRBINFINJ_EL1
+d5318020 60080 mrs x0, BRBSRC0_EL1
+d5319120 64480 mrs x0, BRBSRCINJ_EL1
+d5318040 60100 mrs x0, BRBTGT0_EL1
+d5319140 64500 mrs x0, BRBTGTINJ_EL1
+d5319040 64100 mrs x0, BRBTS_EL1
+d5390040 240100 mrs x0, CCSIDR2_EL1
+d5390000 240000 mrs x0, CCSIDR_EL1
+d5390020 240080 mrs x0, CLIDR_EL1
+d53be000 2f8000 mrs x0, CNTFRQ_EL0
+d53ce100 338400 mrs x0, CNTHCTL_EL2
+d53ce520 339480 mrs x0, CNTHPS_CTL_EL2
+d53ce540 339500 mrs x0, CNTHPS_CVAL_EL2
+d53ce500 339400 mrs x0, CNTHPS_TVAL_EL2
+d53ce220 338880 mrs x0, CNTHP_CTL_EL2
+d53ce240 338900 mrs x0, CNTHP_CVAL_EL2
+d53ce200 338800 mrs x0, CNTHP_TVAL_EL2
+d53ce420 339080 mrs x0, CNTHVS_CTL_EL2
+d53ce440 339100 mrs x0, CNTHVS_CVAL_EL2
+d53ce400 339000 mrs x0, CNTHVS_TVAL_EL2
+d53ce320 338c80 mrs x0, CNTHV_CTL_EL2
+d53ce340 338d00 mrs x0, CNTHV_CVAL_EL2
+d53ce300 338c00 mrs x0, CNTHV_TVAL_EL2
+d53ce0a0 338280 mrs x0, CNTISCALE_EL2
+d538e100 238400 mrs x0, CNTKCTL_EL1
+d53be0a0 2f8280 mrs x0, CNTPCTSS_EL0
+d53be020 2f8080 mrs x0, CNTPCT_EL0
+d53ce0c0 338300 mrs x0, CNTPOFF_EL2
+d53fe220 3f8880 mrs x0, CNTPS_CTL_EL1
+d53fe240 3f8900 mrs x0, CNTPS_CVAL_EL1
+d53fe200 3f8800 mrs x0, CNTPS_TVAL_EL1
+d53be220 2f8880 mrs x0, CNTP_CTL_EL0
+d53be240 2f8900 mrs x0, CNTP_CVAL_EL0
+d53be200 2f8800 mrs x0, CNTP_TVAL_EL0
+d53ce080 338200 mrs x0, CNTSCALE_EL2
+d53be0c0 2f8300 mrs x0, CNTVCTSS_EL0
+d53be040 2f8100 mrs x0, CNTVCT_EL0
+d53ce0e0 338380 mrs x0, CNTVFRQ_EL2
+d53ce060 338180 mrs x0, CNTVOFF_EL2
+d53be320 2f8c80 mrs x0, CNTV_CTL_EL0
+d53be340 2f8d00 mrs x0, CNTV_CVAL_EL0
+d53be300 2f8c00 mrs x0, CNTV_TVAL_EL0
+d538d020 234080 mrs x0, CONTEXTIDR_EL1
+d5381040 204100 mrs x0, CPACR_EL1
+d53ff200 3fc800 mrs x0, CPM_IOACC_CTL_EL3
+d53c1140 304500 mrs x0, CPTR_EL2
+d53a0000 280000 mrs x0, CSSELR_EL1
+d53b0020 2c0080 mrs x0, CTR_EL0
+d5384240 210900 mrs x0, CurrentEL
+d53c3000 30c000 mrs x0, DACR32_EL2
+d53b4220 2d0880 mrs x0, DAIF
+d5307ec0 1fb00 mrs x0, DBGAUTHSTATUS_EL1
+d53000a0 280 mrs x0, DBGBCR0_EL1
+d5300080 200 mrs x0, DBGBVR0_EL1
+d53079c0 1e700 mrs x0, DBGCLAIMCLR_EL1
+d53078c0 1e300 mrs x0, DBGCLAIMSET_EL1
+d5330500 c1400 mrs x0, DBGDTRRX_EL0
+d5330400 c1000 mrs x0, DBGDTR_EL0
+d5301480 5200 mrs x0, DBGPRCR_EL1
+d5340700 101c00 mrs x0, DBGVCR32_EL2
+d53000e0 380 mrs x0, DBGWCR0_EL1
+d53000c0 300 mrs x0, DBGWVR0_EL1
+d53b00e0 2c0380 mrs x0, DCZID_EL0
+d538c120 230480 mrs x0, DISR_EL1
+d53b42a0 2d0a80 mrs x0, DIT
+d53b4520 2d1480 mrs x0, DLR_EL0
+d53b4500 2d1400 mrs x0, DSPSR_EL0
+d5384020 210080 mrs x0, ELR_EL1
+d5385300 214c00 mrs x0, ERRIDR_EL1
+d5385320 214c80 mrs x0, ERRSELR_EL1
+d5385460 215180 mrs x0, ERXADDR_EL1
+d5385420 215080 mrs x0, ERXCTLR_EL1
+d5385400 215000 mrs x0, ERXFR_EL1
+d5385340 214d00 mrs x0, ERXGSR_EL1
+d5385500 215400 mrs x0, ERXMISC0_EL1
+d53854c0 215300 mrs x0, ERXPFGCDN_EL1
+d53854a0 215280 mrs x0, ERXPFGCTL_EL1
+d5385480 215200 mrs x0, ERXPFGF_EL1
+d5385440 215100 mrs x0, ERXSTATUS_EL1
+d5385200 214800 mrs x0, ESR_EL1
+d5386000 218000 mrs x0, FAR_EL1
+d53b4400 2d1000 mrs x0, FPCR
+d53c5300 314c00 mrs x0, FPEXC32_EL2
+d53b4420 2d1080 mrs x0, FPSR
+d53810c0 204300 mrs x0, GCR_EL1
+d5382540 209500 mrs x0, GCSCRE0_EL1
+d5382500 209400 mrs x0, GCSCR_EL1
+d5382520 209480 mrs x0, GCSPR_EL1
+d5390080 240200 mrs x0, GMID_EL1
+d53e21c0 388700 mrs x0, GPCCR_EL3
+d53e2180 388600 mrs x0, GPTBR_EL3
+d53c11e0 304780 mrs x0, HACR_EL2
+d53c31c0 30c700 mrs x0, HAFGRTR_EL2
+d53c1240 304900 mrs x0, HCRX_EL2
+d53c1100 304400 mrs x0, HCR_EL2
+d53c3100 30c400 mrs x0, HDFGRTR2_EL2
+d53c3180 30c600 mrs x0, HDFGRTR_EL2
+d53c3120 30c480 mrs x0, HDFGWTR2_EL2
+d53c31a0 30c680 mrs x0, HDFGWTR_EL2
+d53c31e0 30c780 mrs x0, HFGITR2_EL2
+d53c11c0 304700 mrs x0, HFGITR_EL2
+d53c3140 30c500 mrs x0, HFGRTR2_EL2
+d53c1180 304600 mrs x0, HFGRTR_EL2
+d53c3160 30c580 mrs x0, HFGWTR2_EL2
+d53c11a0 304680 mrs x0, HFGWTR_EL2
+d53c6080 318200 mrs x0, HPFAR_EL2
+d53c1160 304580 mrs x0, HSTR_EL2
+d538c880 232200 mrs x0, ICC_AP0R0_EL1
+d538c860 232180 mrs x0, ICC_BPR0_EL1
+d538cc80 233200 mrs x0, ICC_CTLR_EL1
+d538c840 232100 mrs x0, ICC_HPPIR0_EL1
+d538c800 232000 mrs x0, ICC_IAR0_EL1
+d538ccc0 233300 mrs x0, ICC_IGRPEN0_EL1
+d538c9a0 232680 mrs x0, ICC_NMIAR1_EL1
+d5384600 211800 mrs x0, ICC_PMR_EL1
+d538cb60 232d80 mrs x0, ICC_RPR_EL1
+d538cca0 233280 mrs x0, ICC_SRE_EL1
+d53cc800 332000 mrs x0, ICH_AP0R0_EL2
+d53ccb60 332d80 mrs x0, ICH_EISR_EL2
+d53ccba0 332e80 mrs x0, ICH_ELRSR_EL2
+d53ccb00 332c00 mrs x0, ICH_HCR_EL2
+d53ccc00 333000 mrs x0, ICH_LR0_EL2
+d53ccb40 332d00 mrs x0, ICH_MISR_EL2
+d53ccbe0 332f80 mrs x0, ICH_VMCR_EL2
+d53ccb20 332c80 mrs x0, ICH_VTR_EL2
+d5380600 201800 mrs x0, ID_AA64ISAR0_EL1
+d5380700 201c00 mrs x0, ID_AA64MMFR0_EL1
+d5380400 201000 mrs x0, ID_AA64PFR0_EL1
+d5380500 201400 mrs x0, ID_AA64DFR0_EL1
+d53804a0 201280 mrs x0, ID_AA64SMFR0_EL1
+d5380480 201200 mrs x0, ID_AA64ZFR0_EL1
+d5380160 200580 mrs x0, ID_AFR0_EL1
+d5380140 200500 mrs x0, ID_DFR0_EL1
+d5380200 200800 mrs x0, ID_ISAR0_EL1
+d5380180 200600 mrs x0, ID_MMFR0_EL1
+d5380100 200400 mrs x0, ID_PFR0_EL1
+d53c5020 314080 mrs x0, IFSR32_EL2
+d538c100 230400 mrs x0, ISR_EL1
+d538a460 229180 mrs x0, LORC_EL1
+d538a420 229080 mrs x0, LOREA_EL1
+d538a4e0 229380 mrs x0, LORID_EL1
+d538a440 229100 mrs x0, LORN_EL1
+d538a400 229000 mrs x0, LORSA_EL1
+d538a220 228880 mrs x0, MAIR2_EL1
+d538a200 228800 mrs x0, MAIR_EL1
+d5300200 800 mrs x0, MDCCINT_EL1
+d5330100 c0400 mrs x0, MDCCSR_EL0
+d53c1120 304480 mrs x0, MDCR_EL2
+d5301000 4000 mrs x0, MDRAR_EL1
+d5300240 900 mrs x0, MDSCR_EL1
+d5300440 1100 mrs x0, MDSELR_EL1
+d53ca8e0 32a380 mrs x0, MECIDR_EL2
+d53ca820 32a080 mrs x0, MECID_A0_EL2
+d53ca800 32a000 mrs x0, MECID_P0_EL2
+d53eaa20 3aa880 mrs x0, MECID_RL_A_EL3
+d53e60a0 398280 mrs x0, MFAR_EL3
+d5380000 200000 mrs x0, MIDR_EL1
+d538a500 229400 mrs x0, MPAM1_EL1
+d53ca400 329000 mrs x0, MPAMHCR_EL2
+d538a480 229200 mrs x0, MPAMIDR_EL1
+d538a560 229580 mrs x0, MPAMSM_EL1
+d53ca600 329800 mrs x0, MPAMVPM0_EL2
+d53ca420 329080 mrs x0, MPAMVPMV_EL2
+d53800a0 200280 mrs x0, MPIDR_EL1
+d5380080 200200 mrs x0, MPUIR_EL1
+d5380300 200c00 mrs x0, MVFR0_EL1
+d53b4200 2d0800 mrs x0, NZCV
+d5301380 4e00 mrs x0, OSDLR_EL1
+d5300040 100 mrs x0, OSDTRRX_EL1
+d5300340 d00 mrs x0, OSDTRTX_EL1
+d5300640 1900 mrs x0, OSECCR_EL1
+d5301180 4600 mrs x0, OSLSR_EL1
+d5384260 210980 mrs x0, PAN
+d5387400 21d000 mrs x0, PAR_EL1
+d53860a0 218280 mrs x0, PFAR_EL1
+d538a240 228900 mrs x0, PIRE0_EL1
+d538a260 228980 mrs x0, PIR_EL1
+d5384320 210c80 mrs x0, PM
+d5389ae0 226b80 mrs x0, PMBIDR_EL1
+d5389a00 226800 mrs x0, PMBLIMITR_EL1
+d5389a20 226880 mrs x0, PMBPTR_EL1
+d5389a60 226980 mrs x0, PMBSR_EL1
+d53befe0 2fbf80 mrs x0, PMCCFILTR_EL0
+d53b9d00 2e7400 mrs x0, PMCCNTR_EL0
+d530ebe0 3af80 mrs x0, PMCCNTSVR_EL1
+d53b9cc0 2e7300 mrs x0, PMCEID0_EL0
+d53b9c40 2e7100 mrs x0, PMCNTENCLR_EL0
+d53b9c20 2e7080 mrs x0, PMCNTENSET_EL0
+d53b9c00 2e7000 mrs x0, PMCR_EL0
+d5389ea0 227a80 mrs x0, PMECR_EL1
+d53be800 2fa000 mrs x0, PMEVCNTR0_EL0
+d530e800 3a000 mrs x0, PMEVCNTSVR0_EL1
+d53bec00 2fb000 mrs x0, PMEVTYPER0_EL0
+d5389ee0 227b80 mrs x0, PMIAR_EL1
+d53b9600 2e5800 mrs x0, PMICFILTR_EL0
+d53b9400 2e5000 mrs x0, PMICNTR_EL0
+d530ec00 3b000 mrs x0, PMICNTSVR_EL1
+d5389e40 227900 mrs x0, PMINTENCLR_EL1
+d5389e20 227880 mrs x0, PMINTENSET_EL1
+d5389ec0 227b00 mrs x0, PMMIR_EL1
+d53b9c60 2e7180 mrs x0, PMOVSCLR_EL0
+d53b9e60 2e7980 mrs x0, PMOVSSET_EL0
+d5389900 226400 mrs x0, PMSCR_EL1
+d5389a80 226a00 mrs x0, PMSDSFR_EL1
+d53b9ca0 2e7280 mrs x0, PMSELR_EL0
+d53899a0 226680 mrs x0, PMSEVFR_EL1
+d5389980 226600 mrs x0, PMSFCR_EL1
+d5389940 226500 mrs x0, PMSICR_EL1
+d53899e0 226780 mrs x0, PMSIDR_EL1
+d5389960 226580 mrs x0, PMSIRR_EL1
+d53899c0 226700 mrs x0, PMSLATFR_EL1
+d5389920 226480 mrs x0, PMSNEVFR_EL1
+d5389d60 227580 mrs x0, PMSSCR_EL1
+d5389e80 227a00 mrs x0, PMUACR_EL1
+d53b9e00 2e7800 mrs x0, PMUSERENR_EL0
+d53b9d40 2e7500 mrs x0, PMXEVCNTR_EL0
+d53b9d20 2e7480 mrs x0, PMXEVTYPER_EL0
+d538a280 228a00 mrs x0, POR_EL1
+d5386880 21a200 mrs x0, PRBAR1_EL1
+d5386800 21a000 mrs x0, PRBAR_EL1
+d5386120 218480 mrs x0, PRENR_EL1
+d53868a0 21a280 mrs x0, PRLAR1_EL1
+d5386820 21a080 mrs x0, PRLAR_EL1
+d5386220 218880 mrs x0, PRSELR_EL1
+d538d0c0 234300 mrs x0, RCWMASK_EL1
+d538d060 234180 mrs x0, RCWSMASK_EL1
+d53800c0 200300 mrs x0, REVIDR_EL1
+d53810a0 204280 mrs x0, RGSR_EL1
+d538c040 230100 mrs x0, RMR_EL1
+d53b2400 2c9000 mrs x0, RNDR
+d53b2420 2c9080 mrs x0, RNDRRS
+d538c020 230080 mrs x0, RVBAR_EL1
+d53ca2a0 328a80 mrs x0, S2PIR_EL2
+d538a2a0 228a80 mrs x0, S2POR_EL1
+d5300000 0 mrs x0, S2_0_C0_C0_0
+d53e1100 384400 mrs x0, SCR_EL3
+d5381060 204180 mrs x0, SCTLR2_EL1
+d5381000 204000 mrs x0, SCTLR_EL1
+d538d0e0 234380 mrs x0, SCXTNUM_EL1
+d53c1320 304c80 mrs x0, SDER32_EL2
+d53812c0 204b00 mrs x0, SMCR_EL1
+d53900c0 240300 mrs x0, SMIDR_EL1
+d53c12a0 304a80 mrs x0, SMPRIMAP_EL2
+d5381280 204a00 mrs x0, SMPRI_EL1
+d5309d60 27580 mrs x0, SPMACCESSR_EL1
+d5309de0 27780 mrs x0, SPMCFGR_EL1
+d5309d00 27400 mrs x0, SPMCGCR0_EL1
+d5339c40 e7100 mrs x0, SPMCNTENCLR_EL0
+d5339c20 e7080 mrs x0, SPMCNTENSET_EL0
+d5339c00 e7000 mrs x0, SPMCR_EL0
+d5309dc0 27700 mrs x0, SPMDEVAFF_EL1
+d5309da0 27680 mrs x0, SPMDEVARCH_EL1
+d533e000 f8000 mrs x0, SPMEVCNTR0_EL0
+d533e600 f9800 mrs x0, SPMEVFILT2R0_EL0
+d533e400 f9000 mrs x0, SPMEVFILTR0_EL0
+d533e200 f8800 mrs x0, SPMEVTYPER0_EL0
+d5309d80 27600 mrs x0, SPMIIDR_EL1
+d5309e40 27900 mrs x0, SPMINTENCLR_EL1
+d5309e20 27880 mrs x0, SPMINTENSET_EL1
+d5339c60 e7180 mrs x0, SPMOVSCLR_EL0
+d5339e60 e7980 mrs x0, SPMOVSSET_EL0
+d5369ee0 1a7b80 mrs x0, SPMROOTCR_EL3
+d5379ee0 1e7b80 mrs x0, SPMSCR_EL1
+d5339ca0 e7280 mrs x0, SPMSELR_EL0
+d5384000 210000 mrs x0, SPSR_EL1
+d53c4320 310c80 mrs x0, SPSR_abt
+d53c4360 310d80 mrs x0, SPSR_fiq
+d53c4300 310c00 mrs x0, SPSR_irq
+d53c4340 310d00 mrs x0, SPSR_und
+d5384200 210800 mrs x0, SPSel
+d5384100 210400 mrs x0, SP_EL0
+d53b42c0 2d0b00 mrs x0, SSBS
+d53b4240 2d0900 mrs x0, SVCR
+d53b42e0 2d0b80 mrs x0, TCO
+d5382060 208180 mrs x0, TCR2_EL1
+d5382040 208100 mrs x0, TCR_EL1
+d5320000 80000 mrs x0, TEECR32_EL1
+d5321000 84000 mrs x0, TEEHBR32_EL1
+d5385620 215880 mrs x0, TFSRE0_EL1
+d5385600 215800 mrs x0, TFSR_EL1
+d53bd0a0 2f4280 mrs x0, TPIDR2_EL0
+d53bd060 2f4180 mrs x0, TPIDRRO_EL0
+d538d080 234200 mrs x0, TPIDR_EL1
+d5389b40 226d00 mrs x0, TRBBASER_EL1
+d5389be0 226f80 mrs x0, TRBIDR_EL1
+d5389b00 226c00 mrs x0, TRBLIMITR_EL1
+d5389b80 226e00 mrs x0, TRBMAR_EL1
+d5389b20 226c80 mrs x0, TRBPTR_EL1
+d5389b60 226d80 mrs x0, TRBSR_EL1
+d5389bc0 226f00 mrs x0, TRBTRG_EL1
+d5312040 48100 mrs x0, TRCACATR0
+d5312000 48000 mrs x0, TRCACVR0
+d5317ec0 5fb00 mrs x0, TRCAUTHSTATUS
+d5310600 41800 mrs x0, TRCAUXCTLR
+d5310f00 43c00 mrs x0, TRCBBCTLR
+d5310e00 43800 mrs x0, TRCCCCTLR
+d5313040 4c100 mrs x0, TRCCIDCCTLR0
+d5313000 4c000 mrs x0, TRCCIDCVR0
+d5317ce0 5f380 mrs x0, TRCCIDR0
+d53179c0 5e700 mrs x0, TRCCLAIMCLR
+d53178c0 5e300 mrs x0, TRCCLAIMSET
+d53104a0 41280 mrs x0, TRCCNTCTLR0
+d53100a0 40280 mrs x0, TRCCNTRLDVR0
+d53108a0 42280 mrs x0, TRCCNTVR0
+d5310400 41000 mrs x0, TRCCONFIGR
+d5317ac0 5eb00 mrs x0, TRCDEVAFF0
+d5317fc0 5ff00 mrs x0, TRCDEVARCH
+d53172e0 5cb80 mrs x0, TRCDEVID
+d53173e0 5cf80 mrs x0, TRCDEVTYPE
+d53120c0 48300 mrs x0, TRCDVCMR0
+d5312080 48200 mrs x0, TRCDVCVR0
+d5310800 42000 mrs x0, TRCEVENTCTL0R
+d5310880 42200 mrs x0, TRCEXTINSELR
+d5310980 42600 mrs x0, TRCEXTINSELR1
+d53100c0 40300 mrs x0, TRCIDR8
+d53100e0 40380 mrs x0, TRCIMSPEC0
+d5317080 5c200 mrs x0, TRCITCTRL
+d5381260 204980 mrs x0, TRCITECR_EL1
+d5310220 40880 mrs x0, TRCITEEDCR
+d5317dc0 5f700 mrs x0, TRCLSR
+d5311180 44600 mrs x0, TRCOSLSR
+d5311480 45200 mrs x0, TRCPDCR
+d5311580 45600 mrs x0, TRCPDSR
+d53174e0 5d380 mrs x0, TRCPIDR4
+d5310100 40400 mrs x0, TRCPRGCTLR
+d5310200 40800 mrs x0, TRCPROCSELR
+d5310120 40480 mrs x0, TRCQCTLR
+d5311020 44080 mrs x0, TRCRSCTLR16
+d5310a00 42800 mrs x0, TRCRSR
+d5310080 40200 mrs x0, TRCSEQEVR0
+d5310680 41a00 mrs x0, TRCSEQRSTEVR
+d5310780 41e00 mrs x0, TRCSEQSTR
+d5311040 44100 mrs x0, TRCSSCCR0
+d5311840 46100 mrs x0, TRCSSCSR0
+d5311060 44180 mrs x0, TRCSSPCICR0
+d5310b00 42c00 mrs x0, TRCSTALLCTLR
+d5310300 40c00 mrs x0, TRCSTATR
+d5310d00 43400 mrs x0, TRCSYNCPR
+d5310020 40080 mrs x0, TRCTRACEIDR
+d5310c00 43000 mrs x0, TRCTSCTLR
+d5310a40 42900 mrs x0, TRCVDARCCTLR
+d5310840 42100 mrs x0, TRCVDCTLR
+d5310940 42500 mrs x0, TRCVDSACCTLR
+d5310040 40100 mrs x0, TRCVICTLR
+d5310140 40500 mrs x0, TRCVIIECTLR
+d5310340 40d00 mrs x0, TRCVIPCSSCTLR
+d5310240 40900 mrs x0, TRCVISSCTLR
+d5313240 4c900 mrs x0, TRCVMIDCCTLR0
+d5313020 4c080 mrs x0, TRCVMIDCVR0
+d5381220 204880 mrs x0, TRFCR_EL1
+d5382000 208000 mrs x0, TTBR0_EL1
+d5384280 210a00 mrs x0, UAO
+d538c000 230000 mrs x0, VBAR_EL1
+d53cc120 330480 mrs x0, VDISR_EL2
+d53ca920 32a480 mrs x0, VMECID_A_EL2
+d53ca900 32a400 mrs x0, VMECID_P_EL2
+d53c00a0 300280 mrs x0, VMPIDR_EL2
+d53c2200 308800 mrs x0, VNCR_EL2
+d53c0000 300000 mrs x0, VPIDR_EL2
+d53c5260 314980 mrs x0, VSESR_EL2
+d53c2640 309900 mrs x0, VSTCR_EL2
+d53c2600 309800 mrs x0, VSTTBR_EL2
+d53c2140 308500 mrs x0, VTCR_EL2
+d53c2100 308400 mrs x0, VTTBR_EL2
+d5381200 204800 mrs x0, ZCR_EL1
+d538d0bf 2342fc mrs xzr, ACCDATA_EL1
+d538103f 2040fc mrs xzr, ACTLR_EL1
+d538511f 21447c mrs xzr, AFSR0_EL1
+d53900ff 2403fc mrs xzr, AIDR_EL1
+d538431f 210c7c mrs xzr, ALLINT
+d538a33f 228cfc mrs xzr, AMAIR2_EL1
+d538a31f 228c7c mrs xzr, AMAIR_EL1
+d53bd23f 2f48fc mrs xzr, AMCFGR_EL0
+d53bd2df 2f4b7c mrs xzr, AMCG1IDR_EL0
+d53bd25f 2f497c mrs xzr, AMCGCR_EL0
+d53bd29f 2f4a7c mrs xzr, AMCNTENCLR0_EL0
+d53bd2bf 2f4afc mrs xzr, AMCNTENSET0_EL0
+d53bd21f 2f487c mrs xzr, AMCR_EL0
+d53bd41f 2f507c mrs xzr, AMEVCNTR00_EL0
+d53cd81f 33607c mrs xzr, AMEVCNTVOFF00_EL2
+d53bd61f 2f587c mrs xzr, AMEVTYPER00_EL0
+d53bd27f 2f49fc mrs xzr, AMUSERENR_EL0
+d538223f 2088fc mrs xzr, APDAKeyHi_EL1
+d538221f 20887c mrs xzr, APDAKeyLo_EL1
+d538227f 2089fc mrs xzr, APDBKeyHi_EL1
+d538225f 20897c mrs xzr, APDBKeyLo_EL1
+d538233f 208cfc mrs xzr, APGAKeyHi_EL1
+d538231f 208c7c mrs xzr, APGAKeyLo_EL1
+d538213f 2084fc mrs xzr, APIAKeyHi_EL1
+d538211f 20847c mrs xzr, APIAKeyLo_EL1
+d538217f 2085fc mrs xzr, APIBKeyHi_EL1
+d538215f 20857c mrs xzr, APIBKeyLo_EL1
+d531901f 6407c mrs xzr, BRBCR_EL1
+d531903f 640fc mrs xzr, BRBFCR_EL1
+d531921f 6487c mrs xzr, BRBIDR0_EL1
+d531801f 6007c mrs xzr, BRBINF0_EL1
+d531911f 6447c mrs xzr, BRBINFINJ_EL1
+d531803f 600fc mrs xzr, BRBSRC0_EL1
+d531913f 644fc mrs xzr, BRBSRCINJ_EL1
+d531805f 6017c mrs xzr, BRBTGT0_EL1
+d531915f 6457c mrs xzr, BRBTGTINJ_EL1
+d531905f 6417c mrs xzr, BRBTS_EL1
+d539005f 24017c mrs xzr, CCSIDR2_EL1
+d539001f 24007c mrs xzr, CCSIDR_EL1
+d539003f 2400fc mrs xzr, CLIDR_EL1
+d53be01f 2f807c mrs xzr, CNTFRQ_EL0
+d53ce11f 33847c mrs xzr, CNTHCTL_EL2
+d53ce53f 3394fc mrs xzr, CNTHPS_CTL_EL2
+d53ce55f 33957c mrs xzr, CNTHPS_CVAL_EL2
+d53ce51f 33947c mrs xzr, CNTHPS_TVAL_EL2
+d53ce23f 3388fc mrs xzr, CNTHP_CTL_EL2
+d53ce25f 33897c mrs xzr, CNTHP_CVAL_EL2
+d53ce21f 33887c mrs xzr, CNTHP_TVAL_EL2
+d53ce43f 3390fc mrs xzr, CNTHVS_CTL_EL2
+d53ce45f 33917c mrs xzr, CNTHVS_CVAL_EL2
+d53ce41f 33907c mrs xzr, CNTHVS_TVAL_EL2
+d53ce33f 338cfc mrs xzr, CNTHV_CTL_EL2
+d53ce35f 338d7c mrs xzr, CNTHV_CVAL_EL2
+d53ce31f 338c7c mrs xzr, CNTHV_TVAL_EL2
+d53ce0bf 3382fc mrs xzr, CNTISCALE_EL2
+d538e11f 23847c mrs xzr, CNTKCTL_EL1
+d53be0bf 2f82fc mrs xzr, CNTPCTSS_EL0
+d53be03f 2f80fc mrs xzr, CNTPCT_EL0
+d53ce0df 33837c mrs xzr, CNTPOFF_EL2
+d53fe23f 3f88fc mrs xzr, CNTPS_CTL_EL1
+d53fe25f 3f897c mrs xzr, CNTPS_CVAL_EL1
+d53fe21f 3f887c mrs xzr, CNTPS_TVAL_EL1
+d53be23f 2f88fc mrs xzr, CNTP_CTL_EL0
+d53be25f 2f897c mrs xzr, CNTP_CVAL_EL0
+d53be21f 2f887c mrs xzr, CNTP_TVAL_EL0
+d53ce09f 33827c mrs xzr, CNTSCALE_EL2
+d53be0df 2f837c mrs xzr, CNTVCTSS_EL0
+d53be05f 2f817c mrs xzr, CNTVCT_EL0
+d53ce0ff 3383fc mrs xzr, CNTVFRQ_EL2
+d53ce07f 3381fc mrs xzr, CNTVOFF_EL2
+d53be33f 2f8cfc mrs xzr, CNTV_CTL_EL0
+d53be35f 2f8d7c mrs xzr, CNTV_CVAL_EL0
+d53be31f 2f8c7c mrs xzr, CNTV_TVAL_EL0
+d538d03f 2340fc mrs xzr, CONTEXTIDR_EL1
+d538105f 20417c mrs xzr, CPACR_EL1
+d53ff21f 3fc87c mrs xzr, CPM_IOACC_CTL_EL3
+d53c115f 30457c mrs xzr, CPTR_EL2
+d53a001f 28007c mrs xzr, CSSELR_EL1
+d53b003f 2c00fc mrs xzr, CTR_EL0
+d538425f 21097c mrs xzr, CurrentEL
+d53c301f 30c07c mrs xzr, DACR32_EL2
+d53b423f 2d08fc mrs xzr, DAIF
+d5307edf 1fb7c mrs xzr, DBGAUTHSTATUS_EL1
+d53000bf 2fc mrs xzr, DBGBCR0_EL1
+d530009f 27c mrs xzr, DBGBVR0_EL1
+d53079df 1e77c mrs xzr, DBGCLAIMCLR_EL1
+d53078df 1e37c mrs xzr, DBGCLAIMSET_EL1
+d533051f c147c mrs xzr, DBGDTRRX_EL0
+d533041f c107c mrs xzr, DBGDTR_EL0
+d530149f 527c mrs xzr, DBGPRCR_EL1
+d534071f 101c7c mrs xzr, DBGVCR32_EL2
+d53000ff 3fc mrs xzr, DBGWCR0_EL1
+d53000df 37c mrs xzr, DBGWVR0_EL1
+d53b00ff 2c03fc mrs xzr, DCZID_EL0
+d538c13f 2304fc mrs xzr, DISR_EL1
+d53b42bf 2d0afc mrs xzr, DIT
+d53b453f 2d14fc mrs xzr, DLR_EL0
+d53b451f 2d147c mrs xzr, DSPSR_EL0
+d538403f 2100fc mrs xzr, ELR_EL1
+d538531f 214c7c mrs xzr, ERRIDR_EL1
+d538533f 214cfc mrs xzr, ERRSELR_EL1
+d538547f 2151fc mrs xzr, ERXADDR_EL1
+d538543f 2150fc mrs xzr, ERXCTLR_EL1
+d538541f 21507c mrs xzr, ERXFR_EL1
+d538535f 214d7c mrs xzr, ERXGSR_EL1
+d538551f 21547c mrs xzr, ERXMISC0_EL1
+d53854df 21537c mrs xzr, ERXPFGCDN_EL1
+d53854bf 2152fc mrs xzr, ERXPFGCTL_EL1
+d538549f 21527c mrs xzr, ERXPFGF_EL1
+d538545f 21517c mrs xzr, ERXSTATUS_EL1
+d538521f 21487c mrs xzr, ESR_EL1
+d538601f 21807c mrs xzr, FAR_EL1
+d53b441f 2d107c mrs xzr, FPCR
+d53c531f 314c7c mrs xzr, FPEXC32_EL2
+d53b443f 2d10fc mrs xzr, FPSR
+d53810df 20437c mrs xzr, GCR_EL1
+d538255f 20957c mrs xzr, GCSCRE0_EL1
+d538251f 20947c mrs xzr, GCSCR_EL1
+d538253f 2094fc mrs xzr, GCSPR_EL1
+d539009f 24027c mrs xzr, GMID_EL1
+d53e21df 38877c mrs xzr, GPCCR_EL3
+d53e219f 38867c mrs xzr, GPTBR_EL3
+d53c11ff 3047fc mrs xzr, HACR_EL2
+d53c31df 30c77c mrs xzr, HAFGRTR_EL2
+d53c125f 30497c mrs xzr, HCRX_EL2
+d53c111f 30447c mrs xzr, HCR_EL2
+d53c311f 30c47c mrs xzr, HDFGRTR2_EL2
+d53c319f 30c67c mrs xzr, HDFGRTR_EL2
+d53c313f 30c4fc mrs xzr, HDFGWTR2_EL2
+d53c31bf 30c6fc mrs xzr, HDFGWTR_EL2
+d53c31ff 30c7fc mrs xzr, HFGITR2_EL2
+d53c11df 30477c mrs xzr, HFGITR_EL2
+d53c315f 30c57c mrs xzr, HFGRTR2_EL2
+d53c119f 30467c mrs xzr, HFGRTR_EL2
+d53c317f 30c5fc mrs xzr, HFGWTR2_EL2
+d53c11bf 3046fc mrs xzr, HFGWTR_EL2
+d53c609f 31827c mrs xzr, HPFAR_EL2
+d53c117f 3045fc mrs xzr, HSTR_EL2
+d538c89f 23227c mrs xzr, ICC_AP0R0_EL1
+d538c87f 2321fc mrs xzr, ICC_BPR0_EL1
+d538cc9f 23327c mrs xzr, ICC_CTLR_EL1
+d538c85f 23217c mrs xzr, ICC_HPPIR0_EL1
+d538c81f 23207c mrs xzr, ICC_IAR0_EL1
+d538ccdf 23337c mrs xzr, ICC_IGRPEN0_EL1
+d538c9bf 2326fc mrs xzr, ICC_NMIAR1_EL1
+d538461f 21187c mrs xzr, ICC_PMR_EL1
+d538cb7f 232dfc mrs xzr, ICC_RPR_EL1
+d538ccbf 2332fc mrs xzr, ICC_SRE_EL1
+d53cc81f 33207c mrs xzr, ICH_AP0R0_EL2
+d53ccb7f 332dfc mrs xzr, ICH_EISR_EL2
+d53ccbbf 332efc mrs xzr, ICH_ELRSR_EL2
+d53ccb1f 332c7c mrs xzr, ICH_HCR_EL2
+d53ccc1f 33307c mrs xzr, ICH_LR0_EL2
+d53ccb5f 332d7c mrs xzr, ICH_MISR_EL2
+d53ccbff 332ffc mrs xzr, ICH_VMCR_EL2
+d53ccb3f 332cfc mrs xzr, ICH_VTR_EL2
+d538061f 20187c mrs xzr, ID_AA64ISAR0_EL1
+d538071f 201c7c mrs xzr, ID_AA64MMFR0_EL1
+d538041f 20107c mrs xzr, ID_AA64PFR0_EL1
+d538051f 20147c mrs xzr, ID_AA64DFR0_EL1
+d53804bf 2012fc mrs xzr, ID_AA64SMFR0_EL1
+d538049f 20127c mrs xzr, ID_AA64ZFR0_EL1
+d538017f 2005fc mrs xzr, ID_AFR0_EL1
+d538015f 20057c mrs xzr, ID_DFR0_EL1
+d538021f 20087c mrs xzr, ID_ISAR0_EL1
+d538019f 20067c mrs xzr, ID_MMFR0_EL1
+d538011f 20047c mrs xzr, ID_PFR0_EL1
+d53c503f 3140fc mrs xzr, IFSR32_EL2
+d538c11f 23047c mrs xzr, ISR_EL1
+d538a47f 2291fc mrs xzr, LORC_EL1
+d538a43f 2290fc mrs xzr, LOREA_EL1
+d538a4ff 2293fc mrs xzr, LORID_EL1
+d538a45f 22917c mrs xzr, LORN_EL1
+d538a41f 22907c mrs xzr, LORSA_EL1
+d538a23f 2288fc mrs xzr, MAIR2_EL1
+d538a21f 22887c mrs xzr, MAIR_EL1
+d530021f 87c mrs xzr, MDCCINT_EL1
+d533011f c047c mrs xzr, MDCCSR_EL0
+d53c113f 3044fc mrs xzr, MDCR_EL2
+d530101f 407c mrs xzr, MDRAR_EL1
+d530025f 97c mrs xzr, MDSCR_EL1
+d530045f 117c mrs xzr, MDSELR_EL1
+d53ca8ff 32a3fc mrs xzr, MECIDR_EL2
+d53ca83f 32a0fc mrs xzr, MECID_A0_EL2
+d53ca81f 32a07c mrs xzr, MECID_P0_EL2
+d53eaa3f 3aa8fc mrs xzr, MECID_RL_A_EL3
+d53e60bf 3982fc mrs xzr, MFAR_EL3
+d538001f 20007c mrs xzr, MIDR_EL1
+d538a51f 22947c mrs xzr, MPAM1_EL1
+d53ca41f 32907c mrs xzr, MPAMHCR_EL2
+d538a49f 22927c mrs xzr, MPAMIDR_EL1
+d538a57f 2295fc mrs xzr, MPAMSM_EL1
+d53ca61f 32987c mrs xzr, MPAMVPM0_EL2
+d53ca43f 3290fc mrs xzr, MPAMVPMV_EL2
+d53800bf 2002fc mrs xzr, MPIDR_EL1
+d538009f 20027c mrs xzr, MPUIR_EL1
+d538031f 200c7c mrs xzr, MVFR0_EL1
+d53b421f 2d087c mrs xzr, NZCV
+d530139f 4e7c mrs xzr, OSDLR_EL1
+d530005f 17c mrs xzr, OSDTRRX_EL1
+d530035f d7c mrs xzr, OSDTRTX_EL1
+d530065f 197c mrs xzr, OSECCR_EL1
+d530119f 467c mrs xzr, OSLSR_EL1
+d538427f 2109fc mrs xzr, PAN
+d538741f 21d07c mrs xzr, PAR_EL1
+d53860bf 2182fc mrs xzr, PFAR_EL1
+d538a25f 22897c mrs xzr, PIRE0_EL1
+d538a27f 2289fc mrs xzr, PIR_EL1
+d538433f 210cfc mrs xzr, PM
+d5389aff 226bfc mrs xzr, PMBIDR_EL1
+d5389a1f 22687c mrs xzr, PMBLIMITR_EL1
+d5389a3f 2268fc mrs xzr, PMBPTR_EL1
+d5389a7f 2269fc mrs xzr, PMBSR_EL1
+d53befff 2fbffc mrs xzr, PMCCFILTR_EL0
+d53b9d1f 2e747c mrs xzr, PMCCNTR_EL0
+d530ebff 3affc mrs xzr, PMCCNTSVR_EL1
+d53b9cdf 2e737c mrs xzr, PMCEID0_EL0
+d53b9c5f 2e717c mrs xzr, PMCNTENCLR_EL0
+d53b9c3f 2e70fc mrs xzr, PMCNTENSET_EL0
+d53b9c1f 2e707c mrs xzr, PMCR_EL0
+d5389ebf 227afc mrs xzr, PMECR_EL1
+d53be81f 2fa07c mrs xzr, PMEVCNTR0_EL0
+d530e81f 3a07c mrs xzr, PMEVCNTSVR0_EL1
+d53bec1f 2fb07c mrs xzr, PMEVTYPER0_EL0
+d5389eff 227bfc mrs xzr, PMIAR_EL1
+d53b961f 2e587c mrs xzr, PMICFILTR_EL0
+d53b941f 2e507c mrs xzr, PMICNTR_EL0
+d530ec1f 3b07c mrs xzr, PMICNTSVR_EL1
+d5389e5f 22797c mrs xzr, PMINTENCLR_EL1
+d5389e3f 2278fc mrs xzr, PMINTENSET_EL1
+d5389edf 227b7c mrs xzr, PMMIR_EL1
+d53b9c7f 2e71fc mrs xzr, PMOVSCLR_EL0
+d53b9e7f 2e79fc mrs xzr, PMOVSSET_EL0
+d538991f 22647c mrs xzr, PMSCR_EL1
+d5389a9f 226a7c mrs xzr, PMSDSFR_EL1
+d53b9cbf 2e72fc mrs xzr, PMSELR_EL0
+d53899bf 2266fc mrs xzr, PMSEVFR_EL1
+d538999f 22667c mrs xzr, PMSFCR_EL1
+d538995f 22657c mrs xzr, PMSICR_EL1
+d53899ff 2267fc mrs xzr, PMSIDR_EL1
+d538997f 2265fc mrs xzr, PMSIRR_EL1
+d53899df 22677c mrs xzr, PMSLATFR_EL1
+d538993f 2264fc mrs xzr, PMSNEVFR_EL1
+d5389d7f 2275fc mrs xzr, PMSSCR_EL1
+d5389e9f 227a7c mrs xzr, PMUACR_EL1
+d53b9e1f 2e787c mrs xzr, PMUSERENR_EL0
+d53b9d5f 2e757c mrs xzr, PMXEVCNTR_EL0
+d53b9d3f 2e74fc mrs xzr, PMXEVTYPER_EL0
+d538a29f 228a7c mrs xzr, POR_EL1
+d538689f 21a27c mrs xzr, PRBAR1_EL1
+d538681f 21a07c mrs xzr, PRBAR_EL1
+d538613f 2184fc mrs xzr, PRENR_EL1
+d53868bf 21a2fc mrs xzr, PRLAR1_EL1
+d538683f 21a0fc mrs xzr, PRLAR_EL1
+d538623f 2188fc mrs xzr, PRSELR_EL1
+d538d0df 23437c mrs xzr, RCWMASK_EL1
+d538d07f 2341fc mrs xzr, RCWSMASK_EL1
+d53800df 20037c mrs xzr, REVIDR_EL1
+d53810bf 2042fc mrs xzr, RGSR_EL1
+d538c05f 23017c mrs xzr, RMR_EL1
+d53b241f 2c907c mrs xzr, RNDR
+d53b243f 2c90fc mrs xzr, RNDRRS
+d538c03f 2300fc mrs xzr, RVBAR_EL1
+d53ca2bf 328afc mrs xzr, S2PIR_EL2
+d538a2bf 228afc mrs xzr, S2POR_EL1
+d530001f 7c mrs xzr, S2_0_C0_C0_0
+d53e111f 38447c mrs xzr, SCR_EL3
+d538107f 2041fc mrs xzr, SCTLR2_EL1
+d538101f 20407c mrs xzr, SCTLR_EL1
+d538d0ff 2343fc mrs xzr, SCXTNUM_EL1
+d53c133f 304cfc mrs xzr, SDER32_EL2
+d53812df 204b7c mrs xzr, SMCR_EL1
+d53900df 24037c mrs xzr, SMIDR_EL1
+d53c12bf 304afc mrs xzr, SMPRIMAP_EL2
+d538129f 204a7c mrs xzr, SMPRI_EL1
+d5309d7f 275fc mrs xzr, SPMACCESSR_EL1
+d5309dff 277fc mrs xzr, SPMCFGR_EL1
+d5309d1f 2747c mrs xzr, SPMCGCR0_EL1
+d5339c5f e717c mrs xzr, SPMCNTENCLR_EL0
+d5339c3f e70fc mrs xzr, SPMCNTENSET_EL0
+d5339c1f e707c mrs xzr, SPMCR_EL0
+d5309ddf 2777c mrs xzr, SPMDEVAFF_EL1
+d5309dbf 276fc mrs xzr, SPMDEVARCH_EL1
+d533e01f f807c mrs xzr, SPMEVCNTR0_EL0
+d533e61f f987c mrs xzr, SPMEVFILT2R0_EL0
+d533e41f f907c mrs xzr, SPMEVFILTR0_EL0
+d533e21f f887c mrs xzr, SPMEVTYPER0_EL0
+d5309d9f 2767c mrs xzr, SPMIIDR_EL1
+d5309e5f 2797c mrs xzr, SPMINTENCLR_EL1
+d5309e3f 278fc mrs xzr, SPMINTENSET_EL1
+d5339c7f e71fc mrs xzr, SPMOVSCLR_EL0
+d5339e7f e79fc mrs xzr, SPMOVSSET_EL0
+d5369eff 1a7bfc mrs xzr, SPMROOTCR_EL3
+d5379eff 1e7bfc mrs xzr, SPMSCR_EL1
+d5339cbf e72fc mrs xzr, SPMSELR_EL0
+d538401f 21007c mrs xzr, SPSR_EL1
+d53c433f 310cfc mrs xzr, SPSR_abt
+d53c437f 310dfc mrs xzr, SPSR_fiq
+d53c431f 310c7c mrs xzr, SPSR_irq
+d53c435f 310d7c mrs xzr, SPSR_und
+d538421f 21087c mrs xzr, SPSel
+d538411f 21047c mrs xzr, SP_EL0
+d53b42df 2d0b7c mrs xzr, SSBS
+d53b425f 2d097c mrs xzr, SVCR
+d53b42ff 2d0bfc mrs xzr, TCO
+d538207f 2081fc mrs xzr, TCR2_EL1
+d538205f 20817c mrs xzr, TCR_EL1
+d532001f 8007c mrs xzr, TEECR32_EL1
+d532101f 8407c mrs xzr, TEEHBR32_EL1
+d538563f 2158fc mrs xzr, TFSRE0_EL1
+d538561f 21587c mrs xzr, TFSR_EL1
+d53bd0bf 2f42fc mrs xzr, TPIDR2_EL0
+d53bd07f 2f41fc mrs xzr, TPIDRRO_EL0
+d538d09f 23427c mrs xzr, TPIDR_EL1
+d5389b5f 226d7c mrs xzr, TRBBASER_EL1
+d5389bff 226ffc mrs xzr, TRBIDR_EL1
+d5389b1f 226c7c mrs xzr, TRBLIMITR_EL1
+d5389b9f 226e7c mrs xzr, TRBMAR_EL1
+d5389b3f 226cfc mrs xzr, TRBPTR_EL1
+d5389b7f 226dfc mrs xzr, TRBSR_EL1
+d5389bdf 226f7c mrs xzr, TRBTRG_EL1
+d531205f 4817c mrs xzr, TRCACATR0
+d531201f 4807c mrs xzr, TRCACVR0
+d5317edf 5fb7c mrs xzr, TRCAUTHSTATUS
+d531061f 4187c mrs xzr, TRCAUXCTLR
+d5310f1f 43c7c mrs xzr, TRCBBCTLR
+d5310e1f 4387c mrs xzr, TRCCCCTLR
+d531305f 4c17c mrs xzr, TRCCIDCCTLR0
+d531301f 4c07c mrs xzr, TRCCIDCVR0
+d5317cff 5f3fc mrs xzr, TRCCIDR0
+d53179df 5e77c mrs xzr, TRCCLAIMCLR
+d53178df 5e37c mrs xzr, TRCCLAIMSET
+d53104bf 412fc mrs xzr, TRCCNTCTLR0
+d53100bf 402fc mrs xzr, TRCCNTRLDVR0
+d53108bf 422fc mrs xzr, TRCCNTVR0
+d531041f 4107c mrs xzr, TRCCONFIGR
+d5317adf 5eb7c mrs xzr, TRCDEVAFF0
+d5317fdf 5ff7c mrs xzr, TRCDEVARCH
+d53172ff 5cbfc mrs xzr, TRCDEVID
+d53173ff 5cffc mrs xzr, TRCDEVTYPE
+d53120df 4837c mrs xzr, TRCDVCMR0
+d531209f 4827c mrs xzr, TRCDVCVR0
+d531081f 4207c mrs xzr, TRCEVENTCTL0R
+d531089f 4227c mrs xzr, TRCEXTINSELR
+d531099f 4267c mrs xzr, TRCEXTINSELR1
+d53100df 4037c mrs xzr, TRCIDR8
+d53100ff 403fc mrs xzr, TRCIMSPEC0
+d531709f 5c27c mrs xzr, TRCITCTRL
+d538127f 2049fc mrs xzr, TRCITECR_EL1
+d531023f 408fc mrs xzr, TRCITEEDCR
+d5317ddf 5f77c mrs xzr, TRCLSR
+d531119f 4467c mrs xzr, TRCOSLSR
+d531149f 4527c mrs xzr, TRCPDCR
+d531159f 4567c mrs xzr, TRCPDSR
+d53174ff 5d3fc mrs xzr, TRCPIDR4
+d531011f 4047c mrs xzr, TRCPRGCTLR
+d531021f 4087c mrs xzr, TRCPROCSELR
+d531013f 404fc mrs xzr, TRCQCTLR
+d531103f 440fc mrs xzr, TRCRSCTLR16
+d5310a1f 4287c mrs xzr, TRCRSR
+d531009f 4027c mrs xzr, TRCSEQEVR0
+d531069f 41a7c mrs xzr, TRCSEQRSTEVR
+d531079f 41e7c mrs xzr, TRCSEQSTR
+d531105f 4417c mrs xzr, TRCSSCCR0
+d531185f 4617c mrs xzr, TRCSSCSR0
+d531107f 441fc mrs xzr, TRCSSPCICR0
+d5310b1f 42c7c mrs xzr, TRCSTALLCTLR
+d531031f 40c7c mrs xzr, TRCSTATR
+d5310d1f 4347c mrs xzr, TRCSYNCPR
+d531003f 400fc mrs xzr, TRCTRACEIDR
+d5310c1f 4307c mrs xzr, TRCTSCTLR
+d5310a5f 4297c mrs xzr, TRCVDARCCTLR
+d531085f 4217c mrs xzr, TRCVDCTLR
+d531095f 4257c mrs xzr, TRCVDSACCTLR
+d531005f 4017c mrs xzr, TRCVICTLR
+d531015f 4057c mrs xzr, TRCVIIECTLR
+d531035f 40d7c mrs xzr, TRCVIPCSSCTLR
+d531025f 4097c mrs xzr, TRCVISSCTLR
+d531325f 4c97c mrs xzr, TRCVMIDCCTLR0
+d531303f 4c0fc mrs xzr, TRCVMIDCVR0
+d538123f 2048fc mrs xzr, TRFCR_EL1
+d538201f 20807c mrs xzr, TTBR0_EL1
+d538429f 210a7c mrs xzr, UAO
+d538c01f 23007c mrs xzr, VBAR_EL1
+d53cc13f 3304fc mrs xzr, VDISR_EL2
+d53ca93f 32a4fc mrs xzr, VMECID_A_EL2
+d53ca91f 32a47c mrs xzr, VMECID_P_EL2
+d53c00bf 3002fc mrs xzr, VMPIDR_EL2
+d53c221f 30887c mrs xzr, VNCR_EL2
+d53c001f 30007c mrs xzr, VPIDR_EL2
+d53c527f 3149fc mrs xzr, VSESR_EL2
+d53c265f 30997c mrs xzr, VSTCR_EL2
+d53c261f 30987c mrs xzr, VSTTBR_EL2
+d53c215f 30857c mrs xzr, VTCR_EL2
+d53c211f 30847c mrs xzr, VTTBR_EL2
+d538121f 20487c mrs xzr, ZCR_EL1
+d518d0a0 234280 msr ACCDATA_EL1, x0
+d518d0bf 2342fc msr ACCDATA_EL1, xzr
+d5181020 204080 msr ACTLR_EL1, x0
+d518103f 2040fc msr ACTLR_EL1, xzr
+d5185100 214400 msr AFSR0_EL1, x0
+d518511f 21447c msr AFSR0_EL1, xzr
+d501401f 5007c msr ALLINT, #0x0
+d5184300 210c00 msr ALLINT, x0
+d518431f 210c7c msr ALLINT, xzr
+d518a320 228c80 msr AMAIR2_EL1, x0
+d518a33f 228cfc msr AMAIR2_EL1, xzr
+d518a300 228c00 msr AMAIR_EL1, x0
+d518a31f 228c7c msr AMAIR_EL1, xzr
+d51bd280 2f4a00 msr AMCNTENCLR0_EL0, x0
+d51bd29f 2f4a7c msr AMCNTENCLR0_EL0, xzr
+d51bd2a0 2f4a80 msr AMCNTENSET0_EL0, x0
+d51bd2bf 2f4afc msr AMCNTENSET0_EL0, xzr
+d51bd200 2f4800 msr AMCR_EL0, x0
+d51bd21f 2f487c msr AMCR_EL0, xzr
+d51bd400 2f5000 msr AMEVCNTR00_EL0, x0
+d51bd41f 2f507c msr AMEVCNTR00_EL0, xzr
+d51cd800 336000 msr AMEVCNTVOFF00_EL2, x0
+d51cd81f 33607c msr AMEVCNTVOFF00_EL2, xzr
+d51bde00 2f7800 msr AMEVTYPER10_EL0, x0
+d51bde1f 2f787c msr AMEVTYPER10_EL0, xzr
+d51bd260 2f4980 msr AMUSERENR_EL0, x0
+d51bd27f 2f49fc msr AMUSERENR_EL0, xzr
+d5182220 208880 msr APDAKeyHi_EL1, x0
+d518223f 2088fc msr APDAKeyHi_EL1, xzr
+d5182200 208800 msr APDAKeyLo_EL1, x0
+d518221f 20887c msr APDAKeyLo_EL1, xzr
+d5182260 208980 msr APDBKeyHi_EL1, x0
+d518227f 2089fc msr APDBKeyHi_EL1, xzr
+d5182240 208900 msr APDBKeyLo_EL1, x0
+d518225f 20897c msr APDBKeyLo_EL1, xzr
+d5182320 208c80 msr APGAKeyHi_EL1, x0
+d518233f 208cfc msr APGAKeyHi_EL1, xzr
+d5182300 208c00 msr APGAKeyLo_EL1, x0
+d518231f 208c7c msr APGAKeyLo_EL1, xzr
+d5182120 208480 msr APIAKeyHi_EL1, x0
+d518213f 2084fc msr APIAKeyHi_EL1, xzr
+d5182100 208400 msr APIAKeyLo_EL1, x0
+d518211f 20847c msr APIAKeyLo_EL1, xzr
+d5182160 208580 msr APIBKeyHi_EL1, x0
+d518217f 2085fc msr APIBKeyHi_EL1, xzr
+d5182140 208500 msr APIBKeyLo_EL1, x0
+d518215f 20857c msr APIBKeyLo_EL1, xzr
+d5119000 64000 msr BRBCR_EL1, x0
+d511901f 6407c msr BRBCR_EL1, xzr
+d5119020 64080 msr BRBFCR_EL1, x0
+d511903f 640fc msr BRBFCR_EL1, xzr
+d5119100 64400 msr BRBINFINJ_EL1, x0
+d511911f 6447c msr BRBINFINJ_EL1, xzr
+d5119120 64480 msr BRBSRCINJ_EL1, x0
+d511913f 644fc msr BRBSRCINJ_EL1, xzr
+d5119140 64500 msr BRBTGTINJ_EL1, x0
+d511915f 6457c msr BRBTGTINJ_EL1, xzr
+d5119040 64100 msr BRBTS_EL1, x0
+d511905f 6417c msr BRBTS_EL1, xzr
+d51be000 2f8000 msr CNTFRQ_EL0, x0
+d51be01f 2f807c msr CNTFRQ_EL0, xzr
+d51ce100 338400 msr CNTHCTL_EL2, x0
+d51ce11f 33847c msr CNTHCTL_EL2, xzr
+d51ce520 339480 msr CNTHPS_CTL_EL2, x0
+d51ce53f 3394fc msr CNTHPS_CTL_EL2, xzr
+d51ce540 339500 msr CNTHPS_CVAL_EL2, x0
+d51ce55f 33957c msr CNTHPS_CVAL_EL2, xzr
+d51ce500 339400 msr CNTHPS_TVAL_EL2, x0
+d51ce51f 33947c msr CNTHPS_TVAL_EL2, xzr
+d51ce220 338880 msr CNTHP_CTL_EL2, x0
+d51ce23f 3388fc msr CNTHP_CTL_EL2, xzr
+d51ce240 338900 msr CNTHP_CVAL_EL2, x0
+d51ce25f 33897c msr CNTHP_CVAL_EL2, xzr
+d51ce200 338800 msr CNTHP_TVAL_EL2, x0
+d51ce21f 33887c msr CNTHP_TVAL_EL2, xzr
+d51ce420 339080 msr CNTHVS_CTL_EL2, x0
+d51ce43f 3390fc msr CNTHVS_CTL_EL2, xzr
+d51ce440 339100 msr CNTHVS_CVAL_EL2, x0
+d51ce45f 33917c msr CNTHVS_CVAL_EL2, xzr
+d51ce400 339000 msr CNTHVS_TVAL_EL2, x0
+d51ce41f 33907c msr CNTHVS_TVAL_EL2, xzr
+d51ce320 338c80 msr CNTHV_CTL_EL2, x0
+d51ce33f 338cfc msr CNTHV_CTL_EL2, xzr
+d51ce340 338d00 msr CNTHV_CVAL_EL2, x0
+d51ce35f 338d7c msr CNTHV_CVAL_EL2, xzr
+d51ce300 338c00 msr CNTHV_TVAL_EL2, x0
+d51ce31f 338c7c msr CNTHV_TVAL_EL2, xzr
+d51ce0a0 338280 msr CNTISCALE_EL2, x0
+d51ce0bf 3382fc msr CNTISCALE_EL2, xzr
+d518e100 238400 msr CNTKCTL_EL1, x0
+d518e11f 23847c msr CNTKCTL_EL1, xzr
+d51ce0c0 338300 msr CNTPOFF_EL2, x0
+d51ce0df 33837c msr CNTPOFF_EL2, xzr
+d51fe220 3f8880 msr CNTPS_CTL_EL1, x0
+d51fe23f 3f88fc msr CNTPS_CTL_EL1, xzr
+d51fe240 3f8900 msr CNTPS_CVAL_EL1, x0
+d51fe25f 3f897c msr CNTPS_CVAL_EL1, xzr
+d51fe200 3f8800 msr CNTPS_TVAL_EL1, x0
+d51fe21f 3f887c msr CNTPS_TVAL_EL1, xzr
+d51be220 2f8880 msr CNTP_CTL_EL0, x0
+d51be23f 2f88fc msr CNTP_CTL_EL0, xzr
+d51be240 2f8900 msr CNTP_CVAL_EL0, x0
+d51be25f 2f897c msr CNTP_CVAL_EL0, xzr
+d51be200 2f8800 msr CNTP_TVAL_EL0, x0
+d51be21f 2f887c msr CNTP_TVAL_EL0, xzr
+d51ce080 338200 msr CNTSCALE_EL2, x0
+d51ce09f 33827c msr CNTSCALE_EL2, xzr
+d51ce0e0 338380 msr CNTVFRQ_EL2, x0
+d51ce0ff 3383fc msr CNTVFRQ_EL2, xzr
+d51ce060 338180 msr CNTVOFF_EL2, x0
+d51ce07f 3381fc msr CNTVOFF_EL2, xzr
+d51be320 2f8c80 msr CNTV_CTL_EL0, x0
+d51be33f 2f8cfc msr CNTV_CTL_EL0, xzr
+d51be340 2f8d00 msr CNTV_CVAL_EL0, x0
+d51be35f 2f8d7c msr CNTV_CVAL_EL0, xzr
+d51be300 2f8c00 msr CNTV_TVAL_EL0, x0
+d51be31f 2f8c7c msr CNTV_TVAL_EL0, xzr
+d518d020 234080 msr CONTEXTIDR_EL1, x0
+d518d03f 2340fc msr CONTEXTIDR_EL1, xzr
+d5181040 204100 msr CPACR_EL1, x0
+d518105f 20417c msr CPACR_EL1, xzr
+d51ff200 3fc800 msr CPM_IOACC_CTL_EL3, x0
+d51ff21f 3fc87c msr CPM_IOACC_CTL_EL3, xzr
+d51c1140 304500 msr CPTR_EL2, x0
+d51c115f 30457c msr CPTR_EL2, xzr
+d51a0000 280000 msr CSSELR_EL1, x0
+d51a001f 28007c msr CSSELR_EL1, xzr
+d51c3000 30c000 msr DACR32_EL2, x0
+d51c301f 30c07c msr DACR32_EL2, xzr
+d51b4220 2d0880 msr DAIF, x0
+d51b423f 2d08fc msr DAIF, xzr
+d50340ff d03fc msr DAIFClr, #0x0
+d50340df d037c msr DAIFSet, #0x0
+d51000a0 280 msr DBGBCR0_EL1, x0
+d51000bf 2fc msr DBGBCR0_EL1, xzr
+d5100080 200 msr DBGBVR0_EL1, x0
+d510009f 27c msr DBGBVR0_EL1, xzr
+d51079c0 1e700 msr DBGCLAIMCLR_EL1, x0
+d51079df 1e77c msr DBGCLAIMCLR_EL1, xzr
+d51078c0 1e300 msr DBGCLAIMSET_EL1, x0
+d51078df 1e37c msr DBGCLAIMSET_EL1, xzr
+d5130500 c1400 msr DBGDTRTX_EL0, x0
+d513051f c147c msr DBGDTRTX_EL0, xzr
+d5130400 c1000 msr DBGDTR_EL0, x0
+d513041f c107c msr DBGDTR_EL0, xzr
+d5101480 5200 msr DBGPRCR_EL1, x0
+d510149f 527c msr DBGPRCR_EL1, xzr
+d5140700 101c00 msr DBGVCR32_EL2, x0
+d514071f 101c7c msr DBGVCR32_EL2, xzr
+d51000e0 380 msr DBGWCR0_EL1, x0
+d51000ff 3fc msr DBGWCR0_EL1, xzr
+d51000c0 300 msr DBGWVR0_EL1, x0
+d51000df 37c msr DBGWVR0_EL1, xzr
+d518c120 230480 msr DISR_EL1, x0
+d518c13f 2304fc msr DISR_EL1, xzr
+d503405f d017c msr DIT, #0x0
+d51b42a0 2d0a80 msr DIT, x0
+d51b42bf 2d0afc msr DIT, xzr
+d51b4520 2d1480 msr DLR_EL0, x0
+d51b453f 2d14fc msr DLR_EL0, xzr
+d51b4500 2d1400 msr DSPSR_EL0, x0
+d51b451f 2d147c msr DSPSR_EL0, xzr
+d5184020 210080 msr ELR_EL1, x0
+d518403f 2100fc msr ELR_EL1, xzr
+d5185320 214c80 msr ERRSELR_EL1, x0
+d518533f 214cfc msr ERRSELR_EL1, xzr
+d5185460 215180 msr ERXADDR_EL1, x0
+d518547f 2151fc msr ERXADDR_EL1, xzr
+d5185420 215080 msr ERXCTLR_EL1, x0
+d518543f 2150fc msr ERXCTLR_EL1, xzr
+d5185500 215400 msr ERXMISC0_EL1, x0
+d518551f 21547c msr ERXMISC0_EL1, xzr
+d51854c0 215300 msr ERXPFGCDN_EL1, x0
+d51854df 21537c msr ERXPFGCDN_EL1, xzr
+d51854a0 215280 msr ERXPFGCTL_EL1, x0
+d51854bf 2152fc msr ERXPFGCTL_EL1, xzr
+d5185440 215100 msr ERXSTATUS_EL1, x0
+d518545f 21517c msr ERXSTATUS_EL1, xzr
+d5185200 214800 msr ESR_EL1, x0
+d518521f 21487c msr ESR_EL1, xzr
+d5186000 218000 msr FAR_EL1, x0
+d518601f 21807c msr FAR_EL1, xzr
+d51b4400 2d1000 msr FPCR, x0
+d51b441f 2d107c msr FPCR, xzr
+d51c5300 314c00 msr FPEXC32_EL2, x0
+d51c531f 314c7c msr FPEXC32_EL2, xzr
+d51b4420 2d1080 msr FPSR, x0
+d51b443f 2d10fc msr FPSR, xzr
+d51810c0 204300 msr GCR_EL1, x0
+d51810df 20437c msr GCR_EL1, xzr
+d5182540 209500 msr GCSCRE0_EL1, x0
+d518255f 20957c msr GCSCRE0_EL1, xzr
+d5182500 209400 msr GCSCR_EL1, x0
+d518251f 20947c msr GCSCR_EL1, xzr
+d5182520 209480 msr GCSPR_EL1, x0
+d518253f 2094fc msr GCSPR_EL1, xzr
+d51e21c0 388700 msr GPCCR_EL3, x0
+d51e21df 38877c msr GPCCR_EL3, xzr
+d51e2180 388600 msr GPTBR_EL3, x0
+d51e219f 38867c msr GPTBR_EL3, xzr
+d51c11e0 304780 msr HACR_EL2, x0
+d51c11ff 3047fc msr HACR_EL2, xzr
+d51c31c0 30c700 msr HAFGRTR_EL2, x0
+d51c31df 30c77c msr HAFGRTR_EL2, xzr
+d51c1240 304900 msr HCRX_EL2, x0
+d51c125f 30497c msr HCRX_EL2, xzr
+d51c1100 304400 msr HCR_EL2, x0
+d51c111f 30447c msr HCR_EL2, xzr
+d51c3100 30c400 msr HDFGRTR2_EL2, x0
+d51c311f 30c47c msr HDFGRTR2_EL2, xzr
+d51c3180 30c600 msr HDFGRTR_EL2, x0
+d51c319f 30c67c msr HDFGRTR_EL2, xzr
+d51c3120 30c480 msr HDFGWTR2_EL2, x0
+d51c313f 30c4fc msr HDFGWTR2_EL2, xzr
+d51c31a0 30c680 msr HDFGWTR_EL2, x0
+d51c31bf 30c6fc msr HDFGWTR_EL2, xzr
+d51c31e0 30c780 msr HFGITR2_EL2, x0
+d51c31ff 30c7fc msr HFGITR2_EL2, xzr
+d51c11c0 304700 msr HFGITR_EL2, x0
+d51c11df 30477c msr HFGITR_EL2, xzr
+d51c3140 30c500 msr HFGRTR2_EL2, x0
+d51c315f 30c57c msr HFGRTR2_EL2, xzr
+d51c1180 304600 msr HFGRTR_EL2, x0
+d51c119f 30467c msr HFGRTR_EL2, xzr
+d51c3160 30c580 msr HFGWTR2_EL2, x0
+d51c317f 30c5fc msr HFGWTR2_EL2, xzr
+d51c11a0 304680 msr HFGWTR_EL2, x0
+d51c11bf 3046fc msr HFGWTR_EL2, xzr
+d51c6080 318200 msr HPFAR_EL2, x0
+d51c609f 31827c msr HPFAR_EL2, xzr
+d51c1160 304580 msr HSTR_EL2, x0
+d51c117f 3045fc msr HSTR_EL2, xzr
+d518c880 232200 msr ICC_AP0R0_EL1, x0
+d518c89f 23227c msr ICC_AP0R0_EL1, xzr
+d518cbc0 232f00 msr ICC_ASGI1R_EL1, x0
+d518cbdf 232f7c msr ICC_ASGI1R_EL1, xzr
+d518c860 232180 msr ICC_BPR0_EL1, x0
+d518c87f 2321fc msr ICC_BPR0_EL1, xzr
+d518cc80 233200 msr ICC_CTLR_EL1, x0
+d518cc9f 23327c msr ICC_CTLR_EL1, xzr
+d518cb20 232c80 msr ICC_DIR_EL1, x0
+d518cb3f 232cfc msr ICC_DIR_EL1, xzr
+d518c820 232080 msr ICC_EOIR0_EL1, x0
+d518c83f 2320fc msr ICC_EOIR0_EL1, xzr
+d518ccc0 233300 msr ICC_IGRPEN0_EL1, x0
+d518ccdf 23337c msr ICC_IGRPEN0_EL1, xzr
+d5184600 211800 msr ICC_PMR_EL1, x0
+d518461f 21187c msr ICC_PMR_EL1, xzr
+d518cba0 232e80 msr ICC_SGI1R_EL1, x0
+d518cbbf 232efc msr ICC_SGI1R_EL1, xzr
+d518cca0 233280 msr ICC_SRE_EL1, x0
+d518ccbf 2332fc msr ICC_SRE_EL1, xzr
+d51cc800 332000 msr ICH_AP0R0_EL2, x0
+d51cc81f 33207c msr ICH_AP0R0_EL2, xzr
+d51ccb00 332c00 msr ICH_HCR_EL2, x0
+d51ccb1f 332c7c msr ICH_HCR_EL2, xzr
+d51ccc00 333000 msr ICH_LR0_EL2, x0
+d51ccc1f 33307c msr ICH_LR0_EL2, xzr
+d51ccbe0 332f80 msr ICH_VMCR_EL2, x0
+d51ccbff 332ffc msr ICH_VMCR_EL2, xzr
+d51c5020 314080 msr IFSR32_EL2, x0
+d51c503f 3140fc msr IFSR32_EL2, xzr
+d518a460 229180 msr LORC_EL1, x0
+d518a47f 2291fc msr LORC_EL1, xzr
+d518a420 229080 msr LOREA_EL1, x0
+d518a43f 2290fc msr LOREA_EL1, xzr
+d518a440 229100 msr LORN_EL1, x0
+d518a45f 22917c msr LORN_EL1, xzr
+d518a400 229000 msr LORSA_EL1, x0
+d518a41f 22907c msr LORSA_EL1, xzr
+d518a220 228880 msr MAIR2_EL1, x0
+d518a23f 2288fc msr MAIR2_EL1, xzr
+d518a200 228800 msr MAIR_EL1, x0
+d518a21f 22887c msr MAIR_EL1, xzr
+d5100200 800 msr MDCCINT_EL1, x0
+d510021f 87c msr MDCCINT_EL1, xzr
+d51c1120 304480 msr MDCR_EL2, x0
+d51c113f 3044fc msr MDCR_EL2, xzr
+d5100240 900 msr MDSCR_EL1, x0
+d510025f 97c msr MDSCR_EL1, xzr
+d5100440 1100 msr MDSELR_EL1, x0
+d510045f 117c msr MDSELR_EL1, xzr
+d51ca820 32a080 msr MECID_A0_EL2, x0
+d51ca83f 32a0fc msr MECID_A0_EL2, xzr
+d51ca800 32a000 msr MECID_P0_EL2, x0
+d51ca81f 32a07c msr MECID_P0_EL2, xzr
+d51eaa20 3aa880 msr MECID_RL_A_EL3, x0
+d51eaa3f 3aa8fc msr MECID_RL_A_EL3, xzr
+d51e60a0 398280 msr MFAR_EL3, x0
+d51e60bf 3982fc msr MFAR_EL3, xzr
+d518a500 229400 msr MPAM1_EL1, x0
+d518a51f 22947c msr MPAM1_EL1, xzr
+d51ca400 329000 msr MPAMHCR_EL2, x0
+d51ca41f 32907c msr MPAMHCR_EL2, xzr
+d518a560 229580 msr MPAMSM_EL1, x0
+d518a57f 2295fc msr MPAMSM_EL1, xzr
+d51ca600 329800 msr MPAMVPM0_EL2, x0
+d51ca61f 32987c msr MPAMVPM0_EL2, xzr
+d51ca420 329080 msr MPAMVPMV_EL2, x0
+d51ca43f 3290fc msr MPAMVPMV_EL2, xzr
+d5180080 200200 msr MPUIR_EL1, x0
+d518009f 20027c msr MPUIR_EL1, xzr
+d51b4200 2d0800 msr NZCV, x0
+d51b421f 2d087c msr NZCV, xzr
+d5101380 4e00 msr OSDLR_EL1, x0
+d510139f 4e7c msr OSDLR_EL1, xzr
+d5100040 100 msr OSDTRRX_EL1, x0
+d510005f 17c msr OSDTRRX_EL1, xzr
+d5100340 d00 msr OSDTRTX_EL1, x0
+d510035f d7c msr OSDTRTX_EL1, xzr
+d5100640 1900 msr OSECCR_EL1, x0
+d510065f 197c msr OSECCR_EL1, xzr
+d5101080 4200 msr OSLAR_EL1, x0
+d510109f 427c msr OSLAR_EL1, xzr
+d500409f 1027c msr PAN, #0x0
+d5184260 210980 msr PAN, x0
+d518427f 2109fc msr PAN, xzr
+d5187400 21d000 msr PAR_EL1, x0
+d518741f 21d07c msr PAR_EL1, xzr
+d51860a0 218280 msr PFAR_EL1, x0
+d51860bf 2182fc msr PFAR_EL1, xzr
+d518a240 228900 msr PIRE0_EL1, x0
+d518a25f 22897c msr PIRE0_EL1, xzr
+d518a260 228980 msr PIR_EL1, x0
+d518a27f 2289fc msr PIR_EL1, xzr
+d501421f 5087c msr PM, #0x0
+d5184320 210c80 msr PM, x0
+d518433f 210cfc msr PM, xzr
+d5189a00 226800 msr PMBLIMITR_EL1, x0
+d5189a1f 22687c msr PMBLIMITR_EL1, xzr
+d5189a20 226880 msr PMBPTR_EL1, x0
+d5189a3f 2268fc msr PMBPTR_EL1, xzr
+d5189a60 226980 msr PMBSR_EL1, x0
+d5189a7f 2269fc msr PMBSR_EL1, xzr
+d51befe0 2fbf80 msr PMCCFILTR_EL0, x0
+d51befff 2fbffc msr PMCCFILTR_EL0, xzr
+d51b9d00 2e7400 msr PMCCNTR_EL0, x0
+d51b9d1f 2e747c msr PMCCNTR_EL0, xzr
+d51b9c40 2e7100 msr PMCNTENCLR_EL0, x0
+d51b9c5f 2e717c msr PMCNTENCLR_EL0, xzr
+d51b9c20 2e7080 msr PMCNTENSET_EL0, x0
+d51b9c3f 2e70fc msr PMCNTENSET_EL0, xzr
+d51b9c00 2e7000 msr PMCR_EL0, x0
+d51b9c1f 2e707c msr PMCR_EL0, xzr
+d5189ea0 227a80 msr PMECR_EL1, x0
+d5189ebf 227afc msr PMECR_EL1, xzr
+d51be800 2fa000 msr PMEVCNTR0_EL0, x0
+d51be81f 2fa07c msr PMEVCNTR0_EL0, xzr
+d51bec00 2fb000 msr PMEVTYPER0_EL0, x0
+d51bec1f 2fb07c msr PMEVTYPER0_EL0, xzr
+d5189ee0 227b80 msr PMIAR_EL1, x0
+d5189eff 227bfc msr PMIAR_EL1, xzr
+d51b9600 2e5800 msr PMICFILTR_EL0, x0
+d51b961f 2e587c msr PMICFILTR_EL0, xzr
+d51b9400 2e5000 msr PMICNTR_EL0, x0
+d51b941f 2e507c msr PMICNTR_EL0, xzr
+d5189e40 227900 msr PMINTENCLR_EL1, x0
+d5189e5f 22797c msr PMINTENCLR_EL1, xzr
+d5189e20 227880 msr PMINTENSET_EL1, x0
+d5189e3f 2278fc msr PMINTENSET_EL1, xzr
+d51b9c60 2e7180 msr PMOVSCLR_EL0, x0
+d51b9c7f 2e71fc msr PMOVSCLR_EL0, xzr
+d51b9e60 2e7980 msr PMOVSSET_EL0, x0
+d51b9e7f 2e79fc msr PMOVSSET_EL0, xzr
+d5189900 226400 msr PMSCR_EL1, x0
+d518991f 22647c msr PMSCR_EL1, xzr
+d5189a80 226a00 msr PMSDSFR_EL1, x0
+d5189a9f 226a7c msr PMSDSFR_EL1, xzr
+d51b9ca0 2e7280 msr PMSELR_EL0, x0
+d51b9cbf 2e72fc msr PMSELR_EL0, xzr
+d51899a0 226680 msr PMSEVFR_EL1, x0
+d51899bf 2266fc msr PMSEVFR_EL1, xzr
+d5189980 226600 msr PMSFCR_EL1, x0
+d518999f 22667c msr PMSFCR_EL1, xzr
+d5189940 226500 msr PMSICR_EL1, x0
+d518995f 22657c msr PMSICR_EL1, xzr
+d5189960 226580 msr PMSIRR_EL1, x0
+d518997f 2265fc msr PMSIRR_EL1, xzr
+d51899c0 226700 msr PMSLATFR_EL1, x0
+d51899df 22677c msr PMSLATFR_EL1, xzr
+d5189920 226480 msr PMSNEVFR_EL1, x0
+d518993f 2264fc msr PMSNEVFR_EL1, xzr
+d5189d60 227580 msr PMSSCR_EL1, x0
+d5189d7f 2275fc msr PMSSCR_EL1, xzr
+d51b9c80 2e7200 msr PMSWINC_EL0, x0
+d51b9c9f 2e727c msr PMSWINC_EL0, xzr
+d5189e80 227a00 msr PMUACR_EL1, x0
+d5189e9f 227a7c msr PMUACR_EL1, xzr
+d51b9e00 2e7800 msr PMUSERENR_EL0, x0
+d51b9e1f 2e787c msr PMUSERENR_EL0, xzr
+d51b9d40 2e7500 msr PMXEVCNTR_EL0, x0
+d51b9d5f 2e757c msr PMXEVCNTR_EL0, xzr
+d51b9d20 2e7480 msr PMXEVTYPER_EL0, x0
+d51b9d3f 2e74fc msr PMXEVTYPER_EL0, xzr
+d51b9d80 2e7600 msr PMZR_EL0, x0
+d51b9d9f 2e767c msr PMZR_EL0, xzr
+d518a280 228a00 msr POR_EL1, x0
+d518a29f 228a7c msr POR_EL1, xzr
+d5186880 21a200 msr PRBAR1_EL1, x0
+d518689f 21a27c msr PRBAR1_EL1, xzr
+d5186800 21a000 msr PRBAR_EL1, x0
+d518681f 21a07c msr PRBAR_EL1, xzr
+d5186120 218480 msr PRENR_EL1, x0
+d518613f 2184fc msr PRENR_EL1, xzr
+d51868a0 21a280 msr PRLAR1_EL1, x0
+d51868bf 21a2fc msr PRLAR1_EL1, xzr
+d5186820 21a080 msr PRLAR_EL1, x0
+d518683f 21a0fc msr PRLAR_EL1, xzr
+d5186220 218880 msr PRSELR_EL1, x0
+d518623f 2188fc msr PRSELR_EL1, xzr
+d518d0c0 234300 msr RCWMASK_EL1, x0
+d518d0df 23437c msr RCWMASK_EL1, xzr
+d518d060 234180 msr RCWSMASK_EL1, x0
+d518d07f 2341fc msr RCWSMASK_EL1, xzr
+d51810a0 204280 msr RGSR_EL1, x0
+d51810bf 2042fc msr RGSR_EL1, xzr
+d518c040 230100 msr RMR_EL1, x0
+d518c05f 23017c msr RMR_EL1, xzr
+d51ca2a0 328a80 msr S2PIR_EL2, x0
+d51ca2bf 328afc msr S2PIR_EL2, xzr
+d518a2a0 228a80 msr S2POR_EL1, x0
+d518a2bf 228afc msr S2POR_EL1, xzr
+d5100000 0 msr S2_0_C0_C0_0, x0
+d510001f 7c msr S2_0_C0_C0_0, xzr
+d51e1100 384400 msr SCR_EL3, x0
+d51e111f 38447c msr SCR_EL3, xzr
+d5181060 204180 msr SCTLR2_EL1, x0
+d518107f 2041fc msr SCTLR2_EL1, xzr
+d5181000 204000 msr SCTLR_EL1, x0
+d518101f 20407c msr SCTLR_EL1, xzr
+d518d0e0 234380 msr SCXTNUM_EL1, x0
+d518d0ff 2343fc msr SCXTNUM_EL1, xzr
+d51c1320 304c80 msr SDER32_EL2, x0
+d51c133f 304cfc msr SDER32_EL2, xzr
+d51812c0 204b00 msr SMCR_EL1, x0
+d51812df 204b7c msr SMCR_EL1, xzr
+d51c12a0 304a80 msr SMPRIMAP_EL2, x0
+d51c12bf 304afc msr SMPRIMAP_EL2, xzr
+d5181280 204a00 msr SMPRI_EL1, x0
+d518129f 204a7c msr SMPRI_EL1, xzr
+d5109d60 27580 msr SPMACCESSR_EL1, x0
+d5109d7f 275fc msr SPMACCESSR_EL1, xzr
+d5139c40 e7100 msr SPMCNTENCLR_EL0, x0
+d5139c5f e717c msr SPMCNTENCLR_EL0, xzr
+d5139c20 e7080 msr SPMCNTENSET_EL0, x0
+d5139c3f e70fc msr SPMCNTENSET_EL0, xzr
+d5139c00 e7000 msr SPMCR_EL0, x0
+d5139c1f e707c msr SPMCR_EL0, xzr
+d513e000 f8000 msr SPMEVCNTR0_EL0, x0
+d513e01f f807c msr SPMEVCNTR0_EL0, xzr
+d513e600 f9800 msr SPMEVFILT2R0_EL0, x0
+d513e61f f987c msr SPMEVFILT2R0_EL0, xzr
+d513e400 f9000 msr SPMEVFILTR0_EL0, x0
+d513e41f f907c msr SPMEVFILTR0_EL0, xzr
+d513e200 f8800 msr SPMEVTYPER0_EL0, x0
+d513e21f f887c msr SPMEVTYPER0_EL0, xzr
+d5109e40 27900 msr SPMINTENCLR_EL1, x0
+d5109e5f 2797c msr SPMINTENCLR_EL1, xzr
+d5109e20 27880 msr SPMINTENSET_EL1, x0
+d5109e3f 278fc msr SPMINTENSET_EL1, xzr
+d5139c60 e7180 msr SPMOVSCLR_EL0, x0
+d5139c7f e71fc msr SPMOVSCLR_EL0, xzr
+d5139e60 e7980 msr SPMOVSSET_EL0, x0
+d5139e7f e79fc msr SPMOVSSET_EL0, xzr
+d5169ee0 1a7b80 msr SPMROOTCR_EL3, x0
+d5169eff 1a7bfc msr SPMROOTCR_EL3, xzr
+d5179ee0 1e7b80 msr SPMSCR_EL1, x0
+d5179eff 1e7bfc msr SPMSCR_EL1, xzr
+d5139ca0 e7280 msr SPMSELR_EL0, x0
+d5139cbf e72fc msr SPMSELR_EL0, xzr
+d5184000 210000 msr SPSR_EL1, x0
+d518401f 21007c msr SPSR_EL1, xzr
+d51c4320 310c80 msr SPSR_abt, x0
+d51c433f 310cfc msr SPSR_abt, xzr
+d51c4360 310d80 msr SPSR_fiq, x0
+d51c437f 310dfc msr SPSR_fiq, xzr
+d51c4300 310c00 msr SPSR_irq, x0
+d51c431f 310c7c msr SPSR_irq, xzr
+d51c4340 310d00 msr SPSR_und, x0
+d51c435f 310d7c msr SPSR_und, xzr
+d50040bf 102fc msr SPSel, #0x0
+d5184200 210800 msr SPSel, x0
+d518421f 21087c msr SPSel, xzr
+d5184100 210400 msr SP_EL0, x0
+d518411f 21047c msr SP_EL0, xzr
+d503403f d00fc msr SSBS, #0x0
+d51b42c0 2d0b00 msr SSBS, x0
+d51b42df 2d0b7c msr SSBS, xzr
+d51b4240 2d0900 msr SVCR, x0
+d51b425f 2d097c msr SVCR, xzr
+d503409f d027c msr TCO, #0x0
+d51b42e0 2d0b80 msr TCO, x0
+d51b42ff 2d0bfc msr TCO, xzr
+d5182060 208180 msr TCR2_EL1, x0
+d518207f 2081fc msr TCR2_EL1, xzr
+d5182040 208100 msr TCR_EL1, x0
+d518205f 20817c msr TCR_EL1, xzr
+d5120000 80000 msr TEECR32_EL1, x0
+d512001f 8007c msr TEECR32_EL1, xzr
+d5121000 84000 msr TEEHBR32_EL1, x0
+d512101f 8407c msr TEEHBR32_EL1, xzr
+d5185620 215880 msr TFSRE0_EL1, x0
+d518563f 2158fc msr TFSRE0_EL1, xzr
+d5185600 215800 msr TFSR_EL1, x0
+d518561f 21587c msr TFSR_EL1, xzr
+d51bd0a0 2f4280 msr TPIDR2_EL0, x0
+d51bd0bf 2f42fc msr TPIDR2_EL0, xzr
+d51bd060 2f4180 msr TPIDRRO_EL0, x0
+d51bd07f 2f41fc msr TPIDRRO_EL0, xzr
+d518d080 234200 msr TPIDR_EL1, x0
+d518d09f 23427c msr TPIDR_EL1, xzr
+d5189b40 226d00 msr TRBBASER_EL1, x0
+d5189b5f 226d7c msr TRBBASER_EL1, xzr
+d5189b00 226c00 msr TRBLIMITR_EL1, x0
+d5189b1f 226c7c msr TRBLIMITR_EL1, xzr
+d5189b80 226e00 msr TRBMAR_EL1, x0
+d5189b9f 226e7c msr TRBMAR_EL1, xzr
+d5189b20 226c80 msr TRBPTR_EL1, x0
+d5189b3f 226cfc msr TRBPTR_EL1, xzr
+d5189b60 226d80 msr TRBSR_EL1, x0
+d5189b7f 226dfc msr TRBSR_EL1, xzr
+d5189bc0 226f00 msr TRBTRG_EL1, x0
+d5189bdf 226f7c msr TRBTRG_EL1, xzr
+d5112040 48100 msr TRCACATR0, x0
+d511205f 4817c msr TRCACATR0, xzr
+d5112000 48000 msr TRCACVR0, x0
+d511201f 4807c msr TRCACVR0, xzr
+d5110600 41800 msr TRCAUXCTLR, x0
+d511061f 4187c msr TRCAUXCTLR, xzr
+d5110f00 43c00 msr TRCBBCTLR, x0
+d5110f1f 43c7c msr TRCBBCTLR, xzr
+d5110e00 43800 msr TRCCCCTLR, x0
+d5110e1f 4387c msr TRCCCCTLR, xzr
+d5113040 4c100 msr TRCCIDCCTLR0, x0
+d511305f 4c17c msr TRCCIDCCTLR0, xzr
+d5113000 4c000 msr TRCCIDCVR0, x0
+d511301f 4c07c msr TRCCIDCVR0, xzr
+d51179c0 5e700 msr TRCCLAIMCLR, x0
+d51179df 5e77c msr TRCCLAIMCLR, xzr
+d51178c0 5e300 msr TRCCLAIMSET, x0
+d51178df 5e37c msr TRCCLAIMSET, xzr
+d51104a0 41280 msr TRCCNTCTLR0, x0
+d51104bf 412fc msr TRCCNTCTLR0, xzr
+d51100a0 40280 msr TRCCNTRLDVR0, x0
+d51100bf 402fc msr TRCCNTRLDVR0, xzr
+d51108a0 42280 msr TRCCNTVR0, x0
+d51108bf 422fc msr TRCCNTVR0, xzr
+d5110400 41000 msr TRCCONFIGR, x0
+d511041f 4107c msr TRCCONFIGR, xzr
+d51120c0 48300 msr TRCDVCMR0, x0
+d51120df 4837c msr TRCDVCMR0, xzr
+d5112080 48200 msr TRCDVCVR0, x0
+d511209f 4827c msr TRCDVCVR0, xzr
+d5110800 42000 msr TRCEVENTCTL0R, x0
+d511081f 4207c msr TRCEVENTCTL0R, xzr
+d5110880 42200 msr TRCEXTINSELR, x0
+d511089f 4227c msr TRCEXTINSELR, xzr
+d5110980 42600 msr TRCEXTINSELR1, x0
+d511099f 4267c msr TRCEXTINSELR1, xzr
+d51100e0 40380 msr TRCIMSPEC0, x0
+d51100ff 403fc msr TRCIMSPEC0, xzr
+d5117080 5c200 msr TRCITCTRL, x0
+d511709f 5c27c msr TRCITCTRL, xzr
+d5181260 204980 msr TRCITECR_EL1, x0
+d518127f 2049fc msr TRCITECR_EL1, xzr
+d5110220 40880 msr TRCITEEDCR, x0
+d511023f 408fc msr TRCITEEDCR, xzr
+d5117cc0 5f300 msr TRCLAR, x0
+d5117cdf 5f37c msr TRCLAR, xzr
+d5111080 44200 msr TRCOSLAR, x0
+d511109f 4427c msr TRCOSLAR, xzr
+d5111480 45200 msr TRCPDCR, x0
+d511149f 4527c msr TRCPDCR, xzr
+d5110100 40400 msr TRCPRGCTLR, x0
+d511011f 4047c msr TRCPRGCTLR, xzr
+d5110200 40800 msr TRCPROCSELR, x0
+d511021f 4087c msr TRCPROCSELR, xzr
+d5110120 40480 msr TRCQCTLR, x0
+d511013f 404fc msr TRCQCTLR, xzr
+d5111020 44080 msr TRCRSCTLR16, x0
+d511103f 440fc msr TRCRSCTLR16, xzr
+d5110a00 42800 msr TRCRSR, x0
+d5110a1f 4287c msr TRCRSR, xzr
+d5110080 40200 msr TRCSEQEVR0, x0
+d511009f 4027c msr TRCSEQEVR0, xzr
+d5110680 41a00 msr TRCSEQRSTEVR, x0
+d511069f 41a7c msr TRCSEQRSTEVR, xzr
+d5110780 41e00 msr TRCSEQSTR, x0
+d511079f 41e7c msr TRCSEQSTR, xzr
+d5111040 44100 msr TRCSSCCR0, x0
+d511105f 4417c msr TRCSSCCR0, xzr
+d5111840 46100 msr TRCSSCSR0, x0
+d511185f 4617c msr TRCSSCSR0, xzr
+d5111060 44180 msr TRCSSPCICR0, x0
+d511107f 441fc msr TRCSSPCICR0, xzr
+d5110b00 42c00 msr TRCSTALLCTLR, x0
+d5110b1f 42c7c msr TRCSTALLCTLR, xzr
+d5110d00 43400 msr TRCSYNCPR, x0
+d5110d1f 4347c msr TRCSYNCPR, xzr
+d5110020 40080 msr TRCTRACEIDR, x0
+d511003f 400fc msr TRCTRACEIDR, xzr
+d5110c00 43000 msr TRCTSCTLR, x0
+d5110c1f 4307c msr TRCTSCTLR, xzr
+d5110a40 42900 msr TRCVDARCCTLR, x0
+d5110a5f 4297c msr TRCVDARCCTLR, xzr
+d5110840 42100 msr TRCVDCTLR, x0
+d511085f 4217c msr TRCVDCTLR, xzr
+d5110940 42500 msr TRCVDSACCTLR, x0
+d511095f 4257c msr TRCVDSACCTLR, xzr
+d5110040 40100 msr TRCVICTLR, x0
+d511005f 4017c msr TRCVICTLR, xzr
+d5110140 40500 msr TRCVIIECTLR, x0
+d511015f 4057c msr TRCVIIECTLR, xzr
+d5110340 40d00 msr TRCVIPCSSCTLR, x0
+d511035f 40d7c msr TRCVIPCSSCTLR, xzr
+d5110240 40900 msr TRCVISSCTLR, x0
+d511025f 4097c msr TRCVISSCTLR, xzr
+d5113240 4c900 msr TRCVMIDCCTLR0, x0
+d511325f 4c97c msr TRCVMIDCCTLR0, xzr
+d5113020 4c080 msr TRCVMIDCVR0, x0
+d511303f 4c0fc msr TRCVMIDCVR0, xzr
+d5181220 204880 msr TRFCR_EL1, x0
+d518123f 2048fc msr TRFCR_EL1, xzr
+d5182000 208000 msr TTBR0_EL1, x0
+d518201f 20807c msr TTBR0_EL1, xzr
+d500407f 101fc msr UAO, #0x0
+d5184280 210a00 msr UAO, x0
+d518429f 210a7c msr UAO, xzr
+d518c000 230000 msr VBAR_EL1, x0
+d518c01f 23007c msr VBAR_EL1, xzr
+d51cc120 330480 msr VDISR_EL2, x0
+d51cc13f 3304fc msr VDISR_EL2, xzr
+d51ca920 32a480 msr VMECID_A_EL2, x0
+d51ca93f 32a4fc msr VMECID_A_EL2, xzr
+d51ca900 32a400 msr VMECID_P_EL2, x0
+d51ca91f 32a47c msr VMECID_P_EL2, xzr
+d51c00a0 300280 msr VMPIDR_EL2, x0
+d51c00bf 3002fc msr VMPIDR_EL2, xzr
+d51c2200 308800 msr VNCR_EL2, x0
+d51c221f 30887c msr VNCR_EL2, xzr
+d51c0000 300000 msr VPIDR_EL2, x0
+d51c001f 30007c msr VPIDR_EL2, xzr
+d51c5260 314980 msr VSESR_EL2, x0
+d51c527f 3149fc msr VSESR_EL2, xzr
+d51c2640 309900 msr VSTCR_EL2, x0
+d51c265f 30997c msr VSTCR_EL2, xzr
+d51c2600 309800 msr VSTTBR_EL2, x0
+d51c261f 30987c msr VSTTBR_EL2, xzr
+d51c2140 308500 msr VTCR_EL2, x0
+d51c215f 30857c msr VTCR_EL2, xzr
+d51c2100 308400 msr VTTBR_EL2, x0
+d51c211f 30847c msr VTTBR_EL2, xzr
+d5181200 204800 msr ZCR_EL1, x0
+d518121f 20487c msr ZCR_EL1, xzr
+d558d0a0 234280 msrr ACCDATA_EL1, x0, x1
+d558d0be 2342f8 msrr ACCDATA_EL1, x30, xzr
+d5581020 204080 msrr ACTLR_EL1, x0, x1
+d558103e 2040f8 msrr ACTLR_EL1, x30, xzr
+d5585100 214400 msrr AFSR0_EL1, x0, x1
+d558511e 214478 msrr AFSR0_EL1, x30, xzr
+d5584300 210c00 msrr ALLINT, x0, x1
+d558431e 210c78 msrr ALLINT, x30, xzr
+d558a320 228c80 msrr AMAIR2_EL1, x0, x1
+d558a33e 228cf8 msrr AMAIR2_EL1, x30, xzr
+d558a300 228c00 msrr AMAIR_EL1, x0, x1
+d558a31e 228c78 msrr AMAIR_EL1, x30, xzr
+d55bd280 2f4a00 msrr AMCNTENCLR0_EL0, x0, x1
+d55bd29e 2f4a78 msrr AMCNTENCLR0_EL0, x30, xzr
+d55bd2a0 2f4a80 msrr AMCNTENSET0_EL0, x0, x1
+d55bd2be 2f4af8 msrr AMCNTENSET0_EL0, x30, xzr
+d55bd200 2f4800 msrr AMCR_EL0, x0, x1
+d55bd21e 2f4878 msrr AMCR_EL0, x30, xzr
+d55bd400 2f5000 msrr AMEVCNTR00_EL0, x0, x1
+d55bd41e 2f5078 msrr AMEVCNTR00_EL0, x30, xzr
+d55cd800 336000 msrr AMEVCNTVOFF00_EL2, x0, x1
+d55cd81e 336078 msrr AMEVCNTVOFF00_EL2, x30, xzr
+d55bde00 2f7800 msrr AMEVTYPER10_EL0, x0, x1
+d55bde1e 2f7878 msrr AMEVTYPER10_EL0, x30, xzr
+d55bd260 2f4980 msrr AMUSERENR_EL0, x0, x1
+d55bd27e 2f49f8 msrr AMUSERENR_EL0, x30, xzr
+d5582220 208880 msrr APDAKeyHi_EL1, x0, x1
+d558223e 2088f8 msrr APDAKeyHi_EL1, x30, xzr
+d5582200 208800 msrr APDAKeyLo_EL1, x0, x1
+d558221e 208878 msrr APDAKeyLo_EL1, x30, xzr
+d5582260 208980 msrr APDBKeyHi_EL1, x0, x1
+d558227e 2089f8 msrr APDBKeyHi_EL1, x30, xzr
+d5582240 208900 msrr APDBKeyLo_EL1, x0, x1
+d558225e 208978 msrr APDBKeyLo_EL1, x30, xzr
+d5582320 208c80 msrr APGAKeyHi_EL1, x0, x1
+d558233e 208cf8 msrr APGAKeyHi_EL1, x30, xzr
+d5582300 208c00 msrr APGAKeyLo_EL1, x0, x1
+d558231e 208c78 msrr APGAKeyLo_EL1, x30, xzr
+d5582120 208480 msrr APIAKeyHi_EL1, x0, x1
+d558213e 2084f8 msrr APIAKeyHi_EL1, x30, xzr
+d5582100 208400 msrr APIAKeyLo_EL1, x0, x1
+d558211e 208478 msrr APIAKeyLo_EL1, x30, xzr
+d5582160 208580 msrr APIBKeyHi_EL1, x0, x1
+d558217e 2085f8 msrr APIBKeyHi_EL1, x30, xzr
+d5582140 208500 msrr APIBKeyLo_EL1, x0, x1
+d558215e 208578 msrr APIBKeyLo_EL1, x30, xzr
+d5519000 64000 msrr BRBCR_EL1, x0, x1
+d551901e 64078 msrr BRBCR_EL1, x30, xzr
+d5519020 64080 msrr BRBFCR_EL1, x0, x1
+d551903e 640f8 msrr BRBFCR_EL1, x30, xzr
+d5519100 64400 msrr BRBINFINJ_EL1, x0, x1
+d551911e 64478 msrr BRBINFINJ_EL1, x30, xzr
+d5519120 64480 msrr BRBSRCINJ_EL1, x0, x1
+d551913e 644f8 msrr BRBSRCINJ_EL1, x30, xzr
+d5519140 64500 msrr BRBTGTINJ_EL1, x0, x1
+d551915e 64578 msrr BRBTGTINJ_EL1, x30, xzr
+d5519040 64100 msrr BRBTS_EL1, x0, x1
+d551905e 64178 msrr BRBTS_EL1, x30, xzr
+d55be000 2f8000 msrr CNTFRQ_EL0, x0, x1
+d55be01e 2f8078 msrr CNTFRQ_EL0, x30, xzr
+d55ce100 338400 msrr CNTHCTL_EL2, x0, x1
+d55ce11e 338478 msrr CNTHCTL_EL2, x30, xzr
+d55ce520 339480 msrr CNTHPS_CTL_EL2, x0, x1
+d55ce53e 3394f8 msrr CNTHPS_CTL_EL2, x30, xzr
+d55ce540 339500 msrr CNTHPS_CVAL_EL2, x0, x1
+d55ce55e 339578 msrr CNTHPS_CVAL_EL2, x30, xzr
+d55ce500 339400 msrr CNTHPS_TVAL_EL2, x0, x1
+d55ce51e 339478 msrr CNTHPS_TVAL_EL2, x30, xzr
+d55ce220 338880 msrr CNTHP_CTL_EL2, x0, x1
+d55ce23e 3388f8 msrr CNTHP_CTL_EL2, x30, xzr
+d55ce240 338900 msrr CNTHP_CVAL_EL2, x0, x1
+d55ce25e 338978 msrr CNTHP_CVAL_EL2, x30, xzr
+d55ce200 338800 msrr CNTHP_TVAL_EL2, x0, x1
+d55ce21e 338878 msrr CNTHP_TVAL_EL2, x30, xzr
+d55ce420 339080 msrr CNTHVS_CTL_EL2, x0, x1
+d55ce43e 3390f8 msrr CNTHVS_CTL_EL2, x30, xzr
+d55ce440 339100 msrr CNTHVS_CVAL_EL2, x0, x1
+d55ce45e 339178 msrr CNTHVS_CVAL_EL2, x30, xzr
+d55ce400 339000 msrr CNTHVS_TVAL_EL2, x0, x1
+d55ce41e 339078 msrr CNTHVS_TVAL_EL2, x30, xzr
+d55ce320 338c80 msrr CNTHV_CTL_EL2, x0, x1
+d55ce33e 338cf8 msrr CNTHV_CTL_EL2, x30, xzr
+d55ce340 338d00 msrr CNTHV_CVAL_EL2, x0, x1
+d55ce35e 338d78 msrr CNTHV_CVAL_EL2, x30, xzr
+d55ce300 338c00 msrr CNTHV_TVAL_EL2, x0, x1
+d55ce31e 338c78 msrr CNTHV_TVAL_EL2, x30, xzr
+d55ce0a0 338280 msrr CNTISCALE_EL2, x0, x1
+d55ce0be 3382f8 msrr CNTISCALE_EL2, x30, xzr
+d558e100 238400 msrr CNTKCTL_EL1, x0, x1
+d558e11e 238478 msrr CNTKCTL_EL1, x30, xzr
+d55ce0c0 338300 msrr CNTPOFF_EL2, x0, x1
+d55ce0de 338378 msrr CNTPOFF_EL2, x30, xzr
+d55fe220 3f8880 msrr CNTPS_CTL_EL1, x0, x1
+d55fe23e 3f88f8 msrr CNTPS_CTL_EL1, x30, xzr
+d55fe240 3f8900 msrr CNTPS_CVAL_EL1, x0, x1
+d55fe25e 3f8978 msrr CNTPS_CVAL_EL1, x30, xzr
+d55fe200 3f8800 msrr CNTPS_TVAL_EL1, x0, x1
+d55fe21e 3f8878 msrr CNTPS_TVAL_EL1, x30, xzr
+d55be220 2f8880 msrr CNTP_CTL_EL0, x0, x1
+d55be23e 2f88f8 msrr CNTP_CTL_EL0, x30, xzr
+d55be240 2f8900 msrr CNTP_CVAL_EL0, x0, x1
+d55be25e 2f8978 msrr CNTP_CVAL_EL0, x30, xzr
+d55be200 2f8800 msrr CNTP_TVAL_EL0, x0, x1
+d55be21e 2f8878 msrr CNTP_TVAL_EL0, x30, xzr
+d55ce080 338200 msrr CNTSCALE_EL2, x0, x1
+d55ce09e 338278 msrr CNTSCALE_EL2, x30, xzr
+d55ce0e0 338380 msrr CNTVFRQ_EL2, x0, x1
+d55ce0fe 3383f8 msrr CNTVFRQ_EL2, x30, xzr
+d55ce060 338180 msrr CNTVOFF_EL2, x0, x1
+d55ce07e 3381f8 msrr CNTVOFF_EL2, x30, xzr
+d55be320 2f8c80 msrr CNTV_CTL_EL0, x0, x1
+d55be33e 2f8cf8 msrr CNTV_CTL_EL0, x30, xzr
+d55be340 2f8d00 msrr CNTV_CVAL_EL0, x0, x1
+d55be35e 2f8d78 msrr CNTV_CVAL_EL0, x30, xzr
+d55be300 2f8c00 msrr CNTV_TVAL_EL0, x0, x1
+d55be31e 2f8c78 msrr CNTV_TVAL_EL0, x30, xzr
+d558d020 234080 msrr CONTEXTIDR_EL1, x0, x1
+d558d03e 2340f8 msrr CONTEXTIDR_EL1, x30, xzr
+d5581040 204100 msrr CPACR_EL1, x0, x1
+d558105e 204178 msrr CPACR_EL1, x30, xzr
+d55ff200 3fc800 msrr CPM_IOACC_CTL_EL3, x0, x1
+d55ff21e 3fc878 msrr CPM_IOACC_CTL_EL3, x30, xzr
+d55c1140 304500 msrr CPTR_EL2, x0, x1
+d55c115e 304578 msrr CPTR_EL2, x30, xzr
+d55a0000 280000 msrr CSSELR_EL1, x0, x1
+d55a001e 280078 msrr CSSELR_EL1, x30, xzr
+d55c3000 30c000 msrr DACR32_EL2, x0, x1
+d55c301e 30c078 msrr DACR32_EL2, x30, xzr
+d55b4220 2d0880 msrr DAIF, x0, x1
+d55b423e 2d08f8 msrr DAIF, x30, xzr
+d55000a0 280 msrr DBGBCR0_EL1, x0, x1
+d55000be 2f8 msrr DBGBCR0_EL1, x30, xzr
+d5500080 200 msrr DBGBVR0_EL1, x0, x1
+d550009e 278 msrr DBGBVR0_EL1, x30, xzr
+d55079c0 1e700 msrr DBGCLAIMCLR_EL1, x0, x1
+d55079de 1e778 msrr DBGCLAIMCLR_EL1, x30, xzr
+d55078c0 1e300 msrr DBGCLAIMSET_EL1, x0, x1
+d55078de 1e378 msrr DBGCLAIMSET_EL1, x30, xzr
+d5530500 c1400 msrr DBGDTRTX_EL0, x0, x1
+d553051e c1478 msrr DBGDTRTX_EL0, x30, xzr
+d5530400 c1000 msrr DBGDTR_EL0, x0, x1
+d553041e c1078 msrr DBGDTR_EL0, x30, xzr
+d5501480 5200 msrr DBGPRCR_EL1, x0, x1
+d550149e 5278 msrr DBGPRCR_EL1, x30, xzr
+d5540700 101c00 msrr DBGVCR32_EL2, x0, x1
+d554071e 101c78 msrr DBGVCR32_EL2, x30, xzr
+d55000e0 380 msrr DBGWCR0_EL1, x0, x1
+d55000fe 3f8 msrr DBGWCR0_EL1, x30, xzr
+d55000c0 300 msrr DBGWVR0_EL1, x0, x1
+d55000de 378 msrr DBGWVR0_EL1, x30, xzr
+d558c120 230480 msrr DISR_EL1, x0, x1
+d558c13e 2304f8 msrr DISR_EL1, x30, xzr
+d55b42a0 2d0a80 msrr DIT, x0, x1
+d55b42be 2d0af8 msrr DIT, x30, xzr
+d55b4520 2d1480 msrr DLR_EL0, x0, x1
+d55b453e 2d14f8 msrr DLR_EL0, x30, xzr
+d55b4500 2d1400 msrr DSPSR_EL0, x0, x1
+d55b451e 2d1478 msrr DSPSR_EL0, x30, xzr
+d5584020 210080 msrr ELR_EL1, x0, x1
+d558403e 2100f8 msrr ELR_EL1, x30, xzr
+d5585320 214c80 msrr ERRSELR_EL1, x0, x1
+d558533e 214cf8 msrr ERRSELR_EL1, x30, xzr
+d5585460 215180 msrr ERXADDR_EL1, x0, x1
+d558547e 2151f8 msrr ERXADDR_EL1, x30, xzr
+d5585420 215080 msrr ERXCTLR_EL1, x0, x1
+d558543e 2150f8 msrr ERXCTLR_EL1, x30, xzr
+d5585500 215400 msrr ERXMISC0_EL1, x0, x1
+d558551e 215478 msrr ERXMISC0_EL1, x30, xzr
+d55854c0 215300 msrr ERXPFGCDN_EL1, x0, x1
+d55854de 215378 msrr ERXPFGCDN_EL1, x30, xzr
+d55854a0 215280 msrr ERXPFGCTL_EL1, x0, x1
+d55854be 2152f8 msrr ERXPFGCTL_EL1, x30, xzr
+d5585440 215100 msrr ERXSTATUS_EL1, x0, x1
+d558545e 215178 msrr ERXSTATUS_EL1, x30, xzr
+d5585200 214800 msrr ESR_EL1, x0, x1
+d558521e 214878 msrr ESR_EL1, x30, xzr
+d5586000 218000 msrr FAR_EL1, x0, x1
+d558601e 218078 msrr FAR_EL1, x30, xzr
+d55b4400 2d1000 msrr FPCR, x0, x1
+d55b441e 2d1078 msrr FPCR, x30, xzr
+d55c5300 314c00 msrr FPEXC32_EL2, x0, x1
+d55c531e 314c78 msrr FPEXC32_EL2, x30, xzr
+d55b4420 2d1080 msrr FPSR, x0, x1
+d55b443e 2d10f8 msrr FPSR, x30, xzr
+d55810c0 204300 msrr GCR_EL1, x0, x1
+d55810de 204378 msrr GCR_EL1, x30, xzr
+d5582540 209500 msrr GCSCRE0_EL1, x0, x1
+d558255e 209578 msrr GCSCRE0_EL1, x30, xzr
+d5582500 209400 msrr GCSCR_EL1, x0, x1
+d558251e 209478 msrr GCSCR_EL1, x30, xzr
+d5582520 209480 msrr GCSPR_EL1, x0, x1
+d558253e 2094f8 msrr GCSPR_EL1, x30, xzr
+d55e21c0 388700 msrr GPCCR_EL3, x0, x1
+d55e21de 388778 msrr GPCCR_EL3, x30, xzr
+d55e2180 388600 msrr GPTBR_EL3, x0, x1
+d55e219e 388678 msrr GPTBR_EL3, x30, xzr
+d55c11e0 304780 msrr HACR_EL2, x0, x1
+d55c11fe 3047f8 msrr HACR_EL2, x30, xzr
+d55c31c0 30c700 msrr HAFGRTR_EL2, x0, x1
+d55c31de 30c778 msrr HAFGRTR_EL2, x30, xzr
+d55c1240 304900 msrr HCRX_EL2, x0, x1
+d55c125e 304978 msrr HCRX_EL2, x30, xzr
+d55c1100 304400 msrr HCR_EL2, x0, x1
+d55c111e 304478 msrr HCR_EL2, x30, xzr
+d55c3100 30c400 msrr HDFGRTR2_EL2, x0, x1
+d55c311e 30c478 msrr HDFGRTR2_EL2, x30, xzr
+d55c3180 30c600 msrr HDFGRTR_EL2, x0, x1
+d55c319e 30c678 msrr HDFGRTR_EL2, x30, xzr
+d55c3120 30c480 msrr HDFGWTR2_EL2, x0, x1
+d55c313e 30c4f8 msrr HDFGWTR2_EL2, x30, xzr
+d55c31a0 30c680 msrr HDFGWTR_EL2, x0, x1
+d55c31be 30c6f8 msrr HDFGWTR_EL2, x30, xzr
+d55c31e0 30c780 msrr HFGITR2_EL2, x0, x1
+d55c31fe 30c7f8 msrr HFGITR2_EL2, x30, xzr
+d55c11c0 304700 msrr HFGITR_EL2, x0, x1
+d55c11de 304778 msrr HFGITR_EL2, x30, xzr
+d55c3140 30c500 msrr HFGRTR2_EL2, x0, x1
+d55c315e 30c578 msrr HFGRTR2_EL2, x30, xzr
+d55c1180 304600 msrr HFGRTR_EL2, x0, x1
+d55c119e 304678 msrr HFGRTR_EL2, x30, xzr
+d55c3160 30c580 msrr HFGWTR2_EL2, x0, x1
+d55c317e 30c5f8 msrr HFGWTR2_EL2, x30, xzr
+d55c11a0 304680 msrr HFGWTR_EL2, x0, x1
+d55c11be 3046f8 msrr HFGWTR_EL2, x30, xzr
+d55c6080 318200 msrr HPFAR_EL2, x0, x1
+d55c609e 318278 msrr HPFAR_EL2, x30, xzr
+d55c1160 304580 msrr HSTR_EL2, x0, x1
+d55c117e 3045f8 msrr HSTR_EL2, x30, xzr
+d558c880 232200 msrr ICC_AP0R0_EL1, x0, x1
+d558c89e 232278 msrr ICC_AP0R0_EL1, x30, xzr
+d558cbc0 232f00 msrr ICC_ASGI1R_EL1, x0, x1
+d558cbde 232f78 msrr ICC_ASGI1R_EL1, x30, xzr
+d558c860 232180 msrr ICC_BPR0_EL1, x0, x1
+d558c87e 2321f8 msrr ICC_BPR0_EL1, x30, xzr
+d558cc80 233200 msrr ICC_CTLR_EL1, x0, x1
+d558cc9e 233278 msrr ICC_CTLR_EL1, x30, xzr
+d558cb20 232c80 msrr ICC_DIR_EL1, x0, x1
+d558cb3e 232cf8 msrr ICC_DIR_EL1, x30, xzr
+d558c820 232080 msrr ICC_EOIR0_EL1, x0, x1
+d558c83e 2320f8 msrr ICC_EOIR0_EL1, x30, xzr
+d558ccc0 233300 msrr ICC_IGRPEN0_EL1, x0, x1
+d558ccde 233378 msrr ICC_IGRPEN0_EL1, x30, xzr
+d5584600 211800 msrr ICC_PMR_EL1, x0, x1
+d558461e 211878 msrr ICC_PMR_EL1, x30, xzr
+d558cba0 232e80 msrr ICC_SGI1R_EL1, x0, x1
+d558cbbe 232ef8 msrr ICC_SGI1R_EL1, x30, xzr
+d558cca0 233280 msrr ICC_SRE_EL1, x0, x1
+d558ccbe 2332f8 msrr ICC_SRE_EL1, x30, xzr
+d55cc800 332000 msrr ICH_AP0R0_EL2, x0, x1
+d55cc81e 332078 msrr ICH_AP0R0_EL2, x30, xzr
+d55ccb00 332c00 msrr ICH_HCR_EL2, x0, x1
+d55ccb1e 332c78 msrr ICH_HCR_EL2, x30, xzr
+d55ccc00 333000 msrr ICH_LR0_EL2, x0, x1
+d55ccc1e 333078 msrr ICH_LR0_EL2, x30, xzr
+d55ccbe0 332f80 msrr ICH_VMCR_EL2, x0, x1
+d55ccbfe 332ff8 msrr ICH_VMCR_EL2, x30, xzr
+d55c5020 314080 msrr IFSR32_EL2, x0, x1
+d55c503e 3140f8 msrr IFSR32_EL2, x30, xzr
+d558a460 229180 msrr LORC_EL1, x0, x1
+d558a47e 2291f8 msrr LORC_EL1, x30, xzr
+d558a420 229080 msrr LOREA_EL1, x0, x1
+d558a43e 2290f8 msrr LOREA_EL1, x30, xzr
+d558a440 229100 msrr LORN_EL1, x0, x1
+d558a45e 229178 msrr LORN_EL1, x30, xzr
+d558a400 229000 msrr LORSA_EL1, x0, x1
+d558a41e 229078 msrr LORSA_EL1, x30, xzr
+d558a220 228880 msrr MAIR2_EL1, x0, x1
+d558a23e 2288f8 msrr MAIR2_EL1, x30, xzr
+d558a200 228800 msrr MAIR_EL1, x0, x1
+d558a21e 228878 msrr MAIR_EL1, x30, xzr
+d5500200 800 msrr MDCCINT_EL1, x0, x1
+d550021e 878 msrr MDCCINT_EL1, x30, xzr
+d55c1120 304480 msrr MDCR_EL2, x0, x1
+d55c113e 3044f8 msrr MDCR_EL2, x30, xzr
+d5500240 900 msrr MDSCR_EL1, x0, x1
+d550025e 978 msrr MDSCR_EL1, x30, xzr
+d5500440 1100 msrr MDSELR_EL1, x0, x1
+d550045e 1178 msrr MDSELR_EL1, x30, xzr
+d55ca820 32a080 msrr MECID_A0_EL2, x0, x1
+d55ca83e 32a0f8 msrr MECID_A0_EL2, x30, xzr
+d55ca800 32a000 msrr MECID_P0_EL2, x0, x1
+d55ca81e 32a078 msrr MECID_P0_EL2, x30, xzr
+d55eaa20 3aa880 msrr MECID_RL_A_EL3, x0, x1
+d55eaa3e 3aa8f8 msrr MECID_RL_A_EL3, x30, xzr
+d55e60a0 398280 msrr MFAR_EL3, x0, x1
+d55e60be 3982f8 msrr MFAR_EL3, x30, xzr
+d558a500 229400 msrr MPAM1_EL1, x0, x1
+d558a51e 229478 msrr MPAM1_EL1, x30, xzr
+d55ca400 329000 msrr MPAMHCR_EL2, x0, x1
+d55ca41e 329078 msrr MPAMHCR_EL2, x30, xzr
+d558a560 229580 msrr MPAMSM_EL1, x0, x1
+d558a57e 2295f8 msrr MPAMSM_EL1, x30, xzr
+d55ca600 329800 msrr MPAMVPM0_EL2, x0, x1
+d55ca61e 329878 msrr MPAMVPM0_EL2, x30, xzr
+d55ca420 329080 msrr MPAMVPMV_EL2, x0, x1
+d55ca43e 3290f8 msrr MPAMVPMV_EL2, x30, xzr
+d5580080 200200 msrr MPUIR_EL1, x0, x1
+d558009e 200278 msrr MPUIR_EL1, x30, xzr
+d55b4200 2d0800 msrr NZCV, x0, x1
+d55b421e 2d0878 msrr NZCV, x30, xzr
+d5501380 4e00 msrr OSDLR_EL1, x0, x1
+d550139e 4e78 msrr OSDLR_EL1, x30, xzr
+d5500040 100 msrr OSDTRRX_EL1, x0, x1
+d550005e 178 msrr OSDTRRX_EL1, x30, xzr
+d5500340 d00 msrr OSDTRTX_EL1, x0, x1
+d550035e d78 msrr OSDTRTX_EL1, x30, xzr
+d5500640 1900 msrr OSECCR_EL1, x0, x1
+d550065e 1978 msrr OSECCR_EL1, x30, xzr
+d5501080 4200 msrr OSLAR_EL1, x0, x1
+d550109e 4278 msrr OSLAR_EL1, x30, xzr
+d5584260 210980 msrr PAN, x0, x1
+d558427e 2109f8 msrr PAN, x30, xzr
+d5587400 21d000 msrr PAR_EL1, x0, x1
+d558741e 21d078 msrr PAR_EL1, x30, xzr
+d55860a0 218280 msrr PFAR_EL1, x0, x1
+d55860be 2182f8 msrr PFAR_EL1, x30, xzr
+d558a240 228900 msrr PIRE0_EL1, x0, x1
+d558a25e 228978 msrr PIRE0_EL1, x30, xzr
+d558a260 228980 msrr PIR_EL1, x0, x1
+d558a27e 2289f8 msrr PIR_EL1, x30, xzr
+d5584320 210c80 msrr PM, x0, x1
+d558433e 210cf8 msrr PM, x30, xzr
+d5589a00 226800 msrr PMBLIMITR_EL1, x0, x1
+d5589a1e 226878 msrr PMBLIMITR_EL1, x30, xzr
+d5589a20 226880 msrr PMBPTR_EL1, x0, x1
+d5589a3e 2268f8 msrr PMBPTR_EL1, x30, xzr
+d5589a60 226980 msrr PMBSR_EL1, x0, x1
+d5589a7e 2269f8 msrr PMBSR_EL1, x30, xzr
+d55befe0 2fbf80 msrr PMCCFILTR_EL0, x0, x1
+d55beffe 2fbff8 msrr PMCCFILTR_EL0, x30, xzr
+d55b9d00 2e7400 msrr PMCCNTR_EL0, x0, x1
+d55b9d1e 2e7478 msrr PMCCNTR_EL0, x30, xzr
+d55b9c40 2e7100 msrr PMCNTENCLR_EL0, x0, x1
+d55b9c5e 2e7178 msrr PMCNTENCLR_EL0, x30, xzr
+d55b9c20 2e7080 msrr PMCNTENSET_EL0, x0, x1
+d55b9c3e 2e70f8 msrr PMCNTENSET_EL0, x30, xzr
+d55b9c00 2e7000 msrr PMCR_EL0, x0, x1
+d55b9c1e 2e7078 msrr PMCR_EL0, x30, xzr
+d5589ea0 227a80 msrr PMECR_EL1, x0, x1
+d5589ebe 227af8 msrr PMECR_EL1, x30, xzr
+d55be800 2fa000 msrr PMEVCNTR0_EL0, x0, x1
+d55be81e 2fa078 msrr PMEVCNTR0_EL0, x30, xzr
+d55bec00 2fb000 msrr PMEVTYPER0_EL0, x0, x1
+d55bec1e 2fb078 msrr PMEVTYPER0_EL0, x30, xzr
+d5589ee0 227b80 msrr PMIAR_EL1, x0, x1
+d5589efe 227bf8 msrr PMIAR_EL1, x30, xzr
+d55b9600 2e5800 msrr PMICFILTR_EL0, x0, x1
+d55b961e 2e5878 msrr PMICFILTR_EL0, x30, xzr
+d55b9400 2e5000 msrr PMICNTR_EL0, x0, x1
+d55b941e 2e5078 msrr PMICNTR_EL0, x30, xzr
+d5589e40 227900 msrr PMINTENCLR_EL1, x0, x1
+d5589e5e 227978 msrr PMINTENCLR_EL1, x30, xzr
+d5589e20 227880 msrr PMINTENSET_EL1, x0, x1
+d5589e3e 2278f8 msrr PMINTENSET_EL1, x30, xzr
+d55b9c60 2e7180 msrr PMOVSCLR_EL0, x0, x1
+d55b9c7e 2e71f8 msrr PMOVSCLR_EL0, x30, xzr
+d55b9e60 2e7980 msrr PMOVSSET_EL0, x0, x1
+d55b9e7e 2e79f8 msrr PMOVSSET_EL0, x30, xzr
+d5589900 226400 msrr PMSCR_EL1, x0, x1
+d558991e 226478 msrr PMSCR_EL1, x30, xzr
+d5589a80 226a00 msrr PMSDSFR_EL1, x0, x1
+d5589a9e 226a78 msrr PMSDSFR_EL1, x30, xzr
+d55b9ca0 2e7280 msrr PMSELR_EL0, x0, x1
+d55b9cbe 2e72f8 msrr PMSELR_EL0, x30, xzr
+d55899a0 226680 msrr PMSEVFR_EL1, x0, x1
+d55899be 2266f8 msrr PMSEVFR_EL1, x30, xzr
+d5589980 226600 msrr PMSFCR_EL1, x0, x1
+d558999e 226678 msrr PMSFCR_EL1, x30, xzr
+d5589940 226500 msrr PMSICR_EL1, x0, x1
+d558995e 226578 msrr PMSICR_EL1, x30, xzr
+d5589960 226580 msrr PMSIRR_EL1, x0, x1
+d558997e 2265f8 msrr PMSIRR_EL1, x30, xzr
+d55899c0 226700 msrr PMSLATFR_EL1, x0, x1
+d55899de 226778 msrr PMSLATFR_EL1, x30, xzr
+d5589920 226480 msrr PMSNEVFR_EL1, x0, x1
+d558993e 2264f8 msrr PMSNEVFR_EL1, x30, xzr
+d5589d60 227580 msrr PMSSCR_EL1, x0, x1
+d5589d7e 2275f8 msrr PMSSCR_EL1, x30, xzr
+d55b9c80 2e7200 msrr PMSWINC_EL0, x0, x1
+d55b9c9e 2e7278 msrr PMSWINC_EL0, x30, xzr
+d5589e80 227a00 msrr PMUACR_EL1, x0, x1
+d5589e9e 227a78 msrr PMUACR_EL1, x30, xzr
+d55b9e00 2e7800 msrr PMUSERENR_EL0, x0, x1
+d55b9e1e 2e7878 msrr PMUSERENR_EL0, x30, xzr
+d55b9d40 2e7500 msrr PMXEVCNTR_EL0, x0, x1
+d55b9d5e 2e7578 msrr PMXEVCNTR_EL0, x30, xzr
+d55b9d20 2e7480 msrr PMXEVTYPER_EL0, x0, x1
+d55b9d3e 2e74f8 msrr PMXEVTYPER_EL0, x30, xzr
+d55b9d80 2e7600 msrr PMZR_EL0, x0, x1
+d55b9d9e 2e7678 msrr PMZR_EL0, x30, xzr
+d558a280 228a00 msrr POR_EL1, x0, x1
+d558a29e 228a78 msrr POR_EL1, x30, xzr
+d5586880 21a200 msrr PRBAR1_EL1, x0, x1
+d558689e 21a278 msrr PRBAR1_EL1, x30, xzr
+d5586800 21a000 msrr PRBAR_EL1, x0, x1
+d558681e 21a078 msrr PRBAR_EL1, x30, xzr
+d5586120 218480 msrr PRENR_EL1, x0, x1
+d558613e 2184f8 msrr PRENR_EL1, x30, xzr
+d55868a0 21a280 msrr PRLAR1_EL1, x0, x1
+d55868be 21a2f8 msrr PRLAR1_EL1, x30, xzr
+d5586820 21a080 msrr PRLAR_EL1, x0, x1
+d558683e 21a0f8 msrr PRLAR_EL1, x30, xzr
+d5586220 218880 msrr PRSELR_EL1, x0, x1
+d558623e 2188f8 msrr PRSELR_EL1, x30, xzr
+d558d0c0 234300 msrr RCWMASK_EL1, x0, x1
+d558d0de 234378 msrr RCWMASK_EL1, x30, xzr
+d558d060 234180 msrr RCWSMASK_EL1, x0, x1
+d558d07e 2341f8 msrr RCWSMASK_EL1, x30, xzr
+d55810a0 204280 msrr RGSR_EL1, x0, x1
+d55810be 2042f8 msrr RGSR_EL1, x30, xzr
+d558c040 230100 msrr RMR_EL1, x0, x1
+d558c05e 230178 msrr RMR_EL1, x30, xzr
+d55ca2a0 328a80 msrr S2PIR_EL2, x0, x1
+d55ca2be 328af8 msrr S2PIR_EL2, x30, xzr
+d558a2a0 228a80 msrr S2POR_EL1, x0, x1
+d558a2be 228af8 msrr S2POR_EL1, x30, xzr
+d5500000 0 msrr S2_0_C0_C0_0, x0, x1
+d550001e 78 msrr S2_0_C0_C0_0, x30, xzr
+d55e1100 384400 msrr SCR_EL3, x0, x1
+d55e111e 384478 msrr SCR_EL3, x30, xzr
+d5581060 204180 msrr SCTLR2_EL1, x0, x1
+d558107e 2041f8 msrr SCTLR2_EL1, x30, xzr
+d5581000 204000 msrr SCTLR_EL1, x0, x1
+d558101e 204078 msrr SCTLR_EL1, x30, xzr
+d558d0e0 234380 msrr SCXTNUM_EL1, x0, x1
+d558d0fe 2343f8 msrr SCXTNUM_EL1, x30, xzr
+d55c1320 304c80 msrr SDER32_EL2, x0, x1
+d55c133e 304cf8 msrr SDER32_EL2, x30, xzr
+d55812c0 204b00 msrr SMCR_EL1, x0, x1
+d55812de 204b78 msrr SMCR_EL1, x30, xzr
+d55c12a0 304a80 msrr SMPRIMAP_EL2, x0, x1
+d55c12be 304af8 msrr SMPRIMAP_EL2, x30, xzr
+d5581280 204a00 msrr SMPRI_EL1, x0, x1
+d558129e 204a78 msrr SMPRI_EL1, x30, xzr
+d5509d60 27580 msrr SPMACCESSR_EL1, x0, x1
+d5509d7e 275f8 msrr SPMACCESSR_EL1, x30, xzr
+d5539c40 e7100 msrr SPMCNTENCLR_EL0, x0, x1
+d5539c5e e7178 msrr SPMCNTENCLR_EL0, x30, xzr
+d5539c20 e7080 msrr SPMCNTENSET_EL0, x0, x1
+d5539c3e e70f8 msrr SPMCNTENSET_EL0, x30, xzr
+d5539c00 e7000 msrr SPMCR_EL0, x0, x1
+d5539c1e e7078 msrr SPMCR_EL0, x30, xzr
+d553e000 f8000 msrr SPMEVCNTR0_EL0, x0, x1
+d553e01e f8078 msrr SPMEVCNTR0_EL0, x30, xzr
+d553e600 f9800 msrr SPMEVFILT2R0_EL0, x0, x1
+d553e61e f9878 msrr SPMEVFILT2R0_EL0, x30, xzr
+d553e400 f9000 msrr SPMEVFILTR0_EL0, x0, x1
+d553e41e f9078 msrr SPMEVFILTR0_EL0, x30, xzr
+d553e200 f8800 msrr SPMEVTYPER0_EL0, x0, x1
+d553e21e f8878 msrr SPMEVTYPER0_EL0, x30, xzr
+d5509e40 27900 msrr SPMINTENCLR_EL1, x0, x1
+d5509e5e 27978 msrr SPMINTENCLR_EL1, x30, xzr
+d5509e20 27880 msrr SPMINTENSET_EL1, x0, x1
+d5509e3e 278f8 msrr SPMINTENSET_EL1, x30, xzr
+d5539c60 e7180 msrr SPMOVSCLR_EL0, x0, x1
+d5539c7e e71f8 msrr SPMOVSCLR_EL0, x30, xzr
+d5539e60 e7980 msrr SPMOVSSET_EL0, x0, x1
+d5539e7e e79f8 msrr SPMOVSSET_EL0, x30, xzr
+d5569ee0 1a7b80 msrr SPMROOTCR_EL3, x0, x1
+d5569efe 1a7bf8 msrr SPMROOTCR_EL3, x30, xzr
+d5579ee0 1e7b80 msrr SPMSCR_EL1, x0, x1
+d5579efe 1e7bf8 msrr SPMSCR_EL1, x30, xzr
+d5539ca0 e7280 msrr SPMSELR_EL0, x0, x1
+d5539cbe e72f8 msrr SPMSELR_EL0, x30, xzr
+d5584000 210000 msrr SPSR_EL1, x0, x1
+d558401e 210078 msrr SPSR_EL1, x30, xzr
+d55c4320 310c80 msrr SPSR_abt, x0, x1
+d55c433e 310cf8 msrr SPSR_abt, x30, xzr
+d55c4360 310d80 msrr SPSR_fiq, x0, x1
+d55c437e 310df8 msrr SPSR_fiq, x30, xzr
+d55c4300 310c00 msrr SPSR_irq, x0, x1
+d55c431e 310c78 msrr SPSR_irq, x30, xzr
+d55c4340 310d00 msrr SPSR_und, x0, x1
+d55c435e 310d78 msrr SPSR_und, x30, xzr
+d5584200 210800 msrr SPSel, x0, x1
+d558421e 210878 msrr SPSel, x30, xzr
+d5584100 210400 msrr SP_EL0, x0, x1
+d558411e 210478 msrr SP_EL0, x30, xzr
+d55b42c0 2d0b00 msrr SSBS, x0, x1
+d55b42de 2d0b78 msrr SSBS, x30, xzr
+d55b4240 2d0900 msrr SVCR, x0, x1
+d55b425e 2d0978 msrr SVCR, x30, xzr
+d55b42e0 2d0b80 msrr TCO, x0, x1
+d55b42fe 2d0bf8 msrr TCO, x30, xzr
+d5582060 208180 msrr TCR2_EL1, x0, x1
+d558207e 2081f8 msrr TCR2_EL1, x30, xzr
+d5582040 208100 msrr TCR_EL1, x0, x1
+d558205e 208178 msrr TCR_EL1, x30, xzr
+d5520000 80000 msrr TEECR32_EL1, x0, x1
+d552001e 80078 msrr TEECR32_EL1, x30, xzr
+d5521000 84000 msrr TEEHBR32_EL1, x0, x1
+d552101e 84078 msrr TEEHBR32_EL1, x30, xzr
+d5585620 215880 msrr TFSRE0_EL1, x0, x1
+d558563e 2158f8 msrr TFSRE0_EL1, x30, xzr
+d5585600 215800 msrr TFSR_EL1, x0, x1
+d558561e 215878 msrr TFSR_EL1, x30, xzr
+d55bd0a0 2f4280 msrr TPIDR2_EL0, x0, x1
+d55bd0be 2f42f8 msrr TPIDR2_EL0, x30, xzr
+d55bd060 2f4180 msrr TPIDRRO_EL0, x0, x1
+d55bd07e 2f41f8 msrr TPIDRRO_EL0, x30, xzr
+d558d080 234200 msrr TPIDR_EL1, x0, x1
+d558d09e 234278 msrr TPIDR_EL1, x30, xzr
+d5589b40 226d00 msrr TRBBASER_EL1, x0, x1
+d5589b5e 226d78 msrr TRBBASER_EL1, x30, xzr
+d5589b00 226c00 msrr TRBLIMITR_EL1, x0, x1
+d5589b1e 226c78 msrr TRBLIMITR_EL1, x30, xzr
+d5589b80 226e00 msrr TRBMAR_EL1, x0, x1
+d5589b9e 226e78 msrr TRBMAR_EL1, x30, xzr
+d5589b20 226c80 msrr TRBPTR_EL1, x0, x1
+d5589b3e 226cf8 msrr TRBPTR_EL1, x30, xzr
+d5589b60 226d80 msrr TRBSR_EL1, x0, x1
+d5589b7e 226df8 msrr TRBSR_EL1, x30, xzr
+d5589bc0 226f00 msrr TRBTRG_EL1, x0, x1
+d5589bde 226f78 msrr TRBTRG_EL1, x30, xzr
+d5512040 48100 msrr TRCACATR0, x0, x1
+d551205e 48178 msrr TRCACATR0, x30, xzr
+d5512000 48000 msrr TRCACVR0, x0, x1
+d551201e 48078 msrr TRCACVR0, x30, xzr
+d5510600 41800 msrr TRCAUXCTLR, x0, x1
+d551061e 41878 msrr TRCAUXCTLR, x30, xzr
+d5510f00 43c00 msrr TRCBBCTLR, x0, x1
+d5510f1e 43c78 msrr TRCBBCTLR, x30, xzr
+d5510e00 43800 msrr TRCCCCTLR, x0, x1
+d5510e1e 43878 msrr TRCCCCTLR, x30, xzr
+d5513040 4c100 msrr TRCCIDCCTLR0, x0, x1
+d551305e 4c178 msrr TRCCIDCCTLR0, x30, xzr
+d5513000 4c000 msrr TRCCIDCVR0, x0, x1
+d551301e 4c078 msrr TRCCIDCVR0, x30, xzr
+d55179c0 5e700 msrr TRCCLAIMCLR, x0, x1
+d55179de 5e778 msrr TRCCLAIMCLR, x30, xzr
+d55178c0 5e300 msrr TRCCLAIMSET, x0, x1
+d55178de 5e378 msrr TRCCLAIMSET, x30, xzr
+d55104a0 41280 msrr TRCCNTCTLR0, x0, x1
+d55104be 412f8 msrr TRCCNTCTLR0, x30, xzr
+d55100a0 40280 msrr TRCCNTRLDVR0, x0, x1
+d55100be 402f8 msrr TRCCNTRLDVR0, x30, xzr
+d55108a0 42280 msrr TRCCNTVR0, x0, x1
+d55108be 422f8 msrr TRCCNTVR0, x30, xzr
+d5510400 41000 msrr TRCCONFIGR, x0, x1
+d551041e 41078 msrr TRCCONFIGR, x30, xzr
+d55120c0 48300 msrr TRCDVCMR0, x0, x1
+d55120de 48378 msrr TRCDVCMR0, x30, xzr
+d5512080 48200 msrr TRCDVCVR0, x0, x1
+d551209e 48278 msrr TRCDVCVR0, x30, xzr
+d5510800 42000 msrr TRCEVENTCTL0R, x0, x1
+d551081e 42078 msrr TRCEVENTCTL0R, x30, xzr
+d5510880 42200 msrr TRCEXTINSELR, x0, x1
+d551089e 42278 msrr TRCEXTINSELR, x30, xzr
+d5510980 42600 msrr TRCEXTINSELR1, x0, x1
+d551099e 42678 msrr TRCEXTINSELR1, x30, xzr
+d55100e0 40380 msrr TRCIMSPEC0, x0, x1
+d55100fe 403f8 msrr TRCIMSPEC0, x30, xzr
+d5517080 5c200 msrr TRCITCTRL, x0, x1
+d551709e 5c278 msrr TRCITCTRL, x30, xzr
+d5581260 204980 msrr TRCITECR_EL1, x0, x1
+d558127e 2049f8 msrr TRCITECR_EL1, x30, xzr
+d5510220 40880 msrr TRCITEEDCR, x0, x1
+d551023e 408f8 msrr TRCITEEDCR, x30, xzr
+d5517cc0 5f300 msrr TRCLAR, x0, x1
+d5517cde 5f378 msrr TRCLAR, x30, xzr
+d5511080 44200 msrr TRCOSLAR, x0, x1
+d551109e 44278 msrr TRCOSLAR, x30, xzr
+d5511480 45200 msrr TRCPDCR, x0, x1
+d551149e 45278 msrr TRCPDCR, x30, xzr
+d5510100 40400 msrr TRCPRGCTLR, x0, x1
+d551011e 40478 msrr TRCPRGCTLR, x30, xzr
+d5510200 40800 msrr TRCPROCSELR, x0, x1
+d551021e 40878 msrr TRCPROCSELR, x30, xzr
+d5510120 40480 msrr TRCQCTLR, x0, x1
+d551013e 404f8 msrr TRCQCTLR, x30, xzr
+d5511020 44080 msrr TRCRSCTLR16, x0, x1
+d551103e 440f8 msrr TRCRSCTLR16, x30, xzr
+d5510a00 42800 msrr TRCRSR, x0, x1
+d5510a1e 42878 msrr TRCRSR, x30, xzr
+d5510080 40200 msrr TRCSEQEVR0, x0, x1
+d551009e 40278 msrr TRCSEQEVR0, x30, xzr
+d5510680 41a00 msrr TRCSEQRSTEVR, x0, x1
+d551069e 41a78 msrr TRCSEQRSTEVR, x30, xzr
+d5510780 41e00 msrr TRCSEQSTR, x0, x1
+d551079e 41e78 msrr TRCSEQSTR, x30, xzr
+d5511040 44100 msrr TRCSSCCR0, x0, x1
+d551105e 44178 msrr TRCSSCCR0, x30, xzr
+d5511840 46100 msrr TRCSSCSR0, x0, x1
+d551185e 46178 msrr TRCSSCSR0, x30, xzr
+d5511060 44180 msrr TRCSSPCICR0, x0, x1
+d551107e 441f8 msrr TRCSSPCICR0, x30, xzr
+d5510b00 42c00 msrr TRCSTALLCTLR, x0, x1
+d5510b1e 42c78 msrr TRCSTALLCTLR, x30, xzr
+d5510d00 43400 msrr TRCSYNCPR, x0, x1
+d5510d1e 43478 msrr TRCSYNCPR, x30, xzr
+d5510020 40080 msrr TRCTRACEIDR, x0, x1
+d551003e 400f8 msrr TRCTRACEIDR, x30, xzr
+d5510c00 43000 msrr TRCTSCTLR, x0, x1
+d5510c1e 43078 msrr TRCTSCTLR, x30, xzr
+d5510a40 42900 msrr TRCVDARCCTLR, x0, x1
+d5510a5e 42978 msrr TRCVDARCCTLR, x30, xzr
+d5510840 42100 msrr TRCVDCTLR, x0, x1
+d551085e 42178 msrr TRCVDCTLR, x30, xzr
+d5510940 42500 msrr TRCVDSACCTLR, x0, x1
+d551095e 42578 msrr TRCVDSACCTLR, x30, xzr
+d5510040 40100 msrr TRCVICTLR, x0, x1
+d551005e 40178 msrr TRCVICTLR, x30, xzr
+d5510140 40500 msrr TRCVIIECTLR, x0, x1
+d551015e 40578 msrr TRCVIIECTLR, x30, xzr
+d5510340 40d00 msrr TRCVIPCSSCTLR, x0, x1
+d551035e 40d78 msrr TRCVIPCSSCTLR, x30, xzr
+d5510240 40900 msrr TRCVISSCTLR, x0, x1
+d551025e 40978 msrr TRCVISSCTLR, x30, xzr
+d5513240 4c900 msrr TRCVMIDCCTLR0, x0, x1
+d551325e 4c978 msrr TRCVMIDCCTLR0, x30, xzr
+d5513020 4c080 msrr TRCVMIDCVR0, x0, x1
+d551303e 4c0f8 msrr TRCVMIDCVR0, x30, xzr
+d5581220 204880 msrr TRFCR_EL1, x0, x1
+d558123e 2048f8 msrr TRFCR_EL1, x30, xzr
+d5582000 208000 msrr TTBR0_EL1, x0, x1
+d558201e 208078 msrr TTBR0_EL1, x30, xzr
+d5584280 210a00 msrr UAO, x0, x1
+d558429e 210a78 msrr UAO, x30, xzr
+d558c000 230000 msrr VBAR_EL1, x0, x1
+d558c01e 230078 msrr VBAR_EL1, x30, xzr
+d55cc120 330480 msrr VDISR_EL2, x0, x1
+d55cc13e 3304f8 msrr VDISR_EL2, x30, xzr
+d55ca920 32a480 msrr VMECID_A_EL2, x0, x1
+d55ca93e 32a4f8 msrr VMECID_A_EL2, x30, xzr
+d55ca900 32a400 msrr VMECID_P_EL2, x0, x1
+d55ca91e 32a478 msrr VMECID_P_EL2, x30, xzr
+d55c00a0 300280 msrr VMPIDR_EL2, x0, x1
+d55c00be 3002f8 msrr VMPIDR_EL2, x30, xzr
+d55c2200 308800 msrr VNCR_EL2, x0, x1
+d55c221e 308878 msrr VNCR_EL2, x30, xzr
+d55c0000 300000 msrr VPIDR_EL2, x0, x1
+d55c001e 300078 msrr VPIDR_EL2, x30, xzr
+d55c5260 314980 msrr VSESR_EL2, x0, x1
+d55c527e 3149f8 msrr VSESR_EL2, x30, xzr
+d55c2640 309900 msrr VSTCR_EL2, x0, x1
+d55c265e 309978 msrr VSTCR_EL2, x30, xzr
+d55c2600 309800 msrr VSTTBR_EL2, x0, x1
+d55c261e 309878 msrr VSTTBR_EL2, x30, xzr
+d55c2140 308500 msrr VTCR_EL2, x0, x1
+d55c215e 308578 msrr VTCR_EL2, x30, xzr
+d55c2100 308400 msrr VTTBR_EL2, x0, x1
+d55c211e 308478 msrr VTTBR_EL2, x30, xzr
+d5581200 204800 msrr ZCR_EL1, x0, x1
+d558121e 204878 msrr ZCR_EL1, x30, xzr
+d503201f c807c nop
+d503211f c847c pacia1716
+d503233f c8cfc paciasp
+d503231f c8c7c paciaz
+d503215f c857c pacib1716
+d503237f c8dfc pacibsp
+d503235f c8d7c pacibz
+d503223f c88fc psb csync
+d503349f cd27c pssbb
+d65f03c0 3c0f00 ret
+d65f0000 3c0000 ret x0
+d65f03e0 3c0f80 ret xzr
+d65f0bff 3c2ffc retaa
+d65f0fff 3c3ffc retab
+d50330ff cc3fc sb
+d503209f c827c sev
+d50320bf c82fc sevl
+d4000003 c smc #0
+d503477f d1dfc smstart
+d503437f d0dfc smstart sm
+d503457f d15fc smstart za
+d503467f d19fc smstop
+d503427f d09fc smstop sm
+d503447f d11fc smstop za
+d503309f cc27c ssbb
+d4000001 4 svc #0
+d508001f 20007c sys #0x0, c0, c0, #0x0
+d5080000 200000 sys #0x0, c0, c0, #0x0, x0
+d5280000 200000 sysl x0, #0x0, c0, c0, #0x0
+d528001f 20007c sysl xzr, #0x0, c0, c0, #0x0
+d548001f 20007c sysp #0x0, c0, c0, #0x0
+d5480000 200000 sysp #0x0, c0, c0, #0x0, x0, x1
+d548001e 200078 sysp #0x0, c0, c0, #0x0, x30, xzr
+37000000 0 tbnz w0, #0x0, 0x0
+3700001f 7c tbnz wzr, #0x0, 0x7c
+b7000000 0 tbnz x0, #0x20, 0x0
+b700001f 7c tbnz xzr, #0x20, 0x7c
+36000000 0 tbz w0, #0x0, 0x0
+3600001f 7c tbz wzr, #0x0, 0x7c
+b6000000 0 tbz x0, #0x20, 0x0
+b600001f 7c tbz xzr, #0x20, 0x7c
+d4600000 0 tcancel #0
+d503307f cc1fc tcommit
+d50c8700 321c00 tlbi alle2
+d50c8300 320c00 tlbi alle2is
+d50c9300 324c00 tlbi alle2isnxs
+d50c9700 325c00 tlbi alle2nxs
+d50c8100 320400 tlbi alle2os
+d50c9100 324400 tlbi alle2osnxs
+d5088740 221d00 tlbi aside1, x0
+d508875f 221d7c tlbi aside1, xzr
+d5088340 220d00 tlbi aside1is, x0
+d508835f 220d7c tlbi aside1is, xzr
+d5089340 224d00 tlbi aside1isnxs, x0
+d508935f 224d7c tlbi aside1isnxs, xzr
+d5089740 225d00 tlbi aside1nxs, x0
+d508975f 225d7c tlbi aside1nxs, xzr
+d5088140 220500 tlbi aside1os, x0
+d508815f 22057c tlbi aside1os, xzr
+d5089140 224500 tlbi aside1osnxs, x0
+d508915f 22457c tlbi aside1osnxs, xzr
+d50c8420 321080 tlbi ipas2e1, x0
+d50c843f 3210fc tlbi ipas2e1, xzr
+d50c8020 320080 tlbi ipas2e1is, x0
+d50c803f 3200fc tlbi ipas2e1is, xzr
+d50c9020 324080 tlbi ipas2e1isnxs, x0
+d50c903f 3240fc tlbi ipas2e1isnxs, xzr
+d50c84a0 321280 tlbi ipas2le1, x0
+d50c84bf 3212fc tlbi ipas2le1, xzr
+d50c80a0 320280 tlbi ipas2le1is, x0
+d50c80bf 3202fc tlbi ipas2le1is, xzr
+d50c90a0 324280 tlbi ipas2le1isnxs, x0
+d50c90bf 3242fc tlbi ipas2le1isnxs, xzr
+d50c94a0 325280 tlbi ipas2le1nxs, x0
+d50c94bf 3252fc tlbi ipas2le1nxs, xzr
+d50c8480 321200 tlbi ipas2le1os, x0
+d50c849f 32127c tlbi ipas2le1os, xzr
+d50c9480 325200 tlbi ipas2le1osnxs, x0
+d50c949f 32527c tlbi ipas2le1osnxs, xzr
+d50c9420 325080 tlbi ipas2e1nxs, x0
+d50c943f 3250fc tlbi ipas2e1nxs, xzr
+d50c8400 321000 tlbi ipas2e1os, x0
+d50c841f 32107c tlbi ipas2e1os, xzr
+d50c9400 325000 tlbi ipas2e1osnxs, x0
+d50c941f 32507c tlbi ipas2e1osnxs, xzr
+d50e8780 3a1e00 tlbi paall
+d50e9780 3a5e00 tlbi paallnxs
+d50e8180 3a0600 tlbi paallos
+d50e9180 3a4600 tlbi paallosnxs
+d50c8440 321100 tlbi ripas2e1, x0
+d50c845f 32117c tlbi ripas2e1, xzr
+d50c8040 320100 tlbi ripas2e1is, x0
+d50c805f 32017c tlbi ripas2e1is, xzr
+d50c9040 324100 tlbi ripas2e1isnxs, x0
+d50c905f 32417c tlbi ripas2e1isnxs, xzr
+d50c84c0 321300 tlbi ripas2le1, x0
+d50c84df 32137c tlbi ripas2le1, xzr
+d50c80c0 320300 tlbi ripas2le1is, x0
+d50c80df 32037c tlbi ripas2le1is, xzr
+d50c90c0 324300 tlbi ripas2le1isnxs, x0
+d50c90df 32437c tlbi ripas2le1isnxs, xzr
+d50c94c0 325300 tlbi ripas2le1nxs, x0
+d50c94df 32537c tlbi ripas2le1nxs, xzr
+d50c84e0 321380 tlbi ripas2le1os, x0
+d50c84ff 3213fc tlbi ripas2le1os, xzr
+d50c94e0 325380 tlbi ripas2le1osnxs, x0
+d50c94ff 3253fc tlbi ripas2le1osnxs, xzr
+d50c9440 325100 tlbi ripas2e1nxs, x0
+d50c945f 32517c tlbi ripas2e1nxs, xzr
+d50c8460 321180 tlbi ripas2e1os, x0
+d50c847f 3211fc tlbi ripas2e1os, xzr
+d50c9460 325180 tlbi ripas2e1osnxs, x0
+d50c947f 3251fc tlbi ripas2e1osnxs, xzr
+d50e84e0 3a1380 tlbi rpalos, x0
+d50e84ff 3a13fc tlbi rpalos, xzr
+d50e94e0 3a5380 tlbi rpalosnxs, x0
+d50e94ff 3a53fc tlbi rpalosnxs, xzr
+d50e8460 3a1180 tlbi rpaos, x0
+d50e847f 3a11fc tlbi rpaos, xzr
+d50e9460 3a5180 tlbi rpaosnxs, x0
+d50e947f 3a51fc tlbi rpaosnxs, xzr
+d5088660 221980 tlbi rvaae1, x0
+d508867f 2219fc tlbi rvaae1, xzr
+d5088260 220980 tlbi rvaae1is, x0
+d508827f 2209fc tlbi rvaae1is, xzr
+d5089260 224980 tlbi rvaae1isnxs, x0
+d508927f 2249fc tlbi rvaae1isnxs, xzr
+d5089660 225980 tlbi rvaae1nxs, x0
+d508967f 2259fc tlbi rvaae1nxs, xzr
+d5088560 221580 tlbi rvaae1os, x0
+d508857f 2215fc tlbi rvaae1os, xzr
+d5089560 225580 tlbi rvaae1osnxs, x0
+d508957f 2255fc tlbi rvaae1osnxs, xzr
+d50886e0 221b80 tlbi rvaale1, x0
+d50886ff 221bfc tlbi rvaale1, xzr
+d50882e0 220b80 tlbi rvaale1is, x0
+d50882ff 220bfc tlbi rvaale1is, xzr
+d50892e0 224b80 tlbi rvaale1isnxs, x0
+d50892ff 224bfc tlbi rvaale1isnxs, xzr
+d50896e0 225b80 tlbi rvaale1nxs, x0
+d50896ff 225bfc tlbi rvaale1nxs, xzr
+d50885e0 221780 tlbi rvaale1os, x0
+d50885ff 2217fc tlbi rvaale1os, xzr
+d50895e0 225780 tlbi rvaale1osnxs, x0
+d50895ff 2257fc tlbi rvaale1osnxs, xzr
+d5088620 221880 tlbi rvae1, x0
+d508863f 2218fc tlbi rvae1, xzr
+d5088220 220880 tlbi rvae1is, x0
+d508823f 2208fc tlbi rvae1is, xzr
+d5089220 224880 tlbi rvae1isnxs, x0
+d508923f 2248fc tlbi rvae1isnxs, xzr
+d5089620 225880 tlbi rvae1nxs, x0
+d508963f 2258fc tlbi rvae1nxs, xzr
+d5088520 221480 tlbi rvae1os, x0
+d508853f 2214fc tlbi rvae1os, xzr
+d5089520 225480 tlbi rvae1osnxs, x0
+d508953f 2254fc tlbi rvae1osnxs, xzr
+d50886a0 221a80 tlbi rvale1, x0
+d50886bf 221afc tlbi rvale1, xzr
+d50882a0 220a80 tlbi rvale1is, x0
+d50882bf 220afc tlbi rvale1is, xzr
+d50892a0 224a80 tlbi rvale1isnxs, x0
+d50892bf 224afc tlbi rvale1isnxs, xzr
+d50896a0 225a80 tlbi rvale1nxs, x0
+d50896bf 225afc tlbi rvale1nxs, xzr
+d50885a0 221680 tlbi rvale1os, x0
+d50885bf 2216fc tlbi rvale1os, xzr
+d50895a0 225680 tlbi rvale1osnxs, x0
+d50895bf 2256fc tlbi rvale1osnxs, xzr
+d5088760 221d80 tlbi vaae1, x0
+d508877f 221dfc tlbi vaae1, xzr
+d5088360 220d80 tlbi vaae1is, x0
+d508837f 220dfc tlbi vaae1is, xzr
+d5089360 224d80 tlbi vaae1isnxs, x0
+d508937f 224dfc tlbi vaae1isnxs, xzr
+d5089760 225d80 tlbi vaae1nxs, x0
+d508977f 225dfc tlbi vaae1nxs, xzr
+d5088160 220580 tlbi vaae1os, x0
+d508817f 2205fc tlbi vaae1os, xzr
+d5089160 224580 tlbi vaae1osnxs, x0
+d508917f 2245fc tlbi vaae1osnxs, xzr
+d50887e0 221f80 tlbi vaale1, x0
+d50887ff 221ffc tlbi vaale1, xzr
+d50883e0 220f80 tlbi vaale1is, x0
+d50883ff 220ffc tlbi vaale1is, xzr
+d50893e0 224f80 tlbi vaale1isnxs, x0
+d50893ff 224ffc tlbi vaale1isnxs, xzr
+d50897e0 225f80 tlbi vaale1nxs, x0
+d50897ff 225ffc tlbi vaale1nxs, xzr
+d50881e0 220780 tlbi vaale1os, x0
+d50881ff 2207fc tlbi vaale1os, xzr
+d50891e0 224780 tlbi vaale1osnxs, x0
+d50891ff 2247fc tlbi vaale1osnxs, xzr
+d5088720 221c80 tlbi vae1, x0
+d508873f 221cfc tlbi vae1, xzr
+d5088320 220c80 tlbi vae1is, x0
+d508833f 220cfc tlbi vae1is, xzr
+d5089320 224c80 tlbi vae1isnxs, x0
+d508933f 224cfc tlbi vae1isnxs, xzr
+d5089720 225c80 tlbi vae1nxs, x0
+d508973f 225cfc tlbi vae1nxs, xzr
+d5088120 220480 tlbi vae1os, x0
+d508813f 2204fc tlbi vae1os, xzr
+d5089120 224480 tlbi vae1osnxs, x0
+d508913f 2244fc tlbi vae1osnxs, xzr
+d50887a0 221e80 tlbi vale1, x0
+d50887bf 221efc tlbi vale1, xzr
+d50883a0 220e80 tlbi vale1is, x0
+d50883bf 220efc tlbi vale1is, xzr
+d50893a0 224e80 tlbi vale1isnxs, x0
+d50893bf 224efc tlbi vale1isnxs, xzr
+d50897a0 225e80 tlbi vale1nxs, x0
+d50897bf 225efc tlbi vale1nxs, xzr
+d50881a0 220680 tlbi vale1os, x0
+d50881bf 2206fc tlbi vale1os, xzr
+d50891a0 224680 tlbi vale1osnxs, x0
+d50891bf 2246fc tlbi vale1osnxs, xzr
+d5088700 221c00 tlbi vmalle1
+d5088300 220c00 tlbi vmalle1is
+d5089300 224c00 tlbi vmalle1isnxs
+d5089700 225c00 tlbi vmalle1nxs
+d5088100 220400 tlbi vmalle1os
+d5089100 224400 tlbi vmalle1osnxs
+d50c87c0 321f00 tlbi vmalls12e1
+d50c83c0 320f00 tlbi vmalls12e1is
+d50c93c0 324f00 tlbi vmalls12e1isnxs
+d50c97c0 325f00 tlbi vmalls12e1nxs
+d50c81c0 320700 tlbi vmalls12e1os
+d50c91c0 324700 tlbi vmalls12e1osnxs
+d54c8700 321c00 tlbip alle2, x0, x1
+d54c871e 321c78 tlbip alle2, x30, xzr
+d54c871f 321c7c tlbip alle2, xzr, xzr
+d54c8300 320c00 tlbip alle2is, x0, x1
+d54c831e 320c78 tlbip alle2is, x30, xzr
+d54c831f 320c7c tlbip alle2is, xzr, xzr
+d54c9300 324c00 tlbip alle2isnxs, x0, x1
+d54c931e 324c78 tlbip alle2isnxs, x30, xzr
+d54c931f 324c7c tlbip alle2isnxs, xzr, xzr
+d54c9700 325c00 tlbip alle2nxs, x0, x1
+d54c971e 325c78 tlbip alle2nxs, x30, xzr
+d54c971f 325c7c tlbip alle2nxs, xzr, xzr
+d54c8100 320400 tlbip alle2os, x0, x1
+d54c811e 320478 tlbip alle2os, x30, xzr
+d54c811f 32047c tlbip alle2os, xzr, xzr
+d54c9100 324400 tlbip alle2osnxs, x0, x1
+d54c911e 324478 tlbip alle2osnxs, x30, xzr
+d54c911f 32447c tlbip alle2osnxs, xzr, xzr
+d5488740 221d00 tlbip aside1, x0, x1
+d548875e 221d78 tlbip aside1, x30, xzr
+d548875f 221d7c tlbip aside1, xzr, xzr
+d5488340 220d00 tlbip aside1is, x0, x1
+d548835e 220d78 tlbip aside1is, x30, xzr
+d548835f 220d7c tlbip aside1is, xzr, xzr
+d5489340 224d00 tlbip aside1isnxs, x0, x1
+d548935e 224d78 tlbip aside1isnxs, x30, xzr
+d548935f 224d7c tlbip aside1isnxs, xzr, xzr
+d5489740 225d00 tlbip aside1nxs, x0, x1
+d548975e 225d78 tlbip aside1nxs, x30, xzr
+d548975f 225d7c tlbip aside1nxs, xzr, xzr
+d5488140 220500 tlbip aside1os, x0, x1
+d548815e 220578 tlbip aside1os, x30, xzr
+d548815f 22057c tlbip aside1os, xzr, xzr
+d5489140 224500 tlbip aside1osnxs, x0, x1
+d548915e 224578 tlbip aside1osnxs, x30, xzr
+d548915f 22457c tlbip aside1osnxs, xzr, xzr
+d54c8420 321080 tlbip ipas2e1, x0, x1
+d54c843e 3210f8 tlbip ipas2e1, x30, xzr
+d54c843f 3210fc tlbip ipas2e1, xzr, xzr
+d54c8020 320080 tlbip ipas2e1is, x0, x1
+d54c803e 3200f8 tlbip ipas2e1is, x30, xzr
+d54c803f 3200fc tlbip ipas2e1is, xzr, xzr
+d54c9020 324080 tlbip ipas2e1isnxs, x0, x1
+d54c903e 3240f8 tlbip ipas2e1isnxs, x30, xzr
+d54c903f 3240fc tlbip ipas2e1isnxs, xzr, xzr
+d54c84a0 321280 tlbip ipas2le1, x0, x1
+d54c84be 3212f8 tlbip ipas2le1, x30, xzr
+d54c84bf 3212fc tlbip ipas2le1, xzr, xzr
+d54c80a0 320280 tlbip ipas2le1is, x0, x1
+d54c80be 3202f8 tlbip ipas2le1is, x30, xzr
+d54c80bf 3202fc tlbip ipas2le1is, xzr, xzr
+d54c90a0 324280 tlbip ipas2le1isnxs, x0, x1
+d54c90be 3242f8 tlbip ipas2le1isnxs, x30, xzr
+d54c90bf 3242fc tlbip ipas2le1isnxs, xzr, xzr
+d54c94a0 325280 tlbip ipas2le1nxs, x0, x1
+d54c94be 3252f8 tlbip ipas2le1nxs, x30, xzr
+d54c94bf 3252fc tlbip ipas2le1nxs, xzr, xzr
+d54c8480 321200 tlbip ipas2le1os, x0, x1
+d54c849e 321278 tlbip ipas2le1os, x30, xzr
+d54c849f 32127c tlbip ipas2le1os, xzr, xzr
+d54c9480 325200 tlbip ipas2le1osnxs, x0, x1
+d54c949e 325278 tlbip ipas2le1osnxs, x30, xzr
+d54c949f 32527c tlbip ipas2le1osnxs, xzr, xzr
+d54c9420 325080 tlbip ipas2e1nxs, x0, x1
+d54c943e 3250f8 tlbip ipas2e1nxs, x30, xzr
+d54c943f 3250fc tlbip ipas2e1nxs, xzr, xzr
+d54c8400 321000 tlbip ipas2e1os, x0, x1
+d54c841e 321078 tlbip ipas2e1os, x30, xzr
+d54c841f 32107c tlbip ipas2e1os, xzr, xzr
+d54c9400 325000 tlbip ipas2e1osnxs, x0, x1
+d54c941e 325078 tlbip ipas2e1osnxs, x30, xzr
+d54c941f 32507c tlbip ipas2e1osnxs, xzr, xzr
+d54e8780 3a1e00 tlbip paall, x0, x1
+d54e879e 3a1e78 tlbip paall, x30, xzr
+d54e879f 3a1e7c tlbip paall, xzr, xzr
+d54e9780 3a5e00 tlbip paallnxs, x0, x1
+d54e979e 3a5e78 tlbip paallnxs, x30, xzr
+d54e979f 3a5e7c tlbip paallnxs, xzr, xzr
+d54e8180 3a0600 tlbip paallos, x0, x1
+d54e819e 3a0678 tlbip paallos, x30, xzr
+d54e819f 3a067c tlbip paallos, xzr, xzr
+d54e9180 3a4600 tlbip paallosnxs, x0, x1
+d54e919e 3a4678 tlbip paallosnxs, x30, xzr
+d54e919f 3a467c tlbip paallosnxs, xzr, xzr
+d54c8440 321100 tlbip ripas2e1, x0, x1
+d54c845e 321178 tlbip ripas2e1, x30, xzr
+d54c845f 32117c tlbip ripas2e1, xzr, xzr
+d54c8040 320100 tlbip ripas2e1is, x0, x1
+d54c805e 320178 tlbip ripas2e1is, x30, xzr
+d54c805f 32017c tlbip ripas2e1is, xzr, xzr
+d54c9040 324100 tlbip ripas2e1isnxs, x0, x1
+d54c905e 324178 tlbip ripas2e1isnxs, x30, xzr
+d54c905f 32417c tlbip ripas2e1isnxs, xzr, xzr
+d54c84c0 321300 tlbip ripas2le1, x0, x1
+d54c84de 321378 tlbip ripas2le1, x30, xzr
+d54c84df 32137c tlbip ripas2le1, xzr, xzr
+d54c80c0 320300 tlbip ripas2le1is, x0, x1
+d54c80de 320378 tlbip ripas2le1is, x30, xzr
+d54c80df 32037c tlbip ripas2le1is, xzr, xzr
+d54c90c0 324300 tlbip ripas2le1isnxs, x0, x1
+d54c90de 324378 tlbip ripas2le1isnxs, x30, xzr
+d54c90df 32437c tlbip ripas2le1isnxs, xzr, xzr
+d54c94c0 325300 tlbip ripas2le1nxs, x0, x1
+d54c94de 325378 tlbip ripas2le1nxs, x30, xzr
+d54c94df 32537c tlbip ripas2le1nxs, xzr, xzr
+d54c84e0 321380 tlbip ripas2le1os, x0, x1
+d54c84fe 3213f8 tlbip ripas2le1os, x30, xzr
+d54c84ff 3213fc tlbip ripas2le1os, xzr, xzr
+d54c94e0 325380 tlbip ripas2le1osnxs, x0, x1
+d54c94fe 3253f8 tlbip ripas2le1osnxs, x30, xzr
+d54c94ff 3253fc tlbip ripas2le1osnxs, xzr, xzr
+d54c9440 325100 tlbip ripas2e1nxs, x0, x1
+d54c945e 325178 tlbip ripas2e1nxs, x30, xzr
+d54c945f 32517c tlbip ripas2e1nxs, xzr, xzr
+d54c8460 321180 tlbip ripas2e1os, x0, x1
+d54c847e 3211f8 tlbip ripas2e1os, x30, xzr
+d54c847f 3211fc tlbip ripas2e1os, xzr, xzr
+d54c9460 325180 tlbip ripas2e1osnxs, x0, x1
+d54c947e 3251f8 tlbip ripas2e1osnxs, x30, xzr
+d54c947f 3251fc tlbip ripas2e1osnxs, xzr, xzr
+d54e84e0 3a1380 tlbip rpalos, x0, x1
+d54e84fe 3a13f8 tlbip rpalos, x30, xzr
+d54e84ff 3a13fc tlbip rpalos, xzr, xzr
+d54e94e0 3a5380 tlbip rpalosnxs, x0, x1
+d54e94fe 3a53f8 tlbip rpalosnxs, x30, xzr
+d54e94ff 3a53fc tlbip rpalosnxs, xzr, xzr
+d54e8460 3a1180 tlbip rpaos, x0, x1
+d54e847e 3a11f8 tlbip rpaos, x30, xzr
+d54e847f 3a11fc tlbip rpaos, xzr, xzr
+d54e9460 3a5180 tlbip rpaosnxs, x0, x1
+d54e947e 3a51f8 tlbip rpaosnxs, x30, xzr
+d54e947f 3a51fc tlbip rpaosnxs, xzr, xzr
+d5488660 221980 tlbip rvaae1, x0, x1
+d548867e 2219f8 tlbip rvaae1, x30, xzr
+d548867f 2219fc tlbip rvaae1, xzr, xzr
+d5488260 220980 tlbip rvaae1is, x0, x1
+d548827e 2209f8 tlbip rvaae1is, x30, xzr
+d548827f 2209fc tlbip rvaae1is, xzr, xzr
+d5489260 224980 tlbip rvaae1isnxs, x0, x1
+d548927e 2249f8 tlbip rvaae1isnxs, x30, xzr
+d548927f 2249fc tlbip rvaae1isnxs, xzr, xzr
+d5489660 225980 tlbip rvaae1nxs, x0, x1
+d548967e 2259f8 tlbip rvaae1nxs, x30, xzr
+d548967f 2259fc tlbip rvaae1nxs, xzr, xzr
+d5488560 221580 tlbip rvaae1os, x0, x1
+d548857e 2215f8 tlbip rvaae1os, x30, xzr
+d548857f 2215fc tlbip rvaae1os, xzr, xzr
+d5489560 225580 tlbip rvaae1osnxs, x0, x1
+d548957e 2255f8 tlbip rvaae1osnxs, x30, xzr
+d548957f 2255fc tlbip rvaae1osnxs, xzr, xzr
+d54886e0 221b80 tlbip rvaale1, x0, x1
+d54886fe 221bf8 tlbip rvaale1, x30, xzr
+d54886ff 221bfc tlbip rvaale1, xzr, xzr
+d54882e0 220b80 tlbip rvaale1is, x0, x1
+d54882fe 220bf8 tlbip rvaale1is, x30, xzr
+d54882ff 220bfc tlbip rvaale1is, xzr, xzr
+d54892e0 224b80 tlbip rvaale1isnxs, x0, x1
+d54892fe 224bf8 tlbip rvaale1isnxs, x30, xzr
+d54892ff 224bfc tlbip rvaale1isnxs, xzr, xzr
+d54896e0 225b80 tlbip rvaale1nxs, x0, x1
+d54896fe 225bf8 tlbip rvaale1nxs, x30, xzr
+d54896ff 225bfc tlbip rvaale1nxs, xzr, xzr
+d54885e0 221780 tlbip rvaale1os, x0, x1
+d54885fe 2217f8 tlbip rvaale1os, x30, xzr
+d54885ff 2217fc tlbip rvaale1os, xzr, xzr
+d54895e0 225780 tlbip rvaale1osnxs, x0, x1
+d54895fe 2257f8 tlbip rvaale1osnxs, x30, xzr
+d54895ff 2257fc tlbip rvaale1osnxs, xzr, xzr
+d5488620 221880 tlbip rvae1, x0, x1
+d548863e 2218f8 tlbip rvae1, x30, xzr
+d548863f 2218fc tlbip rvae1, xzr, xzr
+d5488220 220880 tlbip rvae1is, x0, x1
+d548823e 2208f8 tlbip rvae1is, x30, xzr
+d548823f 2208fc tlbip rvae1is, xzr, xzr
+d5489220 224880 tlbip rvae1isnxs, x0, x1
+d548923e 2248f8 tlbip rvae1isnxs, x30, xzr
+d548923f 2248fc tlbip rvae1isnxs, xzr, xzr
+d5489620 225880 tlbip rvae1nxs, x0, x1
+d548963e 2258f8 tlbip rvae1nxs, x30, xzr
+d548963f 2258fc tlbip rvae1nxs, xzr, xzr
+d5488520 221480 tlbip rvae1os, x0, x1
+d548853e 2214f8 tlbip rvae1os, x30, xzr
+d548853f 2214fc tlbip rvae1os, xzr, xzr
+d5489520 225480 tlbip rvae1osnxs, x0, x1
+d548953e 2254f8 tlbip rvae1osnxs, x30, xzr
+d548953f 2254fc tlbip rvae1osnxs, xzr, xzr
+d54886a0 221a80 tlbip rvale1, x0, x1
+d54886be 221af8 tlbip rvale1, x30, xzr
+d54886bf 221afc tlbip rvale1, xzr, xzr
+d54882a0 220a80 tlbip rvale1is, x0, x1
+d54882be 220af8 tlbip rvale1is, x30, xzr
+d54882bf 220afc tlbip rvale1is, xzr, xzr
+d54892a0 224a80 tlbip rvale1isnxs, x0, x1
+d54892be 224af8 tlbip rvale1isnxs, x30, xzr
+d54892bf 224afc tlbip rvale1isnxs, xzr, xzr
+d54896a0 225a80 tlbip rvale1nxs, x0, x1
+d54896be 225af8 tlbip rvale1nxs, x30, xzr
+d54896bf 225afc tlbip rvale1nxs, xzr, xzr
+d54885a0 221680 tlbip rvale1os, x0, x1
+d54885be 2216f8 tlbip rvale1os, x30, xzr
+d54885bf 2216fc tlbip rvale1os, xzr, xzr
+d54895a0 225680 tlbip rvale1osnxs, x0, x1
+d54895be 2256f8 tlbip rvale1osnxs, x30, xzr
+d54895bf 2256fc tlbip rvale1osnxs, xzr, xzr
+d5488760 221d80 tlbip vaae1, x0, x1
+d548877e 221df8 tlbip vaae1, x30, xzr
+d548877f 221dfc tlbip vaae1, xzr, xzr
+d5488360 220d80 tlbip vaae1is, x0, x1
+d548837e 220df8 tlbip vaae1is, x30, xzr
+d548837f 220dfc tlbip vaae1is, xzr, xzr
+d5489360 224d80 tlbip vaae1isnxs, x0, x1
+d548937e 224df8 tlbip vaae1isnxs, x30, xzr
+d548937f 224dfc tlbip vaae1isnxs, xzr, xzr
+d5489760 225d80 tlbip vaae1nxs, x0, x1
+d548977e 225df8 tlbip vaae1nxs, x30, xzr
+d548977f 225dfc tlbip vaae1nxs, xzr, xzr
+d5488160 220580 tlbip vaae1os, x0, x1
+d548817e 2205f8 tlbip vaae1os, x30, xzr
+d548817f 2205fc tlbip vaae1os, xzr, xzr
+d5489160 224580 tlbip vaae1osnxs, x0, x1
+d548917e 2245f8 tlbip vaae1osnxs, x30, xzr
+d548917f 2245fc tlbip vaae1osnxs, xzr, xzr
+d54887e0 221f80 tlbip vaale1, x0, x1
+d54887fe 221ff8 tlbip vaale1, x30, xzr
+d54887ff 221ffc tlbip vaale1, xzr, xzr
+d54883e0 220f80 tlbip vaale1is, x0, x1
+d54883fe 220ff8 tlbip vaale1is, x30, xzr
+d54883ff 220ffc tlbip vaale1is, xzr, xzr
+d54893e0 224f80 tlbip vaale1isnxs, x0, x1
+d54893fe 224ff8 tlbip vaale1isnxs, x30, xzr
+d54893ff 224ffc tlbip vaale1isnxs, xzr, xzr
+d54897e0 225f80 tlbip vaale1nxs, x0, x1
+d54897fe 225ff8 tlbip vaale1nxs, x30, xzr
+d54897ff 225ffc tlbip vaale1nxs, xzr, xzr
+d54881e0 220780 tlbip vaale1os, x0, x1
+d54881fe 2207f8 tlbip vaale1os, x30, xzr
+d54881ff 2207fc tlbip vaale1os, xzr, xzr
+d54891e0 224780 tlbip vaale1osnxs, x0, x1
+d54891fe 2247f8 tlbip vaale1osnxs, x30, xzr
+d54891ff 2247fc tlbip vaale1osnxs, xzr, xzr
+d5488720 221c80 tlbip vae1, x0, x1
+d548873e 221cf8 tlbip vae1, x30, xzr
+d548873f 221cfc tlbip vae1, xzr, xzr
+d5488320 220c80 tlbip vae1is, x0, x1
+d548833e 220cf8 tlbip vae1is, x30, xzr
+d548833f 220cfc tlbip vae1is, xzr, xzr
+d5489320 224c80 tlbip vae1isnxs, x0, x1
+d548933e 224cf8 tlbip vae1isnxs, x30, xzr
+d548933f 224cfc tlbip vae1isnxs, xzr, xzr
+d5489720 225c80 tlbip vae1nxs, x0, x1
+d548973e 225cf8 tlbip vae1nxs, x30, xzr
+d548973f 225cfc tlbip vae1nxs, xzr, xzr
+d5488120 220480 tlbip vae1os, x0, x1
+d548813e 2204f8 tlbip vae1os, x30, xzr
+d548813f 2204fc tlbip vae1os, xzr, xzr
+d5489120 224480 tlbip vae1osnxs, x0, x1
+d548913e 2244f8 tlbip vae1osnxs, x30, xzr
+d548913f 2244fc tlbip vae1osnxs, xzr, xzr
+d54887a0 221e80 tlbip vale1, x0, x1
+d54887be 221ef8 tlbip vale1, x30, xzr
+d54887bf 221efc tlbip vale1, xzr, xzr
+d54883a0 220e80 tlbip vale1is, x0, x1
+d54883be 220ef8 tlbip vale1is, x30, xzr
+d54883bf 220efc tlbip vale1is, xzr, xzr
+d54893a0 224e80 tlbip vale1isnxs, x0, x1
+d54893be 224ef8 tlbip vale1isnxs, x30, xzr
+d54893bf 224efc tlbip vale1isnxs, xzr, xzr
+d54897a0 225e80 tlbip vale1nxs, x0, x1
+d54897be 225ef8 tlbip vale1nxs, x30, xzr
+d54897bf 225efc tlbip vale1nxs, xzr, xzr
+d54881a0 220680 tlbip vale1os, x0, x1
+d54881be 2206f8 tlbip vale1os, x30, xzr
+d54881bf 2206fc tlbip vale1os, xzr, xzr
+d54891a0 224680 tlbip vale1osnxs, x0, x1
+d54891be 2246f8 tlbip vale1osnxs, x30, xzr
+d54891bf 2246fc tlbip vale1osnxs, xzr, xzr
+d5488700 221c00 tlbip vmalle1, x0, x1
+d548871e 221c78 tlbip vmalle1, x30, xzr
+d548871f 221c7c tlbip vmalle1, xzr, xzr
+d5488300 220c00 tlbip vmalle1is, x0, x1
+d548831e 220c78 tlbip vmalle1is, x30, xzr
+d548831f 220c7c tlbip vmalle1is, xzr, xzr
+d5489300 224c00 tlbip vmalle1isnxs, x0, x1
+d548931e 224c78 tlbip vmalle1isnxs, x30, xzr
+d548931f 224c7c tlbip vmalle1isnxs, xzr, xzr
+d5489700 225c00 tlbip vmalle1nxs, x0, x1
+d548971e 225c78 tlbip vmalle1nxs, x30, xzr
+d548971f 225c7c tlbip vmalle1nxs, xzr, xzr
+d5488100 220400 tlbip vmalle1os, x0, x1
+d548811e 220478 tlbip vmalle1os, x30, xzr
+d548811f 22047c tlbip vmalle1os, xzr, xzr
+d5489100 224400 tlbip vmalle1osnxs, x0, x1
+d548911e 224478 tlbip vmalle1osnxs, x30, xzr
+d548911f 22447c tlbip vmalle1osnxs, xzr, xzr
+d54c87c0 321f00 tlbip vmalls12e1, x0, x1
+d54c87de 321f78 tlbip vmalls12e1, x30, xzr
+d54c87df 321f7c tlbip vmalls12e1, xzr, xzr
+d54c83c0 320f00 tlbip vmalls12e1is, x0, x1
+d54c83de 320f78 tlbip vmalls12e1is, x30, xzr
+d54c83df 320f7c tlbip vmalls12e1is, xzr, xzr
+d54c93c0 324f00 tlbip vmalls12e1isnxs, x0, x1
+d54c93de 324f78 tlbip vmalls12e1isnxs, x30, xzr
+d54c93df 324f7c tlbip vmalls12e1isnxs, xzr, xzr
+d54c97c0 325f00 tlbip vmalls12e1nxs, x0, x1
+d54c97de 325f78 tlbip vmalls12e1nxs, x30, xzr
+d54c97df 325f7c tlbip vmalls12e1nxs, xzr, xzr
+d54c81c0 320700 tlbip vmalls12e1os, x0, x1
+d54c81de 320778 tlbip vmalls12e1os, x30, xzr
+d54c81df 32077c tlbip vmalls12e1os, xzr, xzr
+d54c91c0 324700 tlbip vmalls12e1osnxs, x0, x1
+d54c91de 324778 tlbip vmalls12e1osnxs, x30, xzr
+d54c91df 32477c tlbip vmalls12e1osnxs, xzr, xzr
+d50b72e0 2dcb80 trcit x0
+d50b72ff 2dcbfc trcit xzr
+d503225f c897c tsb csync
+d5233060 cc180 tstart x0
+d523307f cc1fc tstart xzr
+d5233160 cc580 ttest x0
+d523317f cc5fc ttest xzr
+d503205f c817c wfe
+d5031000 c4000 wfet x0
+d503101f c407c wfet xzr
+d503207f c81fc wfi
+d5031020 c4080 wfit x0
+d503103f c40fc wfit xzr
+d500403f 100fc xaflag
+d50320ff c83fc xpaclri
+d503203f c80fc yield

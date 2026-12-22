@@ -9,28 +9,6 @@ internal static class Arm64CommonUtils
     public const int TAG_GRANULE = 1 << LOG2_TAG_GRANULE;
 
     /// <summary>
-    /// Finds the highest bit that is set in the lowest <paramref name="numBits"/> bits, or 0 when none is.
-    /// </summary>
-    public static int HighestSetBit(long value, int numBits)
-    {
-        for (var bit = numBits - 1; bit > 0; bit--)
-        {
-            if ((value >> bit & 1) != 0)
-                return bit;
-        }
-
-        return 0;
-    }
-
-    public static long SignExtend(long original, int originalSizeBits, int newSizeBits)
-    {
-        var extended = original << (64 - originalSizeBits) >> (64 - originalSizeBits);
-        return newSizeBits == 64 ? extended : extended & ((1L << newSizeBits) - 1);
-    }
-
-    public static int CorrectSignBit(uint original, int originalSizeBits) => (int)(original << (32 - originalSizeBits)) >> (32 - originalSizeBits);
-
-    /// <summary>
     /// Decodes the bit mask that logical instructions have as their immediate: a run of ones, rotated right and repeated over the whole register.
     /// </summary>
     /// <param name="encodedMask">The 13 bits of N:immr:imms</param>
