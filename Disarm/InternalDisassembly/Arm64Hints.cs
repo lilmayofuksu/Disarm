@@ -35,7 +35,11 @@ internal static class Arm64Hints
             0b0011_110 => Arm64Mnemonic.AUTIBZ,
             0b0011_111 => Arm64Mnemonic.AUTIBSP,
             0b0100_000 or 0b0100_010 or 0b0100_100 or 0b0100_110 => Arm64Mnemonic.BTI,
+            0b0100_111 => Arm64Mnemonic.PACM, //FEAT_PAuth_LR
             0b0101_000 => Arm64Mnemonic.CHKFEAT,
+            0b0110_000 or 0b0110_001 => Arm64Mnemonic.STSHH, //FEAT_PCDPHINT
+            0b0110_010 or 0b0110_011 => Arm64Mnemonic.SHUH,
+            0b0110_100 => Arm64Mnemonic.STCPH,
             _ => Arm64Mnemonic.HINT, //unallocated hints execute as nops, so just show the number
         };
 
@@ -47,12 +51,30 @@ internal static class Arm64Hints
         };
     }
 
+    /// <summary>
+    /// The encodings around those of the other hints, with a number of 16 bits (FEAT_HINTE). They execute as nops too when they aren't known.
+    /// </summary>
+    public static Arm64Instruction DisassembleExtended(uint instruction)
+    {
+        //L:op1:CRm:op2:Rt
+        var hintNumber = instruction.GetBits(21, 1) << 15 | instruction.GetBits(16, 3) << 12 | instruction.GetBits(0, 12);
+
+        return new()
+        {
+            Mnemonic = Arm64Mnemonic.HINTE,
+            MnemonicCategory = Arm64MnemonicCategory.Hint,
+            Op0 = Arm64Operand.FromImmediate(hintNumber),
+        };
+    }
+
     private static Arm64Operand GetOperand(Arm64Mnemonic mnemonic, uint hintNumber) => mnemonic switch
     {
         Arm64Mnemonic.HINT => Arm64Operand.FromImmediate(hintNumber),
-        Arm64Mnemonic.BTI when hintNumber != 0b0100_000 => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.BranchTargetKind, (hintNumber >> 1) & 0b11),
+        Arm64Mnemonic.BTI => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.BranchTargetKind, (hintNumber >> 1) & 0b11),
         Arm64Mnemonic.PSB or Arm64Mnemonic.TSB => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.TraceBarrierOption, hintNumber),
         Arm64Mnemonic.GCSB => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.GuardedControlStackBarrierOption, hintNumber),
+        Arm64Mnemonic.STSHH => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.SharedMemoryHintOption, hintNumber),
+        Arm64Mnemonic.SHUH when hintNumber != 0b0110_010 => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.SharedMemoryHintOption, hintNumber),
         Arm64Mnemonic.CHKFEAT => Arm64Operand.FromRegister(Arm64Register.X16), //the only register it works on
         _ => default,
     };

@@ -35,6 +35,11 @@ public struct Arm64Instruction
     public ulong Address { readonly get; internal set; }
     public Arm64Mnemonic Mnemonic { readonly get => (Arm64Mnemonic)_mnemonic; internal set => _mnemonic = (ushort)value; }
     public Arm64MnemonicCategory MnemonicCategory { readonly get => (Arm64MnemonicCategory)_category; internal set => _category = (byte)value; }
+
+    /// <summary>
+    /// The condition of a conditional branch. B and BC test the flags for it, and are written with it as a suffix (B.EQ). The compare and branch
+    /// instructions have it in their name already (CBEQ, CBBEQ and CBHEQ), and compare their first two operands for it without using the flags.
+    /// </summary>
     public Arm64ConditionCode MnemonicConditionCode { readonly get => (Arm64ConditionCode)(_mnemonicConditionCode ^ NoCondition); internal set => _mnemonicConditionCode = (byte)((byte)value ^ NoCondition); }
 
     public Arm64Operand Op0 { readonly get => _op0; internal set => _op0 = value; }
@@ -139,6 +144,11 @@ public struct Arm64Instruction
     public Arm64ConditionCode FinalOpConditionCode { readonly get => (Arm64ConditionCode)(_finalOpConditionCode ^ NoCondition); internal set => _finalOpConditionCode = (byte)((byte)value ^ NoCondition); }
 
     /// <summary>
+    /// Whether this is B.cond or BC.cond, rather than a branch that compares its operands.
+    /// </summary>
+    internal readonly bool HasFlagsConditionInMnemonic => MnemonicConditionCode != Arm64ConditionCode.NONE && Mnemonic is Arm64Mnemonic.B or Arm64Mnemonic.BC;
+
+    /// <summary>
     /// The number of operands. They always fill the first slots.
     /// </summary>
     public readonly int OperandCount
@@ -174,7 +184,9 @@ public struct Arm64Instruction
         Arm64Mnemonic.B or Arm64Mnemonic.BL or Arm64Mnemonic.BC => Op0PcRelImm,
         Arm64Mnemonic.CBZ or Arm64Mnemonic.CBNZ => Op1PcRelImm,
         Arm64Mnemonic.TBZ or Arm64Mnemonic.TBNZ => Op2PcRelImm,
-        _ => throw new("Branch target not available for this instruction, must be a B, BL, BC, CBZ, CBNZ, TBZ or TBNZ"),
+        //CBEQ, CBBEQ, CBHEQ and the same for the other conditions
+        >= Arm64Mnemonic.CBBEQ and <= Arm64Mnemonic.CBNE => Op2PcRelImm,
+        _ => throw new("Branch target not available for this instruction, must be a B, BL, BC, CBZ, CBNZ, TBZ or TBNZ, or a compare and branch like CBEQ"),
     };
 
     public readonly ulong Op0PcRelImm => ResolvePcRelative(0);

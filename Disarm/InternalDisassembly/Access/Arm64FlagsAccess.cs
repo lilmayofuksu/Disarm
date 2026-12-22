@@ -19,7 +19,7 @@ internal static class Arm64FlagsAccess
         var access = GetByMnemonic(instruction);
 
         //Conditional branches have their condition in the mnemonic, conditional compares and selects have it as the last operand
-        var hasCondition = instruction.MnemonicConditionCode != Arm64ConditionCode.NONE || instruction.FinalOpConditionCode != Arm64ConditionCode.NONE;
+        var hasCondition = instruction.HasFlagsConditionInMnemonic || instruction.FinalOpConditionCode != Arm64ConditionCode.NONE;
         return hasCondition ? access | Arm64OperandAccess.Read : access;
     }
 
@@ -61,8 +61,8 @@ internal static class Arm64FlagsAccess
             case >= Arm64Mnemonic.SETGOP and <= Arm64Mnemonic.SETGOPTN:
             //All of the checked atomic operations, which report the outcome
             case >= Arm64Mnemonic.RCWCAS and <= Arm64Mnemonic.RCWSWPPL:
-            //These restore PSTATE
-            case Arm64Mnemonic.ERET or Arm64Mnemonic.ERETAA or Arm64Mnemonic.ERETAB or Arm64Mnemonic.DRPS:
+            //These restore PSTATE. TEXIT returns from something like an exception, so it's assumed to do the same.
+            case Arm64Mnemonic.ERET or Arm64Mnemonic.ERETAA or Arm64Mnemonic.ERETAB or Arm64Mnemonic.DRPS or Arm64Mnemonic.TEXIT:
                 return Arm64OperandAccess.Write;
 
             case Arm64Mnemonic.ADCS or Arm64Mnemonic.SBCS or Arm64Mnemonic.NGCS:

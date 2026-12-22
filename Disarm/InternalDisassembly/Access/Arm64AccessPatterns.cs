@@ -92,11 +92,14 @@ internal static class Arm64AccessPatterns
             case Arm64Mnemonic.RMIF or Arm64Mnemonic.SETF8 or Arm64Mnemonic.SETF16 or Arm64Mnemonic.WRFFR:
             //Branches
             case Arm64Mnemonic.CBZ or Arm64Mnemonic.CBNZ or Arm64Mnemonic.TBZ or Arm64Mnemonic.TBNZ:
+            case >= Arm64Mnemonic.CBBEQ and <= Arm64Mnemonic.CBNE:
             case Arm64Mnemonic.BR or Arm64Mnemonic.BRAA or Arm64Mnemonic.BRAAZ or Arm64Mnemonic.BRAB or Arm64Mnemonic.BRABZ:
             case Arm64Mnemonic.BLR or Arm64Mnemonic.BLRAA or Arm64Mnemonic.BLRAAZ or Arm64Mnemonic.BLRAB or Arm64Mnemonic.BLRABZ:
-            case Arm64Mnemonic.RET:
+            case Arm64Mnemonic.RET or Arm64Mnemonic.RETAASPPCR or Arm64Mnemonic.RETABSPPCR:
+            //The address of the instruction that signed the return address
+            case Arm64Mnemonic.AUTIASPPCR or Arm64Mnemonic.AUTIBSPPCR:
             //System instructions that start with their register
-            case Arm64Mnemonic.WFET or Arm64Mnemonic.WFIT or Arm64Mnemonic.TRCIT or Arm64Mnemonic.GCSPUSHM or Arm64Mnemonic.GCSSS1:
+            case Arm64Mnemonic.WFET or Arm64Mnemonic.WFIT or Arm64Mnemonic.TRCIT or Arm64Mnemonic.GCSPUSHM or Arm64Mnemonic.GCSSS1 or Arm64Mnemonic.APAS:
             //The register describes the operation: addresses, offsets, modes and masks. The results are in AMX's own registers and memory
             case >= Arm64Mnemonic.AMXLDX and <= Arm64Mnemonic.AMXGENLUT:
                 return Arm64AccessPattern.ReadsAll;

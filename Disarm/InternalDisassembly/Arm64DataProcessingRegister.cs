@@ -24,6 +24,7 @@ internal static class Arm64DataProcessingRegister
             0b0000 when op3 == 0 => AddSubtractWithCarry(instruction),
             0b0000 when (op3 & 0b01_1111) == 0b00_0001 => RotateRightIntoFlags(instruction),
             0b0000 when (op3 & 0b00_1111) == 0b00_0010 => EvaluateIntoFlags(instruction),
+            0b0000 when (op3 & 0b11_1000) == 0b00_1000 => AddSubtractPointer(instruction),
             0b0010 => ConditionalCompare(instruction),
             0b0100 => ConditionalSelect(instruction),
             0b0110 when op0 => DataProcessing1Source(instruction),
@@ -46,7 +47,7 @@ internal static class Arm64DataProcessingRegister
             return Arm64Instruction.Undefined;
 
         if (opcode2 == 1 && is64Bit)
-            return PointerAuthentication1Source(instruction);
+            return opcode.TestBit(5) ? PointerAuthenticationWithSigningAddress(instruction) : PointerAuthentication1Source(instruction);
 
         if (opcode2 != 0)
             return Arm64Instruction.Undefined;
@@ -121,6 +122,40 @@ internal static class Arm64DataProcessingRegister
             MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication,
             Op0 = Arm64Operand.FromRegister(instruction.GetX(0)),
             Op1 = hasModifier ? Arm64Operand.FromRegister(instruction.GetXOrSp(5)) : default,
+        };
+    }
+
+    //The instructions that sign or authenticate with the address of the signing instruction as a second modifier (FEAT_PAuth_LR)
+    private static Arm64Instruction PointerAuthenticationWithSigningAddress(uint instruction)
+    {
+        var rn = instruction.GetBits(5, 5);
+        var rd = instruction.GetBits(0, 5);
+
+        var mnemonic = instruction.GetBits(10, 6) switch
+        {
+            0b10_0000 => Arm64Mnemonic.PACNBIASPPC,
+            0b10_0001 => Arm64Mnemonic.PACNBIBSPPC,
+            0b10_0010 => Arm64Mnemonic.PACIA171615,
+            0b10_0011 => Arm64Mnemonic.PACIB171615,
+            0b10_0100 => Arm64Mnemonic.AUTIASPPCR,
+            0b10_0101 => Arm64Mnemonic.AUTIBSPPCR,
+            0b10_1000 => Arm64Mnemonic.PACIASPPC,
+            0b10_1001 => Arm64Mnemonic.PACIBSPPC,
+            0b10_1110 => Arm64Mnemonic.AUTIA171615,
+            0b10_1111 => Arm64Mnemonic.AUTIB171615,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        //Only these two have the address in any register. The others work on fixed registers, or use their own address.
+        var hasAddressRegister = mnemonic is Arm64Mnemonic.AUTIASPPCR or Arm64Mnemonic.AUTIBSPPCR;
+        if (mnemonic == Arm64Mnemonic.INVALID || rd != 0b11110 || !hasAddressRegister && rn != 0b11111)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.PointerAuthentication,
+            Op0 = hasAddressRegister ? Arm64Operand.FromRegister(instruction.GetX(5)) : default,
         };
     }
 
@@ -342,6 +377,31 @@ internal static class Arm64DataProcessingRegister
         };
     }
 
+    //ADDPT and SUBPT (FEAT_CPA)
+    private static Arm64Instruction AddSubtractPointer(uint instruction)
+    {
+        var is64Bit = instruction.TestBit(31);
+        var isSubtract = instruction.TestBit(30);
+        var sFlag = instruction.TestBit(29);
+        var shiftAmount = (int)instruction.GetBits(10, 3);
+
+        if (!is64Bit || sFlag)
+            return Arm64Instruction.Undefined;
+
+        var offset = instruction.GetX(16);
+
+        return new()
+        {
+            Mnemonic = isSubtract ? Arm64Mnemonic.SUBPT : Arm64Mnemonic.ADDPT,
+            MnemonicCategory = Arm64MnemonicCategory.Math,
+            Op0 = Arm64Operand.FromRegister(instruction.GetXOrSp(0)),
+            Op1 = Arm64Operand.FromRegister(instruction.GetXOrSp(5)),
+            Op2 = shiftAmount == 0
+                ? Arm64Operand.FromRegister(offset)
+                : Arm64Operand.FromShiftedRegister(offset, Arm64ShiftType.LSL, shiftAmount),
+        };
+    }
+
     private static Arm64Instruction RotateRightIntoFlags(uint instruction)
     {
         var sfOpS = instruction.GetBits(29, 3);
@@ -461,6 +521,7 @@ internal static class Arm64DataProcessingRegister
             0b000 => o0 ? Arm64Mnemonic.MSUB : Arm64Mnemonic.MADD,
             0b001 => o0 ? Arm64Mnemonic.SMSUBL : Arm64Mnemonic.SMADDL,
             0b010 when !o0 => Arm64Mnemonic.SMULH,
+            0b011 => o0 ? Arm64Mnemonic.MSUBPT : Arm64Mnemonic.MADDPT,
             0b101 => o0 ? Arm64Mnemonic.UMSUBL : Arm64Mnemonic.UMADDL,
             0b110 when !o0 => Arm64Mnemonic.UMULH,
             _ => Arm64Mnemonic.INVALID,

@@ -75,9 +75,6 @@ internal static class Arm64RegisterAccess
         if (operand.IsWriteBack)
             return ReadAndWrite;
 
-        if (instruction.Mnemonic == Arm64Mnemonic.SYS && InvalidatesEverything(instruction))
-            return Arm64OperandAccess.None;
-
         return index switch
         {
             0 => pattern switch
@@ -93,32 +90,6 @@ internal static class Arm64RegisterAccess
                 _ => Arm64OperandAccess.Read,
             },
             _ => Arm64OperandAccess.Read,
-        };
-    }
-
-    /// <summary>
-    /// Whether a system instruction invalidates a whole instruction cache or TLB. Those ignore their register, and their aliases don't have one.
-    /// </summary>
-    private static bool InvalidatesEverything(in Arm64Instruction instruction)
-    {
-        var op1 = instruction.Op0Imm;
-        var crn = instruction.Op1Imm;
-        var crm = instruction.Op2Imm;
-        var op2 = instruction.Op3Imm;
-
-        return crn switch
-        {
-            //IALLUIS and IALLU
-            0b0111 => op1 == 0b000 && crm is 0b0001 or 0b0101 && op2 == 0b000,
-            //VMALLE1, ALLE2, ALLE1, VMALLS12E1, ALLE3 and PAALL, with their IS, OS and nXS variants
-            0b1000 or 0b1001 => crm is 0b0001 or 0b0011 or 0b0111 && op1 switch
-            {
-                0b000 => op2 == 0b000,
-                0b100 => op2 is 0b000 or 0b100 or 0b110,
-                0b110 => op2 is 0b000 or 0b100,
-                _ => false,
-            },
-            _ => false,
         };
     }
 
@@ -217,6 +188,10 @@ internal static class Arm64RegisterAccess
             //The return address, with the stack pointer as the modifier
             case Arm64Mnemonic.RETAA or Arm64Mnemonic.RETAB:
             case Arm64Mnemonic.PACIASP or Arm64Mnemonic.PACIBSP or Arm64Mnemonic.AUTIASP or Arm64Mnemonic.AUTIBSP:
+            //The same with the address of an instruction as a second modifier
+            case Arm64Mnemonic.RETAASPPC or Arm64Mnemonic.RETABSPPC or Arm64Mnemonic.RETAASPPCR or Arm64Mnemonic.RETABSPPCR:
+            case Arm64Mnemonic.PACIASPPC or Arm64Mnemonic.PACIBSPPC or Arm64Mnemonic.PACNBIASPPC or Arm64Mnemonic.PACNBIBSPPC:
+            case Arm64Mnemonic.AUTIASPPC or Arm64Mnemonic.AUTIBSPPC or Arm64Mnemonic.AUTIASPPCR or Arm64Mnemonic.AUTIBSPPCR:
                 return none.With(Arm64Register.X30).With(Arm64Register.SP);
 
             case Arm64Mnemonic.ERETAA or Arm64Mnemonic.ERETAB:
@@ -224,6 +199,9 @@ internal static class Arm64RegisterAccess
 
             case Arm64Mnemonic.PACIA1716 or Arm64Mnemonic.PACIB1716 or Arm64Mnemonic.AUTIA1716 or Arm64Mnemonic.AUTIB1716:
                 return none.With(Arm64Register.X16).With(Arm64Register.X17);
+
+            case Arm64Mnemonic.PACIA171615 or Arm64Mnemonic.PACIB171615 or Arm64Mnemonic.AUTIA171615 or Arm64Mnemonic.AUTIB171615:
+                return none.With(Arm64Register.X15).With(Arm64Register.X16).With(Arm64Register.X17);
 
             case Arm64Mnemonic.RDFFR or Arm64Mnemonic.RDFFRS:
             //A fault clears elements from there on, the ones before keep their value
@@ -246,9 +224,12 @@ internal static class Arm64RegisterAccess
             case Arm64Mnemonic.BLR or Arm64Mnemonic.BLRAA or Arm64Mnemonic.BLRAAZ or Arm64Mnemonic.BLRAB or Arm64Mnemonic.BLRABZ:
             case Arm64Mnemonic.PACIAZ or Arm64Mnemonic.PACIBZ or Arm64Mnemonic.AUTIAZ or Arm64Mnemonic.AUTIBZ or Arm64Mnemonic.XPACLRI:
             case Arm64Mnemonic.PACIASP or Arm64Mnemonic.PACIBSP or Arm64Mnemonic.AUTIASP or Arm64Mnemonic.AUTIBSP:
+            case Arm64Mnemonic.PACIASPPC or Arm64Mnemonic.PACIBSPPC or Arm64Mnemonic.PACNBIASPPC or Arm64Mnemonic.PACNBIBSPPC:
+            case Arm64Mnemonic.AUTIASPPC or Arm64Mnemonic.AUTIBSPPC or Arm64Mnemonic.AUTIASPPCR or Arm64Mnemonic.AUTIBSPPCR:
                 return none.With(Arm64Register.X30);
 
             case Arm64Mnemonic.PACIA1716 or Arm64Mnemonic.PACIB1716 or Arm64Mnemonic.AUTIA1716 or Arm64Mnemonic.AUTIB1716:
+            case Arm64Mnemonic.PACIA171615 or Arm64Mnemonic.PACIB171615 or Arm64Mnemonic.AUTIA171615 or Arm64Mnemonic.AUTIB171615:
                 return none.With(Arm64Register.X17);
 
             case Arm64Mnemonic.SETFFR or Arm64Mnemonic.WRFFR:

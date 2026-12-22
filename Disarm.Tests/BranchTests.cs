@@ -99,4 +99,46 @@ public class BranchTests : BaseDisarmTest
         Assert.Equal(35, insn.Op1Imm);
         Assert.Equal(-32, insn.Op2Imm);
     }
+    [Theory]
+    [InlineData(0xF4020041, "cbgt x1, x2, 0x8", Arm64ConditionCode.GT, Arm64Register.X1)]
+    [InlineData(0x7462005F, "cbhs wzr, w2, 0x8", Arm64ConditionCode.CS, Arm64Register.WZR)]
+    [InlineData(0x74228041, "cbbge w1, w2, 0x8", Arm64ConditionCode.GE, Arm64Register.W1)]
+    [InlineData(0x74C2C041, "cbheq w1, w2, 0x8", Arm64ConditionCode.EQ, Arm64Register.W1)]
+    [InlineData(0xF5218041, "cblt x1, #3, 0x8", Arm64ConditionCode.LT, Arm64Register.X1)]
+    [InlineData(0x757F8041, "cblo w1, #0x3f, 0x8", Arm64ConditionCode.CC, Arm64Register.W1)]
+    public void CompareAndBranchHasItsCondition(uint encoding, string text, Arm64ConditionCode condition, Arm64Register register)
+    {
+        var insn = Disassembler.DisassembleSingleInstruction(encoding);
+
+        Assert.Equal(text, insn.ToAssemblyString());
+        Assert.Equal(condition, insn.MnemonicConditionCode);
+        Assert.Equal(Arm64MnemonicCategory.ConditionalBranch, insn.MnemonicCategory);
+        Assert.Equal(register, insn.Op0Reg);
+        Assert.Equal(8, insn.Op2Imm);
+        Assert.False(insn.GetReadRegisters().Contains(Arm64Register.NZCV));
+    }
+
+    [Theory]
+    [InlineData(0x74024041)] //the size between a word and a byte
+    [InlineData(0xF4028041)] //bytes of an X register
+    [InlineData(0x74820041)] //a condition that isn't allocated
+    [InlineData(0x7501C041)] //the bit below the immediate
+    public void UnallocatedCompareAndBranchIsUndefined(uint encoding) =>
+        Assert.Equal(Arm64Mnemonic.INVALID, Disassembler.DisassembleSingleInstruction(encoding).Mnemonic);
+
+    [Fact]
+    public void ReturnsAndAuthenticationsHaveTheAddressOfTheSigningInstruction()
+    {
+        var insn = Disassembler.Disassemble(new byte[] { 0x5F, 0x00, 0x00, 0x55 }, 0x1000).Single();
+
+        Assert.Equal(Arm64Mnemonic.RETAASPPC, insn.Mnemonic);
+        Assert.Equal(Arm64MnemonicCategory.Return, insn.MnemonicCategory);
+        Assert.Equal(-8, insn.Op0Imm);
+        Assert.Equal(0xFF8ul, insn.Op0PcRelImm);
+
+        insn = Disassembler.Disassemble(new byte[] { 0x5F, 0x00, 0xA0, 0xF3 }, 0x1000).Single();
+
+        Assert.Equal(Arm64Mnemonic.AUTIBSPPC, insn.Mnemonic);
+        Assert.Equal(0xFF8ul, insn.Op0PcRelImm);
+    }
 }
