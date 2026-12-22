@@ -47,6 +47,7 @@ internal static class Arm64AccessPatterns
             case Arm64Mnemonic.FMLA or Arm64Mnemonic.FMLAL or Arm64Mnemonic.FMLAL2 or Arm64Mnemonic.FMLALB or Arm64Mnemonic.FMLALT:
             case Arm64Mnemonic.FMLS or Arm64Mnemonic.FMLSL or Arm64Mnemonic.FMLSL2 or Arm64Mnemonic.FMLSLB or Arm64Mnemonic.FMLSLT:
             case Arm64Mnemonic.BFMLA or Arm64Mnemonic.BFMLALB or Arm64Mnemonic.BFMLALT or Arm64Mnemonic.BFMLS or Arm64Mnemonic.BFMLSLB or Arm64Mnemonic.BFMLSLT:
+            case Arm64Mnemonic.FMLALLBB or Arm64Mnemonic.FMLALLBT or Arm64Mnemonic.FMLALLTB or Arm64Mnemonic.FMLALLTT:
             case Arm64Mnemonic.FCMLA or Arm64Mnemonic.FDOT or Arm64Mnemonic.BFDOT or Arm64Mnemonic.FMMLA or Arm64Mnemonic.BFMMLA:
             //The value to clamp is in the first operand
             case Arm64Mnemonic.SCLAMP or Arm64Mnemonic.UCLAMP or Arm64Mnemonic.FCLAMP or Arm64Mnemonic.BFCLAMP:
@@ -64,6 +65,7 @@ internal static class Arm64AccessPatterns
             case Arm64Mnemonic.SHRNT or Arm64Mnemonic.RSHRNT or Arm64Mnemonic.SQSHRNT or Arm64Mnemonic.SQRSHRNT:
             case Arm64Mnemonic.SQSHRUNT or Arm64Mnemonic.SQRSHRUNT or Arm64Mnemonic.UQSHRNT or Arm64Mnemonic.UQRSHRNT:
             case Arm64Mnemonic.SQXTNT or Arm64Mnemonic.SQXTUNT or Arm64Mnemonic.UQXTNT:
+            case Arm64Mnemonic.FCVTNT or Arm64Mnemonic.FCVTXNT or Arm64Mnemonic.BFCVTNT:
             //The state or a part of the schedule of a cipher or a hash
             case Arm64Mnemonic.AESE or Arm64Mnemonic.AESD or Arm64Mnemonic.SM4E:
             case Arm64Mnemonic.SHA1C or Arm64Mnemonic.SHA1M or Arm64Mnemonic.SHA1P or Arm64Mnemonic.SHA1SU0 or Arm64Mnemonic.SHA1SU1:
