@@ -80,6 +80,7 @@ internal static class Arm64AccessPatterns
                 return Arm64AccessPattern.ClearsSecond;
 
             case Arm64Mnemonic.LDP or Arm64Mnemonic.LDPSW or Arm64Mnemonic.LDNP or Arm64Mnemonic.LDXP or Arm64Mnemonic.LDAXP or Arm64Mnemonic.LDIAPP:
+            case Arm64Mnemonic.LDTP or Arm64Mnemonic.LDTNP or Arm64Mnemonic.LDAP or Arm64Mnemonic.LDAPP:
             case Arm64Mnemonic.MRRS:
                 return Arm64AccessPattern.WritesFirstTwo;
 
@@ -108,6 +109,7 @@ internal static class Arm64AccessPatterns
                 return Arm64AccessPattern.Prefetch;
 
             case Arm64Mnemonic.STR or Arm64Mnemonic.STRB or Arm64Mnemonic.STRH or Arm64Mnemonic.STP or Arm64Mnemonic.STNP or Arm64Mnemonic.STGP or Arm64Mnemonic.STILP:
+            case Arm64Mnemonic.STTP or Arm64Mnemonic.STTNP or Arm64Mnemonic.STLP:
             case Arm64Mnemonic.STUR or Arm64Mnemonic.STURB or Arm64Mnemonic.STURH or Arm64Mnemonic.STTR or Arm64Mnemonic.STTRB or Arm64Mnemonic.STTRH:
             case Arm64Mnemonic.STLR or Arm64Mnemonic.STLRB or Arm64Mnemonic.STLRH or Arm64Mnemonic.STLLR or Arm64Mnemonic.STLLRB or Arm64Mnemonic.STLLRH:
             case Arm64Mnemonic.STLUR or Arm64Mnemonic.STLURB or Arm64Mnemonic.STLURH or Arm64Mnemonic.ST64B or Arm64Mnemonic.GCSSTR or Arm64Mnemonic.GCSSTTR:
@@ -122,6 +124,7 @@ internal static class Arm64AccessPatterns
 
             case Arm64Mnemonic.STXR or Arm64Mnemonic.STXRB or Arm64Mnemonic.STXRH or Arm64Mnemonic.STXP:
             case Arm64Mnemonic.STLXR or Arm64Mnemonic.STLXRB or Arm64Mnemonic.STLXRH or Arm64Mnemonic.STLXP:
+            case Arm64Mnemonic.STTXR or Arm64Mnemonic.STLTXR:
             case Arm64Mnemonic.ST64BV or Arm64Mnemonic.ST64BV0:
                 return Arm64AccessPattern.StoreWithStatus;
 
@@ -141,6 +144,12 @@ internal static class Arm64AccessPatterns
             case >= Arm64Mnemonic.RCWSCLR and <= Arm64Mnemonic.RCWSCLRL:
             case >= Arm64Mnemonic.RCWSSET and <= Arm64Mnemonic.RCWSSETL:
             case >= Arm64Mnemonic.RCWSSWP and <= Arm64Mnemonic.RCWSSWPL:
+            case >= Arm64Mnemonic.LDTADD and <= Arm64Mnemonic.LDTADDL:
+            case >= Arm64Mnemonic.LDTCLR and <= Arm64Mnemonic.LDTCLRL:
+            case >= Arm64Mnemonic.LDTSET and <= Arm64Mnemonic.LDTSETL:
+            case >= Arm64Mnemonic.SWPT and <= Arm64Mnemonic.SWPTL:
+            //All operations on floating-point numbers
+            case >= Arm64Mnemonic.LDBFADD and <= Arm64Mnemonic.LDFMINNML:
                 return Arm64AccessPattern.AtomicLoad;
 
             case >= Arm64Mnemonic.STADD and <= Arm64Mnemonic.STADDLH:
@@ -151,14 +160,18 @@ internal static class Arm64AccessPatterns
             case >= Arm64Mnemonic.STSMIN and <= Arm64Mnemonic.STSMINLH:
             case >= Arm64Mnemonic.STUMAX and <= Arm64Mnemonic.STUMAXLH:
             case >= Arm64Mnemonic.STUMIN and <= Arm64Mnemonic.STUMINLH:
+            case Arm64Mnemonic.STTADD or Arm64Mnemonic.STTADDL or Arm64Mnemonic.STTCLR or Arm64Mnemonic.STTCLRL or Arm64Mnemonic.STTSET or Arm64Mnemonic.STTSETL:
+            case >= Arm64Mnemonic.STBFADD and <= Arm64Mnemonic.STFMINNML:
                 return Arm64AccessPattern.AtomicStore;
 
             case >= Arm64Mnemonic.CAS and <= Arm64Mnemonic.CASLH:
             case >= Arm64Mnemonic.RCWCAS and <= Arm64Mnemonic.RCWCASL:
             case >= Arm64Mnemonic.RCWSCAS and <= Arm64Mnemonic.RCWSCASL:
+            case Arm64Mnemonic.CAST or Arm64Mnemonic.CASAT or Arm64Mnemonic.CASLT or Arm64Mnemonic.CASALT:
                 return Arm64AccessPattern.CompareAndSwap;
 
             case >= Arm64Mnemonic.CASP and <= Arm64Mnemonic.CASPL:
+            case Arm64Mnemonic.CASPT or Arm64Mnemonic.CASPAT or Arm64Mnemonic.CASPLT or Arm64Mnemonic.CASPALT:
             case >= Arm64Mnemonic.LDCLRP and <= Arm64Mnemonic.LDCLRPL:
             case >= Arm64Mnemonic.LDSETP and <= Arm64Mnemonic.LDSETPL:
             case >= Arm64Mnemonic.SWPP and <= Arm64Mnemonic.SWPPL:

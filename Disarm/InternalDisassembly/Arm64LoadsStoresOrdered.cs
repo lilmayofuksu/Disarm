@@ -31,9 +31,10 @@ internal static partial class Arm64LoadsStores
         Arm64Mnemonic.STLUR, Arm64Mnemonic.LDAPUR, Arm64Mnemonic.INVALID, Arm64Mnemonic.INVALID,
     };
 
-    private static Arm64Instruction LoadStoreExclusive(uint instruction)
+    private static Arm64Instruction LoadStoreExclusive(uint instruction) => CreateExclusiveTransfer(ExclusiveMnemonics[GetSizeAndOrderIndex(instruction)], instruction);
+
+    private static Arm64Instruction CreateExclusiveTransfer(Arm64Mnemonic mnemonic, uint instruction)
     {
-        var mnemonic = ExclusiveMnemonics[GetSizeAndOrderIndex(instruction)];
         var transferred = GetRegisterOfSize(instruction, 0);
 
         //Stores write to Ws whether they succeeded
@@ -71,7 +72,7 @@ internal static partial class Arm64LoadsStores
         LoadStoreSignedOffset(instruction, OrderedUnscaledMnemonics, Arm64Mnemonic.STLUR, Arm64Mnemonic.LDAPUR);
 
     /// <summary>
-    /// Decodes LDIAPP, STILP and the forms of LDAPR and STLR that update their base. The offset is always the size of the transfer.
+    /// Decodes LDIAPP, STILP, LDAP, LDAPP, STLP and the forms of LDAPR and STLR that update their base. The offset is always the size of the transfer.
     /// </summary>
     private static Arm64Instruction LoadStoreOrderedPairOrWriteBack(uint instruction)
     {
@@ -99,6 +100,9 @@ internal static partial class Arm64LoadsStores
             0b0000 when isLoad => CreateTransfer(mnemonic, first, second, instruction, 2 * registerSize, Arm64MemoryIndexMode.PostIndex),
             0b0000 => CreateTransfer(mnemonic, first, second, instruction, -2 * registerSize, Arm64MemoryIndexMode.PreIndex),
             0b0001 => CreateTransfer(mnemonic, first, second, instruction),
+            //These are only there for 64-bit registers and without writeback
+            0b0101 when is64Bit => CreateTransfer(isLoad ? Arm64Mnemonic.LDAP : Arm64Mnemonic.STLP, first, second, instruction),
+            0b0111 when is64Bit && isLoad => CreateTransfer(Arm64Mnemonic.LDAPP, first, second, instruction),
             _ => Arm64Instruction.Undefined,
         };
     }

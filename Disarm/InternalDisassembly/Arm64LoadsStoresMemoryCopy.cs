@@ -45,10 +45,18 @@ internal static partial class Arm64LoadsStores
         Arm64Mnemonic.SETGE, Arm64Mnemonic.SETGET, Arm64Mnemonic.SETGEN, Arm64Mnemonic.SETGETN,
     };
 
+    //These only set the tags, so there is no value to fill the memory with
+    private static readonly Arm64Mnemonic[] MemoryTagSetMnemonics =
+    {
+        Arm64Mnemonic.SETGOP, Arm64Mnemonic.SETGOPT, Arm64Mnemonic.SETGOPN, Arm64Mnemonic.SETGOPTN,
+        Arm64Mnemonic.SETGOM, Arm64Mnemonic.SETGOMT, Arm64Mnemonic.SETGOMN, Arm64Mnemonic.SETGOMTN,
+        Arm64Mnemonic.SETGOE, Arm64Mnemonic.SETGOET, Arm64Mnemonic.SETGOEN, Arm64Mnemonic.SETGOETN,
+    };
+
+    private const uint MemoryCopyStageCount = 3;
+
     private static Arm64Instruction MemoryCopyOrSet(uint instruction)
     {
-        const uint stageCount = 3;
-
         var stage = instruction.GetBits(22, 2);
         var options = instruction.GetBits(12, 4);
         var variant = instruction.GetBits(26, 1);
@@ -61,16 +69,16 @@ internal static partial class Arm64LoadsStores
         if (isUndefined)
             return Arm64Instruction.Undefined;
 
-        var isSet = stage == stageCount;
+        var isSet = stage == MemoryCopyStageCount;
         if (isSet)
         {
             stage = options >> 2;
-            if (stage == stageCount)
+            if (stage == MemoryCopyStageCount)
                 return Arm64Instruction.Undefined;
 
             return new()
             {
-                Mnemonic = MemorySetMnemonics[((variant * stageCount + stage) << 2) | (options & 0b11)],
+                Mnemonic = MemorySetMnemonics[((variant * MemoryCopyStageCount + stage) << 2) | (options & 0b11)],
                 MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
                 Op0 = FromUpdatedAddress(destination),
                 Op1 = FromUpdatedRegister(size),
@@ -83,11 +91,30 @@ internal static partial class Arm64LoadsStores
 
         return new()
         {
-            Mnemonic = MemoryCopyMnemonics[((variant * stageCount + stage) << 4) | options],
+            Mnemonic = MemoryCopyMnemonics[((variant * MemoryCopyStageCount + stage) << 4) | options],
             MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
             Op0 = FromUpdatedAddress(destination),
             Op1 = FromUpdatedAddress(source),
             Op2 = FromUpdatedRegister(size),
+        };
+    }
+
+    private static Arm64Instruction MemoryTagSet(uint instruction)
+    {
+        var options = instruction.GetBits(12, 4);
+        var destination = instruction.GetX(0);
+        var size = instruction.GetX(5);
+
+        var isUndefined = instruction.GetBits(22, 2) != 0b11 || options >> 2 == MemoryCopyStageCount || destination == size || destination == Arm64Register.XZR;
+        if (isUndefined)
+            return Arm64Instruction.Undefined;
+
+        return new()
+        {
+            Mnemonic = MemoryTagSetMnemonics[options],
+            MnemonicCategory = Arm64MnemonicCategory.MemoryToOrFromRegister,
+            Op0 = FromUpdatedAddress(destination),
+            Op1 = FromUpdatedRegister(size),
         };
     }
 
