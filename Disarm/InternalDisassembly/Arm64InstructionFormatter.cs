@@ -10,7 +10,7 @@ internal static class Arm64InstructionFormatter
 {
     private static readonly string[] MnemonicNames = CreateLowerCaseNames<Arm64Mnemonic>();
     private static readonly string[] RegisterNames = CreateLowerCaseNames<Arm64Register>();
-    private static readonly string[] ConditionNames = CreateLowerCaseNames<Arm64ConditionCode>();
+    private static readonly string[] ConditionNames = { "eq", "ne", "hs", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "al", "nv" };
     private static readonly string[] ShiftNames = CreateLowerCaseNames<Arm64ShiftType>();
     private static readonly string[] ExtendNames = CreateLowerCaseNames<Arm64ExtendType>();
 
