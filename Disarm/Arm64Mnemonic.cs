@@ -1069,6 +1069,7 @@ public enum Arm64Mnemonic
     LUTI4,
     MAD,
     MATCH,
+    MOVA,
     MOVAZ,
     MOVPRFX,
     MOVS,
