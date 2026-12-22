@@ -25,7 +25,7 @@ internal static class LlvmDisassembler
         try
         {
             var start = new ProcessStartInfo(ExecutablePath) { RedirectStandardOutput = true, UseShellExecute = false };
-            foreach (var argument in new[] { "-d", "-z", "--mattr=+all,+v9.4a,+sve2p1,+d128", "--no-show-raw-insn", "--no-leading-addr", path })
+            foreach (var argument in new[] { "-d", "-z", "--mattr=+all,+v9.7a", "--no-show-raw-insn", "--no-leading-addr", path })
                 start.ArgumentList.Add(argument);
             if (!PrintsAliases)
                 start.ArgumentList.Add("--disassembler-options=no-aliases");
