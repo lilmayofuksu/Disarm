@@ -46,10 +46,11 @@ public struct Arm64Operand
 
     /// <summary>
     /// The element that is accessed, for a <see cref="Arm64OperandKind.VectorRegisterElement"/> or an <see cref="Arm64OperandKind.IndexedRegisterList"/>.
+    /// Its width is <see cref="Arm64VectorElementWidth.None"/> when the index doesn't count elements of a single size (e.g. V0.4B[1], or Z0[1] in LUTI2).
     /// </summary>
     public Arm64VectorElement VectorElement
     {
-        readonly get => new((Arm64VectorElementWidth)(_elementWidth ^ NoElementWidth), _elementIndex);
+        readonly get => new(ElementWidth, _elementIndex);
         internal set
         {
             _elementWidth = (byte)((byte)value.Width ^ NoElementWidth);
@@ -147,7 +148,7 @@ public struct Arm64Operand
     public int VectorGroupSize { readonly get => _vectorGroupSize; internal set => _vectorGroupSize = (byte)value; }
 
     /// <summary>
-    /// True when the instruction also updates the register (e.g. [X0]! or X2! in the memory copy instructions).
+    /// True when the instruction also updates the register (e.g. [X0]! or X2! in the memory copy instructions). A <see cref="Arm64OperandKind.Memory"/> operand has <see cref="Arm64Instruction.MemIndexMode"/> for that.
     /// </summary>
     public bool IsWriteBack { readonly get => _isWriteBack; internal set => _isWriteBack = value; }
 
@@ -237,4 +238,17 @@ public struct Arm64Operand
     internal static Arm64Operand FromMemory() => new() { Kind = Arm64OperandKind.Memory };
 
     public override readonly string ToString() => Arm64InstructionFormatter.FormatOperand(this);
+
+    //Some instructions have the size of the element in their arrangement (Z0.S[1]) instead
+    private readonly Arm64VectorElementWidth ElementWidth => Kind is not (Arm64OperandKind.VectorRegisterElement or Arm64OperandKind.IndexedRegisterList) || _elementWidth != 0
+        ? (Arm64VectorElementWidth)(_elementWidth ^ NoElementWidth)
+        : Arrangement switch
+        {
+            Arm64ArrangementSpecifier.B => Arm64VectorElementWidth.B,
+            Arm64ArrangementSpecifier.H => Arm64VectorElementWidth.H,
+            Arm64ArrangementSpecifier.S => Arm64VectorElementWidth.S,
+            Arm64ArrangementSpecifier.D => Arm64VectorElementWidth.D,
+            Arm64ArrangementSpecifier.Q => Arm64VectorElementWidth.Q,
+            _ => Arm64VectorElementWidth.None,
+        };
 }

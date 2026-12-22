@@ -7,8 +7,8 @@ namespace Disarm;
 public static class Disassembler
 {
     /// <param name="RemapAliases">True to map aliased encodings to their preferred disassembly as specified by ARM. You almost always want this.</param>
-    /// <param name="ContinueOnError">True to continue attempting to disassemble if a bad instruction is encountered. Note that due to the fact that this swallows exceptions, many bad instructions may slow down disassembly.</param>
-    /// <param name="ThrowOnUnimplemented">Throw an exception if an unimplemented instruction is encountered (rather than returning an instruction with mnemonic UNIMPLEMENTED and potentially a category)</param>
+    /// <param name="ContinueOnError">True to continue if an encoding that isn't allocated is encountered, and return an instruction with mnemonic INVALID for it, rather than throw an exception.</param>
+    /// <param name="ThrowOnUnimplemented">Throw an exception if an unimplemented instruction is encountered (rather than returning an instruction with mnemonic UNIMPLEMENTED and potentially a category). All instructions are implemented at the moment.</param>
     public readonly record struct Options(bool RemapAliases, bool ContinueOnError, bool ThrowOnUnimplemented)
     {
         public static Options Default { get; } = new(true, false, true);
@@ -96,7 +96,9 @@ public static class Disassembler
         {
             if (_offset < _inputLength)
             {
-                _current = DisassembleSingleInstruction(new ReadOnlySpan<byte>(_input + _offset, 4), _offset, _virtualAddress, _options);
+                //Slicing throws like it does for the other inputs when less than an instruction is left, instead of reading what is behind the input
+                var rawBytes = new ReadOnlySpan<byte>(_input, _inputLength).Slice(_offset, 4);
+                _current = DisassembleSingleInstruction(rawBytes, _offset, _virtualAddress, _options);
                 _offset += 4;
                 return true;
             }
@@ -118,9 +120,9 @@ public static class Disassembler
         {
         }
 
-        public NativeMemoryEnumerator GetEnumerator() => this;
-        IEnumerator<Arm64Instruction> IEnumerable<Arm64Instruction>.GetEnumerator() => this;
-        IEnumerator IEnumerable.GetEnumerator() => this;
+        //A new one, so that the input can be enumerated more than once
+        public IEnumerator<Arm64Instruction> GetEnumerator() => new NativeMemoryEnumerator(_input, _inputLength, _virtualAddress, _options);
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
 
     /// <inheritdoc cref="Disassemble(byte[],ulong,System.Nullable{Disarm.Disassembler.Options})"/>

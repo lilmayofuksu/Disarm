@@ -7,5 +7,5 @@ public enum Arm64VectorElementWidth
     S, //Single
     D, //Double
     Q, //Quad
-    None, //The arrangement of the operand tells the size, or there is none
+    None, //There is no element, or its index doesn't count elements of a single size
 }

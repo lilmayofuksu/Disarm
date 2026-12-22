@@ -75,7 +75,7 @@ internal static class Arm64InstructionFormatter
                 break;
             case Arm64OperandKind.VectorRegisterElement:
                 AppendVectorRegister(text, operand.Register, operand.Arrangement);
-                if (operand.VectorElement.Width != Arm64VectorElementWidth.None)
+                if (operand.Arrangement == Arm64ArrangementSpecifier.None && operand.VectorElement.Width != Arm64VectorElementWidth.None)
                     text.Append('.').Append(ElementWidthNames[(int)operand.VectorElement.Width]);
                 text.Append('[').Append(operand.VectorElement.Index).Append(']');
                 break;
@@ -305,12 +305,15 @@ internal static class Arm64InstructionFormatter
             text.Append(".0");
     }
 
+    /// <summary>
+    /// Returns the names in the order of their values, which start at 0 and have no gaps.
+    /// </summary>
     private static string[] CreateLowerCaseNames<T>() where T : struct, Enum
     {
-        var values = (T[])Enum.GetValues(typeof(T));
-        var names = new string[values.Max(value => Convert.ToInt32(value, CultureInfo.InvariantCulture)) + 1];
-        foreach (var value in values)
-            names[Convert.ToInt32(value, CultureInfo.InvariantCulture)] = value.ToString().ToLowerInvariant();
+        //Not Enum.GetValues: it creates an array of the enum by reflection, which fails when compiled ahead of time
+        var names = Enum.GetNames(typeof(T));
+        for (var i = 0; i < names.Length; i++)
+            names[i] = names[i].ToLowerInvariant();
         return names;
     }
 }
