@@ -119,7 +119,9 @@ public struct Arm64Instruction
     public long MemOffset { readonly get => _memOffset; internal set => _memOffset = value; }
 
     /// <summary>
-    /// True when <see cref="MemOffset"/> is multiplied by the size of a scalable vector (MUL VL).
+    /// True when <see cref="MemOffset"/> counts units that depend on the vector length instead of bytes (MUL VL). A unit is what one register
+    /// of the instruction takes in memory: a vector, a predicate register, or less than a vector when its elements are smaller in memory than
+    /// in the register (LD1B { Z1.H }).
     /// </summary>
     public bool MemOffsetIsMultipliedByVectorLength { readonly get; internal set; }
     public Arm64ExtendType MemExtendType { readonly get => (Arm64ExtendType)(_memExtendType ^ NoExtend); internal set => _memExtendType = (byte)((byte)value ^ NoExtend); }

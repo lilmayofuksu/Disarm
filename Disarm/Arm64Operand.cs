@@ -60,19 +60,14 @@ public struct Arm64Operand
     }
 
     /// <summary>
-    /// The value of an immediate, or the offset of a <see cref="Arm64OperandKind.Slice"/>. For a <see cref="Arm64OperandKind.FloatingPointImmediate"/> these are the bits of its value as a double.
+    /// The value of an immediate, or the offset of a <see cref="Arm64OperandKind.Slice"/>. An immediate with a shift has it applied already: this is 0x1000 for #1, LSL #12. For a <see cref="Arm64OperandKind.FloatingPointImmediate"/> these are the bits of its value as a double.
     /// </summary>
     public long Immediate { readonly get => _value; internal set => _value = value; }
 
     /// <summary>
-    /// <see cref="Immediate"/> with its shift applied, which is the value the instruction works with (e.g. 0x1000 for #1, LSL #12).
+    /// <see cref="Immediate"/> as it's written, before its shift is applied (e.g. 1 for #1, LSL #12).
     /// </summary>
-    public readonly long ShiftedImmediate => ShiftType switch
-    {
-        Arm64ShiftType.LSL => _value << _shiftAmount,
-        Arm64ShiftType.MSL => (_value + 1 << _shiftAmount) - 1,
-        _ => _value,
-    };
+    public readonly long UnshiftedImmediate => ShiftType is Arm64ShiftType.LSL or Arm64ShiftType.MSL ? (long)((ulong)_value >> _shiftAmount) : _value;
 
     /// <summary>
     /// The value of a <see cref="Arm64OperandKind.FloatingPointImmediate"/>, NaN for any other kind.
@@ -84,7 +79,7 @@ public struct Arm64Operand
     }
 
     /// <summary>
-    /// The shift applied to this operand, by <see cref="ShiftAmount"/>.
+    /// The shift of this operand, by <see cref="ShiftAmount"/>.
     /// </summary>
     public Arm64ShiftType ShiftType { readonly get => (Arm64ShiftType)(_shiftType ^ NoShift); internal set => _shiftType = (byte)((byte)value ^ NoShift); }
 
@@ -209,10 +204,13 @@ public struct Arm64Operand
         Immediate = value,
     };
 
+    /// <param name="value">The value before the shift</param>
+    /// <param name="shiftType">LSL, or MSL to shift in ones</param>
+    /// <param name="amount">The number of bits to shift by</param>
     internal static Arm64Operand FromShiftedImmediate(long value, Arm64ShiftType shiftType, int amount) => new()
     {
         Kind = Arm64OperandKind.Immediate,
-        Immediate = value,
+        Immediate = shiftType == Arm64ShiftType.MSL ? (value + 1 << amount) - 1 : value << amount,
         ShiftType = shiftType,
         ShiftAmount = amount,
     };

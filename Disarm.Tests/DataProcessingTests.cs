@@ -196,12 +196,14 @@ public class DataProcessingTests : BaseDisarmTest
         Assert.Equal(-32, insn.Op1Imm);
 
         insn = DisassembleAndCheckMnemonic(0x12800000, Arm64Mnemonic.MOV);
-        Assert.Equal(-1, insn.Op1Imm);
+        Assert.Equal(0xFFFFFFFFL, insn.Op1Imm);
         Assert.Equal("0x00000000 mov w0, #-1", insn.ToString());
 
-        //movk keeps its identity, and the immediate its shift
+        //movk keeps its identity, and the immediate has its shift applied
         insn = DisassembleAndCheckMnemonic(0xF2C24683, Arm64Mnemonic.MOVK);
-        Assert.Equal(0x123400000000L, insn.Op1.ShiftedImmediate);
+        Assert.Equal(0x123400000000L, insn.Op1Imm);
+        Assert.Equal(0x1234, insn.Op1.UnshiftedImmediate);
+        Assert.Equal(32, insn.Op1ShiftAmount);
     }
 
     [Fact]

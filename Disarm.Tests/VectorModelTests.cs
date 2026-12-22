@@ -76,13 +76,14 @@ public class VectorModelTests
     [InlineData(0x0F00C420, Arm64ShiftType.MSL, 8, 0x01FF)] //movi v0.2s, #1, msl #8
     [InlineData(0x0F00D420, Arm64ShiftType.MSL, 16, 0x01FFFF)] //movi v0.2s, #1, msl #16
     [InlineData(0x2F00E420, Arm64ShiftType.NONE, 0, 0xFF)] //movi d0, #0xff
-    public void ModifiedImmediatesKeepTheirShift(uint encoding, Arm64ShiftType shiftType, int amount, long value)
+    public void ModifiedImmediatesHaveTheirShiftApplied(uint encoding, Arm64ShiftType shiftType, int amount, long value)
     {
         var immediate = Disassembler.DisassembleSingleInstruction(encoding).Op1;
 
         Assert.Equal(shiftType, immediate.ShiftType);
         Assert.Equal(amount, immediate.ShiftAmount);
-        Assert.Equal(value, immediate.ShiftedImmediate);
+        Assert.Equal(value, immediate.Immediate);
+        Assert.Equal(value == 0xFF ? 0xFF : 1, immediate.UnshiftedImmediate);
     }
 
     [Theory]

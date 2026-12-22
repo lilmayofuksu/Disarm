@@ -39,6 +39,8 @@ internal static class Arm64InstructionFormatter
                 AppendHexadecimal(text, (ulong)((long)instruction.Address + operand.Immediate));
             else if (operand.Kind == Arm64OperandKind.ImmediatePageRelative)
                 AppendHexadecimal(text, (ulong)((long)(instruction.Address & ~0xFFFUL) + operand.Immediate));
+            else if (instruction.Mnemonic == Arm64Mnemonic.MOV && operand.Kind == Arm64OperandKind.Immediate && instruction.Op0Reg is (>= Arm64Register.W0 and <= Arm64Register.WZR) or Arm64Register.WSP)
+                AppendImmediate(text, (int)operand.Immediate); //What is moved to a 32-bit register is written as a signed number
             else
                 AppendOperand(text, operand);
         }
@@ -87,6 +89,8 @@ internal static class Arm64InstructionFormatter
                 text.Append('[').Append(operand.VectorElement.Index).Append(']');
                 break;
             case Arm64OperandKind.Immediate:
+                AppendImmediate(text, operand.UnshiftedImmediate);
+                break;
             case Arm64OperandKind.ImmediatePcRelative:
             case Arm64OperandKind.ImmediatePageRelative:
                 AppendImmediate(text, operand.Immediate);

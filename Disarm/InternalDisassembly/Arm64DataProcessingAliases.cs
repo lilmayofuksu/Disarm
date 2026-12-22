@@ -126,8 +126,6 @@ internal static class Arm64DataProcessingAliases
             var is64Bit = instruction.Op1Reg == Arm64Register.XZR;
             if (IsWideMoveImmediate((ulong)instruction.Op2Imm, is64Bit))
                 return;
-
-            instruction.Op2Imm = SignExtendToRegister(instruction.Op2Imm, is64Bit);
         }
 
         RemapWithoutFirstSource(ref instruction, Arm64Mnemonic.MOV);
@@ -142,21 +140,19 @@ internal static class Arm64DataProcessingAliases
         if (instruction.Op1Imm == 0 && instruction.Op1ShiftAmount != 0)
             return;
 
-        var value = instruction.Op1Imm << instruction.Op1ShiftAmount;
+        var value = instruction.Op1Imm;
         if (instruction.Mnemonic == Arm64Mnemonic.MOVN)
         {
             value = ~value;
 
             //Inverting a halfword of ones leaves the other halfword of a 32-bit register, which is what MOVZ is for
-            if (!is64Bit && instruction.Op1Imm == 0xFFFF)
+            if (!is64Bit && instruction.Op1.UnshiftedImmediate == 0xFFFF)
                 return;
         }
 
         instruction.Mnemonic = Arm64Mnemonic.MOV;
-        instruction.Op1 = Arm64Operand.FromImmediate(SignExtendToRegister(value, is64Bit));
+        instruction.Op1 = Arm64Operand.FromImmediate(is64Bit ? value : (uint)value);
     }
-
-    private static long SignExtendToRegister(long value, bool is64Bit) => is64Bit ? value : (int)value;
 
     /// <summary>
     /// Whether a single MOVZ or MOVN could produce the value, because it or its inverse only has bits in one aligned halfword.
