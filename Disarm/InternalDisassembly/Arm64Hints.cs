@@ -1,14 +1,12 @@
-namespace Disarm.InternalDisassembly;
+﻿namespace Disarm.InternalDisassembly;
 
 internal static class Arm64Hints
 {
     public static Arm64Instruction Disassemble(uint instruction)
     {
-        var crm = (instruction >> 8) & 0b1111; // Bits 8-11
-        var op2 = (instruction >> 5) & 0b111; // Bits 5-7
-        var hintNum = crm << 3 | op2;
+        var hintNumber = instruction.GetBits(5, 7); //CRm:op2
 
-        var mnemonic = hintNum switch
+        var mnemonic = hintNumber switch
         {
             0b0000_000 => Arm64Mnemonic.NOP,
             0b0000_001 => Arm64Mnemonic.YIELD,
@@ -23,9 +21,11 @@ internal static class Arm64Hints
             0b0001_100 => Arm64Mnemonic.AUTIA1716,
             0b0001_110 => Arm64Mnemonic.AUTIB1716,
             0b0010_000 => Arm64Mnemonic.ESB,
-            0b0010_001 => Arm64Mnemonic.PSB_CSYNC,
-            0b0010_010 => Arm64Mnemonic.TSB_CSYNC,
+            0b0010_001 => Arm64Mnemonic.PSB,
+            0b0010_010 => Arm64Mnemonic.TSB,
+            0b0010_011 => Arm64Mnemonic.GCSB,
             0b0010_100 => Arm64Mnemonic.CSDB,
+            0b0010_110 => Arm64Mnemonic.CLRBHB,
             0b0011_000 => Arm64Mnemonic.PACIAZ,
             0b0011_001 => Arm64Mnemonic.PACIASP,
             0b0011_010 => Arm64Mnemonic.PACIBZ,
@@ -34,26 +34,26 @@ internal static class Arm64Hints
             0b0011_101 => Arm64Mnemonic.AUTIASP,
             0b0011_110 => Arm64Mnemonic.AUTIBZ,
             0b0011_111 => Arm64Mnemonic.AUTIBSP,
-            0b0100_000 => Arm64Mnemonic.BTI,
-            0b0100_010 => Arm64Mnemonic.BTI_C,
-            0b0100_100 => Arm64Mnemonic.BTI_J,
-            0b0100_110 => Arm64Mnemonic.BTI_JC,
+            0b0100_000 or 0b0100_010 or 0b0100_100 or 0b0100_110 => Arm64Mnemonic.BTI,
+            0b0101_000 => Arm64Mnemonic.CHKFEAT,
             _ => Arm64Mnemonic.HINT, //unallocated hints execute as nops, so just show the number
         };
-
-        if (mnemonic == Arm64Mnemonic.HINT)
-            return new()
-            {
-                Mnemonic = Arm64Mnemonic.HINT,
-                Op0Kind = Arm64OperandKind.Immediate,
-                Op0Imm = hintNum,
-                MnemonicCategory = Arm64MnemonicCategory.Hint,
-            };
 
         return new()
         {
             Mnemonic = mnemonic,
             MnemonicCategory = Arm64MnemonicCategory.Hint,
+            Op0 = GetOperand(mnemonic, hintNumber),
         };
     }
+
+    private static Arm64Operand GetOperand(Arm64Mnemonic mnemonic, uint hintNumber) => mnemonic switch
+    {
+        Arm64Mnemonic.HINT => Arm64Operand.FromImmediate(hintNumber),
+        Arm64Mnemonic.BTI when hintNumber != 0b0100_000 => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.BranchTargetKind, (hintNumber >> 1) & 0b11),
+        Arm64Mnemonic.PSB or Arm64Mnemonic.TSB => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.TraceBarrierOption, hintNumber),
+        Arm64Mnemonic.GCSB => Arm64Operand.FromNamedImmediate(Arm64NamedImmediateKind.GuardedControlStackBarrierOption, hintNumber),
+        Arm64Mnemonic.CHKFEAT => Arm64Operand.FromRegister(Arm64Register.X16), //the only register it works on
+        _ => default,
+    };
 }

@@ -289,71 +289,15 @@ public static class Disassembler
         }
     }
 
-    //These methods are here because some of them are branches but some are various other kinds so we can't really delegate to one class
-    private static Arm64Instruction DisassembleBranchExceptionSystemInstruction(uint instruction)
+    private static Arm64Instruction DisassembleBranchExceptionSystemInstruction(uint instruction) => (instruction >> 24) switch
     {
-        var op0 = (instruction >> 29) & 0b111; //Bits 29-31
-        var op1 = (instruction >> 12) & 0b11_1111_1111_1111; //Bits 12-25
-
-        return op0 switch
-        {
-            0b010 => Arm64Branches.ConditionalBranchImmediate(instruction), //Conditional branch - immediate
-            0b000 or 0b100 => Arm64Branches.UnconditionalBranchImmediate(instruction), //x00 -> unconditional branch, immediate
-
-            //x01 -> compare and branch or test and branch, depending on high bit of op1
-            0b001 or 0b101 when op1 >> 13 == 0b1 => Arm64Branches.TestAndBranch(instruction), //Test and branch
-            0b001 or 0b101 => Arm64Branches.CompareAndBranch(instruction), //Compare and branch
-
-            0b110 when op1 >> 13 == 0b1 => Arm64Branches.UnconditionalBranchRegister(instruction), //One more category of branches: Unconditional - register
-            _ => DisassembleSystemHintExceptionBarrierOrPstate(instruction), //110 without bit 13 set -> system instruction
-        };
-    }
-
-    /// <summary>
-    /// Handles the '110' family of C4.1.65 - Branches, exceptions, and system instructions
-    /// </summary>
-    private static Arm64Instruction DisassembleSystemHintExceptionBarrierOrPstate(uint instruction)
-    {
-        var op1 = (instruction >> 12) & 0b11_1111_1111_1111; //Bits 12-25
-        var op2 = instruction & 0b1_1111; //Bits 0-4
-
-        //each subcategory has a unique op1 value or mask
-        //the Hints subcategory stipulates that op2 should be all 1s - and in fact is the only use of op2. Seems a little redundant.
-
-        //Bit 13 of op1 has to be 0 or we'd have gone to an "unconditional branch - register"
-        //Bit 12 being 0 means exceptions
-        if (op1 >> 12 == 0)
-            return Arm64ExceptionGeneration.Disassemble(instruction);
-
-        //A couple other masked values to get out of the way:
-        var upperHalf = op1 >> 7 & 0b1111111;
-
-        if (upperHalf == 0b010_0000 && (op1 & 0b1111) == 0b0100)
-            //Pstate
-            return Arm64Pstate.Disassemble(instruction);
-
-        if (upperHalf == 0b010_0100)
-            //System, with result
-            return Arm64System.WithResult(instruction);
-
-        if (upperHalf is 0b0100001 or 0b0100101)
-            //General system
-            return Arm64System.General(instruction);
-
-        //Discard last bit of upperHalf
-        upperHalf >>= 1;
-
-        if (upperHalf is 0b010001 or 0b010011)
-            return Arm64System.RegisterMove(instruction);
-
-        //Now just switch
-        return op1 switch
-        {
-            0b01000000110001 => Arm64System.WithRegisterArgument(instruction),
-            0b01000000110010 when op2 != 0b11111 => throw new Arm64UndefinedInstructionException($"Hint instructions require op2 to be all 1s. Got {op2:X}"),
-            0b01000000110010 => Arm64Hints.Disassemble(instruction),
-            0b01000000110011 => Arm64Barriers.Disassemble(instruction),
-            _ => throw new Arm64UndefinedInstructionException($"Undefined op1 in system instruction processor: {op1:X}")
-        };
-    }
+        0x54 => Arm64Branches.ConditionalBranchImmediate(instruction),
+        (>= 0x14 and <= 0x17) or (>= 0x94 and <= 0x97) => Arm64Branches.UnconditionalBranchImmediate(instruction),
+        0x34 or 0x35 or 0xB4 or 0xB5 => Arm64Branches.CompareAndBranch(instruction),
+        0x36 or 0x37 or 0xB6 or 0xB7 => Arm64Branches.TestAndBranch(instruction),
+        0xD6 or 0xD7 => Arm64Branches.UnconditionalBranchRegister(instruction),
+        0xD4 => Arm64ExceptionGeneration.Disassemble(instruction),
+        0xD5 => Arm64System.Disassemble(instruction),
+        _ => Arm64Instruction.Undefined,
+    };
 }
