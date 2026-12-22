@@ -1,7 +1,7 @@
 ﻿namespace Disarm.InternalDisassembly;
 
 /// <summary>
-/// Scalar floating-point instructions, and the conversions between floating-point and general registers.
+/// Scalar floating-point instructions, and the conversions between floating-point numbers and integers in general or vector registers.
 /// </summary>
 internal static class Arm64FloatingPoint
 {
@@ -85,7 +85,7 @@ internal static class Arm64FloatingPoint
             return Arm64Instruction.Undefined;
 
         var isToFloatingPoint = mnemonic is Arm64Mnemonic.SCVTF or Arm64Mnemonic.UCVTF;
-        return CreateConversion(instruction, mnemonic, firstRegister, isToFloatingPoint) with { Op2 = Arm64Operand.FromImmediate(64 - scale) };
+        return CreateConversion(instruction, mnemonic, GetFirstGeneralRegister(is64Bit), firstRegister, isToFloatingPoint) with { Op2 = Arm64Operand.FromImmediate(64 - scale) };
     }
 
     private static Arm64Instruction ConversionToAndFromInteger(uint instruction)
@@ -120,17 +120,50 @@ internal static class Arm64FloatingPoint
         };
 
         if (mnemonic == Arm64Mnemonic.INVALID)
-            return Arm64Instruction.Undefined;
+            return ConversionToAndFromIntegerInVectorRegister(instruction, type, roundingModeAndOpcode);
 
         var isToFloatingPoint = roundingModeAndOpcode is 0b00_010 or 0b00_011 or 0b00_111;
-        return CreateConversion(instruction, mnemonic, GetFirstRegister(type), isToFloatingPoint);
+        return CreateConversion(instruction, mnemonic, GetFirstGeneralRegister(is64Bit), GetFirstRegister(type), isToFloatingPoint);
     }
 
-    private static Arm64Instruction CreateConversion(uint instruction, Arm64Mnemonic mnemonic, Arm64Register firstFloatingPointRegister, bool isToFloatingPoint)
+    /// <summary>
+    /// The conversions that keep the integer in a vector register as well, with opcodes that the ones with a general register leave free.
+    /// </summary>
+    private static Arm64Instruction ConversionToAndFromIntegerInVectorRegister(uint instruction, uint type, uint roundingModeAndOpcode)
     {
-        var firstGeneralRegister = instruction.TestBit(31) ? Arm64Register.X0 : Arm64Register.W0;
-        var firstDestination = isToFloatingPoint ? firstFloatingPointRegister : firstGeneralRegister;
-        var firstSource = isToFloatingPoint ? firstGeneralRegister : firstFloatingPointRegister;
+        var mnemonic = roundingModeAndOpcode switch
+        {
+            0b01_010 => Arm64Mnemonic.FCVTNS,
+            0b01_011 => Arm64Mnemonic.FCVTNU,
+            0b10_010 => Arm64Mnemonic.FCVTPS,
+            0b10_011 => Arm64Mnemonic.FCVTPU,
+            0b10_100 => Arm64Mnemonic.FCVTMS,
+            0b10_101 => Arm64Mnemonic.FCVTMU,
+            0b10_110 => Arm64Mnemonic.FCVTZS,
+            0b10_111 => Arm64Mnemonic.FCVTZU,
+            0b11_010 => Arm64Mnemonic.FCVTAS,
+            0b11_011 => Arm64Mnemonic.FCVTAU,
+            0b11_100 => Arm64Mnemonic.SCVTF,
+            0b11_101 => Arm64Mnemonic.UCVTF,
+            _ => Arm64Mnemonic.INVALID,
+        };
+
+        //Between registers of the same size it's a scalar Advanced SIMD instruction
+        var firstIntegerRegister = instruction.TestBit(31) ? Arm64Register.D0 : Arm64Register.S0;
+        var firstFloatingPointRegister = GetFirstRegister(type);
+        if (mnemonic == Arm64Mnemonic.INVALID || firstIntegerRegister == firstFloatingPointRegister)
+            return Arm64Instruction.Undefined;
+
+        var isToFloatingPoint = mnemonic is Arm64Mnemonic.SCVTF or Arm64Mnemonic.UCVTF;
+        return CreateConversion(instruction, mnemonic, firstIntegerRegister, firstFloatingPointRegister, isToFloatingPoint);
+    }
+
+    private static Arm64Register GetFirstGeneralRegister(bool is64Bit) => is64Bit ? Arm64Register.X0 : Arm64Register.W0;
+
+    private static Arm64Instruction CreateConversion(uint instruction, Arm64Mnemonic mnemonic, Arm64Register firstIntegerRegister, Arm64Register firstFloatingPointRegister, bool isToFloatingPoint)
+    {
+        var firstDestination = isToFloatingPoint ? firstFloatingPointRegister : firstIntegerRegister;
+        var firstSource = isToFloatingPoint ? firstIntegerRegister : firstFloatingPointRegister;
 
         return new()
         {

@@ -46,9 +46,9 @@ internal static class Arm64AccessPatterns
             case Arm64Mnemonic.SSRA or Arm64Mnemonic.USRA or Arm64Mnemonic.SRSRA or Arm64Mnemonic.URSRA:
             //Accumulating floating-point numbers
             case Arm64Mnemonic.FMLA or Arm64Mnemonic.FMLAL or Arm64Mnemonic.FMLAL2 or Arm64Mnemonic.FMLALB or Arm64Mnemonic.FMLALT:
+            case Arm64Mnemonic.FMLALLBB or Arm64Mnemonic.FMLALLBT or Arm64Mnemonic.FMLALLTB or Arm64Mnemonic.FMLALLTT:
             case Arm64Mnemonic.FMLS or Arm64Mnemonic.FMLSL or Arm64Mnemonic.FMLSL2 or Arm64Mnemonic.FMLSLB or Arm64Mnemonic.FMLSLT:
             case Arm64Mnemonic.BFMLA or Arm64Mnemonic.BFMLALB or Arm64Mnemonic.BFMLALT or Arm64Mnemonic.BFMLS or Arm64Mnemonic.BFMLSLB or Arm64Mnemonic.BFMLSLT:
-            case Arm64Mnemonic.FMLALLBB or Arm64Mnemonic.FMLALLBT or Arm64Mnemonic.FMLALLTB or Arm64Mnemonic.FMLALLTT:
             case Arm64Mnemonic.FCMLA or Arm64Mnemonic.FDOT or Arm64Mnemonic.BFDOT or Arm64Mnemonic.FMMLA or Arm64Mnemonic.BFMMLA:
             //The value to clamp is in the first operand
             case Arm64Mnemonic.SCLAMP or Arm64Mnemonic.UCLAMP or Arm64Mnemonic.FCLAMP or Arm64Mnemonic.BFCLAMP:

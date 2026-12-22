@@ -288,7 +288,7 @@ internal static class Arm64NonScalarAdvancedSimd
     private static Arm64Instruction AdvancedSimdTableLookup(uint instruction)
     {
         if (instruction.GetBits(22, 2) != 0)
-            return Arm64Instruction.Undefined;
+            return LookupTableRead(instruction);
 
         var arrangement = GetArrangement(0b00, instruction.TestBit(30));
         var firstTableRegister = Arm64Register.V0 + (int)instruction.GetBits(5, 5);
@@ -301,6 +301,37 @@ internal static class Arm64NonScalarAdvancedSimd
             Op0 = GetVector(instruction, 0, arrangement),
             Op1 = Arm64Operand.FromRegisterList(firstTableRegister, tableRegisterCount, Arm64ArrangementSpecifier.SixteenB),
             Op2 = GetVector(instruction, 16, arrangement),
+        };
+    }
+
+    /// <summary>
+    /// LUTI2 and LUTI4, which use a segment of a vector as packed indices of 2 or 4 bits into a table.
+    /// </summary>
+    private static Arm64Instruction LookupTableRead(uint instruction)
+    {
+        //The segment takes the upper bits of the opcode. The fewer it needs, the more of the lower ones are fixed.
+        var (mnemonic, elementSize, tableRegisterCount, lowestSegmentBit) = instruction.GetBits(22, 2) switch
+        {
+            0b01 when instruction.TestBit(12) => (Arm64Mnemonic.LUTI4, 0b01u, 2, 13),
+            0b01 when instruction.TestBit(13) => (Arm64Mnemonic.LUTI4, 0b00u, 1, 14),
+            0b10 when instruction.TestBit(12) => (Arm64Mnemonic.LUTI2, 0b00u, 1, 13),
+            0b11 => (Arm64Mnemonic.LUTI2, 0b01u, 1, 12),
+            _ => (Arm64Mnemonic.INVALID, 0u, 0, 0),
+        };
+
+        if (mnemonic == Arm64Mnemonic.INVALID || !instruction.TestBit(30))
+            return Arm64Instruction.Undefined;
+
+        var arrangement = GetArrangement(elementSize, true);
+        var segment = instruction.GetBits(lowestSegmentBit, 15 - lowestSegmentBit);
+
+        return new()
+        {
+            Mnemonic = mnemonic,
+            MnemonicCategory = Arm64MnemonicCategory.SimdRegisterToRegister,
+            Op0 = GetVector(instruction, 0, arrangement),
+            Op1 = Arm64Operand.FromRegisterList(Arm64Register.V0 + (int)instruction.GetBits(5, 5), tableRegisterCount, arrangement),
+            Op2 = Arm64Operand.FromElement(Arm64Register.V0 + (int)instruction.GetBits(16, 5), Arm64ArrangementSpecifier.None, (int)segment),
         };
     }
 
@@ -493,9 +524,12 @@ internal static class Arm64NonScalarAdvancedSimd
     private static Arm64Instruction ConvertPrecision(uint instruction, bool q, bool u, uint size, uint opcode)
     {
         var lengthens = opcode == 0b10111;
+        if (lengthens && u)
+            return ConvertFromEightBit(instruction, q, size);
+
         var mnemonic = size switch
         {
-            0b00 or 0b01 when lengthens && !u => q ? Arm64Mnemonic.FCVTL2 : Arm64Mnemonic.FCVTL,
+            0b00 or 0b01 when lengthens => q ? Arm64Mnemonic.FCVTL2 : Arm64Mnemonic.FCVTL,
             0b00 or 0b01 when !lengthens && !u => q ? Arm64Mnemonic.FCVTN2 : Arm64Mnemonic.FCVTN,
             0b01 when !lengthens => q ? Arm64Mnemonic.FCVTXN2 : Arm64Mnemonic.FCVTXN,
             0b10 when !lengthens && !u => q ? Arm64Mnemonic.BFCVTN2 : Arm64Mnemonic.BFCVTN,
@@ -517,6 +551,23 @@ internal static class Arm64NonScalarAdvancedSimd
             Op1 = GetVector(instruction, 5, lengthens ? narrow : wide),
         };
     }
+
+    /// <summary>
+    /// The conversions of 8-bit numbers to half precision or BF16. There are two of each because FPMR selects two 8-bit formats at a time.
+    /// </summary>
+    private static Arm64Instruction ConvertFromEightBit(uint instruction, bool q, uint size) => new()
+    {
+        Mnemonic = size switch
+        {
+            0b00 => q ? Arm64Mnemonic.F1CVTL2 : Arm64Mnemonic.F1CVTL,
+            0b01 => q ? Arm64Mnemonic.F2CVTL2 : Arm64Mnemonic.F2CVTL,
+            0b10 => q ? Arm64Mnemonic.BF1CVTL2 : Arm64Mnemonic.BF1CVTL,
+            _ => q ? Arm64Mnemonic.BF2CVTL2 : Arm64Mnemonic.BF2CVTL,
+        },
+        MnemonicCategory = Arm64MnemonicCategory.FloatingPointConversion,
+        Op0 = GetVector(instruction, 0, Arm64ArrangementSpecifier.EightH),
+        Op1 = GetVector(instruction, 5, GetArrangement(0b00, q)),
+    };
 
     private static Arm64Instruction AdvancedSimdTwoRegisterMiscFp16(uint instruction)
     {

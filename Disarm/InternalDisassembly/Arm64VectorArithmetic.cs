@@ -163,10 +163,11 @@ internal static class Arm64VectorArithmetic
             0b1000 => u ? Arm64Mnemonic.FMINNMP : Arm64Mnemonic.FMINNM,
             0b1001 when !u => Arm64Mnemonic.FMLS,
             0b1010 => u ? Arm64Mnemonic.FABD : Arm64Mnemonic.FSUB,
+            0b1011 => u ? Arm64Mnemonic.FAMIN : Arm64Mnemonic.FAMAX,
             0b1100 when u => Arm64Mnemonic.FCMGT,
             0b1101 when u => Arm64Mnemonic.FACGT,
             0b1110 => u ? Arm64Mnemonic.FMINP : Arm64Mnemonic.FMIN,
-            0b1111 when !u => Arm64Mnemonic.FRSQRTS,
+            0b1111 => u ? Arm64Mnemonic.FSCALE : Arm64Mnemonic.FRSQRTS,
             _ => Arm64Mnemonic.INVALID,
         };
     }
@@ -249,59 +250,147 @@ internal static class Arm64VectorArithmetic
 
     private static Arm64Instruction ThreeSameExtension(uint instruction)
     {
-        var opcode = instruction.GetBits(11, 4);
-        if (!instruction.TestBit(29) || opcode is 0b0010 or 0b0100 or 0b1101 or 0b1111)
-            return DotProductOrMatrixMultiplication(instruction);
+        var u = instruction.TestBit(29);
 
-        var q = instruction.TestBit(30);
-        var size = instruction.GetBits(22, 2);
-        var arrangement = GetArrangement(size, q);
-
-        if (opcode is 0b0000 or 0b0001)
+        return instruction.GetBits(11, 4) switch
         {
-            if (size is not (0b01 or 0b10))
-                return Arm64Instruction.Undefined;
+            0b0000 or 0b0001 when u => RoundingMultiplyAccumulate(instruction),
+            0b0010 or 0b0011 => IntegerDotProduct(instruction),
+            0b0100 or 0b0101 => IntegerMatrixMultiplication(instruction),
+            0b1101 => FloatingPointMatrixMultiplication(instruction),
+            0b1111 => FloatingPointDotProduct(instruction),
+            >= 0b1000 when u => ComplexNumbers(instruction),
+            0b1000 => LongWideningEightBitFloatingPoint(instruction),
+            0b1110 => NarrowToEightBitFloatingPoint(instruction),
+            _ => Arm64Instruction.Undefined,
+        };
+    }
 
-            return CreateThreeSame(instruction, opcode == 0b0000 ? Arm64Mnemonic.SQRDMLAH : Arm64Mnemonic.SQRDMLSH, arrangement);
-        }
-
-        if (opcode < 0b1000 || size == 0b00 || size == 0b11 && !q)
+    private static Arm64Instruction RoundingMultiplyAccumulate(uint instruction)
+    {
+        var size = instruction.GetBits(22, 2);
+        if (size is not (0b01 or 0b10))
             return Arm64Instruction.Undefined;
 
-        //Of the complex number instructions, FCMLA rotates by any multiple of 90 degrees, FCADD only by 90 or 270
-        var isMultiplication = opcode < 0b1100;
-        var decoded = CreateThreeSame(instruction, isMultiplication ? Arm64Mnemonic.FCMLA : Arm64Mnemonic.FCADD, arrangement);
-        decoded.Op3 = Arm64Operand.FromImmediate(isMultiplication ? opcode.GetBits(0, 2) * 90 : opcode.TestBit(1) ? 270 : 90);
+        return CreateThreeSame(instruction, instruction.TestBit(11) ? Arm64Mnemonic.SQRDMLSH : Arm64Mnemonic.SQRDMLAH, GetArrangement(size, instruction.TestBit(30)));
+    }
+
+    /// <summary>
+    /// FCMLA, which rotates by any multiple of 90 degrees, and FCADD, only by 90 or 270.
+    /// </summary>
+    private static Arm64Instruction ComplexNumbers(uint instruction)
+    {
+        var q = instruction.TestBit(30);
+        var size = instruction.GetBits(22, 2);
+        if (size == 0b00 || size == 0b11 && !q)
+            return Arm64Instruction.Undefined;
+
+        var isMultiplication = !instruction.TestBit(13);
+        var decoded = CreateThreeSame(instruction, isMultiplication ? Arm64Mnemonic.FCMLA : Arm64Mnemonic.FCADD, GetArrangement(size, q));
+        decoded.Op3 = Arm64Operand.FromImmediate(isMultiplication ? instruction.GetBits(11, 2) * 90 : instruction.TestBit(12) ? 270 : 90);
         return decoded;
     }
 
-    private static Arm64Instruction DotProductOrMatrixMultiplication(uint instruction)
+    private static Arm64Instruction IntegerDotProduct(uint instruction)
     {
         var q = instruction.TestBit(30);
         var u = instruction.TestBit(29);
+        var hasMixedSigns = instruction.TestBit(11);
+        if (instruction.GetBits(22, 2) != 0b10 || hasMixedSigns && u)
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = hasMixedSigns ? Arm64Mnemonic.USDOT : u ? Arm64Mnemonic.UDOT : Arm64Mnemonic.SDOT;
+        var source = GetArrangement(0b00, q);
+        return Create(instruction, mnemonic, GetArrangement(0b10, q), source, source);
+    }
+
+    private static Arm64Instruction IntegerMatrixMultiplication(uint instruction)
+    {
+        var u = instruction.TestBit(29);
+        var hasMixedSigns = instruction.TestBit(11);
+        if (!instruction.TestBit(30) || instruction.GetBits(22, 2) != 0b10 || hasMixedSigns && u)
+            return Arm64Instruction.Undefined;
+
+        var mnemonic = hasMixedSigns ? Arm64Mnemonic.USMMLA : u ? Arm64Mnemonic.UMMLA : Arm64Mnemonic.SMMLA;
+        return Create(instruction, mnemonic, Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.SixteenB, Arm64ArrangementSpecifier.SixteenB);
+    }
+
+    private static Arm64Instruction FloatingPointMatrixMultiplication(uint instruction)
+    {
+        if (!instruction.TestBit(30))
+            return Arm64Instruction.Undefined;
+
+        //U:size
+        var (mnemonic, destination, source) = (instruction.GetBits(29, 1) << 2 | instruction.GetBits(22, 2)) switch
+        {
+            0b0_01 => (Arm64Mnemonic.FMMLA, Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.EightH),
+            0b0_11 => (Arm64Mnemonic.FMMLA, Arm64ArrangementSpecifier.EightH, Arm64ArrangementSpecifier.EightH),
+            0b1_00 => (Arm64Mnemonic.FMMLA, Arm64ArrangementSpecifier.EightH, Arm64ArrangementSpecifier.SixteenB),
+            0b1_01 => (Arm64Mnemonic.BFMMLA, Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.EightH),
+            0b1_10 => (Arm64Mnemonic.FMMLA, Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.SixteenB),
+            _ => (Arm64Mnemonic.INVALID, Arm64ArrangementSpecifier.None, Arm64ArrangementSpecifier.None),
+        };
+
+        return mnemonic == Arm64Mnemonic.INVALID ? Arm64Instruction.Undefined : Create(instruction, mnemonic, destination, source, source);
+    }
+
+    private static Arm64Instruction FloatingPointDotProduct(uint instruction)
+    {
+        var q = instruction.TestBit(30);
         var size = instruction.GetBits(22, 2);
 
-        var mnemonic = instruction.GetBits(11, 4) switch
+        //U:size
+        var (mnemonic, destinationSize, sourceSize) = (instruction.GetBits(29, 1) << 2 | size) switch
         {
-            0b0010 when size == 0b10 => u ? Arm64Mnemonic.UDOT : Arm64Mnemonic.SDOT,
-            0b0011 when size == 0b10 => Arm64Mnemonic.USDOT,
-            0b0100 when size == 0b10 && q => u ? Arm64Mnemonic.UMMLA : Arm64Mnemonic.SMMLA,
-            0b0101 when size == 0b10 && q => Arm64Mnemonic.USMMLA,
-            0b1101 when size == 0b01 && q && u => Arm64Mnemonic.BFMMLA,
-            0b1111 when size == 0b01 && u => Arm64Mnemonic.BFDOT,
-            0b1111 when size == 0b11 && u => q ? Arm64Mnemonic.BFMLALT : Arm64Mnemonic.BFMLALB,
-            _ => Arm64Mnemonic.INVALID,
+            0b0_00 => (Arm64Mnemonic.FDOT, 0b10u, 0b00u),
+            0b0_01 => (Arm64Mnemonic.FDOT, 0b01u, 0b00u),
+            0b0_10 => (Arm64Mnemonic.FDOT, 0b10u, 0b01u),
+            0b0_11 => (q ? Arm64Mnemonic.FMLALT : Arm64Mnemonic.FMLALB, 0b01u, 0b00u),
+            0b1_01 => (Arm64Mnemonic.BFDOT, 0b10u, 0b01u),
+            0b1_11 => (q ? Arm64Mnemonic.BFMLALT : Arm64Mnemonic.BFMLALB, 0b10u, 0b01u),
+            _ => (Arm64Mnemonic.INVALID, 0u, 0u),
         };
 
         if (mnemonic == Arm64Mnemonic.INVALID)
             return Arm64Instruction.Undefined;
 
-        //BFMLALB and BFMLALT use Q to choose between the even and odd elements, their registers are always full
-        if (size == 0b11)
-            return Create(instruction, mnemonic, Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.EightH, Arm64ArrangementSpecifier.EightH);
+        //The last size isn't a dot product. It uses Q to choose between the even and odd elements, its registers are always full.
+        var isFullRegister = q || size == 0b11;
+        var source = GetArrangement(sourceSize, isFullRegister);
+        return Create(instruction, mnemonic, GetArrangement(destinationSize, isFullRegister), source, source);
+    }
 
-        var source = GetArrangement(size == 0b01 ? 0b01u : 0b00u, q);
-        return Create(instruction, mnemonic, GetArrangement(0b10, q), source, source);
+    private static Arm64Instruction LongWideningEightBitFloatingPoint(uint instruction)
+    {
+        if (instruction.TestBit(23))
+            return Arm64Instruction.Undefined;
+
+        return Create(instruction, GetLongWideningMnemonic(instruction), Arm64ArrangementSpecifier.FourS, Arm64ArrangementSpecifier.SixteenB, Arm64ArrangementSpecifier.SixteenB);
+    }
+
+    /// <summary>
+    /// Decodes Q and the lower bit of size, which say where in every group of four the element is that gets multiplied.
+    /// </summary>
+    public static Arm64Mnemonic GetLongWideningMnemonic(uint instruction) => instruction.TestBit(30)
+        ? instruction.TestBit(22) ? Arm64Mnemonic.FMLALLTT : Arm64Mnemonic.FMLALLTB
+        : instruction.TestBit(22) ? Arm64Mnemonic.FMLALLBT : Arm64Mnemonic.FMLALLBB;
+
+    /// <summary>
+    /// FCVTN with two sources. Two registers of words only fill half of the destination, so those have an FCVTN2 as well.
+    /// </summary>
+    private static Arm64Instruction NarrowToEightBitFloatingPoint(uint instruction)
+    {
+        if (instruction.TestBit(23))
+            return Arm64Instruction.Undefined;
+
+        var q = instruction.TestBit(30);
+        var hasHalfPrecisionSources = instruction.TestBit(22);
+        var mnemonic = q && !hasHalfPrecisionSources ? Arm64Mnemonic.FCVTN2 : Arm64Mnemonic.FCVTN;
+        var source = hasHalfPrecisionSources ? GetArrangement(0b01, q) : Arm64ArrangementSpecifier.FourS;
+
+        var decoded = Create(instruction, mnemonic, GetArrangement(0b00, q), source, source);
+        decoded.MnemonicCategory = Arm64MnemonicCategory.FloatingPointConversion;
+        return decoded;
     }
 
     private static Arm64Instruction CreateThreeSame(uint instruction, Arm64Mnemonic mnemonic, Arm64ArrangementSpecifier arrangement, bool isComparison = false)
