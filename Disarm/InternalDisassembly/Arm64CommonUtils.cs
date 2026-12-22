@@ -187,91 +187,10 @@ internal static class Arm64CommonUtils
 
     public static double DecodeFPImm(uint pType, uint imm8)
     {
-        //pType: 00 = 32-bit, 01 = 64-bit, 10 = 16-bit
+        var fraction = 16 + imm8.GetBits(0, 4);
+        var exponent = (int)(imm8.GetBits(4, 3) ^ 0b100);
+        var magnitude = (fraction << exponent) / 128.0;
 
-        var n = pType switch
-        {
-            0b00 => 32,
-            0b01 => 64,
-            0b10 => 16,
-            _ => throw new("Invalid pType")
-        };
-
-        var e = pType switch
-        {
-            0b00 => 8,
-            0b01 => 11,
-            0b10 => 5,
-            _ => throw new("Invalid pType")
-        };
-
-        var f = n - e - 1;
-        var signBit = imm8.TestBit(7);
-        var exp = (imm8.TestBit(6) ? 0UL : 1UL);
-        exp <<= e - 1;
-        //Repeat bit 6 (e - 3) times
-        var bit = imm8 >> 6 & 1;
-        for (var i = 0; i < e - 3; i++)
-        {
-            exp |= bit << (e - 2 - i);
-        }
-
-        //Finally add bits 5 and 4
-        exp |= (imm8 & 0b0011_0000U) >> 4;
-
-        var frac = imm8 & 0b0000_1111U;
-        frac <<= f - 4; //Append f - 4 0s
-
-        var resultBits = (signBit ? 1UL : 0UL) << (n - 1);
-        resultBits |= (ulong)exp << f;
-        resultBits |= frac;
-
-        var bytes = BitConverter.GetBytes(resultBits);
-
-        return n switch
-        {
-            16 => ToFloat16(bytes),
-            32 => BitConverter.ToSingle(bytes, 0),
-            64 => BitConverter.ToDouble(bytes, 0),
-            _ => throw new("Impossible")
-        };
-    }
-
-    private static double ToFloat16(byte[] bytes)
-    {
-        //TODO Validate - ARM apparently might have a non-standard fp16 format
-#if NET6_0
-        return (double)BitConverter.ToHalf(bytes);
-#else
-        var sign = bytes[0] >> 7;
-        var exp = (bytes[0] >> 3) & 0b1111;
-        var frac = (bytes[0] & 0b111) << 8 | bytes[1];
-
-        if (exp == 0b1111)
-        {
-            if (frac == 0)
-            {
-                return sign == 1 ? double.NegativeInfinity : double.PositiveInfinity;
-            }
-
-            return double.NaN;
-        }
-
-        if (exp == 0)
-        {
-            if (frac == 0)
-            {
-                return sign == 1 ? -0.0 : 0.0;
-            }
-
-            //Denormalized
-            var tmp = frac * Math.Pow(2, -14);
-            return sign == 1 ? -tmp : tmp;
-        }
-
-        //Normalized
-        var result = (1 + frac * Math.Pow(2, -10)) * Math.Pow(2, exp - 15);
-        return sign == 1 ? -result : result;
-#endif
+        return imm8.TestBit(7) ? -magnitude : magnitude;
     }
 }
